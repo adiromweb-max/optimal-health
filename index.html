@@ -259,6 +259,22 @@
   content: "\e095";
   margin-left: -1em;
 }
+.ph-duotone.ph-x:before {
+  content: "\e4f6";
+  opacity: 0.2;
+}
+.ph-duotone.ph-x:after {
+  content: "\e4f7";
+  margin-left: -1em;
+}
+.ph-duotone.ph-paper-plane-tilt:before {
+  content: "\e398";
+  opacity: 0.2;
+}
+.ph-duotone.ph-paper-plane-tilt:after {
+  content: "\e399";
+  margin-left: -1em;
+}
 </style>
 <style>
 :root { --bg:#0A111E; }
@@ -2202,9 +2218,14 @@ function HelpChat({ onClose }) {
         flexDirection: "column", height: "100%", overflow: "hidden", boxSizing: "border-box" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
           padding: "15px 18px", borderBottom: `1px solid ${C.hair}` }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-            <Ph name="chat-circle-dots" size={19} color={C.hi} />
-            <div style={{ fontWeight: 700, fontSize: 15 }}>העוזר של אופטימל</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <img src="dr-dan.jpg" alt="" style={{ width: 34, height: 34, borderRadius: 17,
+              objectFit: "cover", border: `1.5px solid ${C.hi}55` }}
+              onError={(e) => { e.currentTarget.style.display = "none"; }} />
+            <div>
+              <div style={{ fontWeight: 700, fontSize: 15 }}>העוזר של אופטימל</div>
+              <div style={{ fontSize: 11, color: C.muted, marginTop: 1 }}>בליווי קליני של ד״ר דן קרת</div>
+            </div>
           </div>
           <button onClick={onClose} aria-label="סגירה" style={{ background: "none", border: "none",
             cursor: "pointer", color: C.muted, padding: 4 }}><Ph name="x" size={19} /></button>
