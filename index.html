@@ -1783,31 +1783,65 @@ function Tips() {
       </div>
     );
   }
-  const TipCard = ({ t, hero }) => (
-    <Card onClick={() => setOpen(t.id)} style={hero ? { position: "relative", overflow: "hidden" } : {}}>
-      {hero && <Aura style={{ top: -90, left: -50 }} o={0.3} size={190} />}
-      <div style={{ position: "relative" }}>
-        <div style={{ display: "flex", gap: 6, marginBottom: 8, flexWrap: "wrap" }}>
-          <Chip>{t.tag}</Chip>{t.reason && <Chip accent>{t.reason}</Chip>}</div>
-        <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: hero ? 20 : 16.5, lineHeight: 1.35 }}>{t.title}</div>
-        <div style={{ color: C.soft, fontSize: 13.5, marginTop: 6, lineHeight: 1.65 }}>{t.body}</div>
-        {(t.deep || t.action) && <div style={{ fontSize: 12.5, fontWeight: 700, marginTop: 9 }}>קרא עוד ←</div>}
+  const TIP_PH = { "כבד": "flask", "דלקת": "fire", "כושר": "person-simple-run", "מיקרוביום": "leaf",
+    "צום": "timer", "שינה": "moon", "לחץ דם": "heartbeat", "תזונה": "carrot", "מטבולי": "lightning" };
+  const TipRow = ({ t, last }) => (
+    <div onClick={() => setOpen(t.id)} style={{ display: "flex", alignItems: "center", gap: 13,
+      padding: "13px 2px", borderBottom: last ? "none" : `1px solid ${C.hair}`, cursor: "pointer" }}>
+      <div style={{ width: 38, height: 38, borderRadius: 19, flexShrink: 0, background: `${C.hi}12`,
+        border: `1px solid ${C.hi}30`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Ph name={TIP_PH[t.tag] || "lightbulb"} size={18} color={C.hi} /></div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontWeight: 700, fontSize: 14.5, lineHeight: 1.35 }}>{t.title}</div>
+        <div style={{ color: C.muted, fontSize: 12.5, marginTop: 3, lineHeight: 1.5, overflow: "hidden",
+          whiteSpace: "nowrap", textOverflow: "ellipsis" }}>{t.body}</div>
       </div>
-    </Card>
+      <ChevronLeft size={16} color={C.muted} style={{ flexShrink: 0 }} />
+    </div>
   );
   const forYou = TIPS.filter((t) => t.reason), weekly = TIPS.filter((t) => !t.reason);
+  const hero = forYou[0];
   return (
     <div className="fadeIn">
-      <Label style={{ marginTop: 4 }}>נכתב לפי הנתונים שלך</Label>
+      <Label style={{ marginTop: 4 }}>נכתב לפי הבדיקות שלך · בליווי ד״ר דן קרת</Label>
       <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 14px" }}>טיפים</h2>
-      <div className="tipGrid tipGridHero" style={{ display: "flex", flexDirection: "column", gap: 11 }}>
-        <TipCard t={forYou[0]} hero />
-        {forYou.slice(1).map((t) => <TipCard key={t.id} t={t} />)}
+
+      {hero && (
+        <Card onClick={() => setOpen(hero.id)} style={{ position: "relative", overflow: "hidden", padding: "18px 20px" }}>
+          <Aura style={{ top: -80, left: -40 }} o={0.35} size={210} />
+          <div style={{ position: "relative" }}>
+            <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
+              {hero.reason && <Chip accent>{hero.reason}</Chip>}<Chip>{hero.tag}</Chip></div>
+            <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 21, lineHeight: 1.35 }}>{hero.title}</div>
+            <div style={{ color: C.soft, fontSize: 13.5, marginTop: 7, lineHeight: 1.65 }}>{hero.body}</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 7, marginTop: 14 }}>
+              <Ph name="stethoscope" size={14} color={C.hi} />
+              <span style={{ fontSize: 12, color: C.muted }}>
+                {hero.signedBy ? `נכתב ונחתם בידי ${hero.signedBy}` : "בליווי קליני של ד״ר דן קרת"}</span>
+              <span style={{ marginInlineStart: "auto", fontSize: 12.5, fontWeight: 700 }}>קרא עוד ←</span>
+            </div>
+          </div>
+        </Card>
+      )}
+
+      <div className="tipCols" style={{ marginTop: 16 }}>
+        {forYou.length > 1 && (
+          <div>
+            <Label style={{ display: "block", margin: "0 2px 9px" }}>מבוסס על הבדיקות שלך</Label>
+            <Card style={{ padding: "2px 16px" }}>
+              {forYou.slice(1).map((t, i, arr) => <TipRow key={t.id} t={t} last={i === arr.length - 1} />)}
+            </Card>
+          </div>
+        )}
+        {weekly.length > 0 && (
+          <div>
+            <Label style={{ display: "block", margin: "0 2px 9px" }}>מהשבוע</Label>
+            <Card style={{ padding: "2px 16px" }}>
+              {weekly.map((t, i, arr) => <TipRow key={t.id} t={t} last={i === arr.length - 1} />)}
+            </Card>
+          </div>
+        )}
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "20px 0 12px" }}>
-        <Label>מהשבוע</Label><div style={{ flex: 1, height: 1, background: C.line }} /></div>
-      <div className="tipGrid" style={{ display: "flex", flexDirection: "column", gap: 11 }}>
-        {weekly.map((t) => <TipCard key={t.id} t={t} />)}</div>
     </div>
   );
 }
@@ -2368,13 +2402,13 @@ function App({ demoBanner, admin }) {
         .glowPulse { animation: glowPulse 2.6s ease-in-out infinite }
         .homeCards { margin-top: -34px; position: relative; display: flex; flex-direction: column; gap: 12px }
         .tileGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px }
+        .tipCols { display: flex; flex-direction: column; gap: 18px }
         @media (min-width: 1060px) {
           .homeCards { display: grid; grid-template-columns: 1fr 1fr; align-items: start }
           .homeCards > :first-child { grid-column: 1 / -1 }
           .tileGrid { grid-template-columns: repeat(4, 1fr) }
           .catGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start }
-          .tipGrid { display: grid !important; grid-template-columns: 1fr 1fr; align-items: stretch }
-          .tipGridHero > :first-child { grid-column: 1 / -1 }
+          .tipCols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start }
           .helpWrap { background: rgba(6,11,20,.62) !important; backdrop-filter: blur(6px); align-items: center }
           .helpCard { max-height: min(78vh, 680px); border-radius: 24px; border: 1px solid ${C.line}; max-width: 460px !important }
         }`}</style>
