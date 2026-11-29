@@ -275,11 +275,10 @@ const Aura = ({ size = 220, o = 0.85, style }) => (
 const DocBadge = ({ style }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 12, border: "1px solid #2B3A52",
     background: "rgba(62,201,184,0.05)", borderRadius: 16, padding: "12px 15px", ...style }}>
-    <div style={{ width: 40, height: 40, borderRadius: "50%", flexShrink: 0, display: "flex",
-      alignItems: "center", justifyContent: "center", border: `1.5px solid ${C.hi}66`,
-      background: "rgba(62,201,184,0.10)" }}>
-      <Stethoscope size={18} color={C.hi} />
-    </div>
+    <img src="dr-dan.jpg" alt="ד״ר דן קרת"
+      style={{ width: 44, height: 44, borderRadius: "50%", flexShrink: 0, objectFit: "cover",
+        border: `1.5px solid ${C.hi}66` }}
+      onError={(e) => { e.currentTarget.style.display = "none"; }} />
     <div>
       <div style={{ fontFamily: SERIF, fontSize: 14.5, fontWeight: 700, color: C.ink }}>בליווי קליני של ד״ר דן קרת</div>
       <div style={{ fontSize: 11.5, color: C.muted, marginTop: 2, lineHeight: 1.5 }}>
@@ -1775,9 +1774,11 @@ function Tips() {
             <div style={{ fontSize: 14.5, lineHeight: 1.65 }}>{t.action}</div>
           </div>)}
         {t.signedBy && (
-          <div style={{ display: "flex", alignItems: "center", gap: 7, marginTop: 20, paddingTop: 12,
+          <div style={{ display: "flex", alignItems: "center", gap: 9, marginTop: 20, paddingTop: 12,
             borderTop: `1px solid ${C.hair}` }}>
-            <Ph name="stethoscope" size={14} color={C.muted} />
+            <img src="dr-dan.jpg" alt="" style={{ width: 26, height: 26, borderRadius: 13,
+              objectFit: "cover", border: `1px solid ${C.hi}55` }}
+              onError={(e) => { e.currentTarget.style.display = "none"; }} />
             <span style={{ fontSize: 12.5, color: C.muted }}>נכתב ונחתם בידי {t.signedBy}</span>
           </div>)}
       </div>
@@ -1814,8 +1815,10 @@ function Tips() {
               {hero.reason && <Chip accent>{hero.reason}</Chip>}<Chip>{hero.tag}</Chip></div>
             <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: 21, lineHeight: 1.35 }}>{hero.title}</div>
             <div style={{ color: C.soft, fontSize: 13.5, marginTop: 7, lineHeight: 1.65 }}>{hero.body}</div>
-            <div style={{ display: "flex", alignItems: "center", gap: 7, marginTop: 14 }}>
-              <Ph name="stethoscope" size={14} color={C.hi} />
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 14 }}>
+              <img src="dr-dan.jpg" alt="" style={{ width: 24, height: 24, borderRadius: 12,
+                objectFit: "cover", border: `1px solid ${C.hi}55` }}
+                onError={(e) => { e.currentTarget.style.display = "none"; }} />
               <span style={{ fontSize: 12, color: C.muted }}>
                 {hero.signedBy ? `נכתב ונחתם בידי ${hero.signedBy}` : "בליווי קליני של ד״ר דן קרת"}</span>
               <span style={{ marginInlineStart: "auto", fontSize: 12.5, fontWeight: 700 }}>קרא עוד ←</span>
@@ -2443,9 +2446,12 @@ function App({ demoBanner, admin }) {
                 border: `1px solid ${C.line}`, borderRadius: 14, padding: "11px 14px", cursor: "pointer",
                 fontFamily: "inherit", fontSize: 13.5, color: C.soft }}>
               <Ph name="chat-circle-dots" size={18} color={C.hi} /> עזרה ותמיכה</button>
-            <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 11.5, color: C.muted,
+            <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11.5, color: C.muted,
               padding: "14px 6px 0" }}>
-              <Stethoscope size={13} color={C.hi} /> בליווי קליני של ד״ר דן קרת</div>
+              <img src="dr-dan.jpg" alt="" style={{ width: 22, height: 22, borderRadius: 11,
+                objectFit: "cover", border: `1px solid ${C.hi}55` }}
+                onError={(e) => { e.currentTarget.style.display = "none"; }} />
+              בליווי קליני של ד״ר דן קרת</div>
           </aside>
           <div style={{ flex: 1, minWidth: 0, background: C.paper, display: "flex", flexDirection: "column" }}>
             {banner}
