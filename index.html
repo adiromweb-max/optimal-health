@@ -1089,6 +1089,16 @@ function Home({ goTo }) {
   const score = scoreAt(MARKERS), prev = scoreAt(MARKERS, 1), delta = score - prev;
   const attention = MARKERS.filter((m) => statusOf(m) !== "optimal" && trendOf(m) === "down" && !m.once);
   const streak = PROFILE ? PROFILE.streak : 12;
+  // אריחי "במוקד": המדדים שהכי דורשים תשומת לב + השינויים הגדולים, בסגנון אפליקציית מזג האוויר
+  const sevRank = { alert: 2, watch: 1, optimal: 0 };
+  const chgOf = (m) => {
+    if (m.hist.length < 2) return 0;
+    const a = m.hist[m.hist.length - 2].v, b = m.hist[m.hist.length - 1].v;
+    return a ? Math.round(((b - a) / a) * 100) : 0;
+  };
+  const headline = MARKERS.filter((m) => !m.once && m.hist.length)
+    .sort((a, b) => (sevRank[statusOf(b)] - sevRank[statusOf(a)]) || (Math.abs(chgOf(b)) - Math.abs(chgOf(a))))
+    .slice(0, 4);
   return (
     <div className="fadeIn">
       {/* Dark hero */}
@@ -1150,6 +1160,36 @@ function Home({ goTo }) {
 
       {/* Overlapping cards */}
       <div className="homeCards">
+        {headline.length >= 2 && (
+          <div className="tileGrid">
+            {headline.map((m) => {
+              const st = ST[statusOf(m)], tr = trendOf(m), chg = chgOf(m);
+              const last = m.hist[m.hist.length - 1].v;
+              return (
+                <Card key={m.code} onClick={() => goTo("markers", m.code)}
+                  style={{ padding: "12px 14px", cursor: "pointer" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5,
+                    fontWeight: 700, letterSpacing: "0.04em", color: C.muted }}>
+                    <Ph name={CAT_PH[m.cat] ?? "sparkle"} size={12} color={C.muted} />
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.he}</span>
+                  </div>
+                  <div style={{ marginTop: 7 }}>
+                    <span style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 700 }}>{last}</span>
+                    <span style={{ fontSize: 10.5, color: C.muted }}> {m.unit}</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6, fontSize: 10.5 }}>
+                    <span style={{ color: st.c, fontWeight: 700 }}>{st.t}</span>
+                    {m.hist.length >= 2 && chg !== 0 && (
+                      <span style={{ color: tr === "up" ? C.good : tr === "down" ? C.watch : C.muted,
+                        fontWeight: 700, marginInlineStart: "auto", direction: "ltr" }}>
+                        {chg > 0 ? "▲" : "▼"} {Math.abs(chg)}%</span>
+                    )}
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+        )}
         <Card style={{ padding: "15px 18px 12px" }}>
           <Label>תמונת מצב לפי מערכות</Label>
           <div style={{ display: "flex", gap: 15, overflowX: "auto", paddingTop: 12, paddingBottom: 3 }}>
@@ -2327,9 +2367,11 @@ function App({ demoBanner, admin }) {
         @keyframes glowPulse { 0%,100% { opacity: .16 } 50% { opacity: .45 } }
         .glowPulse { animation: glowPulse 2.6s ease-in-out infinite }
         .homeCards { margin-top: -34px; position: relative; display: flex; flex-direction: column; gap: 12px }
+        .tileGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px }
         @media (min-width: 1060px) {
           .homeCards { display: grid; grid-template-columns: 1fr 1fr; align-items: start }
           .homeCards > :first-child { grid-column: 1 / -1 }
+          .tileGrid { grid-template-columns: repeat(4, 1fr) }
           .catGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start }
           .tipGrid { display: grid !important; grid-template-columns: 1fr 1fr; align-items: stretch }
           .tipGridHero > :first-child { grid-column: 1 / -1 }
