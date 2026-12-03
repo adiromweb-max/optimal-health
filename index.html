@@ -599,9 +599,19 @@ const SB_URL = "https://uxgdffvovqtntwjywlsk.supabase.co";
 const SB_KEY = "sb_publishable_kzXi2Qrr3WZY2_f1b-KkQg_F8z-3WPE";
 const ADMIN_EMAILS = ["adialon27@gmail.com", "adiromweb@gmail.com"];
 // לכידת מקור הפניה (?ref=) - נשמר עד ההרשמה, גם אם נרשמים רק אחרי ימים
+const REF_OK = /^[a-z0-9_-]{2,40}$/;
 try {
-  const _ref = new URLSearchParams(location.search).get("ref");
-  if (_ref) localStorage.setItem("opt_ref", _ref.slice(0, 40));
+  const _ref = (new URLSearchParams(location.search).get("ref") || "").trim().toLowerCase();
+  if (REF_OK.test(_ref)) {
+    localStorage.setItem("opt_ref", _ref);
+    // ספירת קליק - פעם אחת לביקור, לא מתנפח ברענונים
+    if (!sessionStorage.getItem("opt_ref_hit")) {
+      sessionStorage.setItem("opt_ref_hit", "1");
+      fetch(SB_URL + "/functions/v1/ref-hit", { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ref: _ref }) }).catch(() => {});
+    }
+  }
 } catch (e) {}
 const sb = (typeof supabase !== "undefined" && supabase?.createClient)
   ? supabase.createClient(SB_URL, SB_KEY) : null;
@@ -656,7 +666,16 @@ async function loadLive() {
   if (liveTips.length) TIPS = liveTips;
   PROFILE = { id: user.id, sex, name: pf.data?.name || (user.email || "").split("@")[0],
     streak: pf.data?.streak_days ?? 0, onboarded: !!(pf.data?.name && pf.data?.sex),
-    approved: !!pf.data?.approved };
+    approved: !!pf.data?.approved, refCode: pf.data?.ref_code || "" };
+  // השלמת קוד הפניה למי שנרשם בלי לעבור במסך הפרופיל (למשל כניסה עם גוגל)
+  try {
+    const r = (localStorage.getItem("opt_ref") || "").trim().toLowerCase();
+    if (pf.data && !pf.data.ref_code && REF_OK.test(r)) {
+      await sb.from("profiles").update({ ref_code: r }).eq("id", user.id);
+      PROFILE.refCode = r;
+    }
+    if (PROFILE.refCode) localStorage.removeItem("opt_ref");
+  } catch (e) {}
   HABITS_TODAY = {};
   (hl.data || []).forEach((h) => { HABITS_TODAY[h.habit] = +h.value; });
   LIVE = true;
@@ -2081,7 +2100,7 @@ function Onboarding({ onDone }) {
     const patch = { name: name.trim(), sex };
     const y = parseInt(year, 10);
     if (y >= 1920 && y <= 2015) patch.birth_year = y;
-    try { const r = localStorage.getItem("opt_ref"); if (r) patch.ref_code = r; } catch (e) {}
+    try { const r = (localStorage.getItem("opt_ref") || "").trim().toLowerCase(); if (REF_OK.test(r)) patch.ref_code = r; } catch (e) {}
     const { error } = await sb.from("profiles").update(patch).eq("id", PROFILE.id);
     if (error) { setBusy(false); setErr("השמירה לא הצליחה - נסה שוב"); return; }
     try { await loadLive(); } catch (e) { console.warn("reload failed", e); }
@@ -2291,6 +2310,11 @@ function AdminScreen() {
   const [err, setErr] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const [view, setView] = useState("users");
+  const [refCode, setRefCode] = useState("");
+  const [refName, setRefName] = useState("");
+  const [refPct, setRefPct] = useState("20");
+  const [refMsg, setRefMsg] = useState(null);
+  const [copied, setCopied] = useState(null);
   const load = async () => {
     setErr(null);
     try {
@@ -2316,6 +2340,26 @@ function AdminScreen() {
     } catch (e) {}
     setBusyId(null);
   };
+  const upsertRef = async (codeArg, nameArg, pctArg) => {
+    const code = (codeArg ?? refCode).trim().toLowerCase();
+    setRefMsg(null);
+    if (!/^[a-z0-9_-]{2,40}$/.test(code)) { setRefMsg("קוד באנגלית בלבד: אותיות, ספרות ומקפים (2-40 תווים)"); return; }
+    setBusyId("ref-" + code);
+    try {
+      const { data: d, error } = await sb.functions.invoke("admin", { body: { action: "upsert_ref",
+        code, name: nameArg ?? refName, commission_pct: Number(pctArg ?? refPct) || 0 } });
+      if (error || d?.error) setRefMsg(d?.msg || "השמירה נכשלה - נסה שוב");
+      else { setRefCode(""); setRefName(""); setRefPct("20"); await load(); }
+    } catch (e) { setRefMsg("השמירה נכשלה - נסה שוב"); }
+    setBusyId(null);
+  };
+  const copyRefLink = (code) => {
+    const link = "https://optimal.a-webm.com/?ref=" + code;
+    try { navigator.clipboard.writeText(link).then(() => {
+      setCopied(code); setTimeout(() => setCopied(null), 1800);
+    }).catch(() => { window.prompt("העתק את הקישור:", link); }); }
+    catch (e) { window.prompt("העתק את הקישור:", link); }
+  };
   const stat = (label, val, hot) => (
     <Card style={{ padding: "13px 14px", textAlign: "center", flex: 1, minWidth: 90 }}>
       <div style={{ fontFamily: SERIF, fontSize: 26, fontWeight: 700, color: hot && val > 0 ? C.hi : C.ink }}>{val}</div>
@@ -2331,7 +2375,8 @@ function AdminScreen() {
   );
   if (!data) return <div className="glowPulse" style={{ textAlign: "center", paddingTop: 60, color: C.muted, fontSize: 14 }}>טוען נתוני ניהול...</div>;
   const pending = data.users.filter((u) => !u.approved);
-  const refEntries = Object.entries(data.refStats || {});
+  const refRows = data.refRows || Object.entries(data.refStats || {}).map(([code, s]) => ({
+    code, name: "", commission_pct: null, registered: false, clicks: 0, signups: s.signups, uploaded: s.uploaded }));
   return (
     <div className="fadeIn">
       <Label style={{ marginTop: 4 }}>ניהול אופטימל</Label>
@@ -2382,7 +2427,7 @@ function AdminScreen() {
       )}
 
       <div style={{ display: "flex", gap: 7, marginBottom: 12 }}>
-        {[["users", "משתמשים"], ["questions", "שאלות לעוזר"], ["refs", "מקורות הפניה"]].map(([k, lbl]) => (
+        {[["users", "משתמשים"], ["questions", "שאלות לעוזר"], ["refs", "שותפים"]].map(([k, lbl]) => (
           <button key={k} onClick={() => setView(k)}
             style={{ ...btn(view !== k, true), fontSize: 12.5,
               ...(view === k ? {} : { color: C.muted }) }}>{lbl}</button>
@@ -2427,17 +2472,64 @@ function AdminScreen() {
       )}
 
       {view === "refs" && (
-        <Card>
-          {!refEntries.length && <div style={{ color: C.muted, fontSize: 13, padding: "8px 0" }}>
-            עוד אין נרשמים דרך קישורי הפניה. קישור לדוגמה: optimal.a-webm.com/?ref=dr-keret</div>}
-          {refEntries.map(([ref, s]) => (
-            <div key={ref} style={{ display: "flex", alignItems: "center", gap: 10, padding: "11px 0",
-              borderBottom: `1px solid ${C.hair}` }}>
-              <div style={{ flex: 1, fontSize: 13.5, fontWeight: 600 }}>{ref}</div>
-              <div style={{ fontSize: 12, color: C.muted }}>{s.signups} נרשמו · {s.uploaded} העלו</div>
+        <>
+          <Card style={{ marginBottom: 12 }}>
+            <Label>הוספת שותף חדש</Label>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+              <input value={refName} onChange={(e) => setRefName(e.target.value)} placeholder="שם השותף (למשל: אגוגו)"
+                style={{ flex: "1 1 150px", background: C.inputBg || "rgba(255,255,255,0.05)", border: `1px solid ${C.hair}`,
+                  borderRadius: 11, padding: "10px 12px", fontSize: 13.5, color: C.ink, outline: "none" }} />
+              <input value={refCode} onChange={(e) => setRefCode(e.target.value)} placeholder="agogo" dir="ltr"
+                style={{ flex: "1 1 110px", background: C.inputBg || "rgba(255,255,255,0.05)", border: `1px solid ${C.hair}`,
+                  borderRadius: 11, padding: "10px 12px", fontSize: 13.5, color: C.ink, outline: "none", textAlign: "left" }} />
+              <input value={refPct} onChange={(e) => setRefPct(e.target.value)} placeholder="20" dir="ltr" inputMode="numeric"
+                style={{ flex: "0 1 72px", background: C.inputBg || "rgba(255,255,255,0.05)", border: `1px solid ${C.hair}`,
+                  borderRadius: 11, padding: "10px 12px", fontSize: 13.5, color: C.ink, outline: "none", textAlign: "center" }} />
+              <button onClick={() => upsertRef()} disabled={busyId === "ref-" + refCode.trim().toLowerCase()}
+                style={{ ...btn(false, true), whiteSpace: "nowrap" }}>צור קישור שותף</button>
             </div>
-          ))}
-        </Card>
+            <div style={{ fontSize: 11, color: C.muted, marginTop: 7 }}>
+              שם לתצוגה · קוד באנגלית לקישור · אחוז עמלה</div>
+            {refMsg && <div style={{ fontSize: 12, color: C.watch, marginTop: 7 }}>{refMsg}</div>}
+          </Card>
+          <Card>
+            {!refRows.length && <div style={{ color: C.muted, fontSize: 13, padding: "8px 0" }}>
+              עוד אין שותפים. הוסף שותף למעלה, והקישור שלו יתחיל לספור קליקים ונרשמים אוטומטית.</div>}
+            {refRows.map((r) => {
+              const conv = r.clicks > 0 ? Math.round((r.signups / r.clicks) * 100) : null;
+              return (
+                <div key={r.code} style={{ padding: "12px 0", borderBottom: `1px solid ${C.hair}` }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <span style={{ fontSize: 14, fontWeight: 700 }}>{r.name || r.code}</span>
+                      {r.commission_pct != null && (
+                        <span style={{ fontSize: 10.5, fontWeight: 700, borderRadius: 12, padding: "2px 9px",
+                          marginRight: 8, color: C.good, background: C.goodBg }}>עמלה {r.commission_pct}%</span>)}
+                      {!r.registered && (
+                        <span style={{ fontSize: 10.5, fontWeight: 700, borderRadius: 12, padding: "2px 9px",
+                          marginRight: 8, color: C.watch, background: C.watchBg }}>קוד לא מוגדר</span>)}
+                    </div>
+                    <button onClick={() => copyRefLink(r.code)}
+                      style={{ ...btn(true, true), fontSize: 11.5, padding: "6px 11px", whiteSpace: "nowrap" }}>
+                      {copied === r.code ? "הועתק" : "העתק קישור"}</button>
+                  </div>
+                  <div style={{ fontSize: 11.5, color: C.muted, marginTop: 4, direction: "ltr", textAlign: "right" }}>
+                    optimal.a-webm.com/?ref={r.code}</div>
+                  <div style={{ display: "flex", gap: 14, marginTop: 7, fontSize: 12, color: C.soft, flexWrap: "wrap" }}>
+                    <span><b style={{ color: C.ink }}>{r.clicks}</b> כניסות</span>
+                    <span><b style={{ color: C.ink }}>{r.signups}</b> נרשמו</span>
+                    <span><b style={{ color: C.ink }}>{r.uploaded}</b> העלו בדיקה</span>
+                    {conv != null && <span><b style={{ color: C.ink }}>{conv}%</b> המרה</span>}
+                    {!r.registered && (
+                      <button onClick={() => upsertRef(r.code, r.code, 20)}
+                        style={{ background: "none", border: "none", color: C.hi, fontSize: 12, fontWeight: 700,
+                          cursor: "pointer", padding: 0 }}>הגדר כשותף</button>)}
+                  </div>
+                </div>
+              );
+            })}
+          </Card>
+        </>
       )}
     </div>
   );
