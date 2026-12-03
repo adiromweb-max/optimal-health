@@ -6,6 +6,7 @@
 <title>אופטימל - לגלות ולמנוע בעיות, שנים לפני שהן מגיעות לרופא</title>
 <meta name="description" content="רפואה מונעת בפועל: מעקב רב-שנתי אחרי בדיקות הדם שלך מול הטווחים המיטביים, בליווי קליני של ד״ר דן קרת. לגלות ולמנוע בעיות, שנים לפני שהן מגיעות לרופא.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X2NYQF1KZH"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -598,6 +599,7 @@ let LIVE = false;           // true once live data is loaded
 const SB_URL = "https://uxgdffvovqtntwjywlsk.supabase.co";
 const SB_KEY = "sb_publishable_kzXi2Qrr3WZY2_f1b-KkQg_F8z-3WPE";
 const ADMIN_EMAILS = ["adialon27@gmail.com", "adiromweb@gmail.com"];
+const TURNSTILE_KEY = "0x4AAAAAAGeLXAaC6kqoTIot"; // מפתח ציבורי - חסימת בוטים בהרשמה
 // לכידת מקור הפניה (?ref=) - נשמר עד ההרשמה, גם אם נרשמים רק אחרי ימים
 const REF_OK = /^[a-z0-9_-]{2,40}$/;
 try {
@@ -1987,6 +1989,31 @@ function Auth({ onDemo }) {
   const [stage, setStage] = useState("email");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
+  const [captcha, setCaptcha] = useState("");
+  const capRef = useRef(null);
+  const capWidget = useRef(null);
+  useEffect(() => {
+    if (stage !== "email") return;
+    let tries = 0;
+    const iv = setInterval(() => {
+      tries++;
+      if (window.turnstile && capRef.current && capWidget.current == null) {
+        try {
+          capWidget.current = window.turnstile.render(capRef.current, {
+            sitekey: TURNSTILE_KEY, theme: "dark", language: "he", appearance: "interaction-only",
+            callback: (t) => setCaptcha(t),
+            "expired-callback": () => setCaptcha(""),
+          });
+        } catch (e) {}
+        clearInterval(iv);
+      }
+      if (tries > 40) clearInterval(iv);
+    }, 250);
+    return () => clearInterval(iv);
+  }, [stage]);
+  const resetCaptcha = () => {
+    try { if (window.turnstile && capWidget.current != null) { window.turnstile.reset(capWidget.current); setCaptcha(""); } } catch (e) {}
+  };
   const input = {
     width: "100%", boxSizing: "border-box", background: C.card, border: `1.5px solid ${C.line}`,
     borderRadius: 14, padding: "13px 16px", fontSize: 16, color: C.ink, fontFamily: "inherit",
@@ -1995,8 +2022,10 @@ function Auth({ onDemo }) {
   const send = async () => {
     if (!email.trim().includes("@")) { setErr("כתובת מייל לא תקינה"); return; }
     setBusy(true); setErr(null);
-    const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } });
+    const { error } = await sb.auth.signInWithOtp({ email: email.trim(),
+      options: { shouldCreateUser: true, ...(captcha ? { captchaToken: captcha } : {}) } });
     setBusy(false);
+    resetCaptcha();
     if (error) setErr("לא הצלחנו לשלוח את הקוד. נסה שוב בעוד רגע.");
     else setStage("code");
   };
@@ -2051,6 +2080,7 @@ function Auth({ onDemo }) {
               <input style={{ ...input, direction: "ltr" }} type="email" inputMode="email" placeholder="המייל שלך"
                 value={email} onChange={(e) => setEmail(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && !busy && send()} />
+              <div ref={capRef} style={{ display: "flex", justifyContent: "center", marginTop: 10 }} />
               <button onClick={send} disabled={busy}
                 style={{ ...btn(), width: "100%", marginTop: 12, padding: "13px 0", fontSize: 15, opacity: busy ? 0.6 : 1 }}>
                 <Mail size={16} /> {busy ? "שולח..." : "שלח לי קוד כניסה"}</button>
