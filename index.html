@@ -2317,6 +2317,13 @@ function AdminScreen() {
   const [refPct, setRefPct] = useState("20");
   const [refMsg, setRefMsg] = useState(null);
   const [copied, setCopied] = useState(null);
+  const [selRef, setSelRef] = useState(null);
+  const [detail, setDetail] = useState(null);
+  const [eName, setEName] = useState("");
+  const [ePct, setEPct] = useState("20");
+  const [eNotes, setENotes] = useState("");
+  const [eMsg, setEMsg] = useState(null);
+  const [delArm, setDelArm] = useState(false);
   const load = async () => {
     setErr(null);
     try {
@@ -2361,6 +2368,130 @@ function AdminScreen() {
       setCopied(code); setTimeout(() => setCopied(null), 1800);
     }).catch(() => { window.prompt("העתק את הקישור:", link); }); }
     catch (e) { window.prompt("העתק את הקישור:", link); }
+  };
+  const openRef = async (code) => {
+    setSelRef(code); setDetail(null); setEMsg(null); setDelArm(false);
+    try {
+      const { data: d, error } = await sb.functions.invoke("admin", { body: { action: "ref_detail", code } });
+      if (error || !d || d.error) { setEMsg("טעינת נתוני השותף נכשלה"); return; }
+      setDetail(d);
+      setEName(d.def.name || ""); setEPct(String(d.def.commission_pct ?? 20)); setENotes(d.def.notes || "");
+    } catch (e) { setEMsg("טעינת נתוני השותף נכשלה"); }
+  };
+  const saveRef = async () => {
+    setBusyId("save"); setEMsg(null);
+    try {
+      const { data: d, error } = await sb.functions.invoke("admin", { body: { action: "upsert_ref",
+        code: selRef, name: eName, commission_pct: Number(ePct) || 0, notes: eNotes } });
+      if (error || d?.error) setEMsg(d?.msg || "השמירה נכשלה");
+      else { setEMsg("נשמר"); setTimeout(() => setEMsg(null), 2000); await load(); }
+    } catch (e) { setEMsg("השמירה נכשלה"); }
+    setBusyId(null);
+  };
+  const deleteRef = async () => {
+    if (!delArm) { setDelArm(true); setTimeout(() => setDelArm(false), 4000); return; }
+    setBusyId("del");
+    try {
+      await sb.functions.invoke("admin", { body: { action: "delete_ref", code: selRef } });
+      setSelRef(null); setDetail(null); await load();
+    } catch (e) {}
+    setBusyId(null);
+  };
+  // צבירה שבועית ל-12 שבועות אחרונים מתוך סדרת הימים
+  const weeklySeries = (daily) => {
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const weeks = Array.from({ length: 12 }, (_, i) => {
+      const end = new Date(now.getTime() + 86400000 - (11 - i) * 7 * 86400000);
+      const start = new Date(end.getTime() - 7 * 86400000);
+      return { start, end, clicks: 0, signups: 0,
+        label: `${start.getDate()}.${start.getMonth() + 1}` };
+    });
+    (daily || []).forEach((d) => {
+      const dt = new Date(d.day + "T12:00:00");
+      const w = weeks.find((w2) => dt >= w2.start && dt < w2.end);
+      if (w) { w.clicks += d.clicks; w.signups += d.signups; }
+    });
+    return weeks;
+  };
+  const chartSvg = (weeks, { light } = {}) => {
+    const W = 560, H = 190, padB = 28, padT = 26, bw = 14, gap = 4;
+    const max = Math.max(1, ...weeks.map((w) => Math.max(w.clicks, w.signups)));
+    const colA = light ? "#B9C6CF" : "rgba(255,255,255,0.22)";
+    const colB = "#2EC49A";
+    const txt = light ? "#5B6B7C" : "rgba(235,245,250,0.45)";
+    const grid = light ? "#E3E9ED" : "rgba(255,255,255,0.07)";
+    const slotW = W / 12;
+    let bars = "", labels = "", gridLines = "";
+    [0.5, 1].forEach((f) => {
+      const y = padT + (H - padT - padB) * (1 - f);
+      gridLines += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${grid}" stroke-width="1"/>`;
+    });
+    weeks.forEach((w, i) => {
+      const cx = i * slotW + slotW / 2;
+      const hA = Math.round((H - padT - padB) * (w.clicks / max));
+      const hB = Math.round((H - padT - padB) * (w.signups / max));
+      bars += `<rect x="${cx - bw - gap / 2}" y="${H - padB - hA}" width="${bw}" height="${Math.max(hA, 2)}" rx="3" fill="${colA}"/>`;
+      bars += `<rect x="${cx + gap / 2}" y="${H - padB - hB}" width="${bw}" height="${Math.max(hB, 2)}" rx="3" fill="${colB}"/>`;
+      if (w.clicks > 0) bars += `<text x="${cx - bw / 2 - gap / 2}" y="${H - padB - hA - 5}" font-size="9.5" fill="${txt}" text-anchor="middle">${w.clicks}</text>`;
+      if (w.signups > 0) bars += `<text x="${cx + bw / 2 + gap / 2}" y="${H - padB - hB - 5}" font-size="9.5" fill="${colB}" text-anchor="middle" font-weight="700">${w.signups}</text>`;
+      labels += `<text x="${cx}" y="${H - 9}" font-size="9.5" fill="${txt}" text-anchor="middle">${w.label}</text>`;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">${gridLines}${bars}${labels}</svg>`;
+  };
+  const makeReport = () => {
+    if (!detail) return;
+    const weeks = weeklySeries(detail.daily);
+    const conv = detail.totals.clicks > 0 ? Math.round((detail.totals.signups / detail.totals.clicks) * 100) : 0;
+    const nowStr = new Date().toLocaleDateString("he-IL", { day: "numeric", month: "long", year: "numeric" });
+    const from = new Date(Date.now() - 84 * 86400000).toLocaleDateString("he-IL", { day: "numeric", month: "short" });
+    const kpi = (v, l) => `<div style="flex:1;background:#F4F8F9;border-radius:14px;padding:16px 10px;text-align:center">
+      <div style="font-size:30px;font-weight:800;color:#13263B">${v}</div>
+      <div style="font-size:11.5px;color:#5B6B7C;margin-top:3px">${l}</div></div>`;
+    const html = `<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="utf-8">
+<title>דוח שותף - ${eName || selRef}</title>
+<style>@media print { .noprint { display:none } @page { margin: 14mm } } body { margin:0 }</style></head>
+<body style="font-family:Arial,Helvetica,sans-serif;color:#1C2B3A;background:#fff">
+<div style="max-width:720px;margin:0 auto;padding:36px 28px">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between">
+    <div>
+      <div style="font-size:26px;font-weight:800;color:#13263B">אופטימל</div>
+      <div style="font-size:10px;letter-spacing:5px;color:#2EA98A">OPTIMAL</div>
+    </div>
+    <div style="text-align:left;font-size:11.5px;color:#5B6B7C">דוח שותף רבעוני<br>${nowStr}</div>
+  </div>
+  <div style="height:3px;background:linear-gradient(90deg,#2EC49A,#13263B);border-radius:2px;margin:18px 0 26px"></div>
+  <div style="font-size:21px;font-weight:800">${eName || selRef}</div>
+  <div style="font-size:12.5px;color:#5B6B7C;margin-top:4px">תקופת הדוח: ${from} עד היום · קישור השותף: optimal.a-webm.com/?ref=${selRef}</div>
+  <div style="display:flex;gap:10px;margin-top:24px">
+    ${kpi(detail.totals.clicks, "כניסות דרך הקישור")}
+    ${kpi(detail.totals.signups, "נרשמו לאופטימל")}
+    ${kpi(detail.totals.uploaded, "העלו בדיקת דם")}
+    ${kpi(conv + "%", "אחוז המרה")}
+  </div>
+  <div style="margin-top:28px;border:1px solid #E3E9ED;border-radius:14px;padding:18px 16px 10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="font-size:13px;font-weight:700;color:#13263B">פעילות שבועית</div>
+      <div style="font-size:11px;color:#5B6B7C">
+        <span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#B9C6CF;margin-left:4px"></span>כניסות
+        <span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#2EC49A;margin-right:12px;margin-left:4px"></span>נרשמים
+      </div>
+    </div>
+    ${chartSvg(weeks, { light: true })}
+  </div>
+  <div style="margin-top:26px;font-size:13px;line-height:1.7;color:#3C4C5C">
+    כל מי שנרשם דרך הקישור שלך משויך אליך לצמיתות במערכת.
+    אחוז העמלה שלך: <b>${Number(ePct) || 0}%</b> מכל לקוח משלם שמגיע דרכך.
+  </div>
+  <div style="margin-top:34px;padding-top:14px;border-top:1px solid #E3E9ED;font-size:11px;color:#98A2AE;display:flex;justify-content:space-between">
+    <span>אופטימל · לגלות ולמנוע בעיות, שנים לפני שהן מגיעות לרופא</span>
+    <span>optimal.a-webm.com</span>
+  </div>
+  <div class="noprint" style="margin-top:26px;text-align:center">
+    <button onclick="window.print()" style="background:#2EC49A;color:#06231C;border:none;padding:12px 30px;border-radius:24px;font-size:14px;font-weight:700;cursor:pointer">הדפסה / שמירה כ-PDF</button>
+  </div>
+</div></body></html>`;
+    const w = window.open("", "_blank");
+    if (w) { w.document.write(html); w.document.close(); }
   };
   const stat = (label, val, hot) => (
     <Card style={{ padding: "13px 14px", textAlign: "center", flex: 1, minWidth: 90 }}>
@@ -2473,7 +2604,96 @@ function AdminScreen() {
         </Card>
       )}
 
-      {view === "refs" && (
+      {view === "refs" && selRef && (
+        <div className="fadeIn">
+          <button onClick={() => { setSelRef(null); setDetail(null); }}
+            style={{ background: "none", border: "none", color: C.muted, fontSize: 12.5, fontWeight: 700,
+              cursor: "pointer", padding: "2px 0 12px" }}>
+            חזרה לרשימת השותפים ←</button>
+          {!detail && !eMsg && <div className="glowPulse" style={{ textAlign: "center", padding: "40px 0", color: C.muted, fontSize: 13.5 }}>טוען נתוני שותף...</div>}
+          {!detail && eMsg && <div style={{ textAlign: "center", padding: "30px 0", color: C.soft, fontSize: 13.5 }}>{eMsg}</div>}
+          {detail && (
+            <>
+              <Card style={{ marginBottom: 12 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                  <div style={{ flex: 1, minWidth: 180 }}>
+                    <div style={{ fontFamily: SERIF, fontSize: 23, fontWeight: 700 }}>{eName || selRef}</div>
+                    <div style={{ fontSize: 12, color: C.muted, marginTop: 3, direction: "ltr", textAlign: "right" }}>
+                      optimal.a-webm.com/?ref={selRef}</div>
+                  </div>
+                  <button onClick={() => copyRefLink(selRef)} style={{ ...btn(true, true), fontSize: 12, whiteSpace: "nowrap" }}>
+                    {copied === selRef ? "הועתק" : "העתק קישור"}</button>
+                  <button onClick={makeReport} style={{ ...btn(false, true), fontSize: 12, whiteSpace: "nowrap" }}>
+                    הפקת דוח לשותף</button>
+                </div>
+              </Card>
+              <div className="tileGrid" style={{ marginBottom: 12 }}>
+                {stat("כניסות · 90 יום", detail.totals.clicks)}
+                {stat("נרשמו", detail.totals.signups)}
+                {stat("העלו בדיקה", detail.totals.uploaded)}
+                {stat("המרה", (detail.totals.clicks > 0 ? Math.round((detail.totals.signups / detail.totals.clicks) * 100) : 0) + "%")}
+              </div>
+              <Card style={{ marginBottom: 12 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                  <Label>פעילות שבועית · 12 שבועות</Label>
+                  <div style={{ fontSize: 11, color: C.muted }}>
+                    <span style={{ display: "inline-block", width: 9, height: 9, borderRadius: 2, background: "rgba(255,255,255,0.22)", marginLeft: 4 }} />כניסות
+                    <span style={{ display: "inline-block", width: 9, height: 9, borderRadius: 2, background: C.hi, marginRight: 12, marginLeft: 4 }} />נרשמים
+                  </div>
+                </div>
+                <div dangerouslySetInnerHTML={{ __html: chartSvg(weeklySeries(detail.daily)) }} />
+              </Card>
+              <Card style={{ marginBottom: 12 }}>
+                <Label>פרטי השותף</Label>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+                  <input value={eName} onChange={(e) => setEName(e.target.value)} placeholder="שם השותף"
+                    style={{ flex: "1 1 170px", background: "rgba(255,255,255,0.05)", border: `1px solid ${C.hair}`,
+                      borderRadius: 11, padding: "10px 12px", fontSize: 13.5, color: C.ink, outline: "none" }} />
+                  <div style={{ flex: "0 1 110px", display: "flex", alignItems: "center", gap: 6 }}>
+                    <input value={ePct} onChange={(e) => setEPct(e.target.value)} dir="ltr" inputMode="numeric"
+                      style={{ width: "100%", background: "rgba(255,255,255,0.05)", border: `1px solid ${C.hair}`,
+                        borderRadius: 11, padding: "10px 12px", fontSize: 13.5, color: C.ink, outline: "none", textAlign: "center" }} />
+                    <span style={{ fontSize: 13, color: C.muted }}>% עמלה</span>
+                  </div>
+                </div>
+                <textarea value={eNotes} onChange={(e) => setENotes(e.target.value)} placeholder="הערות פנימיות: תנאים שסוכמו, איש קשר, טלפון..."
+                  rows={2} style={{ width: "100%", boxSizing: "border-box", marginTop: 8, background: "rgba(255,255,255,0.05)",
+                    border: `1px solid ${C.hair}`, borderRadius: 11, padding: "10px 12px", fontSize: 13, color: C.ink,
+                    outline: "none", resize: "vertical", fontFamily: "inherit" }} />
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 10 }}>
+                  <button onClick={saveRef} disabled={busyId === "save"} style={{ ...btn(false, true), opacity: busyId === "save" ? 0.5 : 1 }}>
+                    {busyId === "save" ? "..." : "שמור שינויים"}</button>
+                  {eMsg && <span style={{ fontSize: 12.5, color: eMsg === "נשמר" ? C.good : C.watch }}>{eMsg}</span>}
+                  <div style={{ flex: 1 }} />
+                  <button onClick={deleteRef} disabled={busyId === "del"}
+                    style={{ background: "none", border: `1px solid ${delArm ? C.alert || "#E0566B" : C.hair}`,
+                      color: delArm ? (C.alert || "#E0566B") : C.muted, borderRadius: 11, padding: "8px 14px",
+                      fontSize: 12, fontWeight: 700, cursor: "pointer" }}>
+                    {busyId === "del" ? "..." : delArm ? "לחץ שוב לאישור מחיקה" : "מחק שותף"}</button>
+                </div>
+              </Card>
+              <Card>
+                <Label>נרשמו דרך השותף ({detail.users.length})</Label>
+                {!detail.users.length && <div style={{ color: C.muted, fontSize: 13, padding: "8px 0" }}>
+                  עוד אין נרשמים דרך הקישור הזה</div>}
+                {detail.users.map((u, i) => (
+                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 0",
+                    borderBottom: `1px solid ${C.hair}` }}>
+                    <div style={{ flex: 1, fontSize: 13.5, fontWeight: 600 }}>{u.name || "ללא שם"}</div>
+                    <span style={{ fontSize: 10.5, fontWeight: 700, borderRadius: 12, padding: "2px 9px",
+                      color: u.uploaded ? C.good : C.muted,
+                      background: u.uploaded ? C.goodBg : "rgba(255,255,255,0.06)" }}>
+                      {u.uploaded ? "העלה בדיקה" : "נרשם בלבד"}</span>
+                    <span style={{ fontSize: 11.5, color: C.muted }}>{fmtDate(u.created_at)}</span>
+                  </div>
+                ))}
+              </Card>
+            </>
+          )}
+        </div>
+      )}
+
+      {view === "refs" && !selRef && (
         <>
           <Card style={{ marginBottom: 12 }}>
             <Label>הוספת שותף חדש</Label>
@@ -2500,7 +2720,8 @@ function AdminScreen() {
             {refRows.map((r) => {
               const conv = r.clicks > 0 ? Math.round((r.signups / r.clicks) * 100) : null;
               return (
-                <div key={r.code} style={{ padding: "12px 0", borderBottom: `1px solid ${C.hair}` }}>
+                <div key={r.code} onClick={() => openRef(r.code)}
+                  style={{ padding: "12px 0", borderBottom: `1px solid ${C.hair}`, cursor: "pointer" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <span style={{ fontSize: 14, fontWeight: 700 }}>{r.name || r.code}</span>
@@ -2511,7 +2732,7 @@ function AdminScreen() {
                         <span style={{ fontSize: 10.5, fontWeight: 700, borderRadius: 12, padding: "2px 9px",
                           marginRight: 8, color: C.watch, background: C.watchBg }}>קוד לא מוגדר</span>)}
                     </div>
-                    <button onClick={() => copyRefLink(r.code)}
+                    <button onClick={(e) => { e.stopPropagation(); copyRefLink(r.code); }}
                       style={{ ...btn(true, true), fontSize: 11.5, padding: "6px 11px", whiteSpace: "nowrap" }}>
                       {copied === r.code ? "הועתק" : "העתק קישור"}</button>
                   </div>
@@ -2523,7 +2744,7 @@ function AdminScreen() {
                     <span><b style={{ color: C.ink }}>{r.uploaded}</b> העלו בדיקה</span>
                     {conv != null && <span><b style={{ color: C.ink }}>{conv}%</b> המרה</span>}
                     {!r.registered && (
-                      <button onClick={() => upsertRef(r.code, r.code, 20)}
+                      <button onClick={(e) => { e.stopPropagation(); upsertRef(r.code, r.code, 20); }}
                         style={{ background: "none", border: "none", color: C.hi, fontSize: 12, fontWeight: 700,
                           cursor: "pointer", padding: 0 }}>הגדר כשותף</button>)}
                   </div>
