@@ -667,14 +667,16 @@ async function loadLive() {
   PROFILE = { id: user.id, sex, name: pf.data?.name || (user.email || "").split("@")[0],
     streak: pf.data?.streak_days ?? 0, onboarded: !!(pf.data?.name && pf.data?.sex),
     approved: !!pf.data?.approved, refCode: pf.data?.ref_code || "" };
-  // השלמת קוד הפניה למי שנרשם בלי לעבור במסך הפרופיל (למשל כניסה עם גוגל)
+  // השלמת קוד הפניה למי שנרשם בלי לעבור במסך הפרופיל (למשל כניסה עם גוגל).
+  // רק לחשבון חדש (עד 48 שעות) - משתמש ותיק שלחץ על קישור שותף לא משויך אליו.
   try {
     const r = (localStorage.getItem("opt_ref") || "").trim().toLowerCase();
-    if (pf.data && !pf.data.ref_code && REF_OK.test(r)) {
+    const isNew = user.created_at && (Date.now() - new Date(user.created_at).getTime()) < 48 * 3600 * 1000;
+    if (pf.data && !pf.data.ref_code && REF_OK.test(r) && isNew) {
       await sb.from("profiles").update({ ref_code: r }).eq("id", user.id);
       PROFILE.refCode = r;
     }
-    if (PROFILE.refCode) localStorage.removeItem("opt_ref");
+    if (PROFILE.refCode || !isNew) localStorage.removeItem("opt_ref");
   } catch (e) {}
   HABITS_TODAY = {};
   (hl.data || []).forEach((h) => { HABITS_TODAY[h.habit] = +h.value; });
