@@ -2746,15 +2746,76 @@ function Plans() {
 }
 
 // ─── Help assistant (in-app support chat) ───────────────────
-function HelpChat({ onClose }) {
+const FAQ_ITEMS = [
+  { q: "איך מעלים בדיקה חדשה?",
+    a: "לוחצים על כפתור ההעלאה, מצלמים את דף התוצאות מהקופה או בוחרים קובץ PDF. המערכת מזהה לבד את המדדים והערכים, ואתה רק מאשר שהכל נקרא נכון. ההעלאה נשמרת לפרופיל שפעיל כרגע." },
+  { q: "אילו בדיקות בחינם ואילו בתשלום?",
+    a: "רוב המדדים שאופטימל עוקבת אחריהם נמצאים בסל הבריאות וזמינים בחינם עם הפניה מרופא המשפחה. ליד כל מדד מופיע תיוג זמינות: בסל, בסל בבקשה יזומה מהרופא, או פרטי בלבד." },
+  { q: "מה ההבדל בין \"תקין\" של המעבדה לטווח המיטבי?",
+    a: "טווח המעבדה אומר שאתה לא חולה היום. הטווח המיטבי, שמבוסס על מחקר ברפואה מונעת, מכוון למקום שבו הסיכון העתידי שלך הוא הנמוך ביותר. אפשר להיות בנורמה ועדיין רחוק מהמיטבי - וזה הפער שאופטימל מראה." },
+  { q: "איך מוסיפים בני משפחה?",
+    a: "במסלול משפחה אפשר עד 5 פרופילים בחשבון אחד. מוסיפים פרופיל דרך בורר הפרופילים במסך הבית, ולכל בן משפחה יש בדיקות, גרפים והמלצות משלו." },
+  { q: "יש לי קוד קופון - איך מממשים?",
+    a: "במסך בחירת המנוי יש אזור הזנת קוד. מקלידים את הקוד ולוחצים מימוש - וההטבה נטענת לחשבון מיד." },
+  { q: "לא הגיע קוד למייל / בעיה בהתחברות",
+    a: "כניסה עם Google לא שולחת קוד בכלל - פשוט בוחרים את החשבון. בכניסה עם מייל, בדוק גם את תיקיית הספאם והקידומים. עדיין תקוע? פתח פנייה ונעזור." },
+  { q: "איך משנים או מבטלים מנוי?",
+    a: "פותחים פנייה בלשונית הפניות עם הנושא \"מנוי ותשלום\" ואנחנו מסדרים את זה ישירות, בלי טלפונים ובלי המתנה." },
+  { q: "המידע הרפואי שלי מאובטח?",
+    a: "הנתונים נשמרים מוצפנים בתשתית ענן מאובטחת, הגישה מוגנת בהתחברות מאומתת, והם לעולם לא נמכרים או מועברים לגורם שלישי." },
+];
+const TICKET_CATS = [
+  ["usage", "שאלה על השימוש"], ["billing", "מנוי ותשלום"], ["data", "תוצאות ונתונים"],
+  ["bug", "תקלה טכנית"], ["other", "אחר"],
+];
+const TICKET_CAT_LBL = Object.fromEntries(TICKET_CATS);
+function HelpChat({ onClose, startMode }) {
+  const [mode, setMode] = useState(startMode || "chat");
   const [msgs, setMsgs] = useState([
     { role: "assistant", content: "שלום! אני העוזר של אופטימל. אפשר לשאול אותי כל דבר על האפליקציה - איך מעלים, אילו בדיקות כדאי, מה אומרים הטווחים ועוד." },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const boxRef = React.useRef(null);
-  useEffect(() => { boxRef.current && (boxRef.current.scrollTop = 1e6); }, [msgs, busy]);
+  useEffect(() => { boxRef.current && (boxRef.current.scrollTop = 1e6); }, [msgs, busy, mode]);
   const QUICK = ["איך מעלים בדיקה?", "אילו בדיקות כדאי לעשות?", "לא קיבלתי קוד למייל", "מה זה הטווח המיטבי?"];
+  // ── פניות (טיקטים) ──
+  const canTix = LIVE && sb && PROFILE;
+  const [faqOpen, setFaqOpen] = useState(null);
+  const [tix, setTix] = useState(null);
+  const [tForm, setTForm] = useState(false);
+  const [tCat, setTCat] = useState("usage");
+  const [tSubject, setTSubject] = useState("");
+  const [tBody, setTBody] = useState("");
+  const [tBusy, setTBusy] = useState(false);
+  const [tMsg, setTMsg] = useState(null);
+  const loadTix = async () => {
+    try {
+      const { data } = await sb.from("tickets").select("*").order("created_at", { ascending: false });
+      setTix(data || []);
+    } catch (e) { setTix([]); }
+  };
+  useEffect(() => { if (mode === "tickets" && canTix && tix === null) loadTix(); }, [mode]);
+  const sendTicket = async () => {
+    if (!tSubject.trim() || !tBody.trim() || tBusy) return;
+    setTBusy(true); setTMsg(null);
+    try {
+      const { data: { user } } = await sb.auth.getUser();
+      const { error } = await sb.from("tickets").insert({
+        user_id: user.id, email: PROFILE?.email || user.email || "",
+        name: PROFILE?.data?.name || PROFILE?.name || "", category: tCat,
+        subject: tSubject.trim(), body: tBody.trim() });
+      if (error) setTMsg("השליחה נכשלה - נסה שוב");
+      else {
+        try { track("ticket_open"); } catch (e) {}
+        setTSubject(""); setTBody(""); setTForm(false);
+        setTMsg("הפנייה נשלחה. המענה יופיע כאן בדרך כלל תוך יום עסקים, ולעיתים נחזור אליך ישירות למייל.");
+        await loadTix();
+      }
+    } catch (e) { setTMsg("השליחה נכשלה - נסה שוב"); }
+    setTBusy(false);
+  };
+  const openTicketForm = () => { setMode("tickets"); setTForm(true); setTMsg(null); };
   const send = async (text) => {
     const t = (text ?? input).trim();
     if (!t || busy) return;
@@ -2789,13 +2850,25 @@ function HelpChat({ onClose }) {
               objectFit: "cover", border: `1.5px solid ${C.hi}55` }}
               onError={(e) => { e.currentTarget.style.display = "none"; }} />
             <div>
-              <div style={{ fontWeight: 700, fontSize: 15 }}>העוזר של אופטימל</div>
+              <div style={{ fontWeight: 700, fontSize: 15 }}>עזרה ותמיכה</div>
               <div style={{ fontSize: 11, color: C.muted, marginTop: 1 }}>בליווי קליני של ד״ר דן קרת</div>
             </div>
           </div>
           <button onClick={onClose} aria-label="סגירה" style={{ background: "none", border: "none",
             cursor: "pointer", color: C.muted, padding: 4 }}><Ph name="x" size={19} /></button>
         </div>
+        <div style={{ display: "flex", gap: 6, padding: "12px 16px 0" }}>
+          {[["chat", "עוזר חכם", "chat-circle-dots"], ["faq", "שאלות נפוצות", "question"], ["tickets", "הפניות שלי", "envelope-simple"]].map(([k, lbl, ic]) => (
+            <button key={k} onClick={() => { setMode(k); if (k === "tickets") setTMsg(null); }}
+              style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
+                background: mode === k ? "rgba(62,201,184,0.12)" : "none",
+                border: `1px solid ${mode === k ? C.hi + "55" : C.line}`, borderRadius: 12, padding: "9px 4px",
+                cursor: "pointer", fontFamily: "inherit", fontSize: 12,
+                color: mode === k ? C.hi : C.muted, fontWeight: mode === k ? 700 : 500 }}>
+              <Ph name={ic} size={14} />{lbl}</button>
+          ))}
+        </div>
+        {mode === "chat" && (
         <div ref={boxRef} style={{ flex: 1, overflowY: "auto", padding: "16px 16px 8px",
           display: "flex", flexDirection: "column", gap: 10 }}>
           {msgs.map((m, i) => (
@@ -2815,7 +2888,14 @@ function HelpChat({ onClose }) {
               ))}
             </div>
           )}
+          {msgs.length >= 3 && !busy && (
+            <button onClick={openTicketForm} style={{ alignSelf: "center", background: "none", border: "none",
+              color: C.muted, fontSize: 12, textDecoration: "underline", cursor: "pointer",
+              fontFamily: "inherit", padding: "2px 0 6px" }}>לא קיבלת מענה מלא? פתיחת פנייה לצוות</button>
+          )}
         </div>
+        )}
+        {mode === "chat" && (
         <div style={{ display: "flex", gap: 9, padding: "12px 16px 20px", borderTop: `1px solid ${C.hair}` }}>
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="כתוב שאלה..."
             onKeyDown={(e) => e.key === "Enter" && send()}
@@ -2827,6 +2907,109 @@ function HelpChat({ onClose }) {
               opacity: busy || !input.trim() ? 0.55 : 1 }}>
             <Ph name="paper-plane-tilt" size={19} color="#0A2620" /></button>
         </div>
+        )}
+        {mode === "faq" && (
+          <div className="fadeIn" style={{ flex: 1, overflowY: "auto", padding: "14px 16px 20px" }}>
+            {FAQ_ITEMS.map((f, i) => (
+              <div key={i} style={{ border: `1px solid ${C.line}`, borderRadius: 14, marginBottom: 8,
+                background: C.card, overflow: "hidden" }}>
+                <button onClick={() => setFaqOpen(faqOpen === i ? null : i)}
+                  style={{ width: "100%", display: "flex", alignItems: "center", gap: 8, background: "none",
+                    border: "none", padding: "12px 14px", cursor: "pointer", fontFamily: "inherit",
+                    fontSize: 13.5, fontWeight: 600, color: C.ink, textAlign: "start" }}>
+                  <span style={{ flex: 1 }}>{f.q}</span>
+                  <Ph name={faqOpen === i ? "caret-up" : "caret-down"} size={14} color={C.muted} />
+                </button>
+                {faqOpen === i && <div style={{ padding: "0 14px 13px", fontSize: 13, color: C.soft,
+                  lineHeight: 1.7 }}>{f.a}</div>}
+              </div>
+            ))}
+            <button onClick={openTicketForm}
+              style={{ ...btn(true, true), width: "100%", marginTop: 6, padding: "11px 0" }}>
+              לא מצאת תשובה? פתיחת פנייה</button>
+          </div>
+        )}
+        {mode === "tickets" && (
+          <div className="fadeIn" style={{ flex: 1, overflowY: "auto", padding: "14px 16px 20px" }}>
+            {!canTix ? (
+              <div style={{ color: C.muted, fontSize: 13.5, lineHeight: 1.8, textAlign: "center",
+                padding: "34px 10px" }}>
+                כדי לפתוח פנייה צריך להיכנס לחשבון.<br />במצב הדגמה אפשר בינתיים לשאול את העוזר החכם.</div>
+            ) : (
+              <>
+                {tMsg && <div style={{ fontSize: 12.5, fontWeight: 600, borderRadius: 12, padding: "10px 13px",
+                  marginBottom: 10, lineHeight: 1.6,
+                  color: tMsg.includes("נכשלה") ? C.alert : C.good,
+                  background: tMsg.includes("נכשלה") ? "rgba(255,107,107,0.08)" : C.goodBg }}>{tMsg}</div>}
+                {tForm ? (
+                  <div style={{ border: `1px solid ${C.line}`, borderRadius: 16, background: C.card,
+                    padding: "14px 14px 16px", marginBottom: 14 }}>
+                    <div style={{ fontSize: 13.5, fontWeight: 700, marginBottom: 10 }}>פנייה חדשה</div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
+                      {TICKET_CATS.map(([k, lbl]) => (
+                        <button key={k} onClick={() => setTCat(k)}
+                          style={{ ...btn(tCat !== k, true), fontSize: 11.5,
+                            ...(tCat === k ? {} : { color: C.muted }) }}>{lbl}</button>
+                      ))}
+                    </div>
+                    <input value={tSubject} onChange={(e) => setTSubject(e.target.value)} placeholder="נושא הפנייה"
+                      style={{ width: "100%", boxSizing: "border-box", background: C.bg,
+                        border: `1.5px solid ${C.line}`, borderRadius: 12, padding: "10px 12px", fontSize: 14.5,
+                        color: C.ink, fontFamily: "inherit", outline: "none", marginBottom: 8 }} />
+                    <textarea value={tBody} onChange={(e) => setTBody(e.target.value)} rows={4}
+                      placeholder="תאר את העניין בכמה מילים..."
+                      style={{ width: "100%", boxSizing: "border-box", background: C.bg,
+                        border: `1.5px solid ${C.line}`, borderRadius: 12, padding: "10px 12px", fontSize: 14.5,
+                        color: C.ink, fontFamily: "inherit", outline: "none", resize: "vertical",
+                        lineHeight: 1.6 }} />
+                    <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+                      <button onClick={sendTicket} disabled={tBusy || !tSubject.trim() || !tBody.trim()}
+                        style={{ ...btn(), flex: 1, padding: "11px 0", fontSize: 14,
+                          opacity: tBusy || !tSubject.trim() || !tBody.trim() ? 0.55 : 1 }}>
+                        {tBusy ? "שולח..." : "שליחת פנייה"}</button>
+                      <button onClick={() => setTForm(false)} style={{ ...btn(true, true) }}>ביטול</button>
+                    </div>
+                    <div style={{ fontSize: 11, color: C.muted, marginTop: 8 }}>
+                      המענה יופיע כאן, ולפי הצורך נחזור אליך גם למייל שאיתו נרשמת.</div>
+                  </div>
+                ) : (
+                  <button onClick={() => { setTForm(true); setTMsg(null); }}
+                    style={{ ...btn(), width: "100%", padding: "12px 0", fontSize: 14, marginBottom: 14 }}>
+                    + פתיחת פנייה חדשה</button>
+                )}
+                {tix === null && <div className="glowPulse" style={{ color: C.muted, fontSize: 13,
+                  textAlign: "center", padding: "18px 0" }}>טוען פניות...</div>}
+                {tix !== null && !tix.length && !tForm &&
+                  <div style={{ color: C.muted, fontSize: 13, textAlign: "center", padding: "10px 0",
+                    lineHeight: 1.7 }}>עוד אין פניות. כל פנייה שתפתח תופיע כאן יחד עם המענה שלנו.</div>}
+                {(tix || []).map((t) => (
+                  <div key={t.id} style={{ border: `1px solid ${C.line}`, borderRadius: 14, background: C.card,
+                    padding: "12px 14px", marginBottom: 9 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <div style={{ flex: 1, fontSize: 13.5, fontWeight: 700, minWidth: 0 }}>{t.subject}</div>
+                      <span style={{ fontSize: 10.5, fontWeight: 700, borderRadius: 12, padding: "2px 9px",
+                        flexShrink: 0,
+                        color: t.status === "answered" ? C.good : t.status === "closed" ? C.muted : C.watch,
+                        background: t.status === "answered" ? C.goodBg : t.status === "closed" ? C.paper : C.watchBg }}>
+                        {t.status === "answered" ? "נענתה" : t.status === "closed" ? "סגורה" : "פתוחה"}</span>
+                    </div>
+                    <div style={{ fontSize: 11, color: C.muted, marginTop: 3 }}>
+                      {fmtDate(t.created_at)} · {TICKET_CAT_LBL[t.category] || "אחר"}</div>
+                    <div style={{ fontSize: 12.5, color: C.soft, marginTop: 7, lineHeight: 1.6,
+                      whiteSpace: "pre-wrap" }}>{t.body}</div>
+                    {t.reply && (
+                      <div style={{ marginTop: 9, borderInlineStart: `3px solid ${C.hi}66`,
+                        background: "rgba(62,201,184,0.06)", borderRadius: 10, padding: "9px 12px" }}>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: C.hi, marginBottom: 3 }}>המענה שלנו</div>
+                        <div style={{ fontSize: 12.5, lineHeight: 1.65, whiteSpace: "pre-wrap" }}>{t.reply}</div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -2855,6 +3038,9 @@ function AdminScreen() {
   const [cMax, setCMax] = useState("1");
   const [cNote, setCNote] = useState("");
   const [cMsg, setCMsg] = useState(null);
+  const [tixA, setTixA] = useState(null);
+  const [tixMsg, setTixMsg] = useState(null);
+  const [tixReply, setTixReply] = useState({});
   const load = async () => {
     setErr(null);
     try {
@@ -2888,6 +3074,24 @@ function AdminScreen() {
     } catch (e) { setCMsg("טעינת הקופונים נכשלה"); }
   };
   useEffect(() => { if (view === "coupons" && coupons === null) loadCoupons(); }, [view]);
+  const loadTixA = async () => {
+    try {
+      const { data: d, error } = await sb.rpc("admin_list_tickets");
+      if (!error && d && d.ok) { setTixA(d.tickets); setTixMsg(null); }
+      else setTixMsg((d && d.msg) || "טעינת הפניות נכשלה");
+    } catch (e) { setTixMsg("טעינת הפניות נכשלה"); }
+  };
+  useEffect(() => { if (view === "tickets" && tixA === null) loadTixA(); }, [view]);
+  const replyTicket = async (id, status) => {
+    setBusyId("tix-" + id);
+    try {
+      const { data: d, error } = await sb.rpc("admin_reply_ticket",
+        { p_id: id, p_reply: (tixReply[id] || "").trim(), p_status: status });
+      if (error || !d || !d.ok) setTixMsg((d && d.msg) || "השמירה נכשלה");
+      else { setTixReply((c) => ({ ...c, [id]: "" })); await loadTixA(); }
+    } catch (e) { setTixMsg("השמירה נכשלה"); }
+    setBusyId(null);
+  };
   const genCode = () => {
     const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
     let s = "";
@@ -3123,7 +3327,7 @@ function AdminScreen() {
       )}
 
       <div style={{ display: "flex", gap: 7, marginBottom: 12 }}>
-        {[["users", "משתמשים"], ["questions", "שאלות לעוזר"], ["refs", "שותפים"], ["coupons", "קופונים"]].map(([k, lbl]) => (
+        {[["users", "משתמשים"], ["questions", "שאלות לעוזר"], ["refs", "שותפים"], ["coupons", "קופונים"], ["tickets", "פניות"]].map(([k, lbl]) => (
           <button key={k} onClick={() => setView(k)}
             style={{ ...btn(view !== k, true), fontSize: 12.5,
               ...(view === k ? {} : { color: C.muted }) }}>{lbl}</button>
@@ -3219,6 +3423,59 @@ function AdminScreen() {
                   {c.used_count}/{c.max_uses} מומשו</span>
                 <button onClick={() => copyCoupon(c.code)} style={{ ...btn(true, true), flexShrink: 0 }}>
                   {copied === c.code ? "הועתק" : "העתק"}</button>
+              </div>
+            ))}
+          </Card>
+        </div>
+      )}
+
+      {view === "tickets" && (
+        <div className="fadeIn">
+          {tixMsg && <div style={{ color: C.alert, fontSize: 12.5, marginBottom: 8 }}>{tixMsg}</div>}
+          <Card style={{ padding: "4px 18px" }}>
+            {tixA === null && !tixMsg && <div style={{ color: C.muted, fontSize: 13, padding: "12px 0" }}>טוען...</div>}
+            {tixA !== null && !tixA.length &&
+              <div style={{ color: C.muted, fontSize: 13, padding: "12px 0" }}>אין פניות פתוחות - שקט תעשייתי</div>}
+            {(tixA || []).map((t, i, arr) => (
+              <div key={t.id} style={{ padding: "13px 0",
+                borderBottom: i < arr.length - 1 ? `1px solid ${C.hair}` : "none" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <div style={{ flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: 700 }}>{t.subject}</div>
+                  <span style={{ fontSize: 10.5, fontWeight: 700, borderRadius: 12, padding: "2px 9px", flexShrink: 0,
+                    color: t.status === "answered" ? C.good : t.status === "closed" ? C.muted : C.watch,
+                    background: t.status === "answered" ? C.goodBg : t.status === "closed" ? C.paper : C.watchBg }}>
+                    {t.status === "answered" ? "נענתה" : t.status === "closed" ? "סגורה" : "פתוחה"}</span>
+                </div>
+                <div style={{ fontSize: 11.5, color: C.muted, marginTop: 3, direction: "ltr", textAlign: "right" }}>{t.email}</div>
+                <div style={{ fontSize: 11, color: C.muted, marginTop: 2 }}>
+                  {t.name ? t.name + " · " : ""}{TICKET_CAT_LBL[t.category] || "אחר"} · {fmtDate(t.created_at)}</div>
+                <div style={{ fontSize: 12.5, color: C.soft, marginTop: 6, lineHeight: 1.6,
+                  whiteSpace: "pre-wrap" }}>{t.body}</div>
+                {t.reply && <div style={{ fontSize: 12, color: C.hi, marginTop: 6, lineHeight: 1.6,
+                  whiteSpace: "pre-wrap" }}>המענה שנשלח: {t.reply}</div>}
+                {t.status !== "closed" && (
+                  <>
+                    <textarea value={tixReply[t.id] ?? ""} rows={2} placeholder="כתוב מענה למשתמש..."
+                      onChange={(e) => setTixReply((c) => ({ ...c, [t.id]: e.target.value }))}
+                      style={{ width: "100%", boxSizing: "border-box", background: C.bg,
+                        border: `1.5px solid ${C.line}`, borderRadius: 12, padding: "9px 12px", fontSize: 13.5,
+                        color: C.ink, fontFamily: "inherit", outline: "none", resize: "vertical",
+                        marginTop: 8, lineHeight: 1.6 }} />
+                    <div style={{ display: "flex", gap: 7, marginTop: 7, flexWrap: "wrap" }}>
+                      <button onClick={() => replyTicket(t.id, "answered")}
+                        disabled={busyId === "tix-" + t.id || !(tixReply[t.id] || "").trim()}
+                        style={{ ...btn(false, true),
+                          opacity: busyId === "tix-" + t.id || !(tixReply[t.id] || "").trim() ? 0.5 : 1 }}>
+                        {busyId === "tix-" + t.id ? "..." : "שלח מענה"}</button>
+                      <button onClick={() => replyTicket(t.id, "closed")} disabled={busyId === "tix-" + t.id}
+                        style={{ ...btn(true, true) }}>סגור פנייה</button>
+                      <a href={"mailto:" + t.email + "?subject=" +
+                        encodeURIComponent("מענה לפנייה שלך באופטימל: " + (t.subject || ""))}
+                        style={{ ...btn(true, true), textDecoration: "none", display: "inline-flex",
+                          alignItems: "center" }}>מענה במייל</a>
+                    </div>
+                  </>
+                )}
               </div>
             ))}
           </Card>
