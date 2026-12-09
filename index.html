@@ -617,6 +617,8 @@ let TIPS = [
 const DEMO_MARKERS = MARKERS, DEMO_TIPS = TIPS;
 let PENDING_MARKERS = [];   // tracked markers with no results yet (live mode)
 let PROFILE = null;         // { id, name, sex, streak }
+let SUBS = [];              // תתי פרופילים (בני משפחה) של בעל החשבון
+let ACTIVE_SUB = null;      // תת הפרופיל שצופים בו כרגע (null = בעל החשבון)
 let HABITS_TODAY = {};      // today's habit_logs, keyed by habit
 let LIVE = false;           // true once live data is loaded
 
@@ -664,27 +666,34 @@ const autoInsight = (m) => {
 
 async function loadLive() {
   const { data: { user } } = await sb.auth.getUser();
-  const [mk, rs, tp, pf, hl] = await Promise.all([
+  const [mk, rs, tp, pf, hl, sp] = await Promise.all([
     sb.from("markers").select("*").eq("active", true).order("sort"),
-    sb.from("results").select("marker_code,value,test_date").order("test_date"),
+    sb.from("results").select("marker_code,value,test_date,sub_id").order("test_date"),
     sb.from("tips").select("*").eq("active", true).order("published_at", { ascending: false }),
     sb.from("profiles").select("*").eq("id", user.id).maybeSingle(),
     sb.from("habit_logs").select("*").eq("day", today()),
+    sb.from("sub_profiles").select("*").order("created_at"),
   ]);
+  SUBS = sp.data || [];
+  try {
+    const sid = localStorage.getItem("opt_sub");
+    ACTIVE_SUB = sid ? (SUBS.find((s) => s.id === sid) || null) : null;
+  } catch (e) { ACTIVE_SUB = null; }
+  const resRows = (rs.data || []).filter((r) => (ACTIVE_SUB ? r.sub_id === ACTIVE_SUB.id : !r.sub_id));
   const byCode = {};
-  (rs.data || []).forEach((r) => {
+  resRows.forEach((r) => {
     (byCode[r.marker_code] = byCode[r.marker_code] || []).push({ y: dLabel(r.test_date), v: +r.value });
   });
   // מדד מחושב: יחס טריגליצרידים ל-HDL - נגזר כאן מהתוצאות, בלי שורת תוצאה בשרת
   {
     const raw = {};
-    (rs.data || []).forEach((r) => { (raw[r.marker_code] = raw[r.marker_code] || {})[r.test_date] = +r.value; });
+    resRows.forEach((r) => { (raw[r.marker_code] = raw[r.marker_code] || {})[r.test_date] = +r.value; });
     const tg = raw.trig || {}, hd = raw.hdl || {};
     const ratio = Object.keys(tg).sort().filter((d) => hd[d] > 0)
       .map((d) => ({ y: dLabel(d), v: +(tg[d] / hd[d]).toFixed(2) }));
     if (ratio.length) byCode.trig_hdl = ratio;
   }
-  const sex = pf.data?.sex;
+  const sex = ACTIVE_SUB ? ACTIVE_SUB.sex : pf.data?.sex;
   const rows = (mk.data || []).filter((r) => !r.sex_scope || !sex || r.sex_scope === sex);
   const all = rows.map((r) => ({
     code: r.code, he: r.name_he, cat: r.category, unit: r.unit || "",
@@ -705,9 +714,10 @@ async function loadLive() {
     title: t.title, body: t.body, deep: t.deep || [], action: t.action, signedBy: t.signed_by,
   }));
   if (liveTips.length) TIPS = liveTips;
-  PROFILE = { id: user.id, sex, name: pf.data?.name || (user.email || "").split("@")[0],
+  PROFILE = { id: user.id, sex: pf.data?.sex, name: pf.data?.name || (user.email || "").split("@")[0],
     streak: pf.data?.streak_days ?? 0, onboarded: !!(pf.data?.name && pf.data?.sex),
-    approved: !!pf.data?.approved, refCode: pf.data?.ref_code || "", data: pf.data || {} };
+    approved: !!pf.data?.approved, refCode: pf.data?.ref_code || "", data: pf.data || {},
+    email: (user.email || "").toLowerCase() };
   // השלמת קוד הפניה למי שנרשם בלי לעבור במסך הפרופיל (למשל כניסה עם גוגל).
   // רק לחשבון חדש (עד 48 שעות) - משתמש ותיק שלחץ על קישור שותף לא משויך אליו.
   try {
@@ -1036,6 +1046,7 @@ function EmptyHome({ goTo }) {
   const [remDate, setRemDate] = useState(() => new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10));
   const [copied, setCopied] = useState(false);
   const [remAdded, setRemAdded] = useState(false);
+  const [, setFsTick] = useState(0);
   const n = PENDING_MARKERS.length;
   const copyList = () => {
     const txt = "בדיקות דם - אופטימל\n\nפאנל בסיס (בסל, מקבלים בקלות):\n" + TEST_LIST.easy.map((t) => "· " + t).join("\n") +
@@ -1082,6 +1093,7 @@ function EmptyHome({ goTo }) {
               style={{ background: "none", border: "none", cursor: "pointer", color: "#8FA0B3", padding: 4 }}>
               <LogOut size={17} /></button>}
           </div>
+          <FamilySwitcher onChanged={() => setFsTick((t) => t + 1)} />
           {!guide ? (
             <>
               <h1 style={{ fontFamily: SERIF, fontSize: 26, fontWeight: 700, margin: "26px 0 0", lineHeight: 1.35 }}>
@@ -1217,6 +1229,128 @@ function EmptyHome({ goTo }) {
     </div>
   );
 }
+// ─── משפחה: תתי פרופילים ───
+const canFamily = () => !!PROFILE && (FREE_EMAILS.includes(PROFILE.email) || PROFILE.data.plan === "family");
+async function setActiveSub(s) {
+  try { s ? localStorage.setItem("opt_sub", s.id) : localStorage.removeItem("opt_sub"); } catch (e) {}
+  ACTIVE_SUB = s;
+  await loadLive();
+}
+function FamilySwitcher({ onChanged }) {
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const [nm, setNm] = useState("");
+  const [sx, setSx] = useState(null);
+  const [yr, setYr] = useState("");
+  const [delArm, setDelArm] = useState(null);
+  if (!LIVE || (!SUBS.length && !canFamily())) return null;
+  const switchTo = async (s) => {
+    if (busy || (s ? ACTIVE_SUB && ACTIVE_SUB.id === s.id : !ACTIVE_SUB)) return;
+    setBusy(true);
+    try { await setActiveSub(s); } catch (e) {}
+    setBusy(false); onChanged && onChanged();
+  };
+  const add = async () => {
+    const name = nm.trim();
+    if (name.length < 2 || !sx || busy) return;
+    setBusy(true); setErr(null);
+    const row = { owner: PROFILE.id, name, sex: sx };
+    const y = parseInt(yr, 10);
+    if (y >= 1920 && y <= 2026) row.birth_year = y;
+    const { data: d, error } = await sb.from("sub_profiles").insert(row).select().single();
+    if (error) { setErr("השמירה לא הצליחה - נסה שוב"); setBusy(false); return; }
+    SUBS = [...SUBS, d];
+    setNm(""); setSx(null); setYr(""); setBusy(false); setOpen(false);
+    await switchTo(d);
+  };
+  const del = async (s) => {
+    if (delArm !== s.id) { setDelArm(s.id); setTimeout(() => setDelArm(null), 3500); return; }
+    setBusy(true); setDelArm(null);
+    const { error } = await sb.from("sub_profiles").delete().eq("id", s.id);
+    if (!error) {
+      SUBS = SUBS.filter((x) => x.id !== s.id);
+      if (ACTIVE_SUB && ACTIVE_SUB.id === s.id) { try { await setActiveSub(null); } catch (e) {} }
+    }
+    setBusy(false); onChanged && onChanged();
+  };
+  const chip = (on) => ({
+    border: on ? `1.5px solid ${C.hi}` : "1.5px solid #33445A",
+    background: on ? "rgba(62,201,184,0.14)" : "none",
+    color: on ? C.hi : "#B9C4D2", fontSize: 12, fontWeight: 700, borderRadius: 20,
+    padding: "5px 13px", cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap",
+    opacity: busy ? 0.6 : 1 });
+  const inp = { boxSizing: "border-box", background: "rgba(255,255,255,0.06)", border: "1.5px solid #33445A",
+    borderRadius: 12, padding: "9px 12px", fontSize: 14, color: "#fff", fontFamily: "inherit",
+    outline: "none", width: "100%" };
+  return (
+    <div style={{ marginTop: 14 }}>
+      <div style={{ display: "flex", gap: 7, flexWrap: "wrap", alignItems: "center" }}>
+        <button style={chip(!ACTIVE_SUB)} onClick={() => switchTo(null)}>{PROFILE.name || "אני"}</button>
+        {SUBS.map((s) => (
+          <button key={s.id} style={chip(ACTIVE_SUB && ACTIVE_SUB.id === s.id)} onClick={() => switchTo(s)}>{s.name}</button>
+        ))}
+        {canFamily() && SUBS.length < 4 && (
+          <button style={{ ...chip(false), borderStyle: "dashed" }} onClick={() => { setOpen(!open); setErr(null); }}>
+            + בן משפחה</button>
+        )}
+        {SUBS.length > 0 && (
+          <button onClick={() => { setOpen(!open); setErr(null); }} aria-label="ניהול בני משפחה"
+            style={{ background: "none", border: "none", cursor: "pointer", color: "#8FA0B3", padding: 2 }}>
+            <Ph name="gear-six" size={15} /></button>
+        )}
+      </div>
+      {open && (
+        <div className="fadeIn" style={{ marginTop: 10, border: "1px solid #33445A", borderRadius: 16,
+          padding: "14px 14px 12px", background: "rgba(13,23,40,0.65)" }}>
+          {canFamily() && SUBS.length < 4 ? (
+            <div>
+              <div style={{ fontSize: 12, color: "#8FA0B3", marginBottom: 7 }}>הוספת בן משפחה · לכל אחד מעקב נפרד משלו</div>
+              <input style={inp} placeholder="השם הפרטי" value={nm} onChange={(e) => setNm(e.target.value)} />
+              <div style={{ display: "flex", gap: 7, marginTop: 7 }}>
+                {[["m", "גבר"], ["f", "אישה"]].map(([v, t]) => (
+                  <button key={v} onClick={() => setSx(v)} style={{ flex: 1, padding: "9px 0", borderRadius: 12,
+                    fontFamily: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer",
+                    border: sx === v ? `1.5px solid ${C.hi}` : "1.5px solid #33445A",
+                    background: sx === v ? "rgba(62,201,184,0.12)" : "none",
+                    color: sx === v ? C.hi : "#B9C4D2" }}>{t}</button>
+                ))}
+                <input style={{ ...inp, width: 90, direction: "ltr", textAlign: "center" }} inputMode="numeric"
+                  maxLength={4} placeholder="שנת לידה" value={yr}
+                  onChange={(e) => setYr(e.target.value.replace(/\D/g, ""))} />
+              </div>
+              <button onClick={add} disabled={busy || nm.trim().length < 2 || !sx}
+                style={{ ...btn(), width: "100%", marginTop: 9, padding: "10px 0", fontSize: 13.5,
+                  opacity: busy || nm.trim().length < 2 || !sx ? 0.55 : 1 }}>
+                {busy ? "שומר..." : "הוסף"}</button>
+            </div>
+          ) : !canFamily() ? (
+            <div style={{ fontSize: 12.5, color: "#B9C4D2", lineHeight: 1.6 }}>
+              מסלול משפחה מאפשר עד 5 פרופילים בחשבון אחד - מעקב לכל המשפחה.</div>
+          ) : (
+            <div style={{ fontSize: 12.5, color: "#B9C4D2" }}>הגעת ל-5 פרופילים, המקסימום במסלול משפחה.</div>
+          )}
+          {SUBS.length > 0 && (
+            <div style={{ marginTop: 10, borderTop: "1px solid #33445A", paddingTop: 8 }}>
+              {SUBS.map((s) => (
+                <div key={s.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 0" }}>
+                  <span style={{ fontSize: 12.5, color: "#C8D2DE", flex: 1 }}>{s.name}</span>
+                  <button onClick={() => del(s)} style={{ background: "none", cursor: "pointer",
+                    border: delArm === s.id ? `1px solid ${C.alert}` : "1px solid #33445A", borderRadius: 10,
+                    color: delArm === s.id ? C.alert : "#8FA0B3", fontSize: 10.5, fontWeight: 700,
+                    padding: "3px 9px", fontFamily: "inherit" }}>
+                    {delArm === s.id ? "בטוח? זה מוחק גם את התוצאות" : "מחק"}</button>
+                </div>
+              ))}
+            </div>
+          )}
+          {err && <div style={{ color: C.alert, fontSize: 12, marginTop: 7 }}>{err}</div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ─── השלמת פרופיל הדרגתית - כל פריט מסביר מה הוא פותח ───
 const COMP_ITEMS = [
   { id: "birth", label: "שנת לידה", unlock: "ההקשר של המדדים מותאם לגיל שלך",
@@ -1377,6 +1511,7 @@ function ProfileCompletion() {
   );
 }
 function Home({ goTo }) {
+  const [, setFsTick] = useState(0);
   if (LIVE && !MARKERS.length) return <EmptyHome goTo={goTo} />;
   const score = scoreAt(MARKERS), prev = scoreAt(MARKERS, 1), delta = score - prev;
   const attention = MARKERS.filter((m) => statusOf(m) !== "optimal" && trendOf(m) === "down" && !m.once);
@@ -1416,6 +1551,7 @@ function Home({ goTo }) {
             <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "#8FA0B3",
               border: "1px solid #33445A", borderRadius: 20, padding: "4px 11px" }}>הבדיקה הבאה · נוב׳ 26</div>
           </div>
+          <FamilySwitcher onChanged={() => setFsTick((t) => t + 1)} />
           <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 16 }}>
             <ScoreGauge pct={score} size={158}>
               <CountUp to={score} style={{ fontFamily: SERIF, fontSize: 44, fontWeight: 700, lineHeight: 1 }} />
@@ -1424,7 +1560,7 @@ function Home({ goTo }) {
             </ScoreGauge>
             <div>
               <h1 style={{ fontFamily: SERIF, fontSize: 23, fontWeight: 700, margin: 0, lineHeight: 1.32 }}>
-                שלום {PROFILE?.name || "עדי"},<br />המצב שלך <span style={{ color: C.hi }}>{delta >= 0 ? "יציב ומשתפר" : "במעקב צמוד"}</span>
+                שלום {(LIVE && ACTIVE_SUB) ? ACTIVE_SUB.name : (PROFILE?.name || "עדי")},<br />המצב שלך <span style={{ color: C.hi }}>{delta >= 0 ? "יציב ומשתפר" : "במעקב צמוד"}</span>
               </h1>
               <div style={{ fontSize: 12, color: "#B9C4D2", marginTop: 8 }}>
                 {delta > 0 ? `עלייה של ${delta} נקודות מאז הבדיקה הקודמת` : delta === 0 ? "יציבות מלאה מאז הבדיקה הקודמת" : "נקודת פתיחה חדשה לשנה הקרובה"}
@@ -1482,7 +1618,7 @@ function Home({ goTo }) {
             })}
           </div>
         )}
-        {LIVE && <ProfileCompletion />}
+        {LIVE && !ACTIVE_SUB && <ProfileCompletion />}
         <Card style={{ padding: "15px 18px 12px" }}>
           <Label>תמונת מצב לפי מערכות</Label>
           <div style={{ display: "flex", gap: 15, overflowX: "auto", paddingTop: 12, paddingBottom: 3 }}>
@@ -1888,7 +2024,8 @@ function Upload() {
       const path = user.id + "/" + Date.now() + ext;
       const up = await sb.storage.from("uploads").upload(path, blob, { contentType: blob.type || undefined });
       if (up.error) throw up.error;
-      const ins = await sb.from("uploads").insert({ user_id: user.id, file_path: path, status: "pending" })
+      const ins = await sb.from("uploads").insert({ user_id: user.id, file_path: path, status: "pending",
+        sub_id: ACTIVE_SUB ? ACTIVE_SUB.id : null })
         .select().single();
       if (ins.error) throw ins.error;
       setStage("parsing");
@@ -1912,10 +2049,17 @@ function Upload() {
     try {
       const { data: { user } } = await sb.auth.getUser();
       const testDate = job.testDate || new Date().toISOString().slice(0, 10);
+      const subId = ACTIVE_SUB ? ACTIVE_SUB.id : null;
       const rows = job.values.map((v) => ({
-        user_id: user.id, marker_code: v.code, value: v.value, test_date: testDate, upload_id: job.uploadId,
+        user_id: user.id, sub_id: subId, marker_code: v.code, value: v.value, test_date: testDate, upload_id: job.uploadId,
       }));
-      const { error } = await sb.from("results").upsert(rows, { onConflict: "user_id,marker_code,test_date" });
+      // מחיקת כפילויות מאותו תאריך לאותו פרופיל, ואז הוספה (תומך בכמה בני משפחה)
+      let delQ = sb.from("results").delete().eq("user_id", user.id).eq("test_date", testDate)
+        .in("marker_code", job.values.map((v) => v.code));
+      delQ = subId ? delQ.eq("sub_id", subId) : delQ.is("sub_id", null);
+      const { error: delErr } = await delQ;
+      if (delErr) throw delErr;
+      const { error } = await sb.from("results").insert(rows);
       if (error) throw error;
       await sb.from("uploads").update({ status: "confirmed" }).eq("id", job.uploadId);
       await loadLive();
@@ -1933,6 +2077,13 @@ function Upload() {
     <div className="fadeIn" style={{ paddingTop: 4 }}>
       <Label>בלי הקלדה, בלי טפסים</Label>
       <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 14px" }}>העלאת תוצאות</h2>
+      {LIVE && ACTIVE_SUB && (
+        <div style={{ display: "flex", alignItems: "center", gap: 8, background: `${C.hi}12`,
+          border: `1px solid ${C.hi}44`, borderRadius: 14, padding: "10px 14px", marginBottom: 12,
+          fontSize: 13, fontWeight: 600, color: "#1C8A72" }}>
+          <Ph name="users" size={15} color="#1C8A72" />
+          ההעלאה הזו נשמרת לפרופיל של {ACTIVE_SUB.name}. להחלפה, חזור למסך הבית.</div>
+      )}
       <input ref={fileRef} type="file" accept="image/*,application/pdf" capture="environment"
         onChange={onFile} style={{ display: "none" }} />
       {err && <div style={{ background: C.alertBg, border: `1px solid ${C.alert}55`, color: C.soft,
