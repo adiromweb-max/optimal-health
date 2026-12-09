@@ -623,6 +623,11 @@ let LIVE = false;           // true once live data is loaded
 const SB_URL = "https://uxgdffvovqtntwjywlsk.supabase.co";
 const SB_KEY = "sb_publishable_kzXi2Qrr3WZY2_f1b-KkQg_F8z-3WPE";
 const ADMIN_EMAILS = ["adialon27@gmail.com", "adiromweb@gmail.com"];
+// גישה מלאה בלי תשלום - הצוות הקליני והמייסדים
+const FREE_EMAILS = [...ADMIN_EMAILS, "ddkeret@zahav.net.il"];
+// קישורי תשלום - ימולאו ברגע שהסליקה בגרואו באוויר. null = כפתור "נפתח בקרוב"
+const PAY_URLS = { single: null, family: null };
+const PLAN_PRICES = { single: 249, family: 449 };
 const TURNSTILE_KEY = "0x4AAAAAAGeLXAaC6kqoTIot"; // מפתח ציבורי - חסימת בוטים בהרשמה
 // לכידת מקור הפניה (?ref=) - נשמר עד ההרשמה, גם אם נרשמים רק אחרי ימים
 const REF_OK = /^[a-z0-9_-]{2,40}$/;
@@ -2405,39 +2410,139 @@ function Root() {
   );
   if (!ready) return <Splash text="טוען את הנתונים שלך..." />;
   if (PROFILE && !PROFILE.onboarded && !obDone) return <Onboarding onDone={() => setObDone(true)} />;
-  const isAdmin = !!session?.user?.email && ADMIN_EMAILS.includes(session.user.email.toLowerCase());
-  if (PROFILE && !PROFILE.approved && !isAdmin) return <Waiting />;
+  const email = (session?.user?.email || "").toLowerCase();
+  const isAdmin = ADMIN_EMAILS.includes(email);
+  const isFree = FREE_EMAILS.includes(email);
+  const planActive = !!PROFILE?.data?.plan_until && PROFILE.data.plan_until >= today();
+  if (PROFILE && !PROFILE.approved && !planActive && !isAdmin && !isFree) return <Plans />;
   return <App admin={isAdmin} />;
 }
 
-// ─── מסך המתנה לאישור (שלב ההשקה המדורגת) ────────────────────
-function Waiting() {
+// ─── מסך בחירת מנוי + מימוש קוד הזמנה ────────────────────
+function Plans() {
+  const [showCode, setShowCode] = useState(false);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null);
+  const [gift, setGift] = useState(null);
+  const redeem = async () => {
+    const c = code.trim();
+    if (!c || busy) return;
+    setBusy(true); setMsg(null);
+    try {
+      const { data: d, error } = await sb.rpc("redeem_coupon", { p_code: c });
+      if (error || !d || !d.ok) setMsg((d && d.msg) || "המימוש נכשל - נסה שוב");
+      else setGift({ until: d.until });
+    } catch (e) { setMsg("המימוש נכשל - נסה שוב"); }
+    setBusy(false);
+  };
+  if (gift) {
+    const until = gift.until ? gift.until.slice(8, 10) + "." + gift.until.slice(5, 7) + "." + gift.until.slice(0, 4) : "";
+    return (
+      <div dir="rtl" style={nightBg}>
+        <div style={{ width: "100%", maxWidth: 420, minHeight: "100vh", display: "flex", flexDirection: "column",
+          justifyContent: "center", padding: "0 28px", boxSizing: "border-box", position: "relative", overflow: "hidden" }}>
+          <Aura style={{ top: -60, left: -40 }} o={0.5} size={300} />
+          <div style={{ position: "relative", textAlign: "center" }} className="fadeIn">
+            <div style={{ width: 74, height: 74, borderRadius: 37, margin: "0 auto 20px",
+              border: `1.5px solid ${C.hi}66`, background: "rgba(62,201,184,0.12)",
+              display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Ph name="gift" size={34} color={C.hi} />
+            </div>
+            <h1 style={{ fontFamily: SERIF, fontSize: 26, fontWeight: 700, margin: "0 0 10px", lineHeight: 1.35 }}>
+              השנה הראשונה שלך<br /><span style={{ color: C.hi }}>במתנה</span></h1>
+            <p style={{ color: C.soft, fontSize: 14.5, lineHeight: 1.7, margin: "0 0 4px" }}>
+              מנוי שנתי מלא בשווי {PLAN_PRICES.single} ש"ח - עלינו.</p>
+            <p style={{ color: C.muted, fontSize: 13, margin: 0 }}>בתוקף עד {until}</p>
+            <button onClick={() => location.reload()}
+              style={{ ...btn(), marginTop: 26, padding: "13px 34px", fontSize: 15 }}>יאללה, מתחילים</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  const input = { width: "100%", boxSizing: "border-box", background: "rgba(255,255,255,0.05)",
+    border: `1.5px solid ${C.hi}44`, borderRadius: 14, padding: "12px 16px", fontSize: 16, color: "#fff",
+    fontFamily: "inherit", outline: "none", direction: "ltr", textAlign: "center",
+    letterSpacing: "0.08em", textTransform: "uppercase" };
+  const FEAT = [
+    "מעקב אחרי כל המדדים מול הטווחים המיטביים",
+    "מצלמים דף תוצאות - והמערכת קוראת לבד",
+    "ההסברים וההמלצות של ד\"ר דן קרת לכל מדד",
+    "מדדים מחושבים, מגמות ותובנות אוטומטיות",
+    "תזכורות לבדיקות הבאות והרגלים יומיים",
+  ];
   return (
     <div dir="rtl" style={nightBg}>
       <div style={{ width: "100%", maxWidth: 420, minHeight: "100vh", display: "flex", flexDirection: "column",
-        padding: "0 28px", boxSizing: "border-box", position: "relative", overflow: "hidden" }}>
+        padding: "max(32px, 5vh) 24px 28px", boxSizing: "border-box", position: "relative", overflow: "hidden" }}>
         <Aura style={{ top: -60, left: -40 }} o={0.4} size={280} />
-        <div style={{ position: "relative", flex: 1, display: "flex", flexDirection: "column",
-          justifyContent: "flex-start", paddingTop: "max(48px, 11vh)", textAlign: "center" }}>
-          <div style={{ display: "flex", justifyContent: "center", marginBottom: 26 }}><BrandLockup dark /></div>
-          <div style={{ width: 62, height: 62, borderRadius: 31, margin: "0 auto 18px",
-            border: `1.5px solid ${C.hi}55`, background: "rgba(62,201,184,0.10)",
-            display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Ph name="hourglass-medium" size={28} color={C.hi} />
+        <div style={{ position: "relative" }} className="fadeIn">
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 18 }}><BrandLockup dark /></div>
+          <h1 style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, textAlign: "center",
+            margin: "0 0 8px", lineHeight: 1.4 }}>שנה של רפואה מונעת,<br />במנוי אחד</h1>
+          <p style={{ textAlign: "center", color: C.muted, fontSize: 13, lineHeight: 1.65, margin: "0 0 22px" }}>
+            מנוי שנתי שמתחדש כל שנה - סביב מחזור הבדיקות השנתי שלך</p>
+          <div style={{ borderRadius: 22, border: `1.5px solid ${C.hi}55`, background: "rgba(62,201,184,0.07)",
+            padding: "20px 20px 18px", position: "relative" }}>
+            <div style={{ position: "absolute", top: -11, right: 18, background: C.hi, color: "#0A2620",
+              fontSize: 11, fontWeight: 700, borderRadius: 20, padding: "3px 12px" }}>המסלול המלא</div>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+              <span style={{ fontFamily: SERIF, fontSize: 21, fontWeight: 700 }}>יחיד</span>
+              <span style={{ marginInlineStart: "auto", fontFamily: SERIF, fontSize: 30, fontWeight: 700, color: C.hi }}>
+                {PLAN_PRICES.single} ש"ח</span>
+              <span style={{ fontSize: 12.5, color: C.muted }}>לשנה</span>
+            </div>
+            <div style={{ marginTop: 13, display: "flex", flexDirection: "column", gap: 8 }}>
+              {FEAT.map((f) => (
+                <div key={f} style={{ display: "flex", gap: 9, alignItems: "flex-start", fontSize: 13,
+                  color: "#C8D2DE", lineHeight: 1.5 }}>
+                  <Ph name="check-circle" size={16} color={C.hi} style={{ flexShrink: 0, marginTop: 1 }} />{f}</div>
+              ))}
+            </div>
+            {PAY_URLS.single ? (
+              <a href={PAY_URLS.single} style={{ ...btn(), display: "block", textAlign: "center",
+                textDecoration: "none", marginTop: 16, padding: "13px 0", fontSize: 15 }}>המשך לתשלום מאובטח</a>
+            ) : (
+              <button disabled style={{ ...btn(), width: "100%", marginTop: 16, padding: "13px 0",
+                fontSize: 14.5, opacity: 0.55, cursor: "default" }}>ההצטרפות בתשלום נפתחת ממש בקרוב</button>
+            )}
           </div>
-          <h1 style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, margin: "0 0 10px", lineHeight: 1.4 }}>
-            נרשמת! החשבון שלך<br /><span style={{ color: C.hi }}>בדרך להיפתח</span></h1>
-          <p style={{ color: C.soft, fontSize: 14, lineHeight: 1.7, margin: "0 0 6px" }}>
-            אופטימל נפתחת בהדרגה כדי לשמור על רמת שירות גבוהה לכל משתמש.</p>
-          <p style={{ color: C.muted, fontSize: 13, lineHeight: 1.7, margin: 0 }}>
-            נעדכן אותך במייל ברגע שהחשבון שלך ייפתח - בדרך כלל תוך זמן קצר.</p>
-          <DocBadge style={{ margin: "26px 0 0" }} />
-        </div>
-        <div style={{ position: "relative", paddingBottom: 34, textAlign: "center" }}>
-          <button onClick={() => sb.auth.signOut().then(() => location.reload())}
-            style={{ background: "none", border: "none", cursor: "pointer",
-              color: C.muted, fontSize: 13, fontFamily: "inherit", textDecoration: "underline" }}>
-            יציאה</button>
+          <div style={{ marginTop: 12, borderRadius: 18, border: `1px solid rgba(255,255,255,0.12)`,
+            padding: "14px 18px", display: "flex", alignItems: "center", gap: 10 }}>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 14, fontWeight: 600 }}>משפחה · עד 5 פרופילים</div>
+              <div style={{ fontSize: 12, color: C.muted, marginTop: 2 }}>{PLAN_PRICES.family} ש"ח לשנה · מעקב לכל המשפחה בחשבון אחד</div>
+            </div>
+            <span style={{ fontSize: 10.5, fontWeight: 700, color: C.muted, border: "1px solid #33445A",
+              borderRadius: 20, padding: "3px 10px", flexShrink: 0 }}>בקרוב</span>
+          </div>
+          <div style={{ marginTop: 18, textAlign: "center" }}>
+            {!showCode ? (
+              <button onClick={() => setShowCode(true)} style={{ background: "none", border: "none",
+                cursor: "pointer", color: C.hi, fontSize: 13.5, fontWeight: 600, fontFamily: "inherit" }}>
+                קיבלת מאיתנו קוד הזמנה? לחץ כאן</button>
+            ) : (
+              <div className="fadeIn">
+                <div style={{ fontSize: 13, color: C.soft, marginBottom: 8 }}>הזן את קוד ההזמנה שקיבלת</div>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <input style={input} placeholder="OPT-XXXX" value={code}
+                    onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => e.key === "Enter" && redeem()} />
+                  <button onClick={redeem} disabled={busy || !code.trim()}
+                    style={{ ...btn(), padding: "0 22px", fontSize: 14, flexShrink: 0,
+                      opacity: busy || !code.trim() ? 0.55 : 1 }}>{busy ? "..." : "מימוש"}</button>
+                </div>
+                {msg && <div style={{ color: C.alert, fontSize: 13, marginTop: 8 }}>{msg}</div>}
+              </div>
+            )}
+          </div>
+          <DocBadge style={{ margin: "22px 0 0" }} />
+          <div style={{ textAlign: "center", paddingTop: 16 }}>
+            <button onClick={() => sb.auth.signOut().then(() => location.reload())}
+              style={{ background: "none", border: "none", cursor: "pointer",
+                color: C.muted, fontSize: 13, fontFamily: "inherit", textDecoration: "underline" }}>
+              יציאה</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2548,6 +2653,11 @@ function AdminScreen() {
   const [eNotes, setENotes] = useState("");
   const [eMsg, setEMsg] = useState(null);
   const [delArm, setDelArm] = useState(false);
+  const [coupons, setCoupons] = useState(null);
+  const [cCode, setCCode] = useState("");
+  const [cMax, setCMax] = useState("1");
+  const [cNote, setCNote] = useState("");
+  const [cMsg, setCMsg] = useState(null);
   const load = async () => {
     setErr(null);
     try {
@@ -2572,6 +2682,38 @@ function AdminScreen() {
       await load();
     } catch (e) {}
     setBusyId(null);
+  };
+  const loadCoupons = async () => {
+    try {
+      const { data: d, error } = await sb.rpc("admin_list_coupons");
+      if (!error && d && d.ok) setCoupons(d.coupons);
+      else setCMsg((d && d.msg) || "טעינת הקופונים נכשלה");
+    } catch (e) { setCMsg("טעינת הקופונים נכשלה"); }
+  };
+  useEffect(() => { if (view === "coupons" && coupons === null) loadCoupons(); }, [view]);
+  const genCode = () => {
+    const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    let s = "";
+    for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    setCCode("OPT-" + s);
+  };
+  const createCoupon = async () => {
+    const c = cCode.trim().toUpperCase();
+    if (!c || busyId) return;
+    setBusyId("coupon"); setCMsg(null);
+    try {
+      const { data: d, error } = await sb.rpc("admin_create_coupon",
+        { p_code: c, p_max: parseInt(cMax, 10) || 1, p_note: cNote.trim() });
+      if (error || !d || !d.ok) setCMsg((d && d.msg) || "היצירה נכשלה - נסה שוב");
+      else { setCCode(""); setCNote(""); setCMax("1"); await loadCoupons(); }
+    } catch (e) { setCMsg("היצירה נכשלה - נסה שוב"); }
+    setBusyId(null);
+  };
+  const copyCoupon = (code) => {
+    try { navigator.clipboard.writeText(code).then(() => {
+      setCopied(code); setTimeout(() => setCopied(null), 1800);
+    }).catch(() => { window.prompt("העתק את הקוד:", code); }); }
+    catch (e) { window.prompt("העתק את הקוד:", code); }
   };
   const upsertRef = async (codeArg, nameArg, pctArg) => {
     const code = (codeArg ?? refCode).trim().toLowerCase();
@@ -2784,7 +2926,7 @@ function AdminScreen() {
       )}
 
       <div style={{ display: "flex", gap: 7, marginBottom: 12 }}>
-        {[["users", "משתמשים"], ["questions", "שאלות לעוזר"], ["refs", "שותפים"]].map(([k, lbl]) => (
+        {[["users", "משתמשים"], ["questions", "שאלות לעוזר"], ["refs", "שותפים"], ["coupons", "קופונים"]].map(([k, lbl]) => (
           <button key={k} onClick={() => setView(k)}
             style={{ ...btn(view !== k, true), fontSize: 12.5,
               ...(view === k ? {} : { color: C.muted }) }}>{lbl}</button>
@@ -2826,6 +2968,64 @@ function AdminScreen() {
             </div>
           ))}
         </Card>
+      )}
+
+      {view === "coupons" && (
+        <div className="fadeIn">
+          <Card style={{ padding: "16px 18px", marginBottom: 12 }}>
+            <Label style={{ marginBottom: 10 }}>קופון חדש · שנה ראשונה במתנה</Label>
+            <div style={{ display: "flex", gap: 8 }}>
+              <input value={cCode} onChange={(e) => setCCode(e.target.value.toUpperCase())} placeholder="OPT-XXXX"
+                style={{ flex: 1, minWidth: 0, boxSizing: "border-box", background: C.bg, border: `1.5px solid ${C.line}`,
+                  borderRadius: 12, padding: "10px 12px", fontSize: 14, color: C.ink, fontFamily: "inherit",
+                  outline: "none", direction: "ltr", textAlign: "center", letterSpacing: "0.06em" }} />
+              <button onClick={genCode} style={{ ...btn(true, true), flexShrink: 0 }}>הגרל קוד</button>
+            </div>
+            <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+              <div style={{ width: 90 }}>
+                <div style={{ fontSize: 11, color: C.muted, marginBottom: 3 }}>מימושים</div>
+                <input value={cMax} onChange={(e) => setCMax(e.target.value.replace(/\D/g, ""))} inputMode="numeric"
+                  style={{ width: "100%", boxSizing: "border-box", background: C.bg, border: `1.5px solid ${C.line}`,
+                    borderRadius: 12, padding: "10px 12px", fontSize: 14, color: C.ink, fontFamily: "inherit",
+                    outline: "none", direction: "ltr", textAlign: "center" }} />
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontSize: 11, color: C.muted, marginBottom: 3 }}>למי / הערה</div>
+                <input value={cNote} onChange={(e) => setCNote(e.target.value)} placeholder="למשל: קבוצת ביקורת - חברים"
+                  style={{ width: "100%", boxSizing: "border-box", background: C.bg, border: `1.5px solid ${C.line}`,
+                    borderRadius: 12, padding: "10px 12px", fontSize: 14, color: C.ink, fontFamily: "inherit", outline: "none" }} />
+              </div>
+            </div>
+            <button onClick={createCoupon} disabled={busyId === "coupon" || !cCode.trim()}
+              style={{ ...btn(), width: "100%", marginTop: 10, padding: "11px 0", fontSize: 14,
+                opacity: busyId === "coupon" || !cCode.trim() ? 0.55 : 1 }}>
+              {busyId === "coupon" ? "יוצר..." : "צור קופון"}</button>
+            {cMsg && <div style={{ color: C.alert, fontSize: 12.5, marginTop: 8 }}>{cMsg}</div>}
+            <div style={{ fontSize: 11.5, color: C.muted, marginTop: 10, lineHeight: 1.6 }}>
+              כל מימוש נותן שנה מלאה במתנה (שווי {PLAN_PRICES.single} ש"ח) ונרשם בפרופיל המשתמש.</div>
+          </Card>
+          <Card style={{ padding: "4px 18px" }}>
+            {coupons === null && <div style={{ color: C.muted, fontSize: 13, padding: "12px 0" }}>טוען...</div>}
+            {coupons !== null && !coupons.length &&
+              <div style={{ color: C.muted, fontSize: 13, padding: "12px 0" }}>עוד אין קופונים</div>}
+            {(coupons || []).map((c, i, arr) => (
+              <div key={c.code} style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 0",
+                borderBottom: i < arr.length - 1 ? `1px solid ${C.hair}` : "none" }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 14, fontWeight: 700, direction: "ltr", textAlign: "right" }}>{c.code}</div>
+                  <div style={{ fontSize: 11.5, color: C.muted, marginTop: 2 }}>
+                    {c.note ? c.note + " · " : ""}נוצר {fmtDate(c.created_at)}</div>
+                </div>
+                <span style={{ fontSize: 11, fontWeight: 700, borderRadius: 12, padding: "3px 10px", flexShrink: 0,
+                  color: c.used_count >= c.max_uses ? C.muted : C.good,
+                  background: c.used_count >= c.max_uses ? C.paper : C.goodBg }}>
+                  {c.used_count}/{c.max_uses} מומשו</span>
+                <button onClick={() => copyCoupon(c.code)} style={{ ...btn(true, true), flexShrink: 0 }}>
+                  {copied === c.code ? "הועתק" : "העתק"}</button>
+              </div>
+            ))}
+          </Card>
+        </div>
       )}
 
       {view === "refs" && selRef && (
