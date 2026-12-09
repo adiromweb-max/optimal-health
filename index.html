@@ -49,7 +49,7 @@
 {"@type":"Question","name":"מה ההבדל בין טווח המעבדה לטווח המיטבי?","acceptedAnswer":{"@type":"Answer","text":"טווח המעבדה אומר שאתה לא חולה היום. הטווח המיטבי, המבוסס על מחקר ברפואה מונעת, מכוון למקום שבו הסיכון למחלות בעתיד נמוך ביותר. אפשר להיות בתוך הנורמה ועדיין רחוק מהמיטבי."}},
 {"@type":"Question","name":"איך מכניסים את הבדיקות למערכת?","acceptedAnswer":{"@type":"Answer","text":"מצלמים את דף התוצאות מהקופה או מעלים PDF, והמערכת מזהה את המדדים והערכים לבד. בלי הקלדה ובלי טפסים."}},
 {"@type":"Question","name":"אפשר לעקוב אחרי כל המשפחה?","acceptedAnswer":{"@type":"Answer","text":"כן. מסלול משפחה מאפשר עד 5 פרופילים בחשבון אחד, עם מעקב נפרד לכל בן משפחה."}},
-{"@type":"Question","name":"כמה זה עולה?","acceptedAnswer":{"@type":"Answer","text":"מנוי שנתי: מסלול יחיד 249 שקלים לשנה, מסלול משפחה עד 5 פרופילים 449 שקלים לשנה."}}
+{"@type":"Question","name":"כמה זה עולה?","acceptedAnswer":{"@type":"Answer","text":"מנוי שנתי במחיר השקה: מסלול יחיד 249 שקלים לשנה, מסלול משפחה עד 5 פרופילים 449 שקלים לשנה. מצטרפים מוקדמים שומרים על מחיר ההשקה גם בחידושים הבאים."}}
 ]}
 </script>
 <style>
@@ -58,6 +58,7 @@
   --ink: #F2F5FA; --soft: #BAC5D5; --muted: #7E8BA0; --faint: #55617A;
   --line: #222F48; --hair: #1B2740; --hi: #3EC9B8; --hi2: #5BD6E0; --deep: #1C8A72;
   --serif: 'Frank Ruhl Libre', serif; --sans: 'Heebo', sans-serif;
+  --ease: cubic-bezier(.2,.7,.3,1);
 }
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
@@ -65,28 +66,35 @@ body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-
 a { color: inherit; text-decoration: none; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 .aura { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none;
-  background: radial-gradient(circle at 35% 35%, rgba(91,214,224,.5), rgba(46,196,154,.25) 45%, transparent 70%); }
+  background: radial-gradient(circle at 35% 35%, rgba(91,214,224,.5), rgba(46,196,154,.25) 45%, transparent 70%);
+  animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(0,0) scale(1) } to { transform: translate(18px,-22px) scale(1.07) } }
 @keyframes glowPulse { 0%,100% { opacity: .18 } 50% { opacity: .5 } }
-.fadeUp { animation: fadeUp .7s cubic-bezier(.2,.7,.3,1) both; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+
+/* scroll reveal */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: .1s } .rv.d2 { transition-delay: .2s } .rv.d3 { transition-delay: .3s }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none } .aura { animation: none } }
 
 /* header */
 header { position: sticky; top: 0; z-index: 50; background: rgba(10,17,30,.82); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--hair); }
-.nav { display: flex; align-items: center; gap: 26px; height: 64px; }
+.nav { display: flex; align-items: center; gap: 24px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand b { font-family: var(--serif); font-size: 17px; display: block; line-height: 1.05; }
 .brand small { font-size: 8px; letter-spacing: .3em; color: var(--muted); font-weight: 600; }
-.nav .links { display: flex; gap: 22px; font-size: 13.5px; color: var(--soft); font-weight: 500; }
+.nav .links { display: flex; gap: 20px; font-size: 13.5px; color: var(--soft); font-weight: 500; }
+.nav .links a { transition: color .2s; }
 .nav .links a:hover { color: var(--hi); }
 .nav .cta { margin-inline-start: auto; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
-  font-family: var(--sans); font-weight: 700; border-radius: 16px; transition: transform .15s, box-shadow .15s; }
+  font-family: var(--sans); font-weight: 700; border-radius: 16px; transition: transform .18s var(--ease), box-shadow .18s, border-color .18s, color .18s; }
 .btn-hi { background: linear-gradient(140deg, #5BD6E0 0%, #2EC49A 55%, #1C8A72 100%); color: #0A2620;
   padding: 13px 28px; font-size: 15px; box-shadow: 0 8px 22px rgba(46,196,154,.28); border: none; }
-.btn-hi:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(46,196,154,.36); }
+.btn-hi:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(46,196,154,.4); }
 .btn-ghost { border: 1.5px solid var(--line); color: var(--soft); padding: 12px 24px; font-size: 14.5px; background: none; }
-.btn-ghost:hover { border-color: var(--hi); color: var(--hi); }
+.btn-ghost:hover { border-color: var(--hi); color: var(--hi); transform: translateY(-2px); }
 .btn-sm { padding: 9px 20px; font-size: 13.5px; border-radius: 13px; }
 
 /* hero */
@@ -97,7 +105,7 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(10,17,30,.82); 
   border-radius: 20px; padding: 6px 14px; margin-bottom: 20px; }
 h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 5vw, 52px); line-height: 1.22; }
 h1 .hi { color: var(--hi); }
-.hero p.sub { color: var(--soft); font-size: 17px; max-width: 480px; margin: 18px 0 28px; line-height: 1.75; }
+.hero p.sub { color: var(--soft); font-size: 17px; max-width: 490px; margin: 18px 0 28px; line-height: 1.75; }
 .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .doc-badge { display: flex; align-items: center; gap: 12px; margin-top: 30px; border: 1px solid var(--line);
   background: rgba(13,21,36,.6); border-radius: 18px; padding: 12px 16px; max-width: 420px; }
@@ -119,22 +127,36 @@ h1 .hi { color: var(--hi); }
 section { position: relative; padding: 76px 0; }
 .sec-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--hi); margin-bottom: 10px; }
 h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.3; margin-bottom: 14px; }
-.lead { color: var(--soft); font-size: 15.5px; max-width: 620px; line-height: 1.75; }
+.lead { color: var(--soft); font-size: 15.5px; max-width: 640px; line-height: 1.8; }
+
+/* pain narrative */
+.pain { background: var(--paper); border-block: 1px solid var(--hair); }
+.pain .story { max-width: 680px; }
+.pain .story p { color: var(--soft); font-size: 16.5px; line-height: 1.95; margin-bottom: 18px; }
+.pain .story p b { color: var(--ink); }
+.pain .punch { font-family: var(--serif); font-size: clamp(20px, 2.6vw, 26px); color: var(--ink);
+  border-right: 3px solid var(--hi); padding-right: 18px; margin: 28px 0 0; line-height: 1.6; }
+.pain .punch .hi { color: var(--hi); }
 
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 38px; }
-.card { background: var(--paper); border: 1px solid var(--hair); border-radius: 22px; padding: 26px 24px; }
-.card .ico { width: 46px; height: 46px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
-  background: rgba(62,201,184,.1); border: 1px solid rgba(62,201,184,.3); margin-bottom: 16px; }
-.card .ico i { font-size: 23px; color: var(--hi); }
+.card { background: var(--paper); border: 1px solid var(--hair); border-radius: 22px; padding: 26px 24px;
+  transition: transform .25s var(--ease), border-color .25s, box-shadow .25s; }
+.card:hover { transform: translateY(-5px); border-color: rgba(62,201,184,.4); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.card .ico { width: 54px; height: 54px; border-radius: 17px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(140deg, rgba(91,214,224,.16), rgba(46,196,154,.06));
+  border: 1px solid rgba(62,201,184,.35); box-shadow: inset 0 0 18px rgba(62,201,184,.08); margin-bottom: 16px; }
+.card .ico i { font-size: 27px; color: var(--hi); }
 .card h3 { font-size: 16.5px; margin-bottom: 8px; }
 .card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
 .stepnum { font-family: var(--serif); font-size: 13px; color: var(--faint); font-weight: 700; margin-bottom: 6px; }
 
 /* split */
 .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: center; }
-.feat-list { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
-.feat { display: flex; gap: 13px; align-items: flex-start; }
-.feat i { font-size: 20px; color: var(--hi); flex-shrink: 0; margin-top: 2px; }
+.feat-list { display: flex; flex-direction: column; gap: 15px; margin-top: 26px; }
+.feat { display: flex; gap: 14px; align-items: flex-start; }
+.feat .fi { width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center;
+  justify-content: center; background: rgba(62,201,184,.1); border: 1px solid rgba(62,201,184,.3); }
+.feat .fi i { font-size: 19px; color: var(--hi); }
 .feat b { font-size: 14.5px; display: block; }
 .feat span { font-size: 13px; color: var(--muted); }
 
@@ -146,9 +168,25 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 
 .doc-inner blockquote { font-family: var(--serif); font-size: 19px; line-height: 1.65; color: var(--ink); }
 .doc-inner cite { display: block; font-style: normal; font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 14px; }
 
+/* clinics */
+.clinic-box { background: linear-gradient(168deg, #16294A 0%, #0E1B33 65%); border: 1px solid var(--line);
+  border-radius: 30px; padding: 48px 44px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px;
+  align-items: center; position: relative; overflow: hidden; }
+.clinic-box .pill { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700;
+  color: #0A2620; background: var(--hi); border-radius: 20px; padding: 4px 13px; margin-bottom: 16px; }
+.clinic-feats { display: flex; flex-direction: column; gap: 14px; }
+.contact-card { background: rgba(10,17,30,.55); border: 1px solid var(--line); border-radius: 22px;
+  padding: 28px 26px; text-align: center; backdrop-filter: blur(6px); }
+.contact-card .big { font-family: var(--serif); font-size: 19px; margin-bottom: 6px; }
+.contact-card .sm { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
+.contact-card .tel { display: block; margin-top: 12px; font-size: 14px; color: var(--soft); direction: ltr; }
+.contact-card .tel:hover { color: var(--hi); }
+
 /* pricing */
 .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 18px; justify-content: center; margin-top: 40px; }
-.plan { position: relative; background: var(--paper); border: 1.5px solid var(--hair); border-radius: 26px; padding: 30px 28px; }
+.plan { position: relative; background: var(--paper); border: 1.5px solid var(--hair); border-radius: 26px; padding: 30px 28px;
+  transition: transform .25s var(--ease), border-color .25s; }
+.plan:hover { transform: translateY(-4px); }
 .plan.featured { border-color: rgba(62,201,184,.55); background: linear-gradient(180deg, rgba(62,201,184,.07), rgba(13,21,36,.4)); }
 .plan .tag { position: absolute; top: -12px; inset-inline-start: 24px; background: var(--hi); color: #0A2620;
   font-size: 11px; font-weight: 700; border-radius: 20px; padding: 3px 13px; }
@@ -159,6 +197,10 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 
 .plan ul { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
 .plan li { display: flex; gap: 9px; font-size: 13.5px; color: var(--soft); align-items: flex-start; }
 .plan li i { color: var(--hi); font-size: 17px; flex-shrink: 0; margin-top: 2px; }
+.price-promise { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 26px auto 0;
+  max-width: 560px; font-size: 13.5px; color: var(--soft); background: rgba(62,201,184,.07);
+  border: 1px solid rgba(62,201,184,.3); border-radius: 16px; padding: 13px 18px; }
+.price-promise i { color: var(--hi); font-size: 19px; flex-shrink: 0; }
 
 /* faq */
 .faq { max-width: 760px; margin: 36px auto 0; }
@@ -189,6 +231,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   .split { grid-template-columns: 1fr; gap: 36px; }
   .split .phone { order: -1; }
   .doc-inner { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .clinic-box { grid-template-columns: 1fr; padding: 34px 24px; gap: 30px; }
   .plans { grid-template-columns: 1fr; }
   section { padding: 56px 0; }
   .phone.tilt { transform: none; }
@@ -215,11 +258,11 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <span><b>אופטימל</b><small>OPTIMAL</small></span>
     </a>
     <nav class="links">
+      <a href="#why">למה אופטימל</a>
       <a href="#how">איך זה עובד</a>
-      <a href="#features">מה מקבלים</a>
       <a href="#doctor">הליווי הקליני</a>
+      <a href="#clinics">לקליניקות ולרופאים</a>
       <a href="#pricing">מחירים</a>
-      <a href="#faq">שאלות</a>
     </nav>
     <div class="cta"><a class="btn btn-hi btn-sm" href="/app/">כניסה לאפליקציה</a></div>
   </div>
@@ -228,10 +271,10 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 <section class="hero">
   <div class="aura" style="width:480px;height:480px;top:-160px;inset-inline-start:-120px;opacity:.5"></div>
   <div class="wrap">
-    <div class="fadeUp">
+    <div class="rv in">
       <div class="kicker"><i class="ph-duotone ph-heartbeat"></i> רפואה מונעת · בליווי קליני</div>
       <h1>לגלות ולמנוע בעיות,<br>שנים לפני <span class="hi">שהן מגיעות לרופא</span></h1>
-      <p class="sub">אופטימל עוקבת אחרי בדיקות הדם שלך לאורך שנים, מול הטווחים המיטביים - לא רק טווחי המעבדה - ומראה לך בדיוק איפה אתה עומד, מה המגמה ומה לעשות כדי להשתפר.</p>
+      <p class="sub">"תקין" של המעבדה אומר רק דבר אחד: שאתה לא חולה היום. אופטימל משווה כל בדיקה שלך לטווחים המיטביים, עוקבת אחרי המגמות לאורך שנים, ותופסת את הבעיות כשהן עוד קטנות והפיכות.</p>
       <div class="ctas">
         <a class="btn btn-hi" href="/app/">להתחיל עכשיו</a>
         <a class="btn btn-ghost" href="/app/">הצצה בהדגמה חיה</a>
@@ -242,7 +285,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <span>הטווחים, ההסברים וההמלצות באפליקציה נקבעים ומאושרים על ידו</span></div>
       </div>
     </div>
-    <div class="fadeUp" style="animation-delay:.15s; position:relative">
+    <div class="rv in d1" style="position:relative">
       <div class="aura" style="width:340px;height:340px;top:40px;inset-inline-end:-60px;opacity:.4"></div>
       <div class="phone tilt"><img src="shot-home.png" alt="מסך הבית של אופטימל: ציון בריאות, מדדים במוקד ומגמות" loading="eager"></div>
       <div class="float-chip" style="top:84px;inset-inline-start:-14px"><i class="ph-duotone ph-trend-up" style="color:#3EC9B8;font-size:16px"></i> ApoB בירידה של 18% מ-2022</div>
@@ -251,25 +294,40 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   </div>
 </section>
 
+<section id="why" class="pain">
+  <div class="wrap">
+    <div class="story rv">
+      <div class="sec-label">רגע של אמת</div>
+      <h2>אתה מכיר את זה.</h2>
+      <p>פעם בשנה אתה עושה בדיקות דם. מציץ שנייה בתוצאות, רואה שאין כוכביות, נושם לרווחה - ושוכח מהן עד השנה הבאה. הדף נקבר במגירה או במייל, ליד זה של שנה שעברה, שגם בו לא הסתכלת באמת.</p>
+      <p>אבל הנה מה שהדפים האלה לא מספרים לך: <b>מחלות הלב, הסוכרת והדמנציה לא מופיעות ביום אחד.</b> הן נבנות בשקט, לאורך עשור ויותר. והסימנים הראשונים שלהן כבר כתובים שם - ערך שמטפס לאט משנה לשנה, יחס שמתרחק מהטווח המיטבי, מגמה שנשארת "בתוך הנורמה" אבל זוחלת בעקביות לכיוון הלא נכון.</p>
+      <p>הרופא שלך רואה אותך רבע שעה, מול התוצאות של השנה הזו בלבד. הוא מצוין במה שהוא עושה - אבל <b>אף אחד לא משווה את הבדיקה שלך מ-2021 לזו של היום.</b> בדיוק בפער הזה נולדות המחלות שהיו יכולות להימנע.</p>
+      <p class="punch">בדיוק שם נכנסת אופטימל: היא זוכרת, משווה ומתריעה - <span class="hi">כשעוד אפשר לשנות את הסוף.</span></p>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
-    <div class="sec-label">איך זה עובד</div>
-    <h2>שעתיים בשנה. זה הכל.</h2>
-    <p class="lead">אופטימל נבנתה למי שאין לו זמן או כוח לאפליקציות בריאות תובעניות. בלי הקלדות, בלי טפסים, בלי מעקב יומי מתיש.</p>
+    <div class="rv">
+      <div class="sec-label">איך זה עובד</div>
+      <h2>שעתיים בשנה. זה הכל.</h2>
+      <p class="lead">אופטימל נבנתה למי שאין לו זמן או כוח לאפליקציות בריאות תובעניות. בלי הקלדות, בלי טפסים, בלי מעקב יומי מתיש.</p>
+    </div>
     <div class="grid3">
-      <div class="card">
+      <div class="card rv">
         <div class="stepnum">01</div>
         <div class="ico"><i class="ph-duotone ph-camera"></i></div>
         <h3>מצלמים את דף התוצאות</h3>
         <p>צילום מהנייד או PDF מהקופה. המערכת מזהה לבד את המדדים והערכים, בלי להקליד אף מספר.</p>
       </div>
-      <div class="card">
+      <div class="card rv d1">
         <div class="stepnum">02</div>
         <div class="ico"><i class="ph-duotone ph-target"></i></div>
         <h3>רואים איפה אתה באמת עומד</h3>
         <p>כל מדד מוצב מול הטווח המיטבי, לא רק מול "הנורמה". כי להיות "תקין" ולהיות בריא באמת זה לא אותו דבר.</p>
       </div>
-      <div class="card">
+      <div class="card rv d2">
         <div class="stepnum">03</div>
         <div class="ico"><i class="ph-duotone ph-chart-line-up"></i></div>
         <h3>עוקבים ומשתפרים משנה לשנה</h3>
@@ -281,20 +339,20 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 
 <section id="features" style="background:var(--paper); border-block:1px solid var(--hair)">
   <div class="wrap split">
-    <div style="position:relative">
+    <div style="position:relative" class="rv">
       <div class="aura" style="width:300px;height:300px;top:0;inset-inline-start:-40px;opacity:.35"></div>
       <div class="phone"><img src="shot-marker.png" alt="מסך מדד באופטימל: גרף רב שנתי, טווח מיטבי והסברים" loading="lazy"></div>
     </div>
-    <div>
+    <div class="rv d1">
       <div class="sec-label">מה מקבלים</div>
       <h2>כל בדיקה הופכת לתמונה שלמה</h2>
       <p class="lead">במקום ערימת דפים מהקופה, מקבלים מערכת אחת שזוכרת הכל, משווה לאורך זמן ומסבירה בעברית פשוטה.</p>
       <div class="feat-list">
-        <div class="feat"><i class="ph-duotone ph-chart-line-up"></i><div><b>מגמות לאורך שנים</b><span>כל מדד עם גרף רב שנתי, כיוון ושינוי מאז הבדיקה הקודמת</span></div></div>
-        <div class="feat"><i class="ph-duotone ph-stethoscope"></i><div><b>הסבר והמלצות לכל מדד</b><span>מה זה מודד, למה זה חשוב, איך משפרים ומתי לדבר עם הרופא - באישור קליני</span></div></div>
-        <div class="feat"><i class="ph-duotone ph-sparkle"></i><div><b>מדדים מחושבים אוטומטית</b><span>תנגודת אינסולין ויחסים מטבוליים מחושבים לבד מהבדיקות הקיימות, בלי בדיקה נוספת</span></div></div>
-        <div class="feat"><i class="ph-duotone ph-users"></i><div><b>כל המשפחה בחשבון אחד</b><span>עד 5 פרופילים נפרדים במסלול משפחה - הורים, ילדים, מי שחשוב לך</span></div></div>
-        <div class="feat"><i class="ph-duotone ph-shield-check"></i><div><b>לדעת מה בסל ומה פרטי</b><span>ליד כל בדיקה: האם היא חינם בקופה, צריך לבקש אותה יזום, או פרטית</span></div></div>
+        <div class="feat"><div class="fi"><i class="ph-duotone ph-chart-line-up"></i></div><div><b>מגמות לאורך שנים</b><span>כל מדד עם גרף רב שנתי, כיוון ושינוי מאז הבדיקה הקודמת</span></div></div>
+        <div class="feat"><div class="fi"><i class="ph-duotone ph-stethoscope"></i></div><div><b>הסבר והמלצות לכל מדד</b><span>מה זה מודד, למה זה חשוב, איך משפרים ומתי לדבר עם הרופא - באישור קליני</span></div></div>
+        <div class="feat"><div class="fi"><i class="ph-duotone ph-sparkle"></i></div><div><b>מדדים מחושבים אוטומטית</b><span>תנגודת אינסולין ויחסים מטבוליים מחושבים לבד מהבדיקות הקיימות, בלי בדיקה נוספת</span></div></div>
+        <div class="feat"><div class="fi"><i class="ph-duotone ph-users"></i></div><div><b>כל המשפחה בחשבון אחד</b><span>עד 5 פרופילים נפרדים במסלול משפחה - הורים, ילדים, מי שחשוב לך</span></div></div>
+        <div class="feat"><div class="fi"><i class="ph-duotone ph-shield-check"></i></div><div><b>לדעת מה בסל ומה פרטי</b><span>ליד כל בדיקה: האם היא חינם בקופה, צריך לבקש אותה יזום, או פרטית</span></div></div>
       </div>
     </div>
   </div>
@@ -302,7 +360,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 
 <section id="doctor" class="doc-sec">
   <div class="wrap">
-    <div class="doc-inner">
+    <div class="doc-inner rv">
       <img src="dr-dan.jpg" alt="ד״ר דן קרת" onerror="this.style.display='none'">
       <div>
         <div class="sec-label">הליווי הקליני</div>
@@ -313,14 +371,40 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   </div>
 </section>
 
-<section id="pricing">
+<section id="clinics">
+  <div class="wrap">
+    <div class="clinic-box rv">
+      <div class="aura" style="width:320px;height:320px;top:-100px;inset-inline-end:-80px;opacity:.35"></div>
+      <div style="position:relative">
+        <div class="pill"><i class="ph-duotone ph-buildings" style="font-size:14px"></i> לקליניקות ולרופאים פרטיים</div>
+        <h2>המטופלים שלך,<br>במעקב רציף תחת השם שלך</h2>
+        <p class="lead" style="margin-bottom:22px">במקום לראות כל מטופל פעם בשנה, קבל דשבורד אחד עם כולם: מי בטווח, מי חורג, מי לא נבדק יותר מדי זמן. המטופלים מעלים בדיקות מהבית - ואתה רואה תמונה מלאה בכניסה אחת.</p>
+        <div class="clinic-feats">
+          <div class="feat"><div class="fi"><i class="ph-duotone ph-squares-four"></i></div><div><b>דשבורד מטופלים</b><span>סטטוס, חריגות ומגמות של כל המטופלים במסך אחד</span></div></div>
+          <div class="feat"><div class="fi"><i class="ph-duotone ph-coins"></i></div><div><b>תמחור לפי מספר מטופלים</b><span>מדרגות שהולכות ויורדות ככל שהקליניקה גדלה</span></div></div>
+          <div class="feat"><div class="fi"><i class="ph-duotone ph-handshake"></i></div><div><b>הטמעה וליווי אישיים</b><span>אנחנו מקימים, מדריכים ומלווים - בלי כאב ראש טכני</span></div></div>
+        </div>
+      </div>
+      <div class="contact-card" style="position:relative">
+        <div class="big">מצטרפים למחזור ההקמה הראשון</div>
+        <div class="sm">מספר מצומצם של קליניקות ראשונות יקבלו הקמה מלאה בליווי אישי ותנאי מייסדים. ספרו לי על הקליניקה ואחזור אליכם באותו יום.</div>
+        <a class="btn btn-hi" style="width:100%" href="mailto:marketing@a-web.co.il?subject=%D7%90%D7%95%D7%A4%D7%98%D7%99%D7%9E%D7%9C%20%D7%9C%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7%D7%95%D7%AA">דברו איתי על הקליניקה שלכם</a>
+        <a class="tel" href="tel:+972547675177">054-7675177</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:30px">
   <div class="wrap" style="text-align:center">
-    <div class="sec-label">מחירים</div>
-    <h2>מנוי שנתי אחד, סביב מחזור הבדיקות שלך</h2>
-    <p class="lead" style="margin:0 auto">בלי תשלום חודשי שמעלה שאלות. שנה שלמה של מעקב, הסברים והכוונה.</p>
+    <div class="rv">
+      <div class="sec-label">מחירים</div>
+      <h2>מנוי שנתי אחד, סביב מחזור הבדיקות שלך</h2>
+      <p class="lead" style="margin:0 auto">בלי תשלום חודשי שמעלה שאלות. שנה שלמה של מעקב, הסברים והכוונה.</p>
+    </div>
     <div class="plans" style="text-align:right">
-      <div class="plan featured">
-        <div class="tag">המסלול המלא</div>
+      <div class="plan featured rv">
+        <div class="tag">מחיר השקה</div>
         <h3>יחיד</h3>
         <div class="price"><b>249 ש״ח</b><span>לשנה</span></div>
         <ul>
@@ -332,7 +416,8 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         </ul>
         <a class="btn btn-hi" style="width:100%" href="/app/">להתחיל עכשיו</a>
       </div>
-      <div class="plan">
+      <div class="plan rv d1">
+        <div class="tag" style="background:var(--paper);color:var(--hi);border:1px solid rgba(62,201,184,.5)">מחיר השקה</div>
         <h3>משפחה</h3>
         <div class="price"><b>449 ש״ח</b><span>לשנה · עד 5 פרופילים</span></div>
         <ul>
@@ -344,16 +429,20 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <a class="btn btn-ghost" style="width:100%" href="/app/">להתחיל עכשיו</a>
       </div>
     </div>
+    <div class="price-promise rv">
+      <i class="ph-duotone ph-lock-key"></i>
+      <span><b>הבטחת מצטרפים מוקדמים:</b> מי שנרשם במחיר ההשקה שומר עליו גם בכל החידושים הבאים - גם כשהמחיר לחדשים יעלה.</span>
+    </div>
   </div>
 </section>
 
 <section id="faq" style="padding-top:20px">
   <div class="wrap">
-    <div style="text-align:center">
+    <div style="text-align:center" class="rv">
       <div class="sec-label">שאלות נפוצות</div>
       <h2>מה שחשוב לדעת</h2>
     </div>
-    <div class="faq">
+    <div class="faq rv">
       <details>
         <summary>האם אופטימל מחליפה רופא? <i class="ph-duotone ph-caret-down"></i></summary>
         <div class="a">לא, ובכוונה. אופטימל היא כלי מעקב והכוונה לרפואה מונעת: היא עוזרת להבין את הבדיקות, לזהות מגמות מוקדם, ולהגיע לרופא עם שאלות נכונות. היא אינה מאבחנת, אינה רושמת טיפול ואינה תחליף לייעוץ רפואי.</div>
@@ -384,7 +473,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 
 <section class="final" style="padding-top:10px">
   <div class="wrap">
-    <div class="inner">
+    <div class="inner rv">
       <div class="aura" style="width:380px;height:380px;top:-120px;inset-inline-start:30%;opacity:.4"></div>
       <div style="position:relative">
         <h2>הבדיקה הבאה שלך יכולה להיות<br>תחילת המעקב של החיים שלך</h2>
@@ -409,6 +498,21 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (e) { e.classList.add('in'); }); return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
 
 </body>
 </html>
