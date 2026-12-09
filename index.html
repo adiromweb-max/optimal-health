@@ -150,6 +150,29 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 
 .card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
 .stepnum { font-family: var(--serif); font-size: 13px; color: var(--faint); font-weight: 700; margin-bottom: 6px; }
 
+/* journey path (מסלול שלבים) */
+.journey { position: relative; margin-top: 50px; }
+.jpath { position: absolute; top: 24px; left: 0; width: 100%; height: 120px; opacity: .55; }
+.jpath path { stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 13;
+  animation: dashmove 22s linear infinite; }
+@keyframes dashmove { to { stroke-dashoffset: 640 } }
+.jstep { display: flex; flex-direction: column; align-items: center; position: relative; }
+.bubble { position: relative; width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper); border: 1.5px solid rgba(62,201,184,.55);
+  box-shadow: 0 0 0 8px rgba(62,201,184,.06), 0 16px 34px rgba(0,0,0,.45);
+  margin-bottom: 20px; animation: floaty 5.5s ease-in-out infinite; }
+.jstep:nth-child(2) .bubble { animation-delay: 1.3s }
+.jstep:nth-child(3) .bubble { animation-delay: 2.6s }
+.bubble i { font-size: 32px; color: var(--hi); }
+.bubble .bnum { position: absolute; top: -7px; inset-inline-end: -7px; width: 27px; height: 27px; border-radius: 50%;
+  background: linear-gradient(140deg,#5BD6E0,#2EC49A); color: #0A2620; font-family: var(--serif);
+  font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-9px) } }
+.jstep .card { width: 100%; text-align: center; }
+.orb { position: absolute; border-radius: 50%; border: 1.5px solid rgba(91,214,224,.45);
+  animation: floaty 6s ease-in-out infinite; pointer-events: none; }
+
 /* split */
 .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: center; }
 .feat-list { display: flex; flex-direction: column; gap: 15px; margin-top: 26px; }
@@ -169,18 +192,11 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 
 .doc-inner cite { display: block; font-style: normal; font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 14px; }
 
 /* clinics */
-.clinic-box { background: linear-gradient(168deg, #16294A 0%, #0E1B33 65%); border: 1px solid var(--line);
-  border-radius: 30px; padding: 48px 44px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px;
-  align-items: center; position: relative; overflow: hidden; }
-.clinic-box .pill { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700;
-  color: #0A2620; background: var(--hi); border-radius: 20px; padding: 4px 13px; margin-bottom: 16px; }
-.clinic-feats { display: flex; flex-direction: column; gap: 14px; }
-.contact-card { background: rgba(10,17,30,.55); border: 1px solid var(--line); border-radius: 22px;
-  padding: 28px 26px; text-align: center; backdrop-filter: blur(6px); }
-.contact-card .big { font-family: var(--serif); font-size: 19px; margin-bottom: 6px; }
-.contact-card .sm { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
-.contact-card .tel { display: block; margin-top: 12px; font-size: 14px; color: var(--soft); direction: ltr; }
-.contact-card .tel:hover { color: var(--hi); }
+.clinic-cta { margin-top: 30px; display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap; border: 1px solid rgba(62,201,184,.35); background: rgba(62,201,184,.06);
+  border-radius: 22px; padding: 22px 26px; }
+.clinic-cta b { font-family: var(--serif); font-size: 17.5px; display: block; }
+.clinic-cta span { font-size: 13px; color: var(--muted); display: block; margin-top: 4px; max-width: 460px; line-height: 1.7; }
 
 /* pricing */
 .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 18px; justify-content: center; margin-top: 40px; }
@@ -191,9 +207,11 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 
 .plan .tag { position: absolute; top: -12px; inset-inline-start: 24px; background: var(--hi); color: #0A2620;
   font-size: 11px; font-weight: 700; border-radius: 20px; padding: 3px 13px; }
 .plan h3 { font-family: var(--serif); font-size: 21px; }
-.price { display: flex; align-items: baseline; gap: 7px; margin: 12px 0 18px; }
-.price b { font-family: var(--serif); font-size: 40px; color: var(--hi); font-weight: 700; }
-.price span { color: var(--muted); font-size: 13px; }
+.price { display: flex; align-items: center; gap: 11px; margin: 12px 0 8px; }
+.price b { font-family: var(--serif); font-size: 40px; color: var(--hi); font-weight: 700; line-height: 1; }
+.price em { font-style: normal; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink);
+  background: rgba(62,201,184,.13); border: 1px solid rgba(62,201,184,.45); border-radius: 12px; padding: 4px 14px; }
+.permonth { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
 .plan ul { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
 .plan li { display: flex; gap: 9px; font-size: 13.5px; color: var(--soft); align-items: flex-start; }
 .plan li i { color: var(--hi); font-size: 17px; flex-shrink: 0; margin-top: 2px; }
@@ -227,7 +245,11 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   .nav .links { display: none; }
   .hero { padding: 44px 0 26px; }
   .hero .wrap { grid-template-columns: 1fr; gap: 44px; }
-  .grid3 { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: 1fr; gap: 30px; }
+  .jpath { display: none; }
+  .journey { margin-top: 36px; }
+  .jstep:not(:last-child)::after { content: ""; position: absolute; bottom: -26px; height: 24px; width: 0;
+    border-inline-start: 2px dashed rgba(62,201,184,.4); inset-inline-start: 50%; }
   .split { grid-template-columns: 1fr; gap: 36px; }
   .split .phone { order: -1; }
   .doc-inner { grid-template-columns: 1fr; text-align: center; justify-items: center; }
@@ -272,9 +294,9 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   <div class="aura" style="width:480px;height:480px;top:-160px;inset-inline-start:-120px;opacity:.5"></div>
   <div class="wrap">
     <div class="rv in">
-      <div class="kicker"><i class="ph-duotone ph-heartbeat"></i> רפואה מונעת · בליווי קליני</div>
-      <h1>לגלות ולמנוע בעיות,<br>שנים לפני <span class="hi">שהן מגיעות לרופא</span></h1>
-      <p class="sub">"תקין" של המעבדה אומר רק דבר אחד: שאתה לא חולה היום. אופטימל משווה כל בדיקה שלך לטווחים המיטביים, עוקבת אחרי המגמות לאורך שנים, ותופסת את הבעיות כשהן עוד קטנות והפיכות.</p>
+      <div class="kicker"><i class="ph-duotone ph-heartbeat"></i> לגלות ולמנוע, שנים לפני שזה מגיע לרופא</div>
+      <h1>אתה בודק דם כל שנה.<br><span class="hi">אף אחד לא בודק את המגמה.</span></h1>
+      <p class="sub">מחלות הלב והסוכרת נבנות בשקט לאורך עשור, והסימנים הראשונים כבר כתובים בדפי הבדיקות שיש לך במגירה. אופטימל זוכרת, משווה ומתריעה - כשעוד אפשר לשנות את הסוף.</p>
       <div class="ctas">
         <a class="btn btn-hi" href="/app/">להתחיל עכשיו</a>
         <a class="btn btn-ghost" href="/app/">הצצה בהדגמה חיה</a>
@@ -299,9 +321,8 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
     <div class="story rv">
       <div class="sec-label">רגע של אמת</div>
       <h2>אתה מכיר את זה.</h2>
-      <p>פעם בשנה אתה עושה בדיקות דם. מציץ שנייה בתוצאות, רואה שאין כוכביות, נושם לרווחה - ושוכח מהן עד השנה הבאה. הדף נקבר במגירה או במייל, ליד זה של שנה שעברה, שגם בו לא הסתכלת באמת.</p>
-      <p>אבל הנה מה שהדפים האלה לא מספרים לך: <b>מחלות הלב, הסוכרת והדמנציה לא מופיעות ביום אחד.</b> הן נבנות בשקט, לאורך עשור ויותר. והסימנים הראשונים שלהן כבר כתובים שם - ערך שמטפס לאט משנה לשנה, יחס שמתרחק מהטווח המיטבי, מגמה שנשארת "בתוך הנורמה" אבל זוחלת בעקביות לכיוון הלא נכון.</p>
-      <p>הרופא שלך רואה אותך רבע שעה, מול התוצאות של השנה הזו בלבד. הוא מצוין במה שהוא עושה - אבל <b>אף אחד לא משווה את הבדיקה שלך מ-2021 לזו של היום.</b> בדיוק בפער הזה נולדות המחלות שהיו יכולות להימנע.</p>
+      <p>פעם בשנה בדיקות דם. מציץ שאין כוכביות, נושם לרווחה, והדף נקבר במגירה ליד זה של שנה שעברה. אבל "תקין" של מעבדה אומר רק דבר אחד: שאתה לא חולה היום.</p>
+      <p><b>המחלות הגדולות לא מופיעות ביום אחד.</b> הן נבנות עשור בשקט: ערך שמטפס לאט, יחס שמתרחק מהמיטבי, מגמה שזוחלת "בתוך הנורמה". הרופא רואה אותך רבע שעה מול שנה אחת - <b>ואף אחד לא משווה את 2021 להיום.</b></p>
       <p class="punch">בדיוק שם נכנסת אופטימל: היא זוכרת, משווה ומתריעה - <span class="hi">כשעוד אפשר לשנות את הסוף.</span></p>
     </div>
   </div>
@@ -309,29 +330,40 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 
 <section id="how">
   <div class="wrap">
-    <div class="rv">
+    <div class="rv" style="text-align:center">
       <div class="sec-label">איך זה עובד</div>
-      <h2>שעתיים בשנה. זה הכל.</h2>
-      <p class="lead">אופטימל נבנתה למי שאין לו זמן או כוח לאפליקציות בריאות תובעניות. בלי הקלדות, בלי טפסים, בלי מעקב יומי מתיש.</p>
+      <h2>שעתיים בשנה. זה כל המסלול.</h2>
+      <p class="lead" style="margin:0 auto">בלי הקלדות, בלי טפסים, בלי מעקב יומי מתיש.</p>
     </div>
-    <div class="grid3">
-      <div class="card rv">
-        <div class="stepnum">01</div>
-        <div class="ico"><i class="ph-duotone ph-camera"></i></div>
-        <h3>מצלמים את דף התוצאות</h3>
-        <p>צילום מהנייד או PDF מהקופה. המערכת מזהה לבד את המדדים והערכים, בלי להקליד אף מספר.</p>
-      </div>
-      <div class="card rv d1">
-        <div class="stepnum">02</div>
-        <div class="ico"><i class="ph-duotone ph-target"></i></div>
-        <h3>רואים איפה אתה באמת עומד</h3>
-        <p>כל מדד מוצב מול הטווח המיטבי, לא רק מול "הנורמה". כי להיות "תקין" ולהיות בריא באמת זה לא אותו דבר.</p>
-      </div>
-      <div class="card rv d2">
-        <div class="stepnum">03</div>
-        <div class="ico"><i class="ph-duotone ph-chart-line-up"></i></div>
-        <h3>עוקבים ומשתפרים משנה לשנה</h3>
-        <p>מגמות רב שנתיות, המלצות מעשיות לכל מדד ותזכורת כשמגיע מחזור הבדיקות הבא שלך.</p>
+    <div class="journey rv">
+      <svg class="jpath" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#5BD6E0"/><stop offset=".55" stop-color="#2EC49A"/><stop offset="1" stop-color="#1C8A72"/>
+        </linearGradient></defs>
+        <path d="M 1000,52 C 905,112 795,108 666,56 S 440,2 334,56 S 105,114 0,56" fill="none" stroke="url(#jg)"/>
+      </svg>
+      <div class="grid3" style="margin-top:0">
+        <div class="jstep rv">
+          <div class="bubble"><span class="bnum">01</span><i class="ph-duotone ph-camera"></i></div>
+          <div class="card">
+            <h3>מצלמים את דף התוצאות</h3>
+            <p>צילום מהנייד או PDF מהקופה. המערכת מזהה לבד את המדדים והערכים, בלי להקליד אף מספר.</p>
+          </div>
+        </div>
+        <div class="jstep rv d1">
+          <div class="bubble"><span class="bnum">02</span><i class="ph-duotone ph-target"></i></div>
+          <div class="card">
+            <h3>רואים איפה אתה באמת עומד</h3>
+            <p>כל מדד מוצב מול הטווח המיטבי, לא רק מול "הנורמה". כי "תקין" ובריא באמת זה לא אותו דבר.</p>
+          </div>
+        </div>
+        <div class="jstep rv d2">
+          <div class="bubble"><span class="bnum">03</span><i class="ph-duotone ph-chart-line-up"></i></div>
+          <div class="card">
+            <h3>עוקבים ומשתפרים משנה לשנה</h3>
+            <p>מגמות רב שנתיות, המלצות מעשיות לכל מדד ותזכורת כשמגיע מחזור הבדיקות הבא שלך.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -371,42 +403,19 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   </div>
 </section>
 
-<section id="clinics">
-  <div class="wrap">
-    <div class="clinic-box rv">
-      <div class="aura" style="width:320px;height:320px;top:-100px;inset-inline-end:-80px;opacity:.35"></div>
-      <div style="position:relative">
-        <div class="pill"><i class="ph-duotone ph-buildings" style="font-size:14px"></i> לקליניקות ולרופאים פרטיים</div>
-        <h2>המטופלים שלך,<br>במעקב רציף תחת השם שלך</h2>
-        <p class="lead" style="margin-bottom:22px">במקום לראות כל מטופל פעם בשנה, קבל דשבורד אחד עם כולם: מי בטווח, מי חורג, מי לא נבדק יותר מדי זמן. המטופלים מעלים בדיקות מהבית - ואתה רואה תמונה מלאה בכניסה אחת.</p>
-        <div class="clinic-feats">
-          <div class="feat"><div class="fi"><i class="ph-duotone ph-squares-four"></i></div><div><b>דשבורד מטופלים</b><span>סטטוס, חריגות ומגמות של כל המטופלים במסך אחד</span></div></div>
-          <div class="feat"><div class="fi"><i class="ph-duotone ph-coins"></i></div><div><b>תמחור לפי מספר מטופלים</b><span>מדרגות שהולכות ויורדות ככל שהקליניקה גדלה</span></div></div>
-          <div class="feat"><div class="fi"><i class="ph-duotone ph-handshake"></i></div><div><b>הטמעה וליווי אישיים</b><span>אנחנו מקימים, מדריכים ומלווים - בלי כאב ראש טכני</span></div></div>
-        </div>
-      </div>
-      <div class="contact-card" style="position:relative">
-        <div class="big">מצטרפים למחזור ההקמה הראשון</div>
-        <div class="sm">מספר מצומצם של קליניקות ראשונות יקבלו הקמה מלאה בליווי אישי ותנאי מייסדים. ספרו לי על הקליניקה ואחזור אליכם באותו יום.</div>
-        <a class="btn btn-hi" style="width:100%" href="mailto:marketing@a-web.co.il?subject=%D7%90%D7%95%D7%A4%D7%98%D7%99%D7%9E%D7%9C%20%D7%9C%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7%D7%95%D7%AA">דברו איתי על הקליניקה שלכם</a>
-        <a class="tel" href="tel:+972547675177">054-7675177</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="pricing" style="padding-top:30px">
   <div class="wrap" style="text-align:center">
     <div class="rv">
       <div class="sec-label">מחירים</div>
-      <h2>מנוי שנתי אחד, סביב מחזור הבדיקות שלך</h2>
-      <p class="lead" style="margin:0 auto">בלי תשלום חודשי שמעלה שאלות. שנה שלמה של מעקב, הסברים והכוונה.</p>
+      <h2>תשלום אחד. שנה שלמה.</h2>
+      <p class="lead" style="margin:0 auto">בלי מנוי חודשי שמעלה שאלות - מחיר שנתי אחד, סביב מחזור הבדיקות שלך.</p>
     </div>
     <div class="plans" style="text-align:right">
       <div class="plan featured rv">
         <div class="tag">מחיר השקה</div>
         <h3>יחיד</h3>
-        <div class="price"><b>249 ש״ח</b><span>לשנה</span></div>
+        <div class="price"><b>249 ש״ח</b><em>לשנה</em></div>
+        <div class="permonth">יוצא פחות מ-21 ש״ח בחודש · חיוב אחד בשנה</div>
         <ul>
           <li><i class="ph-duotone ph-check-circle"></i>מעקב אחרי כל המדדים מול הטווחים המיטביים</li>
           <li><i class="ph-duotone ph-check-circle"></i>קליטת בדיקות מצילום, בלי הקלדה</li>
@@ -418,8 +427,9 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       </div>
       <div class="plan rv d1">
         <div class="tag" style="background:var(--paper);color:var(--hi);border:1px solid rgba(62,201,184,.5)">מחיר השקה</div>
-        <h3>משפחה</h3>
-        <div class="price"><b>449 ש״ח</b><span>לשנה · עד 5 פרופילים</span></div>
+        <h3>משפחה · עד 5 פרופילים</h3>
+        <div class="price"><b>449 ש״ח</b><em>לשנה</em></div>
+        <div class="permonth">פחות מ-38 ש״ח בחודש לכל המשפחה · חיוב אחד בשנה</div>
         <ul>
           <li><i class="ph-duotone ph-check-circle"></i>כל מה שבמסלול יחיד</li>
           <li><i class="ph-duotone ph-check-circle"></i>עד 5 פרופילים נפרדים בחשבון אחד</li>
@@ -432,6 +442,43 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
     <div class="price-promise rv">
       <i class="ph-duotone ph-lock-key"></i>
       <span><b>הבטחת מצטרפים מוקדמים:</b> מי שנרשם במחיר ההשקה שומר עליו גם בכל החידושים הבאים - גם כשהמחיר לחדשים יעלה.</span>
+    </div>
+  </div>
+</section>
+
+<section id="clinics" style="background:var(--paper); border-block:1px solid var(--hair)">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <div class="sec-label">לרופאים ולקליניקות</div>
+      <h2>יש לך מטופלים? עקוב אחרי כולם במסך אחד</h2>
+      <p class="lead" style="margin:0 auto">אותה מערכת בדיוק, עם דשבורד רופא מעליה: המטופלים מעלים בדיקות מהבית, ואתה רואה מי בטווח, מי חורג ומי לא נבדק יותר מדי זמן - תחת השם שלך.</p>
+    </div>
+    <div class="grid3">
+      <div class="card rv">
+        <div class="ico"><i class="ph-duotone ph-squares-four"></i></div>
+        <h3>דשבורד מטופלים</h3>
+        <p>סטטוס, חריגות ומגמות של כל המטופלים במסך אחד. רואים מיד את מי להזמין לשיחה.</p>
+      </div>
+      <div class="card rv d1">
+        <div class="ico"><i class="ph-duotone ph-coins"></i></div>
+        <h3>תמחור לפי מטופלים</h3>
+        <p>משלמים לפי מספר המטופלים במעקב, במדרגות שהולכות ויורדות ככל שהקליניקה גדלה.</p>
+      </div>
+      <div class="card rv d2">
+        <div class="ico"><i class="ph-duotone ph-handshake"></i></div>
+        <h3>הקמה וליווי אישיים</h3>
+        <p>אנחנו מקימים, מדריכים ומלווים את הצוות - בלי שום כאב ראש טכני בצד שלך.</p>
+      </div>
+    </div>
+    <div class="clinic-cta rv">
+      <div>
+        <b>מצטרפים למחזור ההקמה הראשון</b>
+        <span>מספר מצומצם של קליניקות ראשונות מקבלות הקמה מלאה בליווי אישי ותנאי מייסדים.</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap">
+        <a class="btn btn-hi" href="mailto:marketing@a-web.co.il?subject=%D7%90%D7%95%D7%A4%D7%98%D7%99%D7%9E%D7%9C%20%D7%9C%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7%D7%95%D7%AA">דברו איתי על הקליניקה</a>
+        <a class="btn btn-ghost" href="tel:+972547675177" style="direction:ltr">054-7675177</a>
+      </div>
     </div>
   </div>
 </section>
