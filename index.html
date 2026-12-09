@@ -443,6 +443,17 @@ let MARKERS = [
       why: "ערך גבוה מרמז על עודף פחמימות מעובדות ותחילת תנגודת אינסולין.",
       improve: "פחות סוכר ופחמימות מעובדות, בלי משקאות ממותקים, הליכה אחרי ארוחות.",
       doctor: "מעל 150 באופן עקבי - בירור מטבולי מלא כולל אינסולין בצום." } },
+  { code: "trig_hdl", he: "יחס טריגליצרידים ל-HDL", cat: "לב וכלי דם", unit: "", optMax: 2, stdMax: 4, computed: true,
+    refs: [
+      { en: "McLaughlin T et al., Annals of Internal Medicine, 2003", he: "יחס טריגליצרידים ל-HDL כסמן פשוט לתנגודת אינסולין" },
+    ],
+    hist: [{ y: "2022", v: 3.18 }, { y: "2023", v: 2.6 }, { y: "2024", v: 2.06 }, { y: "2025", v: 1.7 }],
+    insight: "מחושב אוטומטית מהטריגליצרידים וה-HDL שלך. ירדת מ-3.2 ל-1.7 - מתחת לרף ה-2 שמעיד על בריאות מטבולית טובה.",
+    habits: ["window", "walk"],
+    edu: { what: "חישוב אוטומטי: הטריגליצרידים חלקי ה-HDL מאותה בדיקה. ככל שהיחס נמוך יותר - הבריאות המטבולית טובה יותר.",
+      why: "רצוי יחס נמוך מ-2. למשל: HDL של 50 מול טריגליצרידים עד 100. יחס גבוה מרמז על תנגודת אינסולין שנים לפני שהסוכר זז.",
+      improve: "בדיוק כמו טריגליצרידים ו-HDL: פחות סוכר ופחמימות מעובדות, יותר פעילות גופנית מגוונת.",
+      doctor: "יחס מעל 4 באופן עקבי - בירור מטבולי מלא כולל אינסולין בצום." } },
   { code: "glucose", he: "גלוקוז בצום", cat: "מטבולי", unit: "mg/dL", optMax: 90, stdMax: 100,
     hist: [{ y: "2022", v: 94 }, { y: "2023", v: 92 }, { y: "2024", v: 90 }, { y: "2025", v: 88 }],
     insight: "ירידה איטית ועקבית אל מתחת ל-90. יחד עם האינסולין היורד - המטבוליזם שלך מתייעל.",
@@ -558,6 +569,19 @@ const ST = {
   watch: { c: C.watch, bg: C.watchBg, t: "לתשומת לב" },
   alert: { c: C.alert, bg: C.alertBg, t: "דורש בירור" },
 };
+// זמינות ועלות של בדיקות - הסיווג נקבע ע"י ד"ר קרת ונטען מהשרת
+const AVAIL = {
+  basket: { t: "בסל · חינם עם הפניה", c: C.good, bg: C.goodBg },
+  basket_ask: { t: "בסל · לבקש מהרופא", c: C.watch, bg: C.watchBg },
+  private: { t: "פרטי", c: C.soft, bg: C.paper },
+};
+const AvailTag = ({ m }) => {
+  const a = m && m.avail && AVAIL[m.avail];
+  if (!a) return null;
+  const txt = m.avail === "private" && m.costNote ? a.t + " · " + m.costNote : a.t;
+  return <span style={{ background: a.bg, color: a.c, fontSize: 11, fontWeight: 700, borderRadius: 20,
+    padding: "3px 10px", border: `1px solid ${a.c}44`, whiteSpace: "nowrap" }}>{txt}</span>;
+};
 const HABITS = {
   fiber: { he: "גיוון צמחי" }, ferment: { he: "מזון מותסס" },
   window: { he: "חלון אכילה" }, walk: { he: "הליכה אחרי ארוחה" },
@@ -646,6 +670,15 @@ async function loadLive() {
   (rs.data || []).forEach((r) => {
     (byCode[r.marker_code] = byCode[r.marker_code] || []).push({ y: dLabel(r.test_date), v: +r.value });
   });
+  // מדד מחושב: יחס טריגליצרידים ל-HDL - נגזר כאן מהתוצאות, בלי שורת תוצאה בשרת
+  {
+    const raw = {};
+    (rs.data || []).forEach((r) => { (raw[r.marker_code] = raw[r.marker_code] || {})[r.test_date] = +r.value; });
+    const tg = raw.trig || {}, hd = raw.hdl || {};
+    const ratio = Object.keys(tg).sort().filter((d) => hd[d] > 0)
+      .map((d) => ({ y: dLabel(d), v: +(tg[d] / hd[d]).toFixed(2) }));
+    if (ratio.length) byCode.trig_hdl = ratio;
+  }
   const sex = pf.data?.sex;
   const rows = (mk.data || []).filter((r) => !r.sex_scope || !sex || r.sex_scope === sex);
   const all = rows.map((r) => ({
@@ -653,6 +686,7 @@ async function loadLive() {
     optMin: r.opt_min == null ? undefined : +r.opt_min, optMax: r.opt_max == null ? undefined : +r.opt_max,
     stdMin: r.std_min == null ? undefined : +r.std_min, stdMax: r.std_max == null ? undefined : +r.std_max,
     higherBetter: r.higher_better, once: r.once, computed: r.computed,
+    avail: r.avail || null, costNote: r.cost_note || null,
     habits: (r.habit_keys || []).filter((h) => HABITS[h]), refs: r.refs || [],
     edu: { what: r.explanation || "", why: r.why_important || "", improve: r.how_improve || "", doctor: r.when_doctor || "" },
     hist: byCode[r.code] || [],
@@ -668,7 +702,7 @@ async function loadLive() {
   if (liveTips.length) TIPS = liveTips;
   PROFILE = { id: user.id, sex, name: pf.data?.name || (user.email || "").split("@")[0],
     streak: pf.data?.streak_days ?? 0, onboarded: !!(pf.data?.name && pf.data?.sex),
-    approved: !!pf.data?.approved, refCode: pf.data?.ref_code || "" };
+    approved: !!pf.data?.approved, refCode: pf.data?.ref_code || "", data: pf.data || {} };
   // השלמת קוד הפניה למי שנרשם בלי לעבור במסך הפרופיל (למשל כניסה עם גוגל).
   // רק לחשבון חדש (עד 48 שעות) - משתמש ותיק שלחץ על קישור שותף לא משויך אליו.
   try {
@@ -1178,6 +1212,165 @@ function EmptyHome({ goTo }) {
     </div>
   );
 }
+// ─── השלמת פרופיל הדרגתית - כל פריט מסביר מה הוא פותח ───
+const COMP_ITEMS = [
+  { id: "birth", label: "שנת לידה", unlock: "ההקשר של המדדים מותאם לגיל שלך",
+    done: (d) => !!d.birth_year },
+  { id: "body", label: "גובה ומשקל", unlock: "פותח מעקב BMI ומשקל לאורך זמן",
+    done: (d) => !!d.height_cm && !!d.weight_kg },
+  { id: "waist", label: "היקף מותניים", unlock: "פותח יחס מותניים-גובה - סמן מטבולי מדויק יותר מ-BMI",
+    done: (d) => !!d.waist_cm },
+  { id: "smoking", label: "עישון", unlock: "בסיס לחישוב סיכון הלב וכלי הדם שלך",
+    done: (d) => !!d.smoking },
+  { id: "bp", label: "לחץ דם אחרון", unlock: "משלים את תמונת הסיכון הלבבי",
+    done: (d) => !!d.bp_sys && !!d.bp_dia },
+  { id: "family", label: "היסטוריה משפחתית", unlock: "מדייק את הערכת הסיכון לסוכרת וללב",
+    done: (d) => d.fam_diabetes != null && d.fam_heart != null },
+];
+function ProfileCompletion() {
+  const [d, setD] = useState((PROFILE && PROFILE.data) || {});
+  const [open, setOpen] = useState(null);
+  const [f, setF] = useState({});
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const doneN = COMP_ITEMS.filter((it) => it.done(d)).length;
+  if (doneN === COMP_ITEMS.length) return null;
+  const pct = Math.round((doneN / COMP_ITEMS.length) * 100);
+  const pending = COMP_ITEMS.filter((it) => !it.done(d));
+  const inp = { boxSizing: "border-box", background: C.bg, border: `1.5px solid ${C.line}`,
+    borderRadius: 12, padding: "10px 12px", fontSize: 15, color: C.ink, fontFamily: "inherit",
+    outline: "none", width: "100%", direction: "ltr", textAlign: "center" };
+  const num = (v, lo, hi) => { const n = parseFloat(v); return n >= lo && n <= hi ? n : null; };
+  const save = async (patch) => {
+    if (busy) return;
+    setBusy(true); setErr(null);
+    const { error } = await sb.from("profiles").update(patch).eq("id", PROFILE.id);
+    setBusy(false);
+    if (error) { setErr("השמירה לא הצליחה - נסה שוב"); return; }
+    const nd = { ...d, ...patch };
+    setD(nd); if (PROFILE) PROFILE.data = nd;
+    setOpen(null); setF({});
+  };
+  const pill = (on, t, onClick) => (
+    <button key={t} onClick={onClick} style={{ flex: 1, padding: "10px 0", borderRadius: 12,
+      fontFamily: "inherit", fontSize: 13.5, fontWeight: 600, cursor: "pointer",
+      border: on ? `1.5px solid ${C.hi}` : `1.5px solid ${C.line}`,
+      background: on ? "rgba(62,201,184,0.12)" : C.bg, color: on ? "#1C8A72" : C.soft }}>{t}</button>
+  );
+  const saveBtn = (ready, patch) => (
+    <button onClick={() => ready && save(patch)} disabled={!ready || busy}
+      style={{ ...btn(), width: "100%", marginTop: 10, padding: "11px 0", fontSize: 14,
+        opacity: !ready || busy ? 0.55 : 1 }}>{busy ? "שומר..." : "שמירה"}</button>
+  );
+  const forms = {
+    birth: () => {
+      const y = num(f.year, 1920, 2015);
+      return (<div>
+        <input style={inp} inputMode="numeric" maxLength={4} placeholder="1989"
+          value={f.year || ""} onChange={(e) => setF({ ...f, year: e.target.value.replace(/\D/g, "") })} />
+        {saveBtn(!!y, { birth_year: y })}
+      </div>);
+    },
+    body: () => {
+      const h = num(f.h, 120, 230), w = num(f.w, 30, 300);
+      return (<div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <div style={{ display: "flex", gap: 8 }}>
+          <div style={{ flex: 1 }}><div style={{ fontSize: 11.5, color: C.muted, marginBottom: 4 }}>גובה בס"מ</div>
+            <input style={inp} inputMode="numeric" placeholder="175" value={f.h || ""}
+              onChange={(e) => setF({ ...f, h: e.target.value.replace(/\D/g, "") })} /></div>
+          <div style={{ flex: 1 }}><div style={{ fontSize: 11.5, color: C.muted, marginBottom: 4 }}>משקל בק"ג</div>
+            <input style={inp} inputMode="decimal" placeholder="78" value={f.w || ""}
+              onChange={(e) => setF({ ...f, w: e.target.value.replace(/[^\d.]/g, "") })} /></div>
+        </div>
+        {saveBtn(!!h && !!w, { height_cm: h, weight_kg: w })}
+      </div>);
+    },
+    waist: () => {
+      const v = num(f.waist, 40, 220);
+      return (<div>
+        <div style={{ fontSize: 11.5, color: C.muted, marginBottom: 4 }}>בס"מ, בגובה הטבור</div>
+        <input style={inp} inputMode="numeric" placeholder="92" value={f.waist || ""}
+          onChange={(e) => setF({ ...f, waist: e.target.value.replace(/\D/g, "") })} />
+        {saveBtn(!!v, { waist_cm: v })}
+      </div>);
+    },
+    smoking: () => (<div>
+      <div style={{ display: "flex", gap: 8 }}>
+        {pill(f.smoke === "never", "לא מעשן", () => setF({ ...f, smoke: "never" }))}
+        {pill(f.smoke === "past", "עישנתי בעבר", () => setF({ ...f, smoke: "past" }))}
+        {pill(f.smoke === "current", "מעשן", () => setF({ ...f, smoke: "current" }))}
+      </div>
+      {saveBtn(!!f.smoke, { smoking: f.smoke })}
+    </div>),
+    bp: () => {
+      const s = num(f.sys, 70, 250), di = num(f.dia, 40, 150);
+      return (<div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <div style={{ fontSize: 11.5, color: C.muted }}>מהמדידה האחרונה שלך, למשל 120/80</div>
+        <div style={{ display: "flex", gap: 8 }}>
+          <div style={{ flex: 1 }}><div style={{ fontSize: 11.5, color: C.muted, marginBottom: 4 }}>עליון</div>
+            <input style={inp} inputMode="numeric" placeholder="120" value={f.sys || ""}
+              onChange={(e) => setF({ ...f, sys: e.target.value.replace(/\D/g, "") })} /></div>
+          <div style={{ flex: 1 }}><div style={{ fontSize: 11.5, color: C.muted, marginBottom: 4 }}>תחתון</div>
+            <input style={inp} inputMode="numeric" placeholder="80" value={f.dia || ""}
+              onChange={(e) => setF({ ...f, dia: e.target.value.replace(/\D/g, "") })} /></div>
+        </div>
+        {saveBtn(!!s && !!di, { bp_sys: s, bp_dia: di })}
+      </div>);
+    },
+    family: () => (<div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <div>
+        <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 6 }}>סוכרת סוג 2 אצל הורה, אח או אחות?</div>
+        <div style={{ display: "flex", gap: 8 }}>
+          {pill(f.fd === true, "כן", () => setF({ ...f, fd: true }))}
+          {pill(f.fd === false, "לא", () => setF({ ...f, fd: false }))}
+        </div>
+      </div>
+      <div>
+        <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 6 }}>מחלת לב לפני גיל 60 במשפחה הקרובה?</div>
+        <div style={{ display: "flex", gap: 8 }}>
+          {pill(f.fh === true, "כן", () => setF({ ...f, fh: true }))}
+          {pill(f.fh === false, "לא", () => setF({ ...f, fh: false }))}
+        </div>
+      </div>
+      {saveBtn(f.fd != null && f.fh != null, { fam_diabetes: f.fd, fam_heart: f.fh })}
+    </div>),
+  };
+  return (
+    <Card style={{ padding: "16px 18px 8px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <Label>השלמת הפרופיל · בקצב שלך</Label>
+        <span style={{ fontFamily: SERIF, fontSize: 15, fontWeight: 700, color: C.hi }}>{pct}%</span>
+      </div>
+      <div style={{ height: 6, background: C.hair, borderRadius: 4, margin: "10px 0 4px", overflow: "hidden" }}>
+        <div style={{ width: `${Math.max(pct, 4)}%`, height: "100%", borderRadius: 4,
+          background: "linear-gradient(90deg, #2EC49A, #5BD6E0)", transition: "width .4s" }} />
+      </div>
+      <div style={{ fontSize: 11.5, color: C.muted, marginBottom: 4 }}>
+        כל פרט שתוסיף מחדד את התמונה שלך - בלי טפסים, מתי שנוח לך</div>
+      {pending.map((it, i) => (
+        <div key={it.id} style={{ borderTop: i > 0 ? `1px solid ${C.hair}` : "none" }}>
+          <div onClick={() => { setOpen(open === it.id ? null : it.id); setF({}); setErr(null); }}
+            style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 0", cursor: "pointer" }}>
+            <div style={{ width: 26, height: 26, borderRadius: 13, flexShrink: 0, border: `1.5px dashed ${C.hi}77`,
+              display: "flex", alignItems: "center", justifyContent: "center", color: C.hi, fontSize: 15, fontWeight: 700 }}>+</div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: 13.5, fontWeight: 600 }}>{it.label}</div>
+              <div style={{ fontSize: 11.5, color: C.muted, marginTop: 1 }}>{it.unlock}</div>
+            </div>
+            <ChevronDown size={15} color={C.muted}
+              style={{ transform: open === it.id ? "rotate(180deg)" : "none", transition: "transform .2s", flexShrink: 0 }} />
+          </div>
+          {open === it.id && (
+            <div style={{ padding: "0 0 14px 0" }}>
+              {forms[it.id]()}
+              {err && <div style={{ color: C.alert, fontSize: 12.5, marginTop: 8, textAlign: "center" }}>{err}</div>}
+            </div>
+          )}
+        </div>
+      ))}
+    </Card>
+  );
+}
 function Home({ goTo }) {
   if (LIVE && !MARKERS.length) return <EmptyHome goTo={goTo} />;
   const score = scoreAt(MARKERS), prev = scoreAt(MARKERS, 1), delta = score - prev;
@@ -1284,6 +1477,7 @@ function Home({ goTo }) {
             })}
           </div>
         )}
+        {LIVE && <ProfileCompletion />}
         <Card style={{ padding: "15px 18px 12px" }}>
           <Label>תמונת מצב לפי מערכות</Label>
           <div style={{ display: "flex", gap: 15, overflowX: "auto", paddingTop: 12, paddingBottom: 3 }}>
@@ -1519,7 +1713,7 @@ function MarkerDetail({ m, back, goTo }) {
           <div style={{ marginTop: 8, display: "flex", gap: 6, flexWrap: "wrap" }}><StatusPill s={s} />{m.computed && (
             <span style={{ background: C.paper, color: C.soft, fontSize: 11.5, fontWeight: 700, borderRadius: 20,
               padding: "4px 11px", border: `1px solid ${C.line}`, display: "inline-flex", alignItems: "center", gap: 4 }}>
-              <Sparkles size={11} /> מחושב אוטומטית מהבדיקות שלך</span>)}</div>
+              <Sparkles size={11} /> מחושב אוטומטית מהבדיקות שלך</span>)}<AvailTag m={m} /></div>
         </div>
         <div style={{ textAlign: "left" }}>
           <span style={{ fontFamily: SERIF, fontSize: 40, fontWeight: 700, lineHeight: 1 }}>{m.hist[m.hist.length - 1].v}</span>
@@ -1600,7 +1794,7 @@ function Markers({ selected, setSelected, goTo }) {
   const cats = [...new Set(MARKERS.map((m) => m.cat))];
   return (
     <div className="fadeIn">
-      <Label style={{ marginTop: 4 }}>{MARKERS.length} מדדים במעקב{MARKERS.some((m) => m.computed) ? " · אחד מחושב אוטומטית" : ""}</Label>
+      <Label style={{ marginTop: 4 }}>{MARKERS.length} מדדים במעקב{(() => { const n = MARKERS.filter((m) => m.computed).length; return n === 1 ? " · אחד מחושב אוטומטית" : n > 1 ? ` · ${n} מחושבים אוטומטית` : ""; })()}</Label>
       <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 16px" }}>המדדים שלי</h2>
       <div className="catGrid">
       {cats.map((cat) => {
@@ -1643,7 +1837,7 @@ function Markers({ selected, setSelected, goTo }) {
               <div key={m.code} style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
                 padding: "12px 0", borderBottom: i < arr.length - 1 ? `1px solid ${C.hair}` : "none" }}>
                 <span style={{ fontSize: 14, color: C.soft }}>{m.he}</span>
-                <span style={{ fontSize: 11.5, color: C.faint }}>{m.cat}</span>
+                {m.avail ? <AvailTag m={m} /> : <span style={{ fontSize: 11.5, color: C.faint }}>{m.cat}</span>}
               </div>
             ))}
           </Card>
