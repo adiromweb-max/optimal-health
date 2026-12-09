@@ -241,8 +241,32 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 .foot a.mail { color: var(--muted); font-size: 12.5px; }
 .foot a.mail:hover { color: var(--hi); }
 
+/* mobile nav + sticky cta */
+.burger { display: none; background: none; border: 1.5px solid var(--line); border-radius: 12px;
+  width: 42px; height: 42px; cursor: pointer; color: var(--soft); align-items: center; justify-content: center; }
+.mnav, .stickycta { display: none; }
 @media (max-width: 880px) {
   .nav .links { display: none; }
+  .burger { display: flex; }
+  .nav { gap: 12px; }
+  .nav .cta { margin-inline-start: auto; }
+  .nav .cta .btn { padding: 10px 16px; font-size: 13px; }
+  .mnav { display: block; position: fixed; top: 64px; left: 0; right: 0; z-index: 49;
+    background: rgba(10,17,30,.97); backdrop-filter: blur(14px); border-bottom: 1px solid var(--hair);
+    transform: translateY(-10px); opacity: 0; pointer-events: none; transition: all .25s var(--ease); }
+  .mnav.open { transform: none; opacity: 1; pointer-events: auto; }
+  .mnav a { display: block; padding: 16px 24px; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--hair); }
+  .mnav a:last-child { border-bottom: none; }
+  .mnav a i { color: var(--hi); margin-inline-end: 10px; font-size: 17px; vertical-align: -2px; }
+  .stickycta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 48; display: flex; align-items: center;
+    gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(10,17,30,.96); backdrop-filter: blur(12px); border-top: 1px solid var(--hair);
+    transform: translateY(110%); transition: transform .3s var(--ease); }
+  .stickycta.show { transform: none; }
+  .stickycta .t { flex: 1; min-width: 0; }
+  .stickycta b { font-size: 13.5px; display: block; }
+  .stickycta span { font-size: 11px; color: var(--muted); }
+}
   .hero { padding: 44px 0 26px; }
   .hero .wrap { grid-template-columns: 1fr; gap: 44px; }
   .grid3 { grid-template-columns: 1fr; gap: 30px; }
@@ -287,8 +311,17 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <a href="#pricing">מחירים</a>
     </nav>
     <div class="cta"><a class="btn btn-hi btn-sm" href="/app/">כניסה לאפליקציה</a></div>
+    <button class="burger" id="burger" aria-label="תפריט"><i class="ph-duotone ph-list" style="font-size:21px"></i></button>
   </div>
 </header>
+<nav class="mnav" id="mnav">
+  <a href="#why"><i class="ph-duotone ph-heartbeat"></i>למה אופטימל</a>
+  <a href="#how"><i class="ph-duotone ph-path"></i>איך זה עובד</a>
+  <a href="#doctor"><i class="ph-duotone ph-stethoscope"></i>הליווי הקליני</a>
+  <a href="#clinics"><i class="ph-duotone ph-buildings"></i>לקליניקות ולרופאים</a>
+  <a href="#pricing"><i class="ph-duotone ph-tag"></i>מחירים</a>
+  <a href="#faq"><i class="ph-duotone ph-chats-circle"></i>שאלות נפוצות</a>
+</nav>
 
 <section class="hero">
   <div class="aura" style="width:480px;height:480px;top:-160px;inset-inline-start:-120px;opacity:.5"></div>
@@ -546,8 +579,30 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   </div>
 </footer>
 
+<div class="stickycta" id="stickyCta">
+  <div class="t"><b>אופטימל · מנוי שנתי</b><span>249 ש״ח לשנה · פחות מ-21 ש״ח בחודש</span></div>
+  <a class="btn btn-hi btn-sm" href="/app/">להתחיל</a>
+</div>
+
 <script>
 (function () {
+  var burger = document.getElementById('burger');
+  var mnav = document.getElementById('mnav');
+  if (burger && mnav) {
+    burger.addEventListener('click', function () { mnav.classList.toggle('open'); });
+    mnav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { mnav.classList.remove('open'); });
+    });
+  }
+  var sticky = document.getElementById('stickyCta');
+  if (sticky) {
+    var onScroll = function () {
+      var nearEnd = window.scrollY + window.innerHeight > document.body.scrollHeight - 420;
+      sticky.classList.toggle('show', window.scrollY > 650 && !nearEnd);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
   var els = document.querySelectorAll('.rv');
   if (!('IntersectionObserver' in window)) {
     els.forEach(function (e) { e.classList.add('in'); }); return;
