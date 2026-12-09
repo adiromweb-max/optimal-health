@@ -12,6 +12,8 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-X2NYQF1KZH');
+  // Funnel steps for Analytics. Only the step name goes out, never a health value.
+  function track(name, params){ try { gtag('event', name, params || {}); } catch (e) {} }
 </script>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="%230D1524"/><path d="M 25.4 7.6 A 12.6 12.6 0 1 1 10.6 7.6" fill="none" stroke="%232EC49A" stroke-width="3" stroke-linecap="round"/><circle cx="10.6" cy="7.6" r="2.4" fill="%235BD6E0"/><circle cx="22.5" cy="15" r="1.8" fill="%235BD6E0"/><circle cx="17.8" cy="18.6" r="1.5" fill="%233CC9C0"/><circle cx="13.2" cy="21.8" r="1.2" fill="%232EC49A"/></svg>'>
 <style>
@@ -728,6 +730,7 @@ async function loadLive() {
       PROFILE.refCode = r;
     }
     if (PROFILE.refCode || !isNew) localStorage.removeItem("opt_ref");
+    if (isNew && !localStorage.getItem("opt_su_" + user.id)) { localStorage.setItem("opt_su_" + user.id, "1"); track("sign_up", { method: (user.app_metadata && user.app_metadata.provider) || "email" }); }
   } catch (e) {}
   HABITS_TODAY = {};
   (hl.data || []).forEach((h) => { HABITS_TODAY[h.habit] = +h.value; });
@@ -740,6 +743,7 @@ async function logHabit(habit, value) {
   try {
     const { data: { user } } = await sb.auth.getUser();
     await sb.from("habit_logs").upsert({ user_id: user.id, day: today(), habit, value });
+    track("habit_log");
     const { data } = await sb.from("profiles").select("streak_days").eq("id", user.id).maybeSingle();
     if (data && PROFILE) PROFILE.streak = data.streak_days;
   } catch (e) { console.warn("habit save failed", e); }
@@ -1261,6 +1265,7 @@ function FamilySwitcher({ onChanged }) {
     const { data: d, error } = await sb.from("sub_profiles").insert(row).select().single();
     if (error) { setErr("השמירה לא הצליחה - נסה שוב"); setBusy(false); return; }
     SUBS = [...SUBS, d];
+    track("sub_profile_add");
     setNm(""); setSx(null); setYr(""); setBusy(false); setOpen(false);
     await switchTo(d);
   };
@@ -1386,6 +1391,7 @@ function ProfileCompletion() {
     const { error } = await sb.from("profiles").update(patch).eq("id", PROFILE.id);
     setBusy(false);
     if (error) { setErr("השמירה לא הצליחה - נסה שוב"); return; }
+    track("profile_update");
     const nd = { ...d, ...patch };
     setD(nd); if (PROFILE) PROFILE.data = nd;
     setOpen(null); setF({});
@@ -2029,6 +2035,7 @@ function Upload() {
         .select().single();
       if (ins.error) throw ins.error;
       setStage("parsing");
+      track("upload_start");
       const { data, error } = await sb.functions.invoke("parse-upload", { body: { upload_id: ins.data.id } });
       if (error) {
         let msg = "הפענוח נכשל - נסה שוב";
@@ -2062,6 +2069,7 @@ function Upload() {
       const { error } = await sb.from("results").insert(rows);
       if (error) throw error;
       await sb.from("uploads").update({ status: "confirmed" }).eq("id", job.uploadId);
+      track("upload_confirmed", { markers: rows.length });
       await loadLive();
       setStage("saved");
     } catch (ex) {
@@ -2384,9 +2392,11 @@ function Auth({ onDemo }) {
     const { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
     setBusy(false);
     if (error) setErr("הקוד לא נכון או שפג תוקפו. אפשר לשלוח קוד חדש.");
+    else track("login", { method: "email" });
   };
   const google = async () => {
     setBusy(true); setErr(null);
+    track("login", { method: "google" });
     const { error } = await sb.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: window.location.origin + window.location.pathname },
@@ -2485,6 +2495,7 @@ function Onboarding({ onDone }) {
     try { const r = (localStorage.getItem("opt_ref") || "").trim().toLowerCase(); if (REF_OK.test(r)) patch.ref_code = r; } catch (e) {}
     const { error } = await sb.from("profiles").update(patch).eq("id", PROFILE.id);
     if (error) { setBusy(false); setErr("השמירה לא הצליחה - נסה שוב"); return; }
+    track("onboarding_complete");
     try { await loadLive(); } catch (e) { console.warn("reload failed", e); }
     onDone();
   };
@@ -2583,7 +2594,7 @@ function Plans() {
     try {
       const { data: d, error } = await sb.rpc("redeem_coupon", { p_code: c });
       if (error || !d || !d.ok) setMsg((d && d.msg) || "המימוש נכשל - נסה שוב");
-      else setGift({ until: d.until });
+      else { setGift({ until: d.until }); track("coupon_redeem"); }
     } catch (e) { setMsg("המימוש נכשל - נסה שוב"); }
     setBusy(false);
   };
@@ -2720,6 +2731,7 @@ function HelpChat({ onClose }) {
       reply = "במצב הדגמה העוזר נח. היכנס עם המייל שלך - ושם אני עונה על הכל.";
     } else {
       try {
+        track("assistant_question");
         const { data, error } = await sb.functions.invoke("assistant", { body: { messages: next } });
         if (error) {
           let m = null;
