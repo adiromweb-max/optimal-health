@@ -151,6 +151,16 @@ section { position: relative; padding: 76px 0; }
 h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.3; margin-bottom: 14px; }
 .lead { color: var(--soft); font-size: 15.5px; max-width: 640px; line-height: 1.8; }
 
+.calc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 430px)); gap: 16px; justify-content: center; margin-top: 34px; }
+.ccard { display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+  padding: 24px 22px; color: var(--ink); text-align: right; transition: all .22s var(--ease); }
+.ccard:hover { border-color: rgba(62,201,184,.55); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.ccard i { font-size: 27px; color: var(--hi); }
+.ccard b { display: block; font-family: var(--serif); font-size: 18px; margin: 10px 0 6px; }
+.ccard span { font-size: 13px; color: var(--muted); line-height: 1.7; display: block; }
+.ccard em { font-style: normal; color: var(--hi); font-size: 13px; font-weight: 700; display: inline-block; margin-top: 12px; }
+@media (max-width: 760px) { .calc-cards { grid-template-columns: 1fr; } }
+
 /* pain narrative */
 .pain { background: var(--paper); border-block: 1px solid var(--hair); }
 .pain .story { max-width: 680px; }
@@ -473,6 +483,30 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <div class="feat"><div class="fi"><i class="ph-duotone ph-users"></i></div><div><b>כל המשפחה בחשבון אחד</b><span>עד 5 פרופילים נפרדים במסלול משפחה - הורים, ילדים, מי שחשוב לך</span></div></div>
         <div class="feat"><div class="fi"><i class="ph-duotone ph-shield-check"></i></div><div><b>לדעת מה בסל ומה פרטי</b><span>ליד כל בדיקה: האם היא חינם בקופה, צריך לבקש אותה יזום, או פרטית</span></div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="calcs" style="padding-top:30px">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <div class="sec-label">מחשבוני ניבוי חינמיים</div>
+      <h2>רוצה טעימה? בדוק את עצמך עכשיו.</h2>
+      <p class="lead" style="margin:0 auto">מחשבונים מבוססי מודלים מחקריים מאומתים. חינם, בלי הרשמה, דקה אחת.</p>
+    </div>
+    <div class="calc-cards">
+      <a class="ccard rv" href="/calc/diabetes-risk.html">
+        <i class="ph-duotone ph-drop"></i>
+        <b>מה הסיכון שלך לפתח סוכרת סוג 2?</b>
+        <span>8 שאלות קצרות והערכת סיכון לעשר השנים הקרובות, לפי מודל FINDRISC שאומת על עשרות אלפי אנשים.</span>
+        <em>לבדיקה עכשיו ←</em>
+      </a>
+      <a class="ccard rv d1" href="/calc/trig-hdl.html">
+        <i class="ph-duotone ph-chart-line-up"></i>
+        <b>יחס טריגליצרידים ל-HDL</b>
+        <span>שני מספרים מבדיקת הדם האחרונה שלך מגלים את מה שהכולסטרול מסתיר: תנגודת אינסולין.</span>
+        <em>לחישוב עכשיו ←</em>
+      </a>
     </div>
   </div>
 </section>
