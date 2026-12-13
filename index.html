@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0A111E">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="אופטימל">
 <title>אופטימל | מעקב בדיקות דם מול טווחים מיטביים - רפואה מונעת בליווי קליני</title>
 <meta name="description" content="אופטימל עוקבת אחרי בדיקות הדם שלך לאורך שנים, מול הטווחים המיטביים ולא רק טווחי המעבדה. מצלמים דף תוצאות, המערכת קוראת לבד, ומקבלים הסברים והמלצות שנכתבו ואושרו על ידי רופא. בליווי קליני של ד״ר דן קרת.">
 <link rel="canonical" href="https://optimal.a-webm.com/">
@@ -100,6 +106,14 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(10,17,30,.82); 
 /* hero */
 .hero { position: relative; padding: 72px 0 40px; overflow: hidden; }
 .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.dan-more { margin-top: 12px; max-width: 460px; }
+.dan-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 700; color: var(--hi); }
+.dan-more summary::-webkit-details-marker { display: none; }
+.dan-more summary i { transition: transform .25s; font-size: 13px; }
+.dan-more[open] summary i { transform: rotate(180deg); }
+.dan-more p { margin: 9px 0 0; font-size: 13px; color: var(--soft); line-height: 1.8;
+  border-inline-start: 2px solid rgba(62,201,184,.4); padding-inline-start: 13px; }
 .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
   color: var(--hi); border: 1px solid rgba(62,201,184,.4); background: rgba(62,201,184,.08);
   border-radius: 20px; padding: 6px 14px; margin-bottom: 20px; }
@@ -327,9 +341,8 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   <div class="aura" style="width:480px;height:480px;top:-160px;inset-inline-start:-120px;opacity:.5"></div>
   <div class="wrap">
     <div class="rv in">
-      <div class="kicker"><i class="ph-duotone ph-heartbeat"></i> לגלות ולמנוע, שנים לפני שזה מגיע לרופא</div>
-      <h1>אתה בודק דם כל שנה.<br><span class="hi">אף אחד לא בודק את המגמה.</span></h1>
-      <p class="sub">סרטן, סוכרת, מחלות לב, שבץ - אף אחת מהן לא מתחילה ביום האבחנה. הן נבנות בשקט 10 עד 15 שנים, והסימנים הראשונים כבר כתובים בדפי הבדיקות שבמגירה שלך. אופטימל זוכרת, משווה ומתריעה בזמן.</p>
+      <h1>זה שהרופא לא התקשר,<br><span class="hi">לא אומר שאתה בריא.</span></h1>
+      <p class="sub">סרטן, סוכרת, התקף לב, שבץ - אף אחד מהם לא מתחיל ביום האבחנה. הם נבנים בשקט 10 עד 15 שנים, והסימנים הראשונים כבר כתובים בדפי הבדיקות שבמגירה שלך. אופטימל קוראת אותם לפני שיהיה מאוחר.</p>
       <div class="ctas">
         <a class="btn btn-hi" href="/app/">להתחיל עכשיו</a>
         <a class="btn btn-ghost" href="/app/">הצצה בהדגמה חיה</a>
@@ -339,6 +352,10 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <div><b>בליווי קליני של ד״ר דן קרת</b>
         <span>הטווחים, ההסברים וההמלצות באפליקציה נקבעים ומאושרים על ידו</span></div>
       </div>
+      <details class="dan-more">
+        <summary>מי זה ד״ר דן קרת? <i class="ph-duotone ph-caret-down"></i></summary>
+        <p>ד״ר דן קרת הוא רופא ותיק עם עשרות שנות ניסיון קליני, שמקדיש כיום את עיקר עבודתו לרפואה מונעת ולבריאות מטבולית: התחום שבוחן איך מדדי הדם, התזונה וההרגלים שלנו מנבאים את הבריאות שנים קדימה. הוא מרצה, יוצר תוכן בתחום ומלווה מטופלים בתהליכי שיפור מדדים. באופטימל הוא השותף הקליני המייסד: כל טווח מיטבי, הסבר והמלצה במערכת נכתבים ומאושרים על ידו, עם האסמכתאות המחקריות לצידם.</p>
+      </details>
     </div>
     <div class="rv in d1" style="position:relative">
       <div class="aura" style="width:340px;height:340px;top:40px;inset-inline-end:-60px;opacity:.4"></div>
@@ -356,7 +373,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <h2>המחלות הקשות לא שולחות הזמנה.</h2>
       <p style="font-size:20px;font-weight:700;color:var(--ink);letter-spacing:.01em">סרטן. סוכרת. התקף לב. שבץ. דמנציה.</p>
       <p>אף אחת מהן לא מתחילה ביום שבו מקבלים את הבשורה. הן נבנות בשקט, 10 עד 15 שנים, בזמן שהכל מרגיש בסדר. והסימנים הראשונים כבר כתובים בבדיקות הדם שלך.</p>
-      <p><b>"הרופא לא התקשר" זה לא "הכל בסדר".</b> זה אומר רק שאתה לא חולה היום. אינסולין שעולה לאט, כולסטרול מהסוג שבאמת מסוכן, דלקת שקטה שאיש לא טורח לבדוק - הכל "בתוך הנורמה". עד שזה לא.</p>
+      <p><b>"תקין" של המעבדה אומר דבר אחד בלבד: שאתה לא חולה היום.</b> אינסולין שעולה לאט, כולסטרול מהסוג שבאמת מסוכן, דלקת שקטה שאיש לא טורח לבדוק - הכל "בתוך הנורמה". עד שזה לא.</p>
       <p><b>ואז, בגיל 45, 50, 55 - מגיעה ההפתעה.</b> מדד אחד שחצה את הקו, ומשם זו כבר רפואה של בלימת נזקים. כרטיס לכיוון אחד.</p>
       <p class="punch">את העשור השקט הזה אפשר לנצח. אופטימל עוקבת אחרי המדדים שמנבאים את הסיכון שנים מראש, ומתריעה <span class="hi">כשעוד אפשר לשנות את הסוף.</span></p>
     </div>
