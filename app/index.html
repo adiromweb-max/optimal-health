@@ -639,6 +639,7 @@ const FREE_EMAILS = [...ADMIN_EMAILS, "ddkeret@zahav.net.il"];
 // קישורי תשלום - ימולאו ברגע שהסליקה בגרואו באוויר. null = כפתור "נפתח בקרוב"
 const PAY_URLS = { single: null, family: null };
 const PLAN_PRICES = { single: 249, family: 449 };
+const PLAN_WAS = { single: 450, family: 1300 };
 const TURNSTILE_KEY = "0x4AAAAAAGeLXAaC6kqoTIot"; // מפתח ציבורי - חסימת בוטים בהרשמה
 // לכידת מקור הפניה (?ref=) - נשמר עד ההרשמה, גם אם נרשמים רק אחרי ימים
 const REF_OK = /^[a-z0-9_-]{2,40}$/;
@@ -2691,7 +2692,10 @@ function Plans() {
               fontSize: 11, fontWeight: 700, borderRadius: 20, padding: "3px 12px" }}>המסלול המלא</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
               <span style={{ fontFamily: SERIF, fontSize: 21, fontWeight: 700 }}>יחיד</span>
-              <span style={{ marginInlineStart: "auto", fontFamily: SERIF, fontSize: 30, fontWeight: 700, color: C.hi }}>
+              <span style={{ marginInlineStart: "auto", fontSize: 13, color: C.muted,
+                textDecoration: "line-through", textDecorationColor: "rgba(255,107,107,0.7)" }}>
+                {PLAN_WAS.single} ש"ח</span>
+              <span style={{ fontFamily: SERIF, fontSize: 30, fontWeight: 700, color: C.hi }}>
                 {PLAN_PRICES.single} ש"ח</span>
               <span style={{ fontSize: 12.5, color: C.muted }}>לשנה</span>
             </div>
@@ -2714,7 +2718,10 @@ function Plans() {
             padding: "14px 18px", display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 14, fontWeight: 600 }}>משפחה · עד 5 פרופילים</div>
-              <div style={{ fontSize: 12, color: C.muted, marginTop: 2 }}>{PLAN_PRICES.family} ש"ח לשנה · מעקב לכל המשפחה בחשבון אחד</div>
+              <div style={{ fontSize: 12, color: C.muted, marginTop: 2 }}>
+                <span style={{ textDecoration: "line-through", textDecorationColor: "rgba(255,107,107,0.7)",
+                  marginInlineEnd: 5 }}>{PLAN_WAS.family}</span>
+                {PLAN_PRICES.family} ש"ח לשנה · מעקב לכל המשפחה בחשבון אחד</div>
             </div>
             <span style={{ fontSize: 10.5, fontWeight: 700, color: C.muted, border: "1px solid #33445A",
               borderRadius: 20, padding: "3px 10px", flexShrink: 0 }}>בקרוב</span>

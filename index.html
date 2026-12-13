@@ -157,7 +157,7 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 
 .pain .story p { color: var(--soft); font-size: 16.5px; line-height: 1.95; margin-bottom: 18px; }
 .pain .story p b { color: var(--ink); }
 .pain .punch { font-family: var(--serif); font-size: clamp(20px, 2.6vw, 26px); color: var(--ink);
-  border-right: 3px solid var(--hi); padding-right: 18px; margin: 28px 0 0; line-height: 1.6; }
+  margin: 28px 0 0; line-height: 1.6; }
 .pain .punch .hi { color: var(--hi); }
 
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 38px; }
@@ -177,7 +177,7 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 
 .jpath { position: absolute; top: 24px; left: 0; width: 100%; height: 120px; opacity: .55; }
 .jpath path { stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 13;
   animation: dashmove 22s linear infinite; }
-@keyframes dashmove { to { stroke-dashoffset: 640 } }
+@keyframes dashmove { to { stroke-dashoffset: -640 } }
 .jstep { display: flex; flex-direction: column; align-items: center; position: relative; }
 .bubble { position: relative; width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
@@ -234,6 +234,8 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 
 .price em { font-style: normal; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink);
   background: rgba(62,201,184,.13); border: 1px solid rgba(62,201,184,.45); border-radius: 12px; padding: 4px 14px; }
 .permonth { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+.was { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
+.was s { color: var(--faint); text-decoration-color: rgba(255,107,107,.75); text-decoration-thickness: 1.5px; }
 .plan ul { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
 .plan li { display: flex; gap: 9px; font-size: 13.5px; color: var(--soft); align-items: flex-start; }
 .plan li i { color: var(--hi); font-size: 17px; flex-shrink: 0; margin-top: 2px; }
@@ -467,6 +469,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <div class="feat"><div class="fi"><i class="ph-duotone ph-chart-line-up"></i></div><div><b>מגמות לאורך שנים</b><span>כל מדד עם גרף רב שנתי, כיוון ושינוי מאז הבדיקה הקודמת</span></div></div>
         <div class="feat"><div class="fi"><i class="ph-duotone ph-stethoscope"></i></div><div><b>הסבר והמלצות לכל מדד</b><span>מה זה מודד, למה זה חשוב, איך משפרים ומתי לדבר עם הרופא - באישור קליני</span></div></div>
         <div class="feat"><div class="fi"><i class="ph-duotone ph-sparkle"></i></div><div><b>מדדים מחושבים אוטומטית</b><span>תנגודת אינסולין ויחסים מטבוליים מחושבים לבד מהבדיקות הקיימות, בלי בדיקה נוספת</span></div></div>
+        <div class="feat"><div class="fi"><i class="ph-duotone ph-crystal-ball"></i></div><div><b>מחשבוני ניבוי מבוססי מחקר</b><span>הערכת סיכון עתידי לסוכרת, לב ועוד - מחושבת מהמדדים שלך, עם האסמכתא המחקרית לצידה</span></div></div>
         <div class="feat"><div class="fi"><i class="ph-duotone ph-users"></i></div><div><b>כל המשפחה בחשבון אחד</b><span>עד 5 פרופילים נפרדים במסלול משפחה - הורים, ילדים, מי שחשוב לך</span></div></div>
         <div class="feat"><div class="fi"><i class="ph-duotone ph-shield-check"></i></div><div><b>לדעת מה בסל ומה פרטי</b><span>ליד כל בדיקה: האם היא חינם בקופה, צריך לבקש אותה יזום, או פרטית</span></div></div>
       </div>
@@ -498,6 +501,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <div class="plan featured rv">
         <div class="tag">מחיר השקה</div>
         <h3>יחיד</h3>
+        <div class="was">במקום <s>450 ש״ח</s></div>
         <div class="price"><b>249 ש״ח</b><em>לשנה</em></div>
         <div class="permonth">יוצא פחות מ-21 ש״ח בחודש · חיוב אחד בשנה</div>
         <ul>
@@ -512,6 +516,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <div class="plan rv d1">
         <div class="tag" style="background:var(--paper);color:var(--hi);border:1px solid rgba(62,201,184,.5)">מחיר השקה</div>
         <h3>משפחה · עד 5 פרופילים</h3>
+        <div class="was">במקום <s>1,300 ש״ח</s></div>
         <div class="price"><b>449 ש״ח</b><em>לשנה</em></div>
         <div class="permonth">פחות מ-38 ש״ח בחודש לכל המשפחה · חיוב אחד בשנה</div>
         <ul>
@@ -576,6 +581,10 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <details>
         <summary>האם אופטימל מחליפה רופא? <i class="ph-duotone ph-caret-down"></i></summary>
         <div class="a">לא, ובכוונה. אופטימל היא כלי מעקב והכוונה לרפואה מונעת: היא עוזרת להבין את הבדיקות, לזהות מגמות מוקדם, ולהגיע לרופא עם שאלות נכונות. היא אינה מאבחנת, אינה רושמת טיפול ואינה תחליף לייעוץ רפואי.</div>
+      </details>
+      <details>
+        <summary>מה זה מחשבוני הניבוי? <i class="ph-duotone ph-caret-down"></i></summary>
+        <div class="a">מודלים מחקריים מוכרים ברפואה מונעת, שלוקחים את המדדים והנתונים שלך ומחשבים הערכת סיכון עתידית - לסוכרת, למחלות לב ועוד. חשוב לומר: זו הערכה, לא נבואה. המטרה היא שתדע איפה למקד את המאמץ בעוד שאפשר לשנות את התמונה, וליד כל מחשבון מופיעה האסמכתא המחקרית שעליה הוא נשען.</div>
       </details>
       <details>
         <summary>מה ההבדל בין "תקין" של המעבדה לטווח המיטבי? <i class="ph-duotone ph-caret-down"></i></summary>
