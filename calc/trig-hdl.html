@@ -106,7 +106,18 @@ h1 { font-family:var(--serif); font-weight:700; font-size:clamp(27px,4.6vw,40px)
 .d1 { transition-delay:.1s } .d2 { transition-delay:.2s } .d3 { transition-delay:.3s }
 @media (max-width:560px) { .os-grid { grid-template-columns:1fr; } }
 footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px; color:var(--faint); line-height:1.8; }
+
+.hero-ico { width:58px; height:58px; margin:0 auto 16px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 30%, rgba(62,201,184,.22), rgba(62,201,184,.05)); border:1px solid rgba(62,201,184,.3);
+  animation:icofloat 4.5s ease-in-out infinite; }
+.hero-ico i { font-size:28px; color:var(--hi); }
+@keyframes icofloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+.badges { display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+.bdg { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--soft);
+  background:rgba(62,201,184,.07); border:1px solid rgba(62,201,184,.22); border-radius:999px; padding:7px 14px; }
+.bdg i { color:var(--hi); font-size:15px; }
 </style>
+<noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
 
@@ -129,9 +140,11 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
 
 <section class="hero">
   <div class="wrap">
+    <div class="hero-ico"><i class="ph-duotone ph-drop"></i></div>
     <div class="sec-label">מחשבון חינמי · 10 שניות</div>
     <h1>שני מספרים מבדיקת הדם שלך מגלים את מה שהכולסטרול מסתיר</h1>
     <p>יחס הטריגליצרידים ל-HDL הוא אחד הסמנים הפשוטים והחזקים לבריאות מטבולית ולתנגודת אינסולין, ורוב האנשים מעולם לא חישבו אותו. שני המספרים כבר נמצאים בדף הבדיקות האחרון שלך.</p>
+    <div class="badges"><span class="bdg"><i class="ph-duotone ph-flask"></i>מבוסס מחקרים מצוטטים</span><span class="bdg"><i class="ph-duotone ph-shield-check"></i>בלי הרשמה ובלי פרטים</span><span class="bdg"><i class="ph-duotone ph-timer"></i>תוצאה מיידית</span></div>
 
     <div class="calc">
       <div class="nums">
@@ -169,10 +182,10 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
 
 <section class="content">
   <div class="wrap">
-    <h2>למה דווקא היחס הזה?</h2>
+    <h2 class="rv">למה דווקא היחס הזה?</h2>
     <p>כשרופאים מסתכלים על בדיקת שומנים, רובם מתמקדים בכולסטרול הכללי וב-LDL. אבל מחקרים מראים שדווקא <b>היחס בין הטריגליצרידים ל-HDL</b> הוא אחד המנבאים הטובים לתנגודת אינסולין, המצב שמקדים סוכרת סוג 2, כבד שומני ומחלות לב, לפעמים בעשור ומעלה.</p>
     <p>ההיגיון פשוט: כשהגוף מתחיל לאבד רגישות לאינסולין, הטריגליצרידים מטפסים וה-HDL יורד. היחס ביניהם מזנק הרבה לפני שהגלוקוז בצום חוצה את הקו, ולכן הוא מאותת מוקדם, כשעוד קל לשנות את הכיוון.</p>
-    <h2>איך קוראים את התוצאה?</h2>
+    <h2 class="rv">איך קוראים את התוצאה?</h2>
     <ul>
       <li><b>עד 2: מיטבי.</b> הגוף שלך כנראה רגיש לאינסולין. שמרו על זה.</li>
       <li><b>בין 2 ל-4: אזור ביניים.</b> שווה לבדוק את המגמה: אם היחס עולה משנה לשנה, זה הסימן המוקדם שחבל לפספס. הפחתת פחמימות מעובדות ותנועה יומית משפיעות על היחס הזה מהר יחסית.</li>
@@ -200,14 +213,14 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
       </div>
       <div style="text-align:center"><a class="btn" href="/">להכיר את אופטימל, שתי דקות ←</a></div>
     </div>
-    <div class="refs">
+    <div class="refs rv">
       למי שרוצה להעמיק, המחקרים המקוריים:
       <br><a href="https://doi.org/10.7326/0003-4819-139-10-200311180-00007" target="_blank" rel="noopener">McLaughlin T et al. Use of metabolic markers to identify overweight individuals who are insulin resistant. Ann Intern Med 2003;139:802-809</a>
       <br><a href="https://doi.org/10.1161/01.CIR.96.8.2520" target="_blank" rel="noopener">Gaziano JM et al. Fasting triglycerides, high-density lipoprotein, and risk of myocardial infarction. Circulation 1997;96:2520-2525</a>
       <br><br>המחשבון מיועד להערכה ולמודעות בלבד, אינו מהווה אבחנה או ייעוץ רפואי, ואינו תחליף לבדיקה אצל רופא.
     </div>
-    <div class="cta-band">
-      <h2>המדד הזה כבר מחושב לך באופטימל. אוטומטית.</h2>
+    <div class="cta-band rv">
+      <h2 class="rv">המדד הזה כבר מחושב לך באופטימל. אוטומטית.</h2>
       <p>מצלמים את דף הבדיקות, ואופטימל מחשבת את היחס מכל בדיקה שעשית אי פעם, מציגה את המגמה לאורך שנים, ומתריעה כשהכיוון משתנה. בליווי קליני ועם אסמכתאות מחקריות.</p>
       <a class="btn" style="font-size:15px;padding:13px 30px" href="/">להכיר את אופטימל ←</a>
     </div>

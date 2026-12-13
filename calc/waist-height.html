@@ -106,7 +106,38 @@ h1 { font-family:var(--serif); font-weight:700; font-size:clamp(27px,4.6vw,40px)
 .d1 { transition-delay:.1s } .d2 { transition-delay:.2s } .d3 { transition-delay:.3s }
 @media (max-width:560px) { .os-grid { grid-template-columns:1fr; } }
 footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px; color:var(--faint); line-height:1.8; }
+
+.hero-ico { width:58px; height:58px; margin:0 auto 16px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 30%, rgba(62,201,184,.22), rgba(62,201,184,.05)); border:1px solid rgba(62,201,184,.3);
+  animation:icofloat 4.5s ease-in-out infinite; }
+.hero-ico i { font-size:28px; color:var(--hi); }
+@keyframes icofloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+.badges { display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+.bdg { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--soft);
+  background:rgba(62,201,184,.07); border:1px solid rgba(62,201,184,.22); border-radius:999px; padding:7px 14px; }
+.bdg i { color:var(--hi); font-size:15px; }
+
+.mfig { display:flex; gap:28px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:22px;
+  padding:26px 24px; margin-bottom:38px; }
+.mf-svg { flex:0 0 212px; }
+.mf-svg svg { width:100%; height:auto; display:block; }
+.mf-steps h2 { margin-top:0 !important; }
+.mf-steps ol { padding-inline-start:20px; margin:0; }
+.mf-steps li { color:var(--soft); font-size:14.5px; line-height:1.8; margin-bottom:9px; }
+.mf-steps li b { color:var(--ink); }
+.mf-tip { font-size:13px; color:var(--hi); background:rgba(62,201,184,.08); border:1px solid rgba(62,201,184,.2);
+  border-radius:12px; padding:10px 13px; margin-top:14px; display:flex; gap:8px; align-items:flex-start; line-height:1.7; }
+.mf-tip i { font-size:17px; flex-shrink:0; margin-top:2px; }
+.tape-f { stroke-dasharray:140; stroke-dashoffset:140; }
+.mfig.in .tape-f, details[open] .tape-f { animation:tdraw 1.3s ease-out forwards .35s; }
+@keyframes tdraw { to { stroke-dashoffset:0 } }
+.nav-ring { transform-origin:110px 146px; opacity:0; animation:npulse 2.4s ease-out infinite 1.7s; }
+@keyframes npulse { 0% { transform:scale(1); opacity:.75 } 70% { transform:scale(3.4); opacity:0 } 100% { transform:scale(3.4); opacity:0 } }
+.noline { opacity:0; transition:opacity .7s ease 1.1s; }
+.mfig.in .noline, details[open] .noline { opacity:1; }
+@media (max-width:640px) { .mfig { flex-direction:column; } .mf-svg { flex:0 0 auto; width:165px; } }
 </style>
+<noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
 
@@ -129,16 +160,18 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
 
 <section class="hero">
   <div class="wrap">
+    <div class="hero-ico"><i class="ph-duotone ph-ruler"></i></div>
     <div class="sec-label">מחשבון חינמי · 10 שניות</div>
     <h1>סרט מדידה אחד מגלה יותר מהמשקל שלך</h1>
     <p>מחקרים על מאות אלפי אנשים מצאו שיחס היקף המותניים לגובה מנבא סיכון לבבי ומטבולי טוב יותר מ-BMI, כי הוא מודד את מה שבאמת מסוכן: השומן הביטני, זה שעוטף את האיברים הפנימיים. הכלל פשוט להפליא.</p>
+    <div class="badges"><span class="bdg"><i class="ph-duotone ph-flask"></i>מבוסס מחקרים מצוטטים</span><span class="bdg"><i class="ph-duotone ph-shield-check"></i>בלי הרשמה ובלי פרטים</span><span class="bdg"><i class="ph-duotone ph-timer"></i>תוצאה מיידית</span></div>
 
     <div class="calc">
       <div class="nums">
         <div class="f"><label>גובה (ס"מ)</label><input type="number" id="h" min="120" max="230" placeholder="לדוגמה: 172"></div>
         <div class="f"><label>היקף מותניים (ס"מ)</label><input type="number" id="waist" min="50" max="200" placeholder="לדוגמה: 88"></div>
       </div>
-      <div class="hint">מודדים בגובה הטבור, בסוף נשיפה רגילה, בלי להכניס את הבטן.</div>
+      <div class="hint"><a href="#how" style="color:var(--hi)">איך מודדים נכון? ↓</a> · מודדים בגובה הטבור, בסוף נשיפה רגילה, בלי להכניס את הבטן.</div>
       <div class="result" id="res">
         <div class="score" id="score"></div>
         <div class="band" id="band"></div>
@@ -169,10 +202,46 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
 
 <section class="content">
   <div class="wrap">
-    <h2>למה היחס הזה חזק מ-BMI?</h2>
+    <div class="mfig rv" id="how">
+      <div class="mf-svg"><svg viewBox="0 0 220 258" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="איור: מדידת היקף מותניים בגובה הטבור">
+  <g stroke="#55617A" stroke-width="2.2" fill="rgba(85,97,122,.1)">
+    <circle cx="110" cy="25" r="14.5"/>
+    <path d="M72,54 C88,45 132,45 148,54 C152,58 154,78 150,100 C147,118 143,134 141,149
+             C140,166 146,182 149,200 L148,238 Q110,247 72,238 L71,200 C74,182 80,166 79,149
+             C77,134 73,118 70,100 C66,78 68,58 72,54 Z"/>
+    <path d="M101,40 L99,48 M119,40 L121,48" fill="none"/>
+  </g>
+  <g class="noline" stroke="#FF6B6B" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="4 5">
+    <path d="M72,108 L148,108"/>
+    <path d="M70,204 L150,204"/>
+  </g>
+  <g class="noline" font-family="Heebo,sans-serif" font-size="9.5" fill="#FF6B6B" fill-opacity=".85" text-anchor="middle" style="direction:rtl">
+    <text x="110" y="101">✗ לא מתחת לצלעות</text>
+    <text x="110" y="219">✗ לא בקו המכנסיים</text>
+  </g>
+  <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2EC49A"/><stop offset="1" stop-color="#5BD6E0"/></linearGradient></defs>
+  <path d="M79,147 A31 8 0 0 1 141,147" stroke="#3EC9B8" stroke-opacity=".28" stroke-width="3.5" stroke-dasharray="3 5"/>
+  <path class="tape-f" d="M79,147 A31 8 0 0 0 141,147" stroke="url(#tg)" stroke-width="4.5" stroke-linecap="round"/>
+  <circle class="nav-ring" cx="110" cy="146" r="4" fill="none" stroke="#5BD6E0" stroke-width="1.5"/>
+  <circle cx="110" cy="146" r="3.2" fill="#5BD6E0"/>
+  <text x="110" y="172" font-family="Heebo,sans-serif" font-size="10.5" font-weight="700" fill="#3EC9B8" text-anchor="middle" style="direction:rtl">כאן — בגובה הטבור</text>
+</svg></div>
+      <div class="mf-steps">
+        <h2 class="rv" style="margin-top:0">איך מודדים היקף מותניים נכון?</h2>
+        <ol>
+          <li><b>עמדו זקוף</b> מול מראה, בטן רפויה.</li>
+          <li><b>אתרו את הטבור.</b> סרט המדידה עובר סביב הבטן בגובה הזה, מקביל לרצפה. לא בקו המכנסיים ולא מתחת לצלעות.</li>
+          <li><b>נשפו נשיפה רגילה</b> החוצה, ורק אז קבעו את הסרט. בלי לשאוב את הבטן פנימה ובלי למתוח: צמוד אבל לא לוחץ.</li>
+          <li><b>קראו את המספר</b> בנקודת המפגש. מדדו פעמיים, ואם יצא שונה קחו את הממוצע.</li>
+        </ol>
+        <p class="mf-tip"><i class="ph-duotone ph-lightbulb"></i>אין סרט מדידה? הקיפו את המותניים בחוט או בכבל טעינה, סמנו את נקודת המפגש, ומדדו את החוט עם סרגל.</p>
+      </div>
+    </div>
+    <h2 class="rv">למה היחס הזה חזק מ-BMI?</h2>
     <p>ל-BMI יש בעיה מפורסמת: הוא לא מבחין בין שריר לשומן, ולא יודע איפה השומן יושב. אדם שרירי יכול לקבל BMI "גבוה", ואדם רזה למראה עם בטן יכול לקבל BMI "תקין", ודווקא הוא בסיכון. <b>השומן הביטני (הוויסצרלי)</b> הוא הרקמה הפעילה שמפרישה חומרים מעודדי דלקת ומזינה תנגודת אינסולין, כבד שומני ומחלות לב.</p>
     <p>יחס המותניים לגובה פותר את זה במדידה אחת. סקירות שיטתיות שכללו מאות אלפי משתתפים מצאו שהוא מנבא סיכון קרדיומטבולי טוב יותר מ-BMI ומהיקף מותניים לבדו, והוא עובד בכל הגבהים, אצל גברים ונשים.</p>
-    <h2>איך קוראים את התוצאה?</h2>
+    <h2 class="rv">איך קוראים את התוצאה?</h2>
     <ul>
       <li><b>עד 0.5: מיטבי.</b> המותניים שלך צרות מחצי מהגובה, הכלל שהמחקר ממליץ עליו לכל מבוגר.</li>
       <li><b>0.5 עד 0.6: מוגבר.</b> הצטברות שומן ביטני מתחילה. ירידה של סנטימטרים בודדים במותניים משפרת משמעותית את התמונה המטבולית, הרבה לפני שהמשקל זז.</li>
@@ -200,14 +269,14 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
       </div>
       <div style="text-align:center"><a class="btn" href="/">להכיר את אופטימל, שתי דקות ←</a></div>
     </div>
-    <div class="refs">
+    <div class="refs rv">
       למי שרוצה להעמיק, המחקרים המקוריים:
       <br><a href="https://doi.org/10.1017/S0954422410000144" target="_blank" rel="noopener">Browning LM, Hsieh SD, Ashwell M. A systematic review of waist-to-height ratio as a screening tool. Nutr Res Rev 2010;23:247-269</a>
       <br><a href="https://doi.org/10.1136/bmjopen-2015-010159" target="_blank" rel="noopener">Ashwell M, Gibson S. Waist-to-height ratio as an indicator of early health risk. BMJ Open 2016;6:e010159</a>
       <br><br>המחשבון מיועד להערכה ולמודעות בלבד, אינו מהווה אבחנה או ייעוץ רפואי, ואינו תחליף לבדיקה אצל רופא.
     </div>
-    <div class="cta-band">
-      <h2>באופטימל, המותניים נפגשות עם בדיקות הדם שלך.</h2>
+    <div class="cta-band rv">
+      <h2 class="rv">באופטימל, המותניים נפגשות עם בדיקות הדם שלך.</h2>
       <p>היקף המותניים נשמר בפרופיל שלך לצד הגלוקוז, האינסולין והשומנים, והמערכת רואה את התמונה המטבולית המלאה לאורך שנים, ומתריעה כשהיא זזה. בליווי קליני ועם אסמכתאות מחקריות.</p>
       <a class="btn" style="font-size:15px;padding:13px 30px" href="/">להכיר את אופטימל ←</a>
     </div>

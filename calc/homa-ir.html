@@ -106,7 +106,18 @@ h1 { font-family:var(--serif); font-weight:700; font-size:clamp(27px,4.6vw,40px)
 .d1 { transition-delay:.1s } .d2 { transition-delay:.2s } .d3 { transition-delay:.3s }
 @media (max-width:560px) { .os-grid { grid-template-columns:1fr; } }
 footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px; color:var(--faint); line-height:1.8; }
+
+.hero-ico { width:58px; height:58px; margin:0 auto 16px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 30%, rgba(62,201,184,.22), rgba(62,201,184,.05)); border:1px solid rgba(62,201,184,.3);
+  animation:icofloat 4.5s ease-in-out infinite; }
+.hero-ico i { font-size:28px; color:var(--hi); }
+@keyframes icofloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+.badges { display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+.bdg { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--soft);
+  background:rgba(62,201,184,.07); border:1px solid rgba(62,201,184,.22); border-radius:999px; padding:7px 14px; }
+.bdg i { color:var(--hi); font-size:15px; }
 </style>
+<noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
 
@@ -129,9 +140,11 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
 
 <section class="hero">
   <div class="wrap">
+    <div class="hero-ico"><i class="ph-duotone ph-gauge"></i></div>
     <div class="sec-label">מחשבון חינמי · 10 שניות</div>
     <h1>המדד שתופס את הדרך לסוכרת, עשור לפני שהיא מגיעה</h1>
     <p>HOMA-IR הוא מדד תנגודת האינסולין המקובל במחקר מאז 1985. הוא מחושב משני ערכים בלבד, גלוקוז ואינסולין בצום, ועולה שנים לפני שהסוכר עצמו חוצה את הנורמה. זה המדד שהרפואה המונעת מתחילה ממנו.</p>
+    <div class="badges"><span class="bdg"><i class="ph-duotone ph-flask"></i>מבוסס מחקרים מצוטטים</span><span class="bdg"><i class="ph-duotone ph-shield-check"></i>בלי הרשמה ובלי פרטים</span><span class="bdg"><i class="ph-duotone ph-timer"></i>תוצאה מיידית</span></div>
 
     <div class="calc">
       <div class="nums">
@@ -169,10 +182,10 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
 
 <section class="content">
   <div class="wrap">
-    <h2>מה זה בעצם תנגודת אינסולין?</h2>
+    <h2 class="rv">מה זה בעצם תנגודת אינסולין?</h2>
     <p>אינסולין הוא ההורמון שמכניס סוכר מהדם אל התאים. כשהתאים מתחילים "להתעלם" ממנו, הלבלב מפצה ומייצר יותר ויותר אינסולין, והסוכר בדם נשאר תקין למראה. זה השלב השקט: הבדיקות השגרתיות נראות בסדר, אבל המנגנון כבר עובד שעות נוספות. רק אחרי שנים, כשהלבלב לא עומד בקצב, הגלוקוז מטפס ומגיעה אבחנת טרום סוכרת או סוכרת.</p>
     <p><b>HOMA-IR תופס את השלב השקט הזה.</b> הנוסחה, גלוקוז כפול אינסולין חלקי 405, משקללת כמה אינסולין נדרש כדי להחזיק את הסוכר במקומו. ערך גבוה אומר שהגוף משלם ביוקר על כל ארוחה, גם כשהסוכר "תקין".</p>
-    <h2>איך קוראים את התוצאה?</h2>
+    <h2 class="rv">איך קוראים את התוצאה?</h2>
     <ul>
       <li><b>עד 1: מיטבי.</b> רגישות טובה לאינסולין. זה המקום שרוצים להיות בו, בכל גיל.</li>
       <li><b>בין 1 ל-2.5: אזור ביניים.</b> בתוך הנורמה המקובלת, אבל שווה מעקב: מגמת עלייה עקבית היא האיתות המוקדם ביותר שקיים לתהליך הסוכרתי.</li>
@@ -200,14 +213,14 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
       </div>
       <div style="text-align:center"><a class="btn" href="/">להכיר את אופטימל, שתי דקות ←</a></div>
     </div>
-    <div class="refs">
+    <div class="refs rv">
       למי שרוצה להעמיק, המחקרים המקוריים:
       <br><a href="https://doi.org/10.1007/BF00280883" target="_blank" rel="noopener">Matthews DR et al. Homeostasis model assessment: insulin resistance and beta-cell function. Diabetologia 1985;28:412-419</a>
       <br><a href="https://doi.org/10.2337/diacare.27.6.1487" target="_blank" rel="noopener">Wallace TM, Levy JC, Matthews DR. Use and abuse of HOMA modeling. Diabetes Care 2004;27:1487-1495</a>
       <br><br>המחשבון מיועד להערכה ולמודעות בלבד, אינו מהווה אבחנה או ייעוץ רפואי, ואינו תחליף לבדיקה אצל רופא.
     </div>
-    <div class="cta-band">
-      <h2>באופטימל, HOMA-IR מחושב לך אוטומטית. מכל בדיקה.</h2>
+    <div class="cta-band rv">
+      <h2 class="rv">באופטימל, HOMA-IR מחושב לך אוטומטית. מכל בדיקה.</h2>
       <p>מצלמים את דף הבדיקות, ואופטימל מחשבת את המדד מכל בדיקה עם גלוקוז ואינסולין, מציגה את המגמה לאורך שנים, ומתריעה כשהכיוון משתנה. בליווי קליני ועם אסמכתאות מחקריות.</p>
       <a class="btn" style="font-size:15px;padding:13px 30px" href="/">להכיר את אופטימל ←</a>
     </div>
