@@ -62,6 +62,19 @@ h1 { font-family:var(--serif); font-weight:700; font-size:clamp(27px,4.6vw,40px)
 .r-mid .score, .r-mid .band { color:var(--watch); }
 .r-high { background:rgba(255,107,107,.09); border:1px solid rgba(255,107,107,.45); }
 .r-high .score, .r-high .band { color:var(--alert); }
+.live-cta { margin-top:16px; background:linear-gradient(150deg,#122441,#0D1830); border:1px solid rgba(91,214,224,.35);
+  border-radius:16px; padding:16px; position:relative; overflow:hidden; text-align:right; }
+.live-cta::after { content:""; position:absolute; inset:-40%; background:radial-gradient(circle at 20% 0%, rgba(62,201,184,.14), transparent 55%); pointer-events:none; }
+.lc-spark { display:block; width:100%; height:54px; }
+.lc-line { stroke-dasharray:420; stroke-dashoffset:420; animation:lcdraw 1.6s ease-out forwards .25s; }
+@keyframes lcdraw { to { stroke-dashoffset:0 } }
+.lc-dot { opacity:0; animation:lcpop .4s ease-out forwards 1.75s; }
+@keyframes lcpop { from { opacity:0 } to { opacity:1 } }
+.lc-txt b { display:block; font-family:var(--serif); font-size:17px; margin:8px 0 5px; color:var(--ink); }
+.lc-txt span { font-size:12.5px; color:var(--soft); line-height:1.7; display:block; }
+.lc-btn { display:block; text-align:center; margin-top:13px; font-size:14.5px; padding:12px 0; position:relative;
+  animation:lcglow 2.4s ease-in-out infinite; }
+@keyframes lcglow { 0%,100% { box-shadow:0 8px 26px rgba(46,196,154,.3) } 50% { box-shadow:0 8px 36px rgba(46,196,154,.55) } }
 .scale { display:flex; margin-top:16px; border-radius:10px; overflow:hidden; font-size:10.5px; font-weight:700; text-align:center; color:#071219; }
 .scale div { padding:6px 4px; flex:1; }
 .content { padding:60px 0 20px; }
@@ -118,9 +131,19 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
           <div style="background:#E8C35B">גבולי · 2 עד 4</div>
           <div style="background:#FF6B6B;color:#fff">גבוה · מעל 4</div>
         </div>
-        <div class="cta-line">
-          יחס של בדיקה אחת הוא תמונה. המגמה לאורך שנים היא הסרט המלא.
-          <a href="/">אופטימל מחשבת את היחס הזה אוטומטית מכל בדיקה שלך, ועוקבת ←</a>
+        <div class="live-cta">
+          <svg class="lc-spark" viewBox="0 0 300 70" preserveAspectRatio="none">
+            <defs><linearGradient id="lcg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2EC49A"/><stop offset="1" stop-color="#5BD6E0"/></linearGradient></defs>
+            <line x1="4" y1="22" x2="296" y2="22" stroke="#FF6B6B" stroke-opacity=".35" stroke-dasharray="4 5"/>
+            <path class="lc-line" d="M6,58 C50,55 90,50 130,44 C180,36 230,30 294,14" fill="none" stroke="url(#lcg)" stroke-width="2.6" stroke-linecap="round"/>
+            <circle class="lc-dot" cx="294" cy="14" r="4" fill="#5BD6E0"/>
+          </svg>
+          <div class="lc-txt">
+            <b>יחס של בדיקה אחת הוא תמונה. המגמה היא הסרט.</b>
+            <span>אופטימל מחשבת את היחס הזה אוטומטית מכל בדיקה שעשית אי פעם, מציגה את המגמה שלו לאורך שנים מול הטווח המיטבי, ומתריעה ברגע שהכיוון משתנה. בליווי קליני של רופא.</span>
+          </div>
+          <a class="btn lc-btn" href="/app/">לפתוח מעקב באופטימל ←</a>
         </div>
       </div>
     </div>
@@ -140,8 +163,10 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
     </ul>
     <p>חשוב לדעת: היחס רגיש פחות אצל חלק מהאוכלוסיות, והוא כלי סינון, לא אבחנה. בדיקה אחת עם ערך חריג (למשל אחרי ארוחה כבדה או מחלה) שווה פחות ממגמה עקבית לאורך שנים.</p>
     <div class="refs">
-      מקורות מחקריים: McLaughlin T et al. Use of metabolic markers to identify overweight individuals who are insulin resistant. Ann Intern Med 2003;139:802-809 · Gaziano JM et al. Fasting triglycerides, high-density lipoprotein, and risk of myocardial infarction. Circulation 1997;96:2520-2525.
-      <br>המחשבון מיועד להערכה ולמודעות בלבד, אינו מהווה אבחנה או ייעוץ רפואי, ואינו תחליף לבדיקה אצל רופא.
+      למי שרוצה להעמיק, המחקרים המקוריים:
+      <br><a href="https://doi.org/10.7326/0003-4819-139-10-200311180-00007" target="_blank" rel="noopener">McLaughlin T et al. Use of metabolic markers to identify overweight individuals who are insulin resistant. Ann Intern Med 2003;139:802-809</a>
+      <br><a href="https://doi.org/10.1161/01.CIR.96.8.2520" target="_blank" rel="noopener">Gaziano JM et al. Fasting triglycerides, high-density lipoprotein, and risk of myocardial infarction. Circulation 1997;96:2520-2525</a>
+      <br><br>המחשבון מיועד להערכה ולמודעות בלבד, אינו מהווה אבחנה או ייעוץ רפואי, ואינו תחליף לבדיקה אצל רופא.
     </div>
     <div class="cta-band">
       <h2>המדד הזה כבר מחושב לך באופטימל. אוטומטית.</h2>
