@@ -112,8 +112,7 @@ header { position: sticky; top: 0; z-index: 50; background: rgba(10,17,30,.82); 
 .dan-more summary::-webkit-details-marker { display: none; }
 .dan-more summary i { transition: transform .25s; font-size: 13px; }
 .dan-more[open] summary i { transform: rotate(180deg); }
-.dan-more p { margin: 9px 0 0; font-size: 13px; color: var(--soft); line-height: 1.8;
-  border-inline-start: 2px solid rgba(62,201,184,.4); padding-inline-start: 13px; }
+.dan-more p { margin: 10px 0 0; font-size: 13px; color: var(--soft); line-height: 1.8; }
 .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
   color: var(--hi); border: 1px solid rgba(62,201,184,.4); background: rgba(62,201,184,.08);
   border-radius: 20px; padding: 6px 14px; margin-bottom: 20px; }
@@ -136,6 +135,15 @@ h1 .hi { color: var(--hi); }
 .float-chip { position: absolute; display: flex; align-items: center; gap: 8px; background: rgba(13,21,36,.92);
   border: 1px solid var(--line); border-radius: 14px; padding: 9px 14px; font-size: 12px; font-weight: 600;
   color: var(--soft); box-shadow: 0 12px 30px rgba(0,0,0,.4); backdrop-filter: blur(6px); }
+.trend-card { position: absolute; top: 2px; inset-inline-end: -36px; width: 268px;
+  background: rgba(13,21,36,.94); border: 1px solid var(--line); border-radius: 18px;
+  padding: 14px 16px 12px; transform: rotate(2.4deg); box-shadow: 0 18px 44px rgba(0,0,0,.45);
+  backdrop-filter: blur(6px); }
+.tc-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px;
+  font-weight: 700; margin-bottom: 7px; }
+.tc-head .tc-years { color: var(--muted); font-weight: 600; font-size: 11px; direction: ltr; }
+.tc-note { font-size: 11px; color: var(--muted); margin-top: 7px; line-height: 1.55; }
+@media (max-width: 1020px) { .trend-card { display: none; } }
 
 /* sections */
 section { position: relative; padding: 76px 0; }
@@ -281,6 +289,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   .stickycta b { font-size: 13.5px; display: block; }
   .stickycta span { font-size: 11px; color: var(--muted); }
 }
+@media (max-width: 1020px) {
   .hero { padding: 44px 0 26px; }
   .hero .wrap { grid-template-columns: 1fr; gap: 44px; }
   .grid3 { grid-template-columns: 1fr; gap: 30px; }
@@ -354,7 +363,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       </div>
       <details class="dan-more">
         <summary>מי זה ד״ר דן קרת? <i class="ph-duotone ph-caret-down"></i></summary>
-        <p>ד״ר דן קרת הוא רופא ותיק עם עשרות שנות ניסיון קליני, שמקדיש כיום את עיקר עבודתו לרפואה מונעת ולבריאות מטבולית: התחום שבוחן איך מדדי הדם, התזונה וההרגלים שלנו מנבאים את הבריאות שנים קדימה. הוא מרצה, יוצר תוכן בתחום ומלווה מטופלים בתהליכי שיפור מדדים. באופטימל הוא השותף הקליני המייסד: כל טווח מיטבי, הסבר והמלצה במערכת נכתבים ומאושרים על ידו, עם האסמכתאות המחקריות לצידם.</p>
+        <p>ד״ר דן קרת הוא רופא עם יותר מ-30 שנות ניסיון קליני: בוגר לימודי רפואה של הטכניון (1987), דוקטור לרפואה בהצטיינות, ובעל תואר דוקטור לרפואה נטורופתית מאוניברסיטת באסטיר שבארה״ב (1991). לאורך השנים עבד במרפאה לרפואה משלימה בבית חולים, הכשיר מטפלים, הרצה בפני רופאים והוביל קבוצות מטופלים בתחומי מחלות לב, סוכרת ויתר לחץ דם. הגישה שלו משלבת רפואה מערבית עם כלים מבוססי מחקר מעולם התזונה ואורח החיים. באופטימל הוא השותף הקליני המייסד: כל טווח מיטבי, הסבר והמלצה במערכת נכתבים ומאושרים על ידו.</p>
       </details>
     </div>
     <div class="rv in d1" style="position:relative">
@@ -362,6 +371,29 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <div class="phone tilt"><img src="shot-home.png" alt="מסך הבית של אופטימל: ציון בריאות, מדדים במוקד ומגמות" loading="eager"></div>
       <div class="float-chip" style="top:84px;inset-inline-start:-14px"><i class="ph-duotone ph-trend-up" style="color:#3EC9B8;font-size:16px"></i> ApoB בירידה של 18% מ-2022</div>
       <div class="float-chip" style="bottom:64px;inset-inline-end:-10px"><i class="ph-duotone ph-camera" style="color:#5BD6E0;font-size:16px"></i> הבדיקה נקלטה מהצילום לבד</div>
+      <div class="trend-card">
+        <div class="tc-head"><span>אינסולין בצום</span><span class="tc-years">2019 - 2026</span></div>
+        <svg viewBox="0 0 260 108" style="display:block;width:100%">
+          <defs>
+            <linearGradient id="tcl" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2EC49A"/><stop offset=".55" stop-color="#E8C35B"/><stop offset="1" stop-color="#FF6B6B"/>
+            </linearGradient>
+            <linearGradient id="tca" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="rgba(255,107,107,.22)"/><stop offset="1" stop-color="rgba(255,107,107,0)"/>
+            </linearGradient>
+          </defs>
+          <line x1="4" y1="28" x2="256" y2="28" stroke="#FF6B6B" stroke-opacity=".45" stroke-dasharray="5 5"/>
+          <text x="254" y="20" font-size="9.5" fill="#FF6B6B" text-anchor="end" opacity=".85">גבול הנורמה</text>
+          <path d="M10,90 C60,87 100,83 140,74 C180,65 212,50 246,22 L246,108 L10,108 Z" fill="url(#tca)"/>
+          <path d="M10,90 C60,87 100,83 140,74 C180,65 212,50 246,22" fill="none" stroke="url(#tcl)" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="10" cy="90" r="3" fill="#2EC49A"/>
+          <circle cx="88" cy="84" r="3" fill="#3CC9C0"/>
+          <circle cx="160" cy="69" r="3" fill="#E8C35B"/>
+          <circle cx="246" cy="22" r="5.5" fill="#FF6B6B" opacity=".35"/>
+          <circle cx="246" cy="22" r="3.2" fill="#FF6B6B"/>
+        </svg>
+        <div class="tc-note">שבע שנים "בתוך הנורמה". המגמה סיפרה סיפור אחר.</div>
+      </div>
     </div>
   </div>
 </section>
