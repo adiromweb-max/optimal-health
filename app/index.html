@@ -649,7 +649,7 @@ const ADMIN_EMAILS = ["adialon27@gmail.com", "adiromweb@gmail.com"];
 const FREE_EMAILS = [...ADMIN_EMAILS, "ddkeret@zahav.net.il"];
 // קישורי תשלום - ימולאו ברגע שהסליקה בגרואו באוויר. null = כפתור "נפתח בקרוב"
 const PAY_URLS = { single: null, family: null };
-const PLAN_PRICES = { single: 249, family: 449 };
+const PLAN_PRICES = { single: 249, family: 449, addon: 99 };
 const PLAN_WAS = { single: 450, family: 1300 };
 const TURNSTILE_KEY = "0x4AAAAAAGeLXAaC6kqoTIot"; // מפתח ציבורי - חסימת בוטים בהרשמה
 // לכידת מקור הפניה (?ref=) - נשמר עד ההרשמה, גם אם נרשמים רק אחרי ימים
@@ -1254,7 +1254,8 @@ function EmptyHome({ goTo }) {
   );
 }
 // ─── משפחה: תתי פרופילים ───
-const canFamily = () => !!PROFILE && (FREE_EMAILS.includes(PROFILE.email) || PROFILE.data.plan === "family");
+// כל מנוי פעיל יכול להוסיף פרופילים (הורים, ילדים); חיוב לפי פרופיל ייאכף כשהסליקה תעלה
+const canFamily = () => !!PROFILE && (FREE_EMAILS.includes(PROFILE.email) || !!PROFILE.data.plan);
 async function setActiveSub(s) {
   try { s ? localStorage.setItem("opt_sub", s.id) : localStorage.removeItem("opt_sub"); } catch (e) {}
   ACTIVE_SUB = s;
@@ -1351,9 +1352,9 @@ function FamilySwitcher({ onChanged }) {
             </div>
           ) : !canFamily() ? (
             <div style={{ fontSize: 12.5, color: "#B9C4D2", lineHeight: 1.6 }}>
-              מסלול משפחה מאפשר עד 5 פרופילים בחשבון אחד - מעקב לכל המשפחה.</div>
+              אפשר לעקוב גם אחרי ההורים והילדים: פרופיל נפרד לכל אחד, {PLAN_PRICES.addon} ש"ח לשנה לפרופיל, עד 5 בחשבון.</div>
           ) : (
-            <div style={{ fontSize: 12.5, color: "#B9C4D2" }}>הגעת ל-5 פרופילים, המקסימום במסלול משפחה.</div>
+            <div style={{ fontSize: 12.5, color: "#B9C4D2" }}>הגעת ל-5 פרופילים, המקסימום בחשבון.</div>
           )}
           {SUBS.length > 0 && (
             <div style={{ marginTop: 10, borderTop: "1px solid #33445A", paddingTop: 8 }}>
@@ -2706,7 +2707,7 @@ function Plans() {
             <div style={{ position: "absolute", top: -11, right: 18, background: C.hi, color: "#0A2620",
               fontSize: 11, fontWeight: 700, borderRadius: 20, padding: "3px 12px" }}>המסלול המלא</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-              <span style={{ fontFamily: SERIF, fontSize: 21, fontWeight: 700 }}>יחיד</span>
+              <span style={{ fontFamily: SERIF, fontSize: 21, fontWeight: 700 }}>אופטימל</span>
               <span style={{ marginInlineStart: "auto", fontSize: 13, color: C.muted,
                 textDecoration: "line-through", textDecorationColor: "rgba(255,107,107,0.7)" }}>
                 {PLAN_WAS.single} ש"ח</span>
@@ -2736,16 +2737,14 @@ function Plans() {
             </div>
           </div>
           <div style={{ marginTop: 12, borderRadius: 18, border: `1px solid rgba(255,255,255,0.12)`,
-            padding: "14px 18px", display: "flex", alignItems: "center", gap: 10 }}>
+            padding: "14px 18px", display: "flex", alignItems: "flex-start", gap: 12 }}>
+            <Ph name="users-three" size={20} color={C.hi} style={{ flexShrink: 0, marginTop: 2 }} />
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 14, fontWeight: 600 }}>משפחה · עד 5 פרופילים</div>
-              <div style={{ fontSize: 12, color: C.muted, marginTop: 2 }}>
-                <span style={{ textDecoration: "line-through", textDecorationColor: "rgba(255,107,107,0.7)",
-                  marginInlineEnd: 7 }}>{PLAN_WAS.family.toLocaleString()} ש"ח</span>
-                {PLAN_PRICES.family} ש"ח לשנה · מעקב לכל המשפחה בחשבון אחד</div>
+              <div style={{ fontSize: 14, fontWeight: 600 }}>עוקבים גם אחרי ההורים והילדים</div>
+              <div style={{ fontSize: 12, color: C.muted, marginTop: 3, lineHeight: 1.65 }}>
+                כל פרופיל נוסף {PLAN_PRICES.addon} ש"ח לשנה, עד 5 פרופילים בחשבון אחד.
+                אתה מעלה את הבדיקות בשבילם - הם לא צריכים לתפעל כלום.</div>
             </div>
-            <span style={{ fontSize: 10.5, fontWeight: 700, color: C.muted, border: "1px solid #33445A",
-              borderRadius: 20, padding: "3px 10px", flexShrink: 0 }}>בקרוב</span>
           </div>
           <div style={{ marginTop: 18, textAlign: "center" }}>
             {!showCode ? (
@@ -2787,8 +2786,8 @@ const FAQ_ITEMS = [
     a: "רוב המדדים שאופטימל עוקבת אחריהם נמצאים בסל הבריאות וזמינים בחינם עם הפניה מרופא המשפחה. ליד כל מדד מופיע תיוג זמינות: בסל, בסל בבקשה יזומה מהרופא, או פרטי בלבד." },
   { q: "מה ההבדל בין \"תקין\" של המעבדה לטווח המיטבי?",
     a: "טווח המעבדה אומר שאתה לא חולה היום. הטווח המיטבי, שמבוסס על מחקר ברפואה מונעת, מכוון למקום שבו הסיכון העתידי שלך הוא הנמוך ביותר. אפשר להיות בנורמה ועדיין רחוק מהמיטבי - וזה הפער שאופטימל מראה." },
-  { q: "איך מוסיפים בני משפחה?",
-    a: "במסלול משפחה אפשר עד 5 פרופילים בחשבון אחד. מוסיפים פרופיל דרך בורר הפרופילים במסך הבית, ולכל בן משפחה יש בדיקות, גרפים והמלצות משלו." },
+  { q: "איך עוקבים גם אחרי ההורים או הילדים?",
+    a: "מוסיפים לחשבון פרופיל נפרד לכל אחד, דרך בורר הפרופילים במסך הבית - עד 5 פרופילים, בתוספת 99 ש\"ח לשנה לפרופיל. לכל אחד הבדיקות, הגרפים וההמלצות שלו, ואתה מעלה את הבדיקות בשבילם. ההורים לא צריכים לתפעל כלום." },
   { q: "יש לי קוד קופון - איך מממשים?",
     a: "במסך בחירת המנוי יש אזור הזנת קוד. מקלידים את הקוד ולוחצים מימוש - וההטבה נטענת לחשבון מיד." },
   { q: "לא הגיע קוד למייל / בעיה בהתחברות",
