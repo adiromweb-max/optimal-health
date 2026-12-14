@@ -2788,6 +2788,7 @@ const TICKET_CATS = [
   ["bug", "תקלה טכנית"], ["other", "אחר"],
 ];
 const TICKET_CAT_LBL = Object.fromEntries(TICKET_CATS);
+const fmtTixDate = (d) => { try { return new Date(d).toLocaleDateString("he-IL", { day: "numeric", month: "short" }); } catch (e) { return ""; } };
 function HelpChat({ onClose, startMode }) {
   const [mode, setMode] = useState(startMode || "chat");
   const [msgs, setMsgs] = useState([
@@ -3013,7 +3014,7 @@ function HelpChat({ onClose, startMode }) {
                         {t.status === "answered" ? "נענתה" : t.status === "closed" ? "סגורה" : "פתוחה"}</span>
                     </div>
                     <div style={{ fontSize: 11, color: C.muted, marginTop: 3 }}>
-                      {fmtDate(t.created_at)} · {TICKET_CAT_LBL[t.category] || "אחר"}</div>
+                      {fmtTixDate(t.created_at)} · {TICKET_CAT_LBL[t.category] || "אחר"}</div>
                     <div style={{ fontSize: 12.5, color: C.soft, marginTop: 7, lineHeight: 1.6,
                       whiteSpace: "pre-wrap" }}>{t.body}</div>
                     {t.reply && (
