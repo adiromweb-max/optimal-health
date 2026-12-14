@@ -1279,10 +1279,10 @@ function FamilySwitcher({ onChanged }) {
     const name = nm.trim();
     if (name.length < 2 || !sx || busy) return;
     setBusy(true); setErr(null);
-    const row = { owner: PROFILE.id, name, sex: sx };
     const y = parseInt(yr, 10);
-    if (y >= 1920 && y <= 2026) row.birth_year = y;
-    const { data: d, error } = await sb.from("sub_profiles").insert(row).select().single();
+    // קריאת RPC במקום הוספה ישירה: שמות השדות ניטרליים, כדי שספקי אינטרנט מסונן לא יחסמו את הבקשה
+    const { data: d, error } = await sb.rpc("add_sub_profile", { p_name: name,
+      p_gender: sx, p_birth_year: y >= 1920 && y <= 2026 ? y : 0 });
     if (error) { setErr("השמירה לא הצליחה - נסה שוב"); setBusy(false); return; }
     SUBS = [...SUBS, d];
     track("sub_profile_add");
@@ -2544,11 +2544,12 @@ function Onboarding({ onDone }) {
   const save = async () => {
     if (!ok || busy) return;
     setBusy(true); setErr(null);
-    const patch = { name: name.trim(), sex };
     const y = parseInt(year, 10);
-    if (y >= 1920 && y <= 2015) patch.birth_year = y;
-    try { const r = (localStorage.getItem("opt_ref") || "").trim().toLowerCase(); if (REF_OK.test(r)) patch.ref_code = r; } catch (e) {}
-    const { error } = await sb.from("profiles").update(patch).eq("id", PROFILE.id);
+    let pRef = "";
+    try { const r = (localStorage.getItem("opt_ref") || "").trim().toLowerCase(); if (REF_OK.test(r)) pRef = r; } catch (e) {}
+    // קריאת RPC במקום עדכון ישיר: שמות השדות ניטרליים, כדי שספקי אינטרנט מסונן לא יחסמו את הבקשה
+    const { error } = await sb.rpc("set_profile_basics", { p_name: name.trim(), p_gender: sex,
+      p_birth_year: y >= 1920 && y <= 2015 ? y : 0, p_ref: pRef });
     if (error) { setBusy(false); setErr("השמירה לא הצליחה - נסה שוב"); return; }
     track("onboarding_complete");
     try { await loadLive(); } catch (e) { console.warn("reload failed", e); }
