@@ -2766,6 +2766,11 @@ function Plans() {
               </div>
             )}
           </div>
+          <div style={{ textAlign: "center", marginTop: 16, fontSize: 12.5, color: C.muted, lineHeight: 1.7 }}>
+            שאלות לפני הצטרפות? כתבו לנו:{" "}
+            <a href="mailto:marketing@a-web.co.il?subject=%D7%90%D7%95%D7%A4%D7%98%D7%99%D7%9E%D7%9C%20-%20%D7%A9%D7%90%D7%9C%D7%94"
+              style={{ color: C.hi, textDecoration: "none", fontWeight: 600, direction: "ltr", unicodeBidi: "embed" }}>marketing@a-web.co.il</a>
+          </div>
           <DocBadge style={{ margin: "22px 0 0" }} />
           <div style={{ textAlign: "center", paddingTop: 16 }}>
             <button onClick={() => sb.auth.signOut().then(() => location.reload())}
