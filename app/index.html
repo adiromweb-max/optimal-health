@@ -1717,7 +1717,7 @@ function Home({ goTo }) {
               "&dates=" + ymdCompact(d) + "/" + ymdCompact(d2) + "&details=" +
               encodeURIComponent("לקבוע תור לרופא להפניה. רשימת הבדיקות המלאה מחכה באפליקציה."),
               "_blank", "noopener"); }}><Calendar size={14} /> הוסף ליומן</button>
-            <button style={btn(true, true)}><FileText size={14} /> דף מוכן לרופא</button>
+            <button style={btn(true, true)} onClick={() => goTo("order")}><FileText size={14} /> דף מוכן לרופא</button>
           </div>
         </Card>}
 
@@ -3682,6 +3682,114 @@ function useDesk() {
   }, []);
   return d;
 }
+
+/* ---------- Order tests screen ---------- */
+const ORDER_GROUPS = [
+  { id: "base", title: "הבסיס - בסל הבריאות", chip: "בסל הקופה", tone: "good",
+    note: "עם הפניה מרופא - בלי עלות. זה לבד כבר מעקב אמיתי.",
+    tests: [
+      { he: "ספירת דם מלאה", en: "CBC", why: "תמונת מצב כללית: תאי דם, המוגלובין, טסיות" },
+      { he: "גלוקוז בצום", en: "Glucose", why: "הסוכר בדם - הבסיס למעקב מונע של סוכרת" },
+      { he: "המוגלובין מסוכרר", en: "HbA1c", why: "ממוצע הסוכר של 3 החודשים האחרונים" },
+      { he: "פרופיל שומנים מלא", en: "Lipid panel", why: "כולסטרול כללי, LDL, HDL וטריגליצרידים" },
+      { he: "תפקודי כבד", en: "ALT, AST, GGT", why: "אנזימי הכבד - מזהים כבד שומני שנים לפני תסמינים" },
+      { he: "תפקודי כליה", en: "Creatinine, eGFR", why: "יכולת הסינון של הכליות" },
+      { he: "TSH", en: "בלוטת התריס", why: "משפיעה על משקל, אנרגיה ודופק" },
+      { he: "חומצה אורית", en: "Uric acid", why: "קשורה לגאוט, לכליות ולתסמונת המטבולית" },
+    ] },
+  { id: "plus", title: "השדרוג - בדרך כלל בסל", chip: "בסל ברוב המקרים", tone: "watch",
+    note: "לרוב מאושר עם הפניה. חלק מהקופות יבקשו סיבה קצרה מהרופא.",
+    tests: [
+      { he: "ויטמין D", en: "25-OH D", why: "חסר נפוץ מאוד; עצמות, חיסון ומצב רוח" },
+      { he: "B12", en: "", why: "אנרגיה, עצבים וזיכרון" },
+      { he: "פריטין", en: "Ferritin", why: "מאגרי הברזל - מסביר הרבה מקרי עייפות" },
+      { he: "CRP", en: "עדיף hs-CRP", why: "דלקת שקטה - הגרסה הרגישה מדויקת יותר" },
+      { he: "אינסולין בצום", en: "Insulin", why: "יחד עם הגלוקוז מחשבים עמידות לאינסולין (HOMA-IR) - סמן מוקדם שנים לפני סוכרת. אם מוסיפים דבר אחד - זה הדבר." },
+    ] },
+  { id: "private", title: "המשלים - בדרך כלל פרטי", chip: "פרטי", tone: "alert",
+    note: "לא תמיד בסל. המחירים משוערים במעבדות פרטיות - שווה להשוות לפני שמשלמים.",
+    tests: [
+      { he: "ApoB", en: "", why: "סופר את חלקיקי הכולסטרול המזיקים - מנבא סיכון לבבי מדויק מ-LDL", price: "100-180 ש״ח בערך" },
+      { he: "Lp(a)", en: "ליפופרוטאין a", why: "גורם סיכון תורשתי. מספיק לבדוק פעם אחת בחיים", price: "150-250 ש״ח בערך" },
+    ] },
+];
+
+function orderDocHtml() {
+  const d = new Date();
+  const ds = d.toLocaleDateString("he-IL");
+  let rows = "";
+  ORDER_GROUPS.slice(0, 2).forEach((g) => {
+    rows += '<h3 style="margin:18px 0 8px;font-size:15px">' + g.title.split(" - ")[0] + "</h3>";
+    g.tests.forEach((t) => {
+      rows += '<div style="display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid #E4E9F0">' +
+        '<span style="font-size:15px">\u2610</span><b style="font-size:14px">' + t.he + "</b>" +
+        (t.en ? '<span style="color:#6B7A92;font-size:12px">' + t.en + "</span>" : "") + "</div>";
+    });
+  });
+  return '<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><title>\u05d1\u05e7\u05e9\u05ea \u05d4\u05e4\u05e0\u05d9\u05d4 \u05dc\u05d1\u05d3\u05d9\u05e7\u05d5\u05ea \u05d3\u05dd</title></head>' +
+    '<body style="font-family:Arial,sans-serif;color:#14213A;max-width:640px;margin:30px auto;padding:0 20px">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #14213A;padding-bottom:10px">' +
+    '<div><div style="font-size:20px;font-weight:bold">\u05d1\u05e7\u05e9\u05ea \u05d4\u05e4\u05e0\u05d9\u05d4 \u05dc\u05d1\u05d3\u05d9\u05e7\u05d5\u05ea \u05d3\u05dd - \u05de\u05e2\u05e7\u05d1 \u05de\u05d5\u05e0\u05e2</div>' +
+    '<div style="font-size:12px;color:#6B7A92;margin-top:4px">\u05ea\u05d0\u05e8\u05d9\u05da: ' + ds + "</div></div></div>" +
+    '<p style="font-size:13px;color:#3A4A63;line-height:1.7">\u05dc\u05db\u05d1\u05d5\u05d3 \u05d4\u05e8\u05d5\u05e4\u05d0/\u05d4, \u05d0\u05d1\u05e7\u05e9 \u05d4\u05e4\u05e0\u05d9\u05d4 \u05dc\u05d1\u05d3\u05d9\u05e7\u05d5\u05ea \u05d4\u05d1\u05d0\u05d5\u05ea \u05d1\u05de\u05e1\u05d2\u05e8\u05ea \u05de\u05e2\u05e7\u05d1 \u05de\u05d5\u05e0\u05e2 \u05ea\u05e7\u05d5\u05e4\u05ea\u05d9. \u05ea\u05d5\u05d3\u05d4 \u05e8\u05d1\u05d4.</p>' +
+    rows +
+    '<p style="font-size:11px;color:#8795AC;margin-top:26px">\u05d4\u05d5\u05e4\u05e7 \u05d1\u05d0\u05de\u05e6\u05e2\u05d5\u05ea \u05d0\u05d5\u05e4\u05d8\u05d9\u05de\u05dc \u00b7 \u05de\u05e2\u05e8\u05db\u05ea \u05dc\u05de\u05e2\u05e7\u05d1 \u05de\u05d5\u05e0\u05e2 \u05d0\u05d7\u05e8\u05d9 \u05d1\u05d3\u05d9\u05e7\u05d5\u05ea \u05d3\u05dd \u00b7 \u05d1\u05dc\u05d9\u05d5\u05d5\u05d9 \u05e7\u05dc\u05d9\u05e0\u05d9 \u05e9\u05dc \u05d3\u05f4\u05e8 \u05d3\u05df \u05e7\u05e8\u05ea \u00b7 \u05d4\u05d4\u05e4\u05e0\u05d9\u05d4 \u05dc\u05e4\u05d9 \u05e9\u05d9\u05e7\u05d5\u05dc \u05d3\u05e2\u05ea \u05d4\u05e8\u05d5\u05e4\u05d0.</p>' +
+    "</body></html>";
+}
+
+function OrderTests() {
+  const dl = () => {
+    const w = window.open("", "_blank");
+    if (!w) return;
+    w.document.write(orderDocHtml());
+    w.document.close();
+    setTimeout(() => { try { w.print(); } catch (e) {} }, 450);
+  };
+  const tone = (t) => t === "good" ? { c: C.good, bg: C.goodBg } : t === "watch" ? { c: C.watch, bg: C.watchBg } : { c: C.alert, bg: C.alertBg };
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+      <div>
+        <Label>הזמנת בדיקות</Label>
+        <h1 style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 700, margin: "8px 0 6px" }}>מה לבקש בבדיקה הבאה</h1>
+        <p style={{ color: C.soft, fontSize: 14, lineHeight: 1.7, margin: 0 }}>
+          כל הרשימה במקום אחד, מחולקת לפי מה שבסל הקופה ומה שעולה כסף - כדי שתחליט מה מתעדפים.</p>
+      </div>
+      <button style={{ ...btn(false, false), justifyContent: "center" }} onClick={dl}><FileText size={15} /> הורד דף מוכן לרופא (הדפסה / PDF)</button>
+      {ORDER_GROUPS.map((g) => { const t = tone(g.tone); return (
+        <Card key={g.id}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+            <div style={{ fontFamily: SERIF, fontSize: 17.5, fontWeight: 700 }}>{g.title}</div>
+            <span style={{ fontSize: 11, fontWeight: 700, color: t.c, background: t.bg, borderRadius: 999, padding: "4px 11px", whiteSpace: "nowrap" }}>{g.chip}</span>
+          </div>
+          <div style={{ fontSize: 12.5, color: C.muted, marginTop: 5, lineHeight: 1.6 }}>{g.note}</div>
+          <div style={{ marginTop: 6 }}>
+            {g.tests.map((x, i) => (
+              <div key={i} style={{ padding: "11px 0", borderBottom: i < g.tests.length - 1 ? `1px solid ${C.hair}` : "none" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+                  <div style={{ fontWeight: 700, fontSize: 14.5 }}>{x.he} {x.en ? <span style={{ fontWeight: 400, fontSize: 11.5, color: C.faint }}>{x.en}</span> : null}</div>
+                  {x.price ? <span style={{ fontSize: 12, color: t.c, fontWeight: 700, whiteSpace: "nowrap" }}>{x.price}</span> : null}
+                </div>
+                <div style={{ fontSize: 12.5, color: C.soft, lineHeight: 1.6, marginTop: 3 }}>{x.why}</div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      ); })}
+      <Card>
+        <Label>איך לתעדף</Label>
+        <div style={{ fontSize: 13.5, color: C.soft, lineHeight: 1.8, marginTop: 8 }}>
+          <b style={{ color: C.ink }}>לא רוצה להוציא שקל?</b> הבסיס והשדרוג לבדם נותנים מעקב מצוין, והם בסל.
+          <br /><b style={{ color: C.ink }}>מוכן להשקיע פעם אחת?</b> Lp(a) בודקים פעם אחת בחיים - זו השקעה חד פעמית.
+          <br /><b style={{ color: C.ink }}>רוצה את התמונה הלבבית המלאה?</b> ApoB הוא השדרוג המשמעותי ביותר מעבר לפרופיל הרגיל.
+        </div>
+      </Card>
+      <div style={{ fontSize: 11.5, color: C.faint, lineHeight: 1.7 }}>
+        הכיסוי והמחירים הם הערכה בלבד ומשתנים בין קופות, מסלולי ביטוח ומעבדות. ההפניה עצמה ניתנת לפי שיקול דעת הרופא.
+      </div>
+    </div>
+  );
+}
+
 function App({ demoBanner, admin }) {
   const [tab, setTab] = useState("home");
   const [selMarker, setSelMarker] = useState(null);
@@ -3693,6 +3801,7 @@ function App({ demoBanner, admin }) {
     { id: "markers", label: "מדדים", ph: "chart-line-up" },
     { id: "upload", label: "העלאה", ph: "camera" },
     { id: "habits", label: "הרגלים", ph: "leaf" },
+    { id: "order", label: "בדיקות", ph: "flask" },
     { id: "tips", label: "טיפים", ph: "lightbulb" },
     ...(admin ? [{ id: "admin", label: "ניהול", ph: "gear" }] : []),
   ];
@@ -3702,6 +3811,7 @@ function App({ demoBanner, admin }) {
       {tab === "markers" && <Markers selected={selMarker} setSelected={setSelMarker} goTo={goTo} />}
       {tab === "upload" && <Upload />}
       {tab === "habits" && <Habits goTo={goTo} />}
+      {tab === "order" && <OrderTests />}
       {tab === "tips" && <Tips />}
       {tab === "admin" && admin && <AdminScreen />}
     </>
