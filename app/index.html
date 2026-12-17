@@ -386,6 +386,29 @@ const TEST_LIST = {
 // ─── Data (unchanged from v3) ───────────────────────────────
 // סרטוני הסבר מהערוץ: קוד מדד -> מזהה סרטון יוטיוב. מתמלא כשפרקים עולים לערוץ.
 const MARKER_VIDEOS = {};
+// קו סקרנות: שורת משיכה אחת לכל מדד ברשימה - מוצגת לכולם, מושכת פנימה להסבר
+const MARKER_HOOKS = {
+  apob: "המספר שחשוב יותר מהכולסטרול הכללי",
+  ldl: "הכולסטרול הרע המוכר - ולמה הוא לא מספר לבד את כל הסיפור",
+  hdl: "צוות הניקיון של העורקים - ולמה גבוה זה דווקא טוב",
+  trig: "מד הסוכר הנסתר - עולה מפחמימות, לא משומן",
+  trig_hdl: "היחס הקטן שחושף תנגודת אינסולין במבט אחד",
+  lpa: "גורם הסיכון התורשתי שמספיק לבדוק פעם אחת בחיים",
+  hba1c: "ממוצע הסוכר של שלושת החודשים האחרונים - אי אפשר להסתיר ממנו",
+  hscrp: "דלקת שקטה - המכנה המשותף של כמעט כל מחלה כרונית",
+  glucose: "תקין במעבדה עדיין לא מיטבי - ההבדל נמדד בדיוק כאן",
+  insulin: "המדד שתופס סוכרת עשור לפני הגלוקוז",
+  homa: "כמה קשה הגוף שלך עובד רק כדי לאזן את הסוכר",
+  alt: "הכבד לא כואב - המדד הזה מדבר בשבילו",
+  ast: "השותף השקט של ALT - היחס ביניהם מספר סיפור",
+  ggt: "האנזים שמסגיר עומס של אלכוהול וסוכר על הכבד",
+  vitd: "רוב הישראלים בחסר - גם במדינה מוצפת שמש",
+  ferritin: "עייפות לא מוסברת? תתחיל כאן",
+  egfr: "הכליות שותקות עד שמאוחר - ככה עוקבים אחריהן בזמן",
+  tsh: "בלוטה קטנה ששולטת באנרגיה, במשקל ובמצב הרוח",
+  psa: "בדיקת דם פשוטה היום במקום הפתעה בגיל 60",
+  vo2: "המנבא החזק ביותר לאריכות חיים - חזק מכל בדיקת דם",
+};
 let MARKERS = [
   { code: "apob", he: "ApoB", cat: "לב וכלי דם", unit: "mg/dL", optMax: 60, stdMax: 130,
     refs: [
@@ -648,6 +671,7 @@ let SUBS = [];              // תתי פרופילים (בני משפחה) של 
 let ACTIVE_SUB = null;      // תת הפרופיל שצופים בו כרגע (null = בעל החשבון)
 let HABITS_TODAY = {};      // today's habit_logs, keyed by habit
 let LIVE = false;           // true once live data is loaded
+let FREEVIEW = false;       // צפייה חופשית: מחובר בלי מנוי פעיל - הידע פתוח, המעקב נעול
 
 const SB_URL = "https://uxgdffvovqtntwjywlsk.supabase.co";
 const SB_KEY = "sb_publishable_kzXi2Qrr3WZY2_f1b-KkQg_F8z-3WPE";
@@ -1093,6 +1117,132 @@ function ManageSubRow({ goTo, style }) {
     <button onClick={() => goTo("managesub")} style={{ ...btn(true), width: "100%", padding: "11px 0",
       color: C.muted, fontSize: 13.5, ...style }}>
       <Ph name="identification-badge" size={16} /> ניהול מנוי</button>
+  );
+}
+// ─── צפייה חופשית: תג סרטון קטן ליד מדדים שיש להם פרק הסבר ───
+const PlayBadge = ({ style }) => (
+  <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 10, fontWeight: 700,
+    color: C.hi, background: `${C.hi}14`, border: `1px solid ${C.hi}44`, borderRadius: 20,
+    padding: "1.5px 7px", flexShrink: 0, verticalAlign: "middle", ...style }}>
+    <Ph name="play" size={9} /> סרטון</span>
+);
+// ─── צפייה חופשית: כרטיס שדרוג אחיד - חם, ממותג, שורת ערך אחת לכל פיצ'ר ───
+function UpgradeCard({ goTo, title, line, from, compact, style }) {
+  return (
+    <Card style={{ position: "relative", overflow: "hidden", textAlign: "center",
+      padding: compact ? "22px 20px 20px" : "30px 22px 24px", ...style }}>
+      <Aura style={{ top: -80, left: -50 }} o={0.3} size={240} />
+      <div style={{ position: "relative" }}>
+        <img src="img/opti-wave.png" alt="" style={{ height: compact ? 72 : 96, display: "block", margin: "0 auto 10px" }}
+          onError={(e) => { e.currentTarget.style.display = "none"; }} />
+        {title && <div style={{ fontFamily: SERIF, fontSize: 19, fontWeight: 700, lineHeight: 1.35 }}>{title}</div>}
+        <div style={{ fontSize: 13.5, color: C.soft, lineHeight: 1.7, margin: "7px auto 0", maxWidth: 300 }}>{line}</div>
+        <button onClick={() => { try { track("freeview_upgrade_click", { from: from || "general" }); } catch (e) {} goTo("plans"); }}
+          style={{ ...btn(), marginTop: 16, padding: "12px 30px", fontSize: 14.5 }}>
+          <Ph name="crown-simple" size={16} color="#0A2620" /> שדרוג המנוי</button>
+        <div style={{ fontSize: 11.5, color: C.muted, marginTop: 9 }}>
+          {PLAN_PRICES.single} ש"ח לשנה · כל האפשרויות נפתחות מיד</div>
+      </div>
+    </Card>
+  );
+}
+// טאב שלם במצב נעול - כותרת בשפת המסך המקורי וכרטיס השדרוג במקומו
+function FreeLockedTab({ goTo, label, heading, title, line, from }) {
+  return (
+    <div className="fadeIn">
+      <Label style={{ marginTop: 4 }}>{label}</Label>
+      <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 16px" }}>{heading}</h2>
+      <UpgradeCard goTo={goTo} title={title} line={line} from={from} />
+      <DocBadge style={{ marginTop: 14 }} />
+    </div>
+  );
+}
+// אזור הגרף בפרטי מדד: ספארקליין דמה מטושטש מאחורי מנעול - בלי נתונים אמיתיים
+function LockedChart({ goTo }) {
+  const pts = [[0, 54], [24, 48], [48, 56], [72, 40], [96, 44], [120, 30], [144, 34], [168, 22], [192, 26], [216, 14], [240, 18]];
+  return (
+    <div style={{ position: "relative", borderRadius: 14, overflow: "hidden", margin: "2px 0 4px" }}>
+      <svg viewBox="0 0 240 70" width="100%" height="160" preserveAspectRatio="none"
+        style={{ display: "block", direction: "ltr", filter: "blur(5px)", opacity: 0.55 }} aria-hidden="true">
+        <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={C.hi}
+          strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        {pts.filter((_, i) => i % 2 === 0).map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="3" fill={C.hi} />
+        ))}
+      </svg>
+      <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column",
+        alignItems: "center", justifyContent: "center", gap: 8,
+        background: "linear-gradient(180deg, rgba(21,31,49,0.3), rgba(21,31,49,0.66))" }}>
+        <div style={{ width: 40, height: 40, borderRadius: 20, border: `1.5px solid ${C.hi}66`,
+          background: "rgba(62,201,184,0.14)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Ph name="lock-simple" size={19} color={C.hi} /></div>
+        <div style={{ fontSize: 13.5, fontWeight: 600, color: C.ink, textAlign: "center", padding: "0 14px" }}>
+          כאן ייבנה גרף המעקב האישי שלך</div>
+        <button onClick={() => { try { track("freeview_upgrade_click", { from: "marker_chart" }); } catch (e) {} goTo("plans"); }}
+          style={{ ...btn(false, true), marginTop: 2 }}>שדרוג המנוי</button>
+      </div>
+    </div>
+  );
+}
+// ─── בית בצפייה חופשית: שלום קצר, רשת המדדים כתוכן המרכזי, באנר שדרוג שקט ───
+function FreeHome({ goTo }) {
+  const all = [...MARKERS, ...PENDING_MARKERS];
+  return (
+    <div className="fadeIn">
+      <div style={{ background: "linear-gradient(168deg, #192B4A 0%, #101B31 55%, #0C1424 100%)", margin: "-18px -16px 0",
+        padding: "26px 22px 58px", borderRadius: "0 0 30px 30px", position: "relative", overflow: "hidden", color: "#fff" }}>
+        <Aura style={{ top: -40, left: -30 }} o={0.5} size={260} />
+        <div style={{ position: "relative" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <BrandLockup dark />
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div style={{ fontSize: 12.5, color: "#8FA0B3" }}>
+                {new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}</div>
+              <button onClick={() => sb.auth.signOut().then(() => location.reload())} aria-label="יציאה"
+                style={{ background: "none", border: "none", cursor: "pointer", color: "#8FA0B3", padding: 4 }}>
+                <LogOut size={16} /></button>
+            </div>
+          </div>
+          <h1 style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, margin: "18px 0 0", lineHeight: 1.35 }}>
+            שלום {PROFILE?.name || ""},<br />הידע כולו <span style={{ color: C.hi }}>פתוח בשבילך</span></h1>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 13, flexWrap: "wrap" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11, fontWeight: 700,
+              color: C.hi, border: `1px solid ${C.hi}55`, background: `${C.hi}14`, borderRadius: 20, padding: "4px 11px" }}>
+              <Ph name="binoculars" size={13} /> אתה במצב צפייה חופשית</span>
+            <span style={{ fontSize: 12, color: "#B9C4D2" }}>גלוש בין המדדים ולמד מה כל אחד מספר עליך</span>
+          </div>
+        </div>
+      </div>
+      <div className="homeCards">
+        <div style={{ display: "flex", alignItems: "center", gap: 11, background: C.card,
+          border: `1px solid ${C.line}`, borderRadius: 18, padding: "12px 16px", boxShadow: SH }}>
+          <Ph name="lock-simple-open" size={17} color={C.hi} />
+          <div style={{ flex: 1, fontSize: 12.5, color: C.soft, lineHeight: 1.55 }}>
+            המעקב האישי שלך - גרפים, העלאות ותובנות - נפתח במנוי</div>
+          <button onClick={() => { try { track("freeview_upgrade_click", { from: "home_banner" }); } catch (e) {} goTo("plans"); }}
+            style={{ ...btn(false, true), flexShrink: 0 }}>שדרוג המנוי</button>
+        </div>
+        <div className="hbSpan" style={{ gridColumn: "1 / -1" }}>
+          <Label style={{ margin: "4px 2px 9px" }}>{all.length} מדדים שאופטימל עוקבת אחריהם - לחץ על כל אחד להסבר המלא</Label>
+          <div className="tileGrid">
+            {all.map((m) => (
+              <Card key={m.code} onClick={() => goTo("markers", m.code)} style={{ padding: "13px 14px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 10.5,
+                  fontWeight: 700, letterSpacing: "0.04em", color: C.muted }}>
+                  <Ph name={CAT_PH[m.cat] ?? "sparkle"} size={12} color={C.muted} />
+                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>{m.cat}</span>
+                  {MARKER_VIDEOS[m.code] && <PlayBadge />}
+                </div>
+                <div style={{ fontWeight: 700, fontSize: 13.5, marginTop: 7, lineHeight: 1.3 }}>{m.he}</div>
+                {MARKER_HOOKS[m.code] && <div style={{ fontSize: 11.5, color: C.muted, marginTop: 5, lineHeight: 1.5 }}>
+                  {MARKER_HOOKS[m.code]}</div>}
+              </Card>
+            ))}
+          </div>
+        </div>
+        <DocBadge />
+      </div>
+    </div>
   );
 }
 function EmptyHome({ goTo }) {
@@ -1998,7 +2148,8 @@ function Measures({ m, back, onChanged }) {
 function MarkerDetail({ m: m0, back, goTo }) {
   const [ver, setVer] = useState(0);
   const m = (LIVE && MARKERS.find((x) => x.code === m0.code)) || m0;
-  const s = statusOf(m);
+  const s = m.hist.length ? statusOf(m) : null;
+  const fv = FREEVIEW;
   const [open, setOpen] = useState("what");
   const sections = [
     { k: "what", t: "מה המדד הזה בעצם מודד" },
@@ -2013,16 +2164,39 @@ function MarkerDetail({ m: m0, back, goTo }) {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: 4 }}>
         <div>
           <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: 0, lineHeight: 1.2 }}>{m.he}</h2>
-          <div style={{ marginTop: 8, display: "flex", gap: 6, flexWrap: "wrap" }}><StatusPill s={s} />{m.computed && (
+          <div style={{ marginTop: 8, display: "flex", gap: 6, flexWrap: "wrap" }}>{!fv && s && <StatusPill s={s} />}{m.computed && (
             <span style={{ background: C.paper, color: C.soft, fontSize: 11.5, fontWeight: 700, borderRadius: 20,
               padding: "4px 11px", border: `1px solid ${C.line}`, display: "inline-flex", alignItems: "center", gap: 4 }}>
               <Sparkles size={11} /> מחושב אוטומטית מהבדיקות שלך</span>)}<AvailTag m={m} /></div>
         </div>
+        {!fv && m.hist.length > 0 && (
         <div style={{ textAlign: "left" }}>
           <span style={{ fontFamily: SERIF, fontSize: 40, fontWeight: 700, lineHeight: 1 }}>{m.hist[m.hist.length - 1].v}</span>
           <div style={{ fontSize: 12, color: C.muted, marginTop: 2 }}>{m.unit}</div>
         </div>
+        )}
       </div>
+      {fv ? (
+      <Card style={{ marginTop: 16, padding: "16px 16px 16px" }}>
+        <LockedChart goTo={goTo} />
+        <div style={{ display: "flex", gap: 10, marginTop: 14 }}>
+          <div style={{ flex: 1, borderRadius: 14, border: `1px solid ${C.good}44`, background: C.goodBg, padding: "10px 13px" }}>
+            <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "0.05em", color: C.good }}>הטווח המיטבי</div>
+            <div style={{ fontFamily: SERIF, fontSize: 18, fontWeight: 700, marginTop: 3 }}>
+              {m.higherBetter ? `מעל ${m.optMin}` : m.optMin != null ? `${m.optMin}-${m.optMax}` : `עד ${m.optMax}`}
+              {m.unit && <span style={{ fontSize: 11, fontWeight: 500, color: C.muted }}> {m.unit}</span>}</div>
+          </div>
+          <div style={{ flex: 1, borderRadius: 14, border: `1px solid ${C.line}`, background: C.paper, padding: "10px 13px" }}>
+            <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "0.05em", color: C.muted }}>רף המעבדה</div>
+            <div style={{ fontFamily: SERIF, fontSize: 18, fontWeight: 700, marginTop: 3 }}>
+              {m.higherBetter ? `מעל ${m.stdMin ?? m.optMin}` : `עד ${m.stdMax}`}
+              {m.unit && <span style={{ fontSize: 11, fontWeight: 500, color: C.muted }}> {m.unit}</span>}</div>
+          </div>
+        </div>
+        <div style={{ fontSize: 12, color: C.muted, lineHeight: 1.65, marginTop: 10, padding: "0 2px" }}>
+          תקין במעבדה עדיין לא אומר מיטבי - הפער בין שני הטווחים הוא בדיוק מה שאופטימל עוקבת אחריו בשבילך.</div>
+      </Card>
+      ) : (
       <Card style={{ marginTop: 16, padding: "18px 16px 12px" }}>
         <Gauge m={m} />
         {m.hist.length > 1 && (
@@ -2040,12 +2214,15 @@ function MarkerDetail({ m: m0, back, goTo }) {
           </div>
         )}
       </Card>
+      )}
+      {!fv && m.insight && (
       <div style={{ borderRight: `3px solid ${C.hi}`, padding: "4px 14px 4px 4px", margin: "16px 2px" }}>
         <Label style={{ marginBottom: 5 }}>התובנה שלך</Label>
         <div style={{ fontSize: 14.5, lineHeight: 1.7 }}>{m.insight}</div>
       </div>
+      )}
       {MARKER_VIDEOS[m.code] && (
-        <Card style={{ padding: 0, overflow: "hidden", marginBottom: 16 }}>
+        <Card style={{ padding: 0, overflow: "hidden", marginBottom: 16, marginTop: fv ? 14 : 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "12px 16px 10px" }}>
             <img src="img/opti-avatar.png" alt="" style={{ width: 24, height: 24, borderRadius: 12 }}
               onError={(e) => { e.target.style.display = "none"; }} />
@@ -2058,18 +2235,18 @@ function MarkerDetail({ m: m0, back, goTo }) {
           </div>
         </Card>
       )}
-      <Measures m={m} back={back} onChanged={() => setVer((v) => v + 1)} />
+      {!fv && <Measures m={m} back={back} onChanged={() => setVer((v) => v + 1)} />}
       {m.habits.length > 0 && (
         <div onClick={() => goTo("habits")} style={{ display: "flex", gap: 10, alignItems: "center",
           background: C.leafBg, border: `1px solid ${C.leaf}33`, borderRadius: 18, padding: "13px 16px",
-          cursor: "pointer", marginBottom: 16 }}>
+          cursor: "pointer", marginBottom: 16, marginTop: fv && !MARKER_VIDEOS[m.code] ? 14 : 0 }}>
           <Salad size={16} color={C.leaf} />
           <span style={{ fontSize: 13.5, fontWeight: 600, flex: 1 }}>
             הרגלים שמשפרים את המדד: {m.habits.map((h) => HABITS[h].he).join(" · ")}</span>
           <ChevronLeft size={16} color={C.leaf} />
         </div>
       )}
-      <Card style={{ padding: "6px 18px" }}>
+      <Card style={{ padding: "6px 18px", marginTop: fv && !m.habits.length && !MARKER_VIDEOS[m.code] ? 14 : 0 }}>
         {sections.map(({ k, t }, i) => (
           <div key={k} style={{ borderBottom: i < sections.length - 1 ? `1px solid ${C.hair}` : "none" }}>
             <div onClick={() => setOpen(open === k ? null : k)}
@@ -2108,11 +2285,18 @@ function MarkerDetail({ m: m0, back, goTo }) {
 }
 
 function Markers({ selected, setSelected, goTo }) {
-  if (selected) return <MarkerDetail m={MARKERS.find((x) => x.code === selected)} back={() => setSelected(null)} goTo={goTo} />;
-  const cats = [...new Set(MARKERS.map((m) => m.cat))];
+  // בצפייה חופשית כל הקטלוג פתוח לעיון - גם מדדים שעוד אין להם תוצאה
+  const list = FREEVIEW ? [...MARKERS, ...PENDING_MARKERS] : MARKERS;
+  if (selected) {
+    const sel = list.find((x) => x.code === selected) || MARKERS.find((x) => x.code === selected);
+    if (sel) return <MarkerDetail m={sel} back={() => setSelected(null)} goTo={goTo} />;
+  }
+  const cats = [...new Set(list.map((m) => m.cat))];
   return (
     <div className="fadeIn">
-      <Label style={{ marginTop: 4 }}>{MARKERS.length} מדדים במעקב{(() => { const n = MARKERS.filter((m) => m.computed).length; return n === 1 ? " · אחד מחושב אוטומטית" : n > 1 ? ` · ${n} מחושבים אוטומטית` : ""; })()}</Label>
+      <Label style={{ marginTop: 4 }}>{FREEVIEW
+        ? `${list.length} מדדים · ההסברים פתוחים לך, המעקב האישי נפתח במנוי`
+        : `${MARKERS.length} מדדים במעקב` + (() => { const n = MARKERS.filter((m) => m.computed).length; return n === 1 ? " · אחד מחושב אוטומטית" : n > 1 ? ` · ${n} מחושבים אוטומטית` : ""; })()}</Label>
       <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 16px" }}>המדדים שלי</h2>
       <div className="catGrid">
       {cats.map((cat) => {
@@ -2121,24 +2305,34 @@ function Markers({ selected, setSelected, goTo }) {
             <div style={{ display: "flex", gap: 7, alignItems: "center", marginBottom: 8, padding: "0 2px" }}>
               <Ph name={CAT_PH[cat] ?? "sparkle"} size={15} color={C.muted} /><Label>{cat}</Label></div>
             <Card style={{ padding: "2px 18px" }}>
-              {MARKERS.filter((m) => m.cat === cat).map((m, i, arr) => {
-                const s = statusOf(m);
+              {list.filter((m) => m.cat === cat).map((m, i, arr) => {
+                const s = m.hist.length ? statusOf(m) : null;
                 return (
                   <div key={m.code} onClick={() => setSelected(m.code)}
                     style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
                       padding: "14px 0", cursor: "pointer",
                       borderBottom: i < arr.length - 1 ? `1px solid ${C.hair}` : "none" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <div style={{ width: 8, height: 8, borderRadius: 4, background: ST[s].c }} />
-                      <span style={{ fontSize: 14, fontWeight: 500 }}>{m.he}{m.computed &&
-                        <Sparkles size={11} color={C.muted} style={{ marginRight: 5, verticalAlign: "middle" }} />}</span>
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1, minWidth: 0 }}>
+                      <div style={{ width: 8, height: 8, borderRadius: 4, flexShrink: 0,
+                        background: s ? ST[s].c : C.faint }} />
+                      <div style={{ minWidth: 0 }}>
+                        <span style={{ fontSize: 14, fontWeight: 500 }}>{m.he}{m.computed &&
+                          <Sparkles size={11} color={C.muted} style={{ marginRight: 5, verticalAlign: "middle" }} />}{MARKER_VIDEOS[m.code] &&
+                          <PlayBadge style={{ marginRight: 6 }} />}</span>
+                        {MARKER_HOOKS[m.code] && <div style={{ fontSize: 11.5, color: C.muted, marginTop: 3,
+                          lineHeight: 1.45 }}>{MARKER_HOOKS[m.code]}</div>}
+                      </div>
                     </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
-                      <Spark hist={m.hist} color={ST[s].c} />
-                      <span style={{ fontFamily: SERIF, fontSize: 16.5, fontWeight: 700, minWidth: 34, textAlign: "left" }}>
-                        {m.hist[m.hist.length - 1].v}</span>
-                      <Trend t={trendOf(m)} />
-                    </div>
+                    {s ? (
+                      <div style={{ display: "flex", alignItems: "center", gap: 11, flexShrink: 0, marginInlineStart: 8 }}>
+                        <Spark hist={m.hist} color={ST[s].c} />
+                        <span style={{ fontFamily: SERIF, fontSize: 16.5, fontWeight: 700, minWidth: 34, textAlign: "left" }}>
+                          {m.hist[m.hist.length - 1].v}</span>
+                        <Trend t={trendOf(m)} />
+                      </div>
+                    ) : (
+                      <ChevronLeft size={16} color={C.muted} style={{ flexShrink: 0, marginInlineStart: 8 }} />
+                    )}
                   </div>
                 );
               })}
@@ -2146,7 +2340,7 @@ function Markers({ selected, setSelected, goTo }) {
           </div>
         );
       })}
-      {LIVE && PENDING_MARKERS.length > 0 && (
+      {LIVE && !FREEVIEW && PENDING_MARKERS.length > 0 && (
         <div style={{ marginBottom: 16 }}>
           <div style={{ display: "flex", gap: 7, alignItems: "center", marginBottom: 8, padding: "0 2px" }}>
             <Ph name="camera" size={15} color={C.muted} /><Label>עוד לא נמדדו - יתווספו עם ההעלאות הבאות</Label></div>
@@ -2889,12 +3083,13 @@ function Root() {
   const isAdmin = ADMIN_EMAILS.includes(email);
   const isFree = FREE_EMAILS.includes(email);
   const planActive = !!PROFILE?.data?.plan_until && PROFILE.data.plan_until >= today();
-  if (PROFILE && !PROFILE.approved && !planActive && !isAdmin && !isFree) return <Plans />;
+  // אותו שער בדיוק - אבל מי שבלי מנוי נכנס פנימה במצב צפייה חופשית במקום להיתקע מול מסך המנויים
+  FREEVIEW = !!(PROFILE && !PROFILE.approved && !planActive && !isAdmin && !isFree);
   return <App admin={isAdmin} />;
 }
 
 // ─── מסך בחירת מנוי + מימוש קוד הזמנה ────────────────────
-function Plans() {
+function Plans({ back }) {
   const [showCode, setShowCode] = useState(false);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -2953,6 +3148,10 @@ function Plans() {
         padding: "max(32px, 5vh) 24px 28px", boxSizing: "border-box", position: "relative", overflow: "hidden" }}>
         <Aura style={{ top: -60, left: -40 }} o={0.4} size={280} />
         <div style={{ position: "relative" }} className="fadeIn">
+          {back && (
+            <button onClick={back} style={{ ...btn(true, true), marginBottom: 14 }}>
+              <ArrowRight size={15} /> חזרה לצפייה חופשית</button>
+          )}
           <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}><BrandLockup dark /></div>
           <img src="img/opti-wave.png" alt="" style={{ height: 110, display: "block", margin: "0 auto 12px" }}
             onError={(e) => { e.currentTarget.style.display = "none"; }} />
@@ -3043,7 +3242,7 @@ function Plans() {
 }
 
 // ─── ניהול מנוי: סטטוס ברור וביטול עצמי בלי מחסומים, עם הצעת הישארות לפני ───
-function ManageSub({ back }) {
+function ManageSub({ back, goPlans }) {
   const [view, setView] = useState("status"); // status | offer
   const [arm, setArm] = useState(false);      // דפוס delArm: לחיצה ראשונה חימוש, שנייה מבטלת
   const [busy, setBusy] = useState(false);
@@ -3069,6 +3268,8 @@ function ManageSub({ back }) {
     ? { icon: "check-circle", t: "מנוי פעיל", d: "המנוי שלך בתוקף עד " + untilTxt + "." }
     : PROFILE.approved
     ? { icon: "check-circle", t: "מנוי פעיל", d: "החשבון שלך מאושר וכל האפשרויות פתוחות." }
+    : FREEVIEW
+    ? { icon: "binoculars", t: "מצב צפייה חופשית", d: "ההסברים, הטווחים והסרטונים פתוחים לך בחינם. המעקב האישי - גרפים, העלאות ותובנות - נפתח במנוי." }
     : { icon: "hourglass", t: "ממתין להסדרת תשלום", d: "הגישה המלאה תיפתח ברגע שהתשלום יוסדר. שאלות? אנחנו בפניות." };
   const INCLUDED = [
     "מעקב אחרי כל המדדים מול הטווחים המיטביים",
@@ -3181,6 +3382,11 @@ function ManageSub({ back }) {
           </div>
         </div>
       </Card>
+      {FREEVIEW && goPlans && (
+        <button onClick={() => { try { track("freeview_upgrade_click", { from: "managesub" }); } catch (e) {} goPlans(); }}
+          style={{ ...btn(), width: "100%", marginTop: 12, padding: "13px 0", fontSize: 14.5 }}>
+          <Ph name="crown-simple" size={16} color="#0A2620" /> שדרוג המנוי</button>
+      )}
       <Card style={{ marginTop: 12 }}>
         <Label>מה כלול במנוי</Label>
         <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
@@ -3195,12 +3401,14 @@ function ManageSub({ back }) {
         שינוי פרטים, שדרוג או כל שאלה - דרך כפתור העזרה, ואנחנו מסדרים הכל בכתב, בלי טלפונים.</div>
       <button onClick={back} style={{ ...btn(true), width: "100%", marginTop: 16, padding: "11px 0", fontSize: 13.5 }}>
         חזרה</button>
+      {!FREEVIEW && (
       <div style={{ textAlign: "center", marginTop: 14 }}>
         <button onClick={() => { setNote(null); setArm(false); setView("offer"); }}
           style={{ background: "none", border: "none", cursor: "pointer", color: C.muted,
             fontSize: 13, fontFamily: "inherit", textDecoration: "underline", padding: "6px 10px" }}>
           ביטול מנוי</button>
       </div>
+      )}
     </div>
   );
 }
@@ -3230,7 +3438,7 @@ const TICKET_CATS = [
 ];
 const TICKET_CAT_LBL = Object.fromEntries(TICKET_CATS);
 const fmtTixDate = (d) => { try { return new Date(d).toLocaleDateString("he-IL", { day: "numeric", month: "short" }); } catch (e) { return ""; } };
-function HelpChat({ onClose, startMode }) {
+function HelpChat({ onClose, startMode, goTo }) {
   const [mode, setMode] = useState(startMode || "chat");
   const [msgs, setMsgs] = useState([
     { role: "assistant", content: "שלום! אני אופטי, העוזר של אופטימל. אפשר לשאול אותי כל דבר על האפליקציה - איך מעלים, אילו בדיקות כדאי, מה אומרים הטווחים ועוד." },
@@ -3329,7 +3537,17 @@ function HelpChat({ onClose, startMode }) {
               <Ph name={ic} size={14} />{lbl}</button>
           ))}
         </div>
-        {mode === "chat" && (
+        {mode === "chat" && FREEVIEW && (
+          <div className="fadeIn" style={{ flex: 1, overflowY: "auto", padding: "16px 16px 20px" }}>
+            <UpgradeCard compact from="assistant"
+              goTo={(t) => { onClose(); goTo && goTo(t); }}
+              title="אופטי מכיר את הבדיקות שלך אישית"
+              line="העוזר החכם עונה על כל שאלה לפי המדדים והתוצאות שלך - הוא נפתח יחד עם המעקב האישי." />
+            <div style={{ fontSize: 12.5, color: C.muted, textAlign: "center", marginTop: 12, lineHeight: 1.7 }}>
+              בינתיים אנחנו כאן בשבילך - בשאלות הנפוצות או בפנייה לצוות למעלה.</div>
+          </div>
+        )}
+        {mode === "chat" && !FREEVIEW && (
         <div ref={boxRef} style={{ flex: 1, overflowY: "auto", padding: "16px 16px 8px",
           display: "flex", flexDirection: "column", gap: 10 }}>
           {msgs.map((m, i) => m.role === "user" ? (
@@ -3365,7 +3583,7 @@ function HelpChat({ onClose, startMode }) {
           )}
         </div>
         )}
-        {mode === "chat" && (
+        {mode === "chat" && !FREEVIEW && (
         <div style={{ display: "flex", gap: 9, padding: "12px 16px 20px", borderTop: `1px solid ${C.hair}` }}>
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="כתוב שאלה..."
             onKeyDown={(e) => e.key === "Enter" && send()}
@@ -4258,6 +4476,8 @@ function App({ demoBanner, admin }) {
   const [helpOpen, setHelpOpen] = useState(false);
   const desk = useDesk();
   const goTo = (t, marker) => { setTab(t); setSelMarker(marker ?? null); };
+  // מסך המנויים נגיש מתוך צפייה חופשית - מכל כפתור שדרוג
+  if (tab === "plans") return <Plans back={() => setTab("home")} />;
   const tabs = [
     { id: "home", label: "בית", ph: "house" },
     { id: "markers", label: "מדדים", ph: "chart-line-up" },
@@ -4269,13 +4489,29 @@ function App({ demoBanner, admin }) {
   ];
   const screen = (
     <>
-      {tab === "home" && <Home goTo={goTo} />}
+      {tab === "home" && (FREEVIEW ? <FreeHome goTo={goTo} /> : <Home goTo={goTo} />)}
       {tab === "markers" && <Markers selected={selMarker} setSelected={setSelMarker} goTo={goTo} />}
-      {tab === "upload" && <Upload />}
-      {tab === "habits" && <Habits goTo={goTo} />}
-      {tab === "order" && <OrderTests />}
-      {tab === "tips" && <Tips />}
-      {tab === "managesub" && <ManageSub back={() => goTo("home")} />}
+      {tab === "upload" && (FREEVIEW
+        ? <FreeLockedTab goTo={goTo} from="upload" label="העלאת בדיקה" heading="העלאה חכמה"
+            title="מצלמים דף תוצאות - ואופטימל קוראת לבד"
+            line="המערכת מזהה כל מדד בצילום, בונה את הגרפים שלך ומתרגמת את המספרים לתובנות אישיות." />
+        : <Upload />)}
+      {tab === "habits" && (FREEVIEW
+        ? <FreeLockedTab goTo={goTo} from="habits" label="הרגלים יומיים" heading="ההרגלים שלי"
+            title="הרגלים שמחוברים ישירות לדם שלך"
+            line="כל הרגל יומי כאן נקשר למדד אמיתי - ורואים בבדיקה הבאה איך הוא מזיז את המספרים." />
+        : <Habits goTo={goTo} />)}
+      {tab === "order" && (FREEVIEW
+        ? <FreeLockedTab goTo={goTo} from="order" label="הבדיקות הבאות" heading="בדיקות"
+            title="דף בדיקות מוכן לרופא - בלי לזכור כלום"
+            line="רשימת הבדיקות המדויקת בשבילך, מה לבקש בקופה ותזכורות לפני כל מחזור בדיקות." />
+        : <OrderTests />)}
+      {tab === "tips" && (FREEVIEW
+        ? <FreeLockedTab goTo={goTo} from="tips" label="טיפים שבועיים" heading="טיפים"
+            title="טיפים שנכתבים על הבדיקות שלך"
+            line={"ההמלצות של ד\"ר דן קרת מותאמות למדדים שלך - לא עצות כלליות מהאינטרנט."} />
+        : <Tips />)}
+      {tab === "managesub" && <ManageSub back={() => goTo("home")} goPlans={() => goTo("plans")} />}
       {tab === "admin" && admin && <AdminScreen />}
     </>
   );
@@ -4409,7 +4645,7 @@ function App({ demoBanner, admin }) {
         </nav>
       </div>
       )}
-      {helpOpen && <HelpChat onClose={() => setHelpOpen(false)} />}
+      {helpOpen && <HelpChat onClose={() => setHelpOpen(false)} goTo={goTo} />}
     </div>
   );
 }
