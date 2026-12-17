@@ -293,6 +293,12 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 .opti-price.pop { animation: optiPop .65s var(--ease) .25s forwards; }
 .opti-zen { text-align: center; margin-top: 46px; }
 .opti-zen img { height: 120px; }
+.opti-meet { text-align: center; }
+.opti-meet .vid-card { position: relative; max-width: 400px; margin: 30px auto 0; border-radius: 26px;
+  overflow: hidden; border: 1px solid rgba(123,224,210,.22); background: #0B1526;
+  box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+.opti-meet video { display: block; width: 100%; height: auto; }
+@media (max-width: 1020px) { .opti-meet .vid-card { max-width: 320px; } }
 @media (max-width: 1020px) {
   .opti-hero { height: 88px; bottom: -6px; inset-inline-start: 4px; }
   .opti-calc { position: static; display: block; height: 84px; margin: 0 auto 14px; }
@@ -674,6 +680,32 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <img class="opti opti-breathe" src="img-opti/opti-meditate.png" alt="" aria-hidden="true" loading="lazy" onerror="this.parentElement.style.display='none'">
     </div>
   </div>
+</section>
+
+<section class="opti-meet" style="padding-top:8px">
+  <div class="wrap">
+    <div class="rv">
+      <h2 style="margin-bottom:8px">הכירו את אוֹפְּטִי</h2>
+      <p class="lead" style="margin:0 auto">החבר שלכם לרפואה מונעת. הוא כבר מחכה לכם בפנים, עם הסבר פשוט לכל מדד.</p>
+      <div class="vid-card">
+        <video controls playsinline preload="none" poster="img-opti/opti-talk-poster.jpg">
+          <source src="brand/opti-talk-omnihuman-v2.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "הכירו את אופטי - החבר שלכם לרפואה מונעת",
+    "description": "אופטי, המסקוט של אופטימל, מסביר למה תקין בבדיקות דם זה עוד לא מיטבי.",
+    "thumbnailUrl": "https://optimal.a-webm.com/img-opti/opti-talk-poster.jpg",
+    "contentUrl": "https://optimal.a-webm.com/brand/opti-talk-omnihuman-v2.mp4",
+    "uploadDate": "2026-12-17",
+    "duration": "PT13S"
+  }
+  </script>
 </section>
 
 <section class="final" style="padding-top:10px">
