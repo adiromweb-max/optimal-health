@@ -297,6 +297,11 @@ body { margin:0; background:var(--bg); }
 .fadeIn { animation: fadeIn .3s cubic-bezier(.2,.7,.3,1) }
 @keyframes glowPulse { 0%,100% { opacity: .16 } 50% { opacity: .45 } }
 .glowPulse { animation: glowPulse 2.6s ease-in-out infinite }
+@keyframes optiFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes optiRock { 0%,100% { transform: rotate(-2.5deg) } 50% { transform: rotate(2.5deg) } }
+.optiFloat { animation: optiFloat 4s ease-in-out infinite }
+.optiRock { animation: optiRock 5.5s ease-in-out infinite; transform-origin: 50% 88% }
+@media (prefers-reduced-motion: reduce) { .optiFloat, .optiRock { animation: none } }
 </style>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700&display=swap');
@@ -1788,10 +1793,17 @@ function Habits({ goTo }) {
   const fermentOpts = ["יוגורט", "כרוב כבוש", "קימצ'י", "קפיר", "מיסו"];
   return (
     <div className="fadeIn">
-      <Label style={{ marginTop: 4 }}>בין בדיקה לבדיקה</Label>
-      <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 4px" }}>ההרגלים שלך</h2>
-      <p style={{ color: C.muted, fontSize: 13.5, margin: "0 0 10px", lineHeight: 1.6 }}>
-        כל הרגל כאן נבחר לפי המדדים שלך, ומקושר אליהם.</p>
+      <div style={{ display: "flex", alignItems: "flex-end", gap: 12 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <Label style={{ marginTop: 4 }}>בין בדיקה לבדיקה</Label>
+          <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 4px" }}>ההרגלים שלך</h2>
+          <p style={{ color: C.muted, fontSize: 13.5, margin: "0 0 10px", lineHeight: 1.6 }}>
+            כל הרגל כאן נבחר לפי המדדים שלך, ומקושר אליהם.</p>
+        </div>
+        <img src="img/opti-meditate.png" alt="" aria-hidden="true" className="optiFloat"
+          style={{ height: 68, flexShrink: 0, marginBottom: 10, pointerEvents: "none" }}
+          onError={(e) => { e.currentTarget.style.display = "none"; }} />
+      </div>
       <div style={{ display: "flex", gap: 9, alignItems: "flex-start", background: "rgba(62,201,184,0.07)",
         border: `1px solid ${C.hi}33`, borderRadius: 14, padding: "11px 14px", margin: "0 0 16px" }}>
         <Ph name="sparkle" size={17} color={C.hi} style={{ flexShrink: 0, marginTop: 1 }} />
@@ -4163,11 +4175,16 @@ function OrderTests() {
   const tone = (t) => t === "good" ? { c: C.good, bg: C.goodBg } : t === "watch" ? { c: C.watch, bg: C.watchBg } : { c: C.alert, bg: C.alertBg };
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      <div>
+      <div style={{ display: "flex", alignItems: "flex-end", gap: 12 }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
         <Label>הזמנת בדיקות</Label>
         <h1 style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 700, margin: "8px 0 6px" }}>מה לבקש בבדיקה הבאה</h1>
         <p style={{ color: C.soft, fontSize: 14, lineHeight: 1.7, margin: 0 }}>
           כל הרשימה במקום אחד, מחולקת לפי מה שבסל הקופה ומה שעולה כסף - כדי שתחליט מה מתעדפים.</p>
+      </div>
+      <img src="img/opti-think.png" alt="" aria-hidden="true" className="optiFloat"
+        style={{ height: 78, flexShrink: 0, marginBottom: 2, pointerEvents: "none" }}
+        onError={(e) => { e.currentTarget.style.display = "none"; }} />
       </div>
       <button style={{ ...btn(false, false), justifyContent: "center" }} onClick={dl}><FileText size={15} /> הורד דף מוכן לרופא (הדפסה / PDF)</button>
       <Card>
