@@ -683,6 +683,11 @@ const PAY_URLS = { single: null, family: null };
 const PLAN_PRICES = { single: 249, family: 449, addon: 99 };
 const PLAN_WAS = { single: 450, family: 1300 };
 const TURNSTILE_KEY = "0x4AAAAAAGeLXAaC6kqoTIot"; // מפתח ציבורי - חסימת בוטים בהרשמה
+// לכידת קוד הזמנה מהקישור (?code=) - נשמר עד אחרי ההרשמה וממומש אוטומטית
+try {
+  const _code = (new URLSearchParams(location.search).get("code") || "").trim().toUpperCase();
+  if (/^[A-Z0-9-]{3,30}$/.test(_code)) localStorage.setItem("opt_pending_code", _code);
+} catch {}
 // לכידת מקור הפניה (?ref=) - נשמר עד ההרשמה, גם אם נרשמים רק אחרי ימים
 const REF_OK = /^[a-z0-9_-]{2,40}$/;
 try {
@@ -3052,6 +3057,7 @@ function Root() {
   const [ready, setReady] = useState(false);
   const [obDone, setObDone] = useState(false);
   const [loadErr, setLoadErr] = useState(false);
+  const [codeBusy, setCodeBusy] = useState(false);
   useEffect(() => {
     if (!sb) return;
     sb.auth.getSession().then(({ data }) => setSession(data.session ?? null));
@@ -3085,6 +3091,22 @@ function Root() {
   const planActive = !!PROFILE?.data?.plan_until && PROFILE.data.plan_until >= today();
   // אותו שער בדיוק - אבל מי שבלי מנוי נכנס פנימה במצב צפייה חופשית במקום להיתקע מול מסך המנויים
   FREEVIEW = !!(PROFILE && !PROFILE.approved && !planActive && !isAdmin && !isFree);
+  // קוד הזמנה מהקישור (?code=): מימוש אוטומטי אחרי ההרשמה - בלי להקליד כלום
+  let pendingCode = null;
+  try { pendingCode = localStorage.getItem("opt_pending_code"); } catch {}
+  if (FREEVIEW && pendingCode && !codeBusy) {
+    setCodeBusy(true);
+    (async () => {
+      try {
+        const { data: d } = await sb.rpc("redeem_coupon", { p_code: pendingCode });
+        try { localStorage.removeItem("opt_pending_code"); } catch {}
+        if (d && d.ok) { track("coupon_redeem"); location.reload(); return; }
+      } catch (e) {}
+      try { localStorage.removeItem("opt_pending_code"); } catch {}
+      setCodeBusy(false);
+    })();
+  }
+  if (codeBusy) return <Splash text="מפעיל את ההזמנה שלך..." />;
   return <App admin={isAdmin} />;
 }
 
