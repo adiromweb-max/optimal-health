@@ -1079,6 +1079,15 @@ function SignOutRow({ style }) {
       <LogOut size={15} /> {arm ? "בטוח? לחיצה נוספת מתנתקת" : "התנתקות מהחשבון"}</button>
   );
 }
+// ─── ניהול מנוי גלוי תמיד בתחתית הבית - אין "דרך אגב" בביטול ───
+function ManageSubRow({ goTo, style }) {
+  if (!LIVE || !sb) return null;
+  return (
+    <button onClick={() => goTo("managesub")} style={{ ...btn(true), width: "100%", padding: "11px 0",
+      color: C.muted, fontSize: 13.5, ...style }}>
+      <Ph name="identification-badge" size={16} /> ניהול מנוי</button>
+  );
+}
 function EmptyHome({ goTo }) {
   const [guide, setGuide] = useState(false);
   const [remDate, setRemDate] = useState(() => new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10));
@@ -2140,43 +2149,106 @@ async function prepFile(f) {
     return { blob: blob || f, ext: ".jpg" };
   } catch { return { blob: f, ext: "." + (f.name.split(".").pop() || "jpg") }; }
 }
+// הופך טקסט מודבק לתמונות, כדי שיעבור באותו מנוע פענוח של צילומי מסך
+async function textToItems(raw) {
+  const W = 1400, FS = 26, LH = 38, PAD = 48, MAXL = 52;
+  const src = raw.split("\n").map((l) => l.trimEnd());
+  const lines = [];
+  src.forEach((l) => {
+    if (!l) { lines.push(""); return; }
+    const words = l.split(/\s+/); let cur = "";
+    const cap = 68;
+    words.forEach((w) => {
+      if ((cur + " " + w).trim().length > cap) { lines.push(cur.trim()); cur = w; }
+      else cur = (cur + " " + w).trim();
+    });
+    if (cur) lines.push(cur);
+  });
+  const items = [];
+  for (let p = 0; p < lines.length; p += MAXL) {
+    const chunk = lines.slice(p, p + MAXL);
+    const c = document.createElement("canvas");
+    c.width = W; c.height = PAD * 2 + chunk.length * LH;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "#111"; ctx.font = FS + "px Arial, 'Heebo', sans-serif";
+    ctx.direction = "rtl"; ctx.textAlign = "right";
+    chunk.forEach((l, i) => ctx.fillText(l, W - PAD, PAD + (i + 0.8) * LH));
+    const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.92));
+    if (blob) items.push({ blob, ext: ".jpg" });
+  }
+  return items;
+}
 function Upload() {
   const [stage, setStage] = useState("idle");
   const [err, setErr] = useState(null);
   const [job, setJob] = useState(null);      // תוצאת הפענוח האמיתית
   const [editIdx, setEditIdx] = useState(null);
   const [editVal, setEditVal] = useState("");
+  const [pasteTxt, setPasteTxt] = useState("");
   const fileRef = useRef(null);
   const startUpload = () => {
     if (LIVE) { fileRef.current && fileRef.current.click(); return; }
     setStage("scanning"); setTimeout(() => setStage("review"), 1500);
   };
-  const onFile = async (e) => {
-    const f = e.target.files && e.target.files[0];
-    e.target.value = "";
-    if (!f) return;
+  const processItems = async (items) => {
     setErr(null); setStage("uploading");
+    const merged = { uploadIds: [], testDate: null, values: [], unmatched: [] };
     try {
       const { data: { user } } = await sb.auth.getUser();
-      const { blob, ext } = await prepFile(f);
-      const path = user.id + "/" + Date.now() + ext;
-      const up = await sb.storage.from("uploads").upload(path, blob, { contentType: blob.type || undefined });
-      if (up.error) throw up.error;
-      const ins = await sb.from("uploads").insert({ user_id: user.id, file_path: path, status: "pending",
-        sub_id: ACTIVE_SUB ? ACTIVE_SUB.id : null })
-        .select().single();
-      if (ins.error) throw ins.error;
-      setStage("parsing");
-      track("upload_start");
-      const { data, error } = await sb.functions.invoke("parse-upload", { body: { upload_id: ins.data.id } });
-      if (error) {
-        let msg = "הפענוח נכשל - נסה שוב";
-        try { const ctx = await error.context?.json(); if (ctx?.msg) msg = ctx.msg; } catch {}
-        throw new Error(msg);
+      for (let i = 0; i < items.length; i++) {
+        const { blob, ext } = items[i];
+        const path = user.id + "/" + Date.now() + "_" + i + ext;
+        const up = await sb.storage.from("uploads").upload(path, blob, { contentType: blob.type || undefined });
+        if (up.error) throw up.error;
+        const ins = await sb.from("uploads").insert({ user_id: user.id, file_path: path, status: "pending",
+          sub_id: ACTIVE_SUB ? ACTIVE_SUB.id : null })
+          .select().single();
+        if (ins.error) throw ins.error;
+        setStage("parsing");
+        track("upload_start");
+        const { data, error } = await sb.functions.invoke("parse-upload", { body: { upload_id: ins.data.id } });
+        if (error) {
+          let msg = "הפענוח נכשל - נסה שוב";
+          try { const ctx = await error.context?.json(); if (ctx?.msg) msg = ctx.msg; } catch {}
+          throw new Error(msg);
+        }
+        merged.uploadIds.push(ins.data.id);
+        if (!merged.testDate && data.test_date) merged.testDate = data.test_date;
+        (data.values || []).forEach((v) => {
+          const old = merged.values.find((x) => x.code === v.code);
+          if (!old) merged.values.push({ ...v, _upl: ins.data.id });
+          else if ((v.confidence || 0) > (old.confidence || 0)) {
+            Object.assign(old, v, { _upl: ins.data.id });
+          }
+        });
+        (data.unmatched || []).forEach((u) => { if (!merged.unmatched.includes(u)) merged.unmatched.push(u); });
       }
-      if (!data.values || !data.values.length) throw new Error("לא זוהו מדדים מהרשימה שלנו בדף הזה - נסה צילום חד יותר של דף התוצאות");
-      setJob({ uploadId: ins.data.id, testDate: data.test_date, values: data.values, unmatched: data.unmatched || [] });
+      if (!merged.values.length) throw new Error("לא זוהו מדדים מהרשימה שלנו - נסה צילום חד יותר של דף התוצאות");
+      setJob({ uploadId: merged.uploadIds[0], uploadIds: merged.uploadIds, testDate: merged.testDate,
+        values: merged.values, unmatched: merged.unmatched });
       setStage("review");
+    } catch (ex) {
+      if (merged.values.length) {
+        setJob({ uploadId: merged.uploadIds[0], uploadIds: merged.uploadIds, testDate: merged.testDate,
+          values: merged.values, unmatched: merged.unmatched });
+        setErr("חלק מהקבצים לא פוענחו, אבל אלה שכן - לפניך"); setStage("review"); return;
+      }
+      setErr(ex.message || "ההעלאה לא הצליחה - בדוק את החיבור ונסה שוב");
+      console.warn("upload failed", ex);
+      setStage("idle");
+      return;
+    }
+  };
+  const onFile = async (e) => {
+    const fs = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (!fs.length) return;
+    setErr(null); setStage("uploading");
+    try {
+      const items = [];
+      for (const f of fs) items.push(await prepFile(f));
+      await processItems(items);
     } catch (ex) {
       setErr(ex.message || "ההעלאה לא הצליחה - בדוק את החיבור ונסה שוב");
       console.warn("upload failed", ex);
@@ -2190,7 +2262,8 @@ function Upload() {
       const testDate = job.testDate || new Date().toISOString().slice(0, 10);
       const subId = ACTIVE_SUB ? ACTIVE_SUB.id : null;
       const rows = job.values.map((v) => ({
-        user_id: user.id, sub_id: subId, marker_code: v.code, value: v.value, test_date: testDate, upload_id: job.uploadId,
+        user_id: user.id, sub_id: subId, marker_code: v.code, value: v.value, test_date: testDate,
+        upload_id: v._upl || job.uploadId,
       }));
       // מחיקת כפילויות מאותו תאריך לאותו פרופיל, ואז הוספה (תומך בכמה בני משפחה)
       let delQ = sb.from("results").delete().eq("user_id", user.id).eq("test_date", testDate)
@@ -2200,7 +2273,7 @@ function Upload() {
       if (delErr) throw delErr;
       const { error } = await sb.from("results").insert(rows);
       if (error) throw error;
-      await sb.from("uploads").update({ status: "confirmed" }).eq("id", job.uploadId);
+      await sb.from("uploads").update({ status: "confirmed" }).in("id", job.uploadIds || [job.uploadId]);
       track("upload_confirmed", { markers: rows.length });
       await loadLive();
       setStage("saved");
@@ -2224,20 +2297,60 @@ function Upload() {
           <Ph name="users" size={15} color="#1C8A72" />
           ההעלאה הזו נשמרת לפרופיל של {ACTIVE_SUB.name}. להחלפה, חזור למסך הבית.</div>
       )}
-      <input ref={fileRef} type="file" accept="image/*,application/pdf" capture="environment"
+      <input ref={fileRef} type="file" accept="image/*,application/pdf" multiple
         onChange={onFile} style={{ display: "none" }} />
       {err && <div style={{ background: C.alertBg, border: `1px solid ${C.alert}55`, color: C.soft,
         borderRadius: 12, padding: "10px 14px", fontSize: 13, marginBottom: 12 }}>{err}</div>}
-      {stage === "idle" && (
+      {stage === "idle" && (<>
         <div onClick={startUpload}
           style={{ borderRadius: 24, padding: "46px 20px", cursor: "pointer", background: "linear-gradient(168deg, #192B4A, #0E1830)", border: `1px solid ${C.line}`,
             position: "relative", overflow: "hidden", textAlign: "center", color: "#fff" }}>
           <Aura style={{ top: -60, right: -40 }} o={0.45} size={230} />
           <div style={{ position: "relative" }}>
             <Camera size={30} />
-            <div style={{ fontFamily: SERIF, fontWeight: 700, marginTop: 12, fontSize: 19 }}>צלם דף תוצאות</div>
-            <div style={{ color: "#B9C4D2", fontSize: 13, marginTop: 5 }}>או העלה PDF מהקופה · אנחנו נזהה את המדדים לבד</div>
+            <div style={{ fontFamily: SERIF, fontWeight: 700, marginTop: 12, fontSize: 19 }}>צילום מסך, תמונה או PDF</div>
+            <div style={{ color: "#B9C4D2", fontSize: 13, marginTop: 5 }}>אפשר לבחור כמה קבצים ביחד · אנחנו נזהה את המדדים לבד</div>
           </div>
+        </div>
+        <button onClick={() => { setPasteTxt(""); setStage("paste"); }}
+          style={{ ...btn(true), width: "100%", justifyContent: "center", marginTop: 12 }}>
+          <Ph name="clipboard-text" size={16} /> או הדבקת טקסט מאתר הקופה
+        </button>
+        <Card style={{ marginTop: 14, padding: "15px 18px" }}>
+          <div style={{ fontWeight: 700, fontSize: 13.5, marginBottom: 9, display: "flex", alignItems: "center", gap: 7 }}>
+            <Ph name="question" size={15} color={C.hi} /> הקופה לא נותנת קובץ? ככה עושים את זה
+          </div>
+          <div style={{ fontSize: 12.5, color: C.soft, lineHeight: 1.75 }}>
+            <div style={{ marginBottom: 7 }}><b style={{ color: C.ink }}>הכי פשוט:</b> פותחים את דף התוצאות בקופה ומצלמים מסך. דף ארוך? כמה צילומי מסך, ומעלים את כולם ביחד.</div>
+            <div style={{ marginBottom: 7 }}><b style={{ color: C.ink }}>כללית:</b> בדיקות מעבדה, בתחתית דף התוצאות יש "לשמור את התוצאות כ-PDF". גם צילום מסך מהאפליקציה עובד.</div>
+            <div style={{ marginBottom: 7 }}><b style={{ color: C.ink }}>מכבי, לאומית, מאוחדת:</b> במסך תוצאות המעבדה יש בדרך כלל שמירה או שיתוף כ-PDF, ואם לא - צילום מסך.</div>
+            <div><b style={{ color: C.ink }}>מהמחשב:</b> אפשר גם פשוט לסמן את טבלת התוצאות, להעתיק, ולהדביק כאן בכפתור למעלה.</div>
+          </div>
+        </Card>
+      </>)}
+      {stage === "paste" && (
+        <div className="fadeIn">
+          <Card style={{ padding: "16px 18px" }}>
+            <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 8 }}>הדבקת תוצאות כטקסט</div>
+            <div style={{ fontSize: 12.5, color: C.muted, marginBottom: 10, lineHeight: 1.6 }}>
+              באתר הקופה: מסמנים את טבלת התוצאות, מעתיקים, ומדביקים כאן. לא צריך לסדר כלום.</div>
+            <textarea value={pasteTxt} onChange={(e) => setPasteTxt(e.target.value)} dir="rtl" rows={9}
+              placeholder={"לדוגמה:\nGLUCOSE 84 mg/dL\nHEMOGLOBIN A1C % 5.5\nFERRITIN 107 ng/mL"}
+              style={{ width: "100%", boxSizing: "border-box", background: C.paper, border: `1px solid ${C.line}`,
+                borderRadius: 12, color: C.ink, fontSize: 13, padding: "10px 12px", fontFamily: "inherit",
+                outline: "none", resize: "vertical" }} />
+            <div style={{ display: "flex", gap: 9, marginTop: 11 }}>
+              <button disabled={pasteTxt.trim().length < 8}
+                onClick={async () => {
+                  if (!LIVE) { setStage("scanning"); setTimeout(() => setStage("review"), 1500); return; }
+                  try { const items = await textToItems(pasteTxt); await processItems(items); }
+                  catch (ex) { setErr(ex.message || "לא הצלחנו לעבד את הטקסט"); setStage("idle"); }
+                }}
+                style={{ ...btn(false, true), opacity: pasteTxt.trim().length < 8 ? 0.5 : 1 }}>
+                זיהוי המדדים</button>
+              <button onClick={() => setStage("idle")} style={btn(true, true)}>חזרה</button>
+            </div>
+          </Card>
         </div>)}
       {stage === "scanning" && (
         <div style={{ padding: "70px 0", textAlign: "center" }}>
