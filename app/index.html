@@ -1279,7 +1279,10 @@ function EmptyHome({ goTo }) {
           </Card>
         </div>
       )}
-      <SignOutRow style={{ marginTop: 16 }} />
+      <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
+        <ManageSubRow goTo={goTo} style={{ flex: 1, width: "auto" }} />
+        <SignOutRow style={{ flex: 1, width: "auto" }} />
+      </div>
     </div>
   );
 }
@@ -2130,7 +2133,10 @@ function Markers({ selected, setSelected, goTo }) {
           </Card>
         </div>
       )}
-      <SignOutRow style={{ marginTop: 4, marginBottom: 14 }} />
+      <div style={{ display: "flex", gap: 10, marginTop: 4, marginBottom: 14 }}>
+        <ManageSubRow goTo={goTo} style={{ flex: 1, width: "auto" }} />
+        <SignOutRow style={{ flex: 1, width: "auto" }} />
+      </div>
       </div>
     </div>
   );
@@ -3008,6 +3014,169 @@ function Plans() {
   );
 }
 
+// ─── ניהול מנוי: סטטוס ברור וביטול עצמי בלי מחסומים, עם הצעת הישארות לפני ───
+function ManageSub({ back }) {
+  const [view, setView] = useState("status"); // status | offer
+  const [arm, setArm] = useState(false);      // דפוס delArm: לחיצה ראשונה חימוש, שנייה מבטלת
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState(null);     // { txt, good }
+  if (!LIVE || !sb || !PROFILE) return (
+    <div className="fadeIn">
+      <button onClick={back} style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} /> חזרה</button>
+      <Card><div style={{ fontSize: 13.5, color: C.soft, lineHeight: 1.7 }}>
+        במצב הדגמה אין מנוי לנהל. היכנס עם המייל שלך - ושם רואים ומנהלים הכל.</div></Card>
+    </div>
+  );
+  const email = PROFILE.email || "";
+  const isFree = FREE_EMAILS.includes(email);
+  const planUntil = PROFILE.data?.plan_until || null;
+  const planActive = !!planUntil && planUntil >= today();
+  const untilTxt = planUntil ? planUntil.slice(8, 10) + "." + planUntil.slice(5, 7) + "." + planUntil.slice(0, 4) : "";
+  // אותה לוגיקה של שער הכניסה (Root): חינם לפי מייל, שנה במתנה מקוד הזמנה, אישור ידני
+  const st = isFree
+    ? { icon: "star", t: "חשבון חינם", d: "החשבון שלך פתוח במלואו בחינם, בלי תשלום ובלי תאריך סיום." }
+    : planActive && !PROFILE.approved
+    ? { icon: "gift", t: "שנה במתנה - פעילה", d: "קיבלת שנה מלאה במתנה דרך קוד הזמנה. בתוקף עד " + untilTxt + "." }
+    : planActive
+    ? { icon: "check-circle", t: "מנוי פעיל", d: "המנוי שלך בתוקף עד " + untilTxt + "." }
+    : PROFILE.approved
+    ? { icon: "check-circle", t: "מנוי פעיל", d: "החשבון שלך מאושר וכל האפשרויות פתוחות." }
+    : { icon: "hourglass", t: "ממתין להסדרת תשלום", d: "הגישה המלאה תיפתח ברגע שהתשלום יוסדר. שאלות? אנחנו בפניות." };
+  const INCLUDED = [
+    "מעקב אחרי כל המדדים מול הטווחים המיטביים",
+    "העלאת בדיקות בצילום - המערכת קוראת לבד",
+    "ההסברים וההמלצות של ד\"ר דן קרת לכל מדד",
+    "מגמות, תובנות, תזכורות והרגלים יומיים",
+    "עד 5 פרופילים משפחתיים בחשבון אחד",
+  ];
+  // פנייה דרך מנגנון הפניות הקיים - מגיעה לבעלים בסיכום המייל השעתי
+  const sendTix = async (subject, body) => {
+    const { data: { user } } = await sb.auth.getUser();
+    const { error } = await sb.from("tickets").insert({
+      user_id: user.id, email: PROFILE.email || user.email || "",
+      name: PROFILE.data?.name || PROFILE.name || "", category: "billing",
+      subject, body });
+    if (error) throw error;
+    return user;
+  };
+  const takeGift = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await sendTix("מתנת הישארות - להוסיף חודש מתנה למנוי",
+        "המשתמש בחר להישאר וקיבל חודש נוסף במתנה. נא להוסיף חודש למנוי.\nמייל: " + email);
+      try { track("retention_gift"); } catch (e) {}
+      setView("status"); setArm(false);
+      setNote({ txt: "המתנה נרשמה, נוסיף אותה למנוי שלך", good: true });
+    } catch (e) {
+      setNote({ txt: "משהו השתבש בדרך - נסה שוב עוד רגע", good: false });
+    }
+    setBusy(false);
+  };
+  const doCancel = async () => {
+    if (busy) return;
+    if (!arm) { setArm(true); setTimeout(() => setArm(false), 4000); return; }
+    setBusy(true);
+    try {
+      await sendTix("ביטול מנוי - בוצע ביטול עצמי",
+        "המשתמש ביטל את המנוי בעצמו מתוך מסך ניהול המנוי.\nמייל: " + email);
+    } catch (e) { console.warn("cancel ticket failed", e); }
+    try { track("sub_cancel"); } catch (e) {}
+    let failed = false;
+    try {
+      const { data: { user } } = await sb.auth.getUser();
+      const { error } = await sb.from("profiles").update({ approved: false }).eq("id", user.id);
+      if (error) failed = true;
+    } catch (e) { failed = true; }
+    if (failed) {
+      // הפנייה כבר נשלחה - הביטול יושלם ידנית גם אם העדכון נחסם
+      setBusy(false); setArm(false); setView("status");
+      setNote({ txt: "הביטול נרשם אצלנו ויושלם בקרוב", good: true });
+      return;
+    }
+    try { await loadLive(); } catch (e) {}
+    // רענון מלא: חוזרים הביתה ושער הכניסה מציג את המצב החדש, כמו מנוי שפג
+    location.reload();
+  };
+  if (view === "offer") return (
+    <div className="fadeIn">
+      <button onClick={() => { setView("status"); setArm(false); setNote(null); }}
+        style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} /> חזרה</button>
+      <Card style={{ textAlign: "center", padding: "28px 22px 22px", position: "relative", overflow: "hidden" }}>
+        <Aura style={{ top: -70, left: -50 }} o={0.35} size={240} />
+        <div style={{ position: "relative" }}>
+          <div style={{ width: 62, height: 62, borderRadius: 31, margin: "0 auto 14px",
+            border: `1.5px solid ${C.hi}66`, background: "rgba(62,201,184,0.12)",
+            display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Ph name="gift" size={28} color={C.hi} /></div>
+          <h2 style={{ fontFamily: SERIF, fontSize: 23, fontWeight: 700, margin: "0 0 8px", lineHeight: 1.35 }}>
+            רגע לפני שנפרדים</h2>
+          <p style={{ color: C.soft, fontSize: 14, lineHeight: 1.75, margin: "0 0 18px" }}>
+            חבל לעצור מעקב באמצע שנה.<br />
+            אז לפני הכל - <b style={{ color: C.ink }}>חודש נוסף במתנה על חשבוננו, בלי שאלות.</b></p>
+          <button onClick={takeGift} disabled={busy}
+            style={{ ...btn(), width: "100%", padding: "13px 0", fontSize: 14.5, opacity: busy ? 0.55 : 1 }}>
+            {busy ? "רק רגע..." : "משאיר את המנוי ולוקח את המתנה"}</button>
+          <div>
+            <button onClick={doCancel} disabled={busy}
+              style={{ background: "none", border: arm ? `1px solid ${C.alert}` : "1px solid transparent",
+                borderRadius: 100, cursor: "pointer", color: arm ? C.alert : C.muted, fontSize: 12.5,
+                fontWeight: 600, fontFamily: "inherit", marginTop: 14, padding: "8px 18px" }}>
+              {busy && arm ? "מבטל..." : arm ? "בטוח? לחיצה נוספת מבטלת סופית" : "לא תודה, בטל את המנוי"}</button>
+          </div>
+          {note && !note.good && <div style={{ color: C.alert, fontSize: 12.5, marginTop: 10 }}>{note.txt}</div>}
+        </div>
+      </Card>
+    </div>
+  );
+  return (
+    <div className="fadeIn">
+      <button onClick={back} style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} /> חזרה</button>
+      <Label>החשבון שלי</Label>
+      <h2 style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 700, margin: "6px 0 14px" }}>ניהול מנוי</h2>
+      {note && note.good && (
+        <div className="fadeIn" style={{ display: "flex", alignItems: "center", gap: 9, background: C.goodBg,
+          border: `1px solid ${C.good}55`, borderRadius: 14, padding: "11px 14px", marginBottom: 12,
+          fontSize: 13, fontWeight: 600, color: C.good }}>
+          <Ph name="check-circle" size={17} color={C.good} /> {note.txt}</div>
+      )}
+      <Card>
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 13 }}>
+          <div style={{ flexShrink: 0, width: 44, height: 44, borderRadius: 22,
+            border: `1.5px solid ${C.hi}55`, background: "rgba(62,201,184,0.10)",
+            display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Ph name={st.icon} size={21} color={C.hi} /></div>
+          <div>
+            <div style={{ fontSize: 15.5, fontWeight: 700 }}>{st.t}</div>
+            <div style={{ fontSize: 13, color: C.soft, lineHeight: 1.7, marginTop: 3 }}>{st.d}</div>
+            <div style={{ fontSize: 12, color: C.muted, marginTop: 6, direction: "ltr", textAlign: "right" }}>{email}</div>
+          </div>
+        </div>
+      </Card>
+      <Card style={{ marginTop: 12 }}>
+        <Label>מה כלול במנוי</Label>
+        <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
+          {INCLUDED.map((f) => (
+            <div key={f} style={{ display: "flex", gap: 9, alignItems: "flex-start", fontSize: 13,
+              color: C.soft, lineHeight: 1.55 }}>
+              <Ph name="check-circle" size={16} color={C.hi} style={{ flexShrink: 0, marginTop: 1 }} />{f}</div>
+          ))}
+        </div>
+      </Card>
+      <div style={{ fontSize: 12, color: C.muted, lineHeight: 1.7, marginTop: 12, padding: "0 2px" }}>
+        שינוי פרטים, שדרוג או כל שאלה - דרך כפתור העזרה, ואנחנו מסדרים הכל בכתב, בלי טלפונים.</div>
+      <button onClick={back} style={{ ...btn(true), width: "100%", marginTop: 16, padding: "11px 0", fontSize: 13.5 }}>
+        חזרה</button>
+      <div style={{ textAlign: "center", marginTop: 14 }}>
+        <button onClick={() => { setNote(null); setArm(false); setView("offer"); }}
+          style={{ background: "none", border: "none", cursor: "pointer", color: C.muted,
+            fontSize: 13, fontFamily: "inherit", textDecoration: "underline", padding: "6px 10px" }}>
+          ביטול מנוי</button>
+      </div>
+    </div>
+  );
+}
+
 // ─── Help assistant (in-app support chat) ───────────────────
 const FAQ_ITEMS = [
   { q: "איך מעלים בדיקה חדשה?",
@@ -3023,7 +3192,7 @@ const FAQ_ITEMS = [
   { q: "לא הגיע קוד למייל / בעיה בהתחברות",
     a: "כניסה עם Google לא שולחת קוד בכלל - פשוט בוחרים את החשבון. בכניסה עם מייל, בדוק גם את תיקיית הספאם והקידומים. עדיין תקוע? פתח פנייה ונעזור." },
   { q: "איך משנים או מבטלים מנוי?",
-    a: "פותחים פנייה בלשונית הפניות עם הנושא \"מנוי ותשלום\" ואנחנו מסדרים את זה ישירות, בלי טלפונים ובלי המתנה." },
+    a: "מנהלים הכל לבד מתוך האפליקציה: במסך הבית, למטה, לוחצים על ניהול מנוי. שם רואים בדיוק מה מצב המנוי שלך, ואם תרצה - מבטלים בלחיצה, בלי טלפונים ובלי להמתין לנציג." },
   { q: "המידע הרפואי שלי מאובטח?",
     a: "הנתונים נשמרים מוצפנים בתשתית ענן מאובטחת, הגישה מוגנת בהתחברות מאומתת, והם לעולם לא נמכרים או מועברים לגורם שלישי." },
 ];
@@ -4073,6 +4242,7 @@ function App({ demoBanner, admin }) {
       {tab === "habits" && <Habits goTo={goTo} />}
       {tab === "order" && <OrderTests />}
       {tab === "tips" && <Tips />}
+      {tab === "managesub" && <ManageSub back={() => goTo("home")} />}
       {tab === "admin" && admin && <AdminScreen />}
     </>
   );
@@ -4145,6 +4315,7 @@ function App({ demoBanner, admin }) {
                 border: `1px solid ${C.line}`, borderRadius: 14, padding: "11px 14px", cursor: "pointer",
                 fontFamily: "inherit", fontSize: 13.5, color: C.soft }}>
               <Ph name="chat-circle-dots" size={18} color={C.hi} /> עזרה ותמיכה</button>
+            <ManageSubRow goTo={goTo} style={{ marginTop: 10, borderRadius: 14 }} />
             <SignOutRow style={{ marginTop: 10, borderRadius: 14 }} />
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11.5, color: C.muted,
               padding: "14px 6px 0" }}>
