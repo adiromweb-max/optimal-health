@@ -689,7 +689,7 @@ async function loadLive() {
   const { data: { user } } = await sb.auth.getUser();
   const [mk, rs, tp, pf, hl, sp] = await Promise.all([
     sb.from("markers").select("*").eq("active", true).order("sort"),
-    sb.from("results").select("marker_code,value,test_date,sub_id").order("test_date"),
+    sb.from("results").select("id,marker_code,value,test_date,sub_id,note").order("test_date"),
     sb.from("tips").select("*").eq("active", true).order("published_at", { ascending: false }),
     sb.from("profiles").select("*").eq("id", user.id).maybeSingle(),
     sb.from("habit_logs").select("*").eq("day", today()),
@@ -704,7 +704,7 @@ async function loadLive() {
   LAST_TEST = resRows.length ? resRows.map((r) => r.test_date).sort().slice(-1)[0] : null;
   const byCode = {};
   resRows.forEach((r) => {
-    (byCode[r.marker_code] = byCode[r.marker_code] || []).push({ y: dLabel(r.test_date), v: +r.value });
+    (byCode[r.marker_code] = byCode[r.marker_code] || []).push({ y: dLabel(r.test_date), v: +r.value, id: r.id, d: r.test_date, note: r.note || null });
   });
   // מדד מחושב: יחס טריגליצרידים ל-HDL - נגזר כאן מהתוצאות, בלי שורת תוצאה בשרת
   {
@@ -1864,7 +1864,93 @@ function Habits({ goTo }) {
 }
 
 // ─── Marker detail + list ───────────────────────────────────
-function MarkerDetail({ m, back, goTo }) {
+function Measures({ m, back, onChanged }) {
+  const [editId, setEditId] = useState(null);
+  const [val, setVal] = useState("");
+  const [note, setNote] = useState("");
+  const [arm, setArm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const rows = [...m.hist].filter((h) => h.id).reverse();
+  if (!LIVE || m.computed || !rows.length) return null;
+  const inp = { boxSizing: "border-box", background: C.bg, border: `1.5px solid ${C.line}`, borderRadius: 12,
+    padding: "9px 12px", fontSize: 14, color: C.ink, fontFamily: "inherit", outline: "none" };
+  const fd = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("he-IL", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return d; } };
+  const openEdit = (h) => { setEditId(h.id); setVal(String(h.v)); setNote(h.note || ""); setArm(false); setErr(""); };
+  const refresh = async () => {
+    await loadLive();
+    const still = MARKERS.find((x) => x.code === m.code);
+    setEditId(null); setBusy(false);
+    if (!still) back(); else onChanged();
+  };
+  const save = async () => {
+    const n = parseFloat(val);
+    if (isNaN(n)) { setErr("הערך צריך להיות מספר"); return; }
+    setBusy(true); setErr("");
+    try {
+      const { error } = await sb.from("results").update({ value: n, note: note.trim() || null }).eq("id", editId);
+      if (error) throw error;
+      track("result_edit");
+      await refresh();
+    } catch (e) { console.warn("result edit failed", e); setBusy(false); setErr("השמירה נכשלה - נסה שוב"); }
+  };
+  const del = async () => {
+    if (!arm) { setArm(true); return; }
+    setBusy(true); setErr("");
+    try {
+      const { error } = await sb.from("results").delete().eq("id", editId);
+      if (error) throw error;
+      track("result_delete");
+      await refresh();
+    } catch (e) { console.warn("result delete failed", e); setBusy(false); setErr("המחיקה נכשלה - נסה שוב"); }
+  };
+  return (
+    <Card style={{ marginBottom: 16, padding: "10px 18px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 0 2px" }}>
+        <Ph name="list-checks" size={15} color={C.muted} />
+        <Label style={{ margin: 0 }}>המדידות שלך</Label>
+      </div>
+      {rows.map((h) => editId === h.id ? (
+        <div key={h.id} style={{ padding: "13px 0", borderTop: `1px solid ${C.hair}` }}>
+          <div style={{ fontSize: 12, color: C.muted, marginBottom: 8 }}>{fd(h.d)}</div>
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <input style={{ ...inp, width: 100, direction: "ltr", textAlign: "center" }} inputMode="decimal"
+              value={val} onChange={(e) => setVal(e.target.value)} />
+            <span style={{ fontSize: 12, color: C.muted }}>{m.unit}</span>
+          </div>
+          <input style={{ ...inp, width: "100%", marginTop: 8 }} placeholder="הערה אישית - למשל: אחרי מחלה, מעבדה אחרת, לא בצום"
+            value={note} onChange={(e) => setNote(e.target.value)} />
+          {err && <div style={{ color: C.alert, fontSize: 12.5, marginTop: 7 }}>{err}</div>}
+          <div style={{ display: "flex", gap: 8, marginTop: 11, flexWrap: "wrap" }}>
+            <button style={btn(false, true)} disabled={busy} onClick={save}>{busy ? "..." : "שמור"}</button>
+            <button style={btn(true, true)} disabled={busy} onClick={() => setEditId(null)}>ביטול</button>
+            <button style={{ ...btn(true, true), color: C.alert, borderColor: C.alert + "55", marginRight: "auto" }}
+              disabled={busy} onClick={del}>{arm ? "בטוח? לחץ שוב" : "מחק מדידה"}</button>
+          </div>
+        </div>
+      ) : (
+        <div key={h.id} onClick={() => openEdit(h)}
+          style={{ display: "flex", alignItems: "center", gap: 10, padding: "13px 0", borderTop: `1px solid ${C.hair}`, cursor: "pointer" }}>
+          <div style={{ flex: 1 }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 7 }}>
+              <span style={{ fontWeight: 700, fontSize: 15 }}>{h.v}</span>
+              <span style={{ fontSize: 11.5, color: C.faint }}>{m.unit}</span>
+              <span style={{ fontSize: 12, color: C.muted, marginRight: "auto" }}>{fd(h.d)}</span>
+            </div>
+            {h.note && <div style={{ fontSize: 12.5, color: C.soft, marginTop: 3, lineHeight: 1.6 }}>{h.note}</div>}
+          </div>
+          <Ph name="pencil-simple" size={15} color={C.faint} />
+        </div>
+      ))}
+      <div style={{ fontSize: 11.5, color: C.faint, lineHeight: 1.6, padding: "9px 0" }}>
+        טעות הקלדה? מדידה כפולה? לחיצה על שורה פותחת עריכה - תיקון ערך, הערה אישית או מחיקה.</div>
+    </Card>
+  );
+}
+
+function MarkerDetail({ m: m0, back, goTo }) {
+  const [ver, setVer] = useState(0);
+  const m = (LIVE && MARKERS.find((x) => x.code === m0.code)) || m0;
   const s = statusOf(m);
   const [open, setOpen] = useState("what");
   const sections = [
@@ -1911,6 +1997,7 @@ function MarkerDetail({ m, back, goTo }) {
         <Label style={{ marginBottom: 5 }}>התובנה שלך</Label>
         <div style={{ fontSize: 14.5, lineHeight: 1.7 }}>{m.insight}</div>
       </div>
+      <Measures m={m} back={back} onChanged={() => setVer((v) => v + 1)} />
       {m.habits.length > 0 && (
         <div onClick={() => goTo("habits")} style={{ display: "flex", gap: 10, alignItems: "center",
           background: C.leafBg, border: `1px solid ${C.leaf}33`, borderRadius: 18, padding: "13px 16px",
