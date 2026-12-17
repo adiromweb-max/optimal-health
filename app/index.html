@@ -1065,6 +1065,20 @@ const BrandLockup = ({ dark }) => (
     </div>
   </div>
 );
+// ─── התנתקות גלויה: לחיצה ראשונה חימוש, שנייה מאשרת (כמו דפוסי המחיקה) ───
+function SignOutRow({ style }) {
+  const [arm, setArm] = useState(false);
+  if (!LIVE || !sb) return null;
+  const click = () => {
+    if (!arm) { setArm(true); setTimeout(() => setArm(false), 4000); return; }
+    sb.auth.signOut().then(() => location.reload());
+  };
+  return (
+    <button onClick={click} style={{ ...btn(true), width: "100%", padding: "11px 0",
+      borderColor: arm ? C.alert : C.line, color: arm ? C.alert : C.muted, fontSize: 13.5, ...style }}>
+      <LogOut size={15} /> {arm ? "בטוח? לחיצה נוספת מתנתקת" : "התנתקות מהחשבון"}</button>
+  );
+}
 function EmptyHome({ goTo }) {
   const [guide, setGuide] = useState(false);
   const [remDate, setRemDate] = useState(() => new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10));
@@ -1149,6 +1163,12 @@ function EmptyHome({ goTo }) {
       </div>
       {!guide ? (
         <div style={{ marginTop: 16, display: "flex", flexDirection: "column", gap: 12 }}>
+          <div style={{ textAlign: "center", padding: "10px 0 2px" }}>
+            <img src="img/opti-magnify.png" alt="" style={{ height: 128, display: "block", margin: "0 auto" }}
+              onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }} />
+            <div style={{ fontSize: 13, color: C.muted, marginTop: 8 }}>
+              אופטי כבר מחפש את התוצאות הראשונות שלך</div>
+          </div>
           <Card style={{ padding: "15px 18px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <Ph name="stethoscope" size={20} color={C.hi} />
@@ -1250,6 +1270,7 @@ function EmptyHome({ goTo }) {
           </Card>
         </div>
       )}
+      <SignOutRow style={{ marginTop: 16 }} />
     </div>
   );
 }
@@ -2100,6 +2121,7 @@ function Markers({ selected, setSelected, goTo }) {
           </Card>
         </div>
       )}
+      <SignOutRow style={{ marginTop: 4, marginBottom: 14 }} />
       </div>
     </div>
   );
@@ -2784,7 +2806,9 @@ function Plans() {
         padding: "max(32px, 5vh) 24px 28px", boxSizing: "border-box", position: "relative", overflow: "hidden" }}>
         <Aura style={{ top: -60, left: -40 }} o={0.4} size={280} />
         <div style={{ position: "relative" }} className="fadeIn">
-          <div style={{ display: "flex", justifyContent: "center", marginBottom: 18 }}><BrandLockup dark /></div>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}><BrandLockup dark /></div>
+          <img src="img/opti-wave.png" alt="" style={{ height: 110, display: "block", margin: "0 auto 12px" }}
+            onError={(e) => { e.currentTarget.style.display = "none"; }} />
           <h1 style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, textAlign: "center",
             margin: "0 0 8px", lineHeight: 1.4 }}>שנה של רפואה מונעת,<br />במנוי אחד</h1>
           <p style={{ textAlign: "center", color: C.muted, fontSize: 13, lineHeight: 1.65, margin: "0 0 22px" }}>
@@ -2899,7 +2923,7 @@ const fmtTixDate = (d) => { try { return new Date(d).toLocaleDateString("he-IL",
 function HelpChat({ onClose, startMode }) {
   const [mode, setMode] = useState(startMode || "chat");
   const [msgs, setMsgs] = useState([
-    { role: "assistant", content: "שלום! אני העוזר של אופטימל. אפשר לשאול אותי כל דבר על האפליקציה - איך מעלים, אילו בדיקות כדאי, מה אומרים הטווחים ועוד." },
+    { role: "assistant", content: "שלום! אני אופטי, העוזר של אופטימל. אפשר לשאול אותי כל דבר על האפליקציה - איך מעלים, אילו בדיקות כדאי, מה אומרים הטווחים ועוד." },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -2973,11 +2997,11 @@ function HelpChat({ onClose, startMode }) {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
           padding: "15px 18px", borderBottom: `1px solid ${C.hair}` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <img src="dr-dan.jpg" alt="" style={{ width: 34, height: 34, borderRadius: 17,
-              objectFit: "cover", border: `1.5px solid ${C.hi}55` }}
+            <img src="img/opti-avatar.png" alt="" style={{ width: 38, height: 38, borderRadius: 19,
+              objectFit: "cover", border: `1.5px solid ${C.hi}55`, background: "rgba(62,201,184,0.12)" }}
               onError={(e) => { e.currentTarget.style.display = "none"; }} />
             <div>
-              <div style={{ fontWeight: 700, fontSize: 15 }}>עזרה ותמיכה</div>
+              <div style={{ fontWeight: 700, fontSize: 15 }}>אופטי · עזרה ותמיכה</div>
               <div style={{ fontSize: 11, color: C.muted, marginTop: 1 }}>בליווי קליני של ד״ר דן קרת</div>
             </div>
           </div>
@@ -2998,13 +3022,22 @@ function HelpChat({ onClose, startMode }) {
         {mode === "chat" && (
         <div ref={boxRef} style={{ flex: 1, overflowY: "auto", padding: "16px 16px 8px",
           display: "flex", flexDirection: "column", gap: 10 }}>
-          {msgs.map((m, i) => (
-            <div key={i} style={{ alignSelf: m.role === "user" ? "flex-end" : "flex-start",
+          {msgs.map((m, i) => m.role === "user" ? (
+            <div key={i} style={{ alignSelf: "flex-end",
               maxWidth: "85%", borderRadius: 16, padding: "10px 14px", fontSize: 14, lineHeight: 1.65,
-              whiteSpace: "pre-wrap",
-              background: m.role === "user" ? "rgba(62,201,184,0.14)" : C.card,
-              border: m.role === "user" ? `1px solid ${C.hi}33` : `1px solid ${C.line}`,
-              color: C.ink }}>{m.content}</div>
+              whiteSpace: "pre-wrap", background: "rgba(62,201,184,0.14)",
+              border: `1px solid ${C.hi}33`, color: C.ink }}>{m.content}</div>
+          ) : (
+            <div key={i} style={{ alignSelf: "flex-start", display: "flex", alignItems: "flex-end",
+              gap: 8, maxWidth: "88%" }}>
+              <img src="img/opti-avatar.png" alt="" style={{ width: 28, height: 28, borderRadius: 14,
+                objectFit: "cover", border: `1px solid ${C.hi}44`, background: "rgba(62,201,184,0.10)",
+                flexShrink: 0 }}
+                onError={(e) => { e.currentTarget.style.display = "none"; }} />
+              <div style={{ borderRadius: 16, padding: "10px 14px", fontSize: 14, lineHeight: 1.65,
+                whiteSpace: "pre-wrap", background: C.card, border: `1px solid ${C.line}`,
+                color: C.ink }}>{m.content}</div>
+            </div>
           ))}
           {busy && <div style={{ alignSelf: "flex-start", color: C.muted, fontSize: 13, padding: "4px 6px" }}
             className="glowPulse">חושב...</div>}
@@ -3999,6 +4032,7 @@ function App({ demoBanner, admin }) {
                 border: `1px solid ${C.line}`, borderRadius: 14, padding: "11px 14px", cursor: "pointer",
                 fontFamily: "inherit", fontSize: 13.5, color: C.soft }}>
               <Ph name="chat-circle-dots" size={18} color={C.hi} /> עזרה ותמיכה</button>
+            <SignOutRow style={{ marginTop: 10, borderRadius: 14 }} />
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11.5, color: C.muted,
               padding: "14px 6px 0" }}>
               <img src="dr-dan.jpg" alt="" style={{ width: 22, height: 22, borderRadius: 11,
