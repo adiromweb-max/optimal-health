@@ -341,6 +341,57 @@ const C = {
 };
 const SERIF = "'Frank Ruhl Libre', serif";
 const SH = "0 1px 2px rgba(0,0,0,.25), 0 10px 28px rgba(0,0,0,.30)";
+
+// ─── i18n: language layer (Hebrew default, English optional) ─
+let LANG = "he";
+try { if (localStorage.getItem("opt_lang") === "en") LANG = "en"; } catch (e) {}
+const isEN = () => LANG === "en";
+const DIR = () => (LANG === "en" ? "ltr" : "rtl");
+const setLang = (l) => {
+  if (l === LANG) return;
+  LANG = l;
+  try { localStorage.setItem("opt_lang", l); } catch (e) {}
+  try { document.documentElement.setAttribute("dir", DIR()); document.documentElement.setAttribute("lang", l); } catch (e) {}
+  window.dispatchEvent(new Event("optlang"));
+};
+try { document.documentElement.setAttribute("dir", DIR()); document.documentElement.setAttribute("lang", LANG); } catch (e) {}
+function useLang() {
+  const [, force] = useState(0);
+  useEffect(() => {
+    const f = () => force((n) => n + 1);
+    window.addEventListener("optlang", f);
+    return () => window.removeEventListener("optlang", f);
+  }, []);
+  return LANG;
+}
+// STR: UI string dictionary. T(key) returns the current language's string,
+// falling back to Hebrew, then to the key itself. Keys are added per surface.
+const STR = {
+  he: {},
+  en: {},
+};
+const T = (k) => {
+  const d = STR[LANG];
+  if (d && d[k] != null) return d[k];
+  return STR.he[k] != null ? STR.he[k] : k;
+};
+// English marker content lives in a parallel map keyed by marker code.
+// The Hebrew objects inside MARKERS stay untouched.
+const MARKERS_EN = {};
+const mName = (m) => (isEN() && MARKERS_EN[m.code] && MARKERS_EN[m.code].name) || m.he;
+const mHook = (code) => (isEN() && MARKERS_EN[code] && MARKERS_EN[code].hook) || MARKER_HOOKS[code];
+const mEdu = (m) => (isEN() && MARKERS_EN[m.code] && MARKERS_EN[m.code].edu) || m.edu;
+const LangToggle = ({ style }) => (
+  <div dir="ltr" style={{ display: "inline-flex", border: `1px solid ${C.line}`, borderRadius: 20,
+    overflow: "hidden", background: C.card, flexShrink: 0, ...style }}>
+    {[["he", "עב"], ["en", "EN"]].map(([l, t]) => (
+      <button key={l} onClick={() => setLang(l)} aria-label={l === "he" ? "עברית" : "English"}
+        style={{ background: LANG === l ? "rgba(62,201,184,0.14)" : "none", border: "none",
+          color: LANG === l ? C.hi : C.muted, fontSize: 11.5, fontWeight: 700, padding: "6px 12px",
+          cursor: "pointer", fontFamily: "inherit", lineHeight: 1 }}>{t}</button>
+    ))}
+  </div>
+);
 const CAT_ICON = { "לב וכלי דם": Heart, "מטבולי": Zap, "כבד": Droplet, "תזונה": Sun,
   "כליות": Waves, "הורמונים": Sparkles, "בדיקות סקר": Stethoscope, "כושר": Flame };
 const Ph = ({ name, size = 16, color, style }) => (
@@ -2820,6 +2871,7 @@ function Splash({ text }) {
   );
 }
 function Auth({ onDemo }) {
+  useLang();
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [stage, setStage] = useState("email");
@@ -2882,7 +2934,7 @@ function Auth({ onDemo }) {
     if (error) { setBusy(false); setErr("ההתחברות עם Google לא הצליחה - נסה שוב"); }
   };
   return (
-    <div dir="rtl" style={{ ...nightBg, alignItems: "center" }}>
+    <div dir={DIR()} style={{ ...nightBg, alignItems: "center" }}>
       <style>{`
         .authSide { display: none; }
         @media (min-width: 1020px) {
@@ -2916,6 +2968,7 @@ function Auth({ onDemo }) {
       <div className="authCol" style={{ width: "100%", maxWidth: 420, minHeight: "100vh", display: "flex",
         flexDirection: "column", padding: "0 26px", boxSizing: "border-box", position: "relative", overflow: "hidden" }}>
         <Aura style={{ top: -60, left: -40 }} o={0.4} size={280} />
+        <div style={{ position: "absolute", top: 14, insetInlineEnd: 16, zIndex: 5 }}><LangToggle /></div>
         <div className="authInner" style={{ position: "relative", flex: 1, display: "flex", flexDirection: "column",
           justifyContent: "flex-start", paddingTop: "max(42px, 9vh)" }}>
           <div className="authCompact">
@@ -4493,6 +4546,7 @@ function OrderTests() {
 }
 
 function App({ demoBanner, admin }) {
+  useLang();
   const [tab, setTab] = useState("home");
   const [selMarker, setSelMarker] = useState(null);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -4548,7 +4602,7 @@ function App({ demoBanner, admin }) {
     </div>
   ) : null;
   return (
-    <div dir="rtl" style={{ minHeight: "100vh", background: C.bg, display: "flex", justifyContent: "center",
+    <div dir={DIR()} style={{ minHeight: "100vh", background: C.bg, display: "flex", justifyContent: "center",
       fontFamily: "'Heebo', sans-serif", color: C.ink }}>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700&display=swap');
         * { -webkit-tap-highlight-color: transparent }
@@ -4580,7 +4634,7 @@ function App({ demoBanner, admin }) {
           <aside style={{ width: 234, flexShrink: 0, borderInlineEnd: `1px solid ${C.hair}`,
             background: C.paper, display: "flex", flexDirection: "column",
             padding: "30px 16px 26px", boxSizing: "border-box", position: "sticky", top: 0, height: "100vh" }}>
-            <div style={{ padding: "0 10px 24px" }}><BrandLockup dark /></div>
+            <div style={{ padding: "0 10px 18px" }}><BrandLockup dark /><LangToggle style={{ marginTop: 14 }} /></div>
             {tabs.filter((t) => t.id !== "upload").map(({ id, label, ph }) => (
               <button key={id} onClick={() => goTo(id)}
                 style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "start",
@@ -4626,7 +4680,8 @@ function App({ demoBanner, admin }) {
       ) : (
       <div style={{ width: "100%", maxWidth: 420, background: C.paper, minHeight: "100vh", display: "flex", flexDirection: "column" }}>
         {banner}
-        <main style={{ flex: 1, padding: "18px 16px 100px", overflowY: "auto" }}>
+        <div style={{ display: "flex", justifyContent: "flex-end", padding: "10px 16px 0" }}><LangToggle /></div>
+        <main style={{ flex: 1, padding: "8px 16px 100px", overflowY: "auto" }}>
           {screen}
         </main>
         {!helpOpen && (
