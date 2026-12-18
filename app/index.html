@@ -1673,34 +1673,42 @@ const Gauge = ({ m }) => {
     <div style={{ margin: "2px 0 4px" }}>
       <div style={{ direction: "ltr", display: "flex", justifyContent: "center" }}>
         <svg width="260" height="140" viewBox="0 0 260 140">
-          {/* fine tick scale */}
-          {Array.from({ length: 31 }, (_, i) => {
-            const a = 180 - i * 6;
-            const [x1, y1] = polar(cx, cy, r + 7, a);
-            const [x2, y2] = polar(cx, cy, r + (i % 5 ? 10 : 13.5), a);
-            return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
-              stroke={i % 5 ? C.hair : C.faint} strokeWidth={i % 5 ? 1 : 1.4} />;
-          })}
-          {/* zone bands — thin; the active zone is lit, the rest recede */}
+          <defs>
+            <filter id="gaugeGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" />
+            </filter>
+          </defs>
+          {/* quiet full track */}
+          <path d={arcPath(cx, cy, r, 180, 0)} fill="none" stroke={C.hair}
+            strokeWidth="11" strokeLinecap="round" opacity="0.55" />
+          {/* zone arcs — the active zone glows, the rest whisper */}
           {segs.map(([a, b, col], i) => {
             if (b <= a) return null;
-            const a1 = deg(a) - (i === 0 ? 0 : 1.6);
-            const a2 = deg(b) + (i === segs.length - 1 ? 0 : 1.6);
+            const a1 = deg(a) - (i === 0 ? 0 : 2.2);
+            const a2 = deg(b) + (i === segs.length - 1 ? 0 : 2.2);
             const active = v >= a && v <= b;
-            return <path key={i} d={arcPath(cx, cy, r, a1, a2)} fill="none" stroke={col}
-              strokeWidth={active ? 6 : 4.5} opacity={active ? 0.92 : 0.26} strokeLinecap="round" />;
+            return (
+              <g key={i}>
+                {active && <path d={arcPath(cx, cy, r, a1, a2)} fill="none" stroke={col}
+                  strokeWidth="12" strokeLinecap="round" opacity="0.45" filter="url(#gaugeGlow)" />}
+                <path d={arcPath(cx, cy, r, a1, a2)} fill="none" stroke={col}
+                  strokeWidth={active ? 9 : 7} opacity={active ? 1 : 0.16} strokeLinecap="round" />
+              </g>
+            );
           })}
-          {/* threshold figures on the scale */}
+          {/* threshold figures — small, outside the arc, no tick lines */}
           {bounds.map((b, i) => {
-            const [tx, ty] = polar(cx, cy, r - 16, deg(b));
-            return <text key={i} x={tx} y={ty + 3} fontSize="9.5" fill={C.muted} textAnchor="middle">{fmt(b)}</text>;
+            const [tx, ty] = polar(cx, cy, r + 17, deg(b));
+            return <text key={i} x={tx} y={ty + 3} fontSize="9.5" fontWeight="600"
+              fill={C.muted} textAnchor="middle">{fmt(b)}</text>;
           })}
-          {/* reading marker — glowing point on the scale, no needle */}
+          {/* reading marker — a point of light with a soft halo */}
           <g style={{ transform: `rotate(${180 - nd}deg)`, transformOrigin: `${cx}px ${cy}px`,
             transition: "transform 1.3s cubic-bezier(.22,1,.36,1)" }}>
-            <circle cx={cx - r} cy={cy} r="11" fill={zone[2]} opacity="0.2" />
-            <circle cx={cx - r} cy={cy} r="6" fill={C.card} stroke={C.ink} strokeWidth="2.2" />
-            <circle cx={cx - r} cy={cy} r="2.4" fill={zone[2]} />
+            <circle cx={cx - r} cy={cy} r="15" fill={zone[2]} opacity="0.22" filter="url(#gaugeGlow)" />
+            <circle cx={cx - r} cy={cy} r="7.5" fill={zone[2]} opacity="0.3" />
+            <circle cx={cx - r} cy={cy} r="5.2" fill="#fff" opacity="0.95" />
+            <circle cx={cx - r} cy={cy} r="3" fill={zone[2]} />
           </g>
           {/* central reading */}
           <text x={cx} y={cy - 28} textAnchor="middle" fontFamily="'Frank Ruhl Libre', serif"
