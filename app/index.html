@@ -2852,7 +2852,7 @@ function Habits({ goTo }) {
       </Card>
       </div>
 
-      <div style={{ borderInlineStart: `3px solid ${C.hi}`, padding: 4, paddingInlineStart: 14, margin: "18px 2px 0" }}>
+      <div style={{ background: "rgba(62,201,184,0.08)", borderRadius: 12, padding: "12px 14px", margin: "18px 2px 0" }}>
         <div style={{ fontSize: 13.5, lineHeight: 1.7, color: C.soft }}>
           <b style={{ color: C.ink }}>{T("hb_why_b")}</b>{T("hb_why_rest")}</div>
       </div>
@@ -3017,7 +3017,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
       </Card>
       )}
       {!fv && mInsight(m) && (
-      <div style={{ borderInlineStart: `3px solid ${C.hi}`, padding: 4, paddingInlineStart: 14, margin: "16px 2px" }}>
+      <div style={{ background: "rgba(62,201,184,0.08)", borderRadius: 12, padding: "12px 14px", margin: "16px 2px" }}>
         <Label style={{ marginBottom: 5 }}>{T("your_insight")}</Label>
         <div style={{ fontSize: 14.5, lineHeight: 1.7 }}>{mInsight(m)}</div>
       </div>
@@ -3522,7 +3522,7 @@ function Tips() {
         {t.deep?.map((p, i) => (
           <p key={i} style={{ fontSize: 14.5, lineHeight: 1.8, color: C.soft, margin: "0 0 13px" }}>{p}</p>))}
         {t.action && (
-          <div style={{ borderInlineStart: `3px solid ${C.hi}`, padding: 4, paddingInlineStart: 14, marginTop: 18 }}>
+          <div style={{ background: "rgba(62,201,184,0.08)", borderRadius: 12, padding: "12px 14px", marginTop: 18 }}>
             <Label style={{ marginBottom: 5 }}>{T("tips_next")}</Label>
             <div style={{ fontSize: 14.5, lineHeight: 1.65 }}>{t.action}</div>
           </div>)}
@@ -4531,7 +4531,7 @@ function HelpChat({ onClose, startMode, goTo }) {
                     <div style={{ fontSize: 12.5, color: C.soft, marginTop: 7, lineHeight: 1.6,
                       whiteSpace: "pre-wrap" }}>{t.body}</div>
                     {t.reply && (
-                      <div style={{ marginTop: 9, borderInlineStart: `3px solid ${C.hi}66`,
+                      <div style={{ marginTop: 9,
                         background: "rgba(62,201,184,0.06)", borderRadius: 10, padding: "9px 12px" }}>
                         <div style={{ fontSize: 11, fontWeight: 700, color: C.hi, marginBottom: 3 }}>{T("tix_reply")}</div>
                         <div style={{ fontSize: 12.5, lineHeight: 1.65, whiteSpace: "pre-wrap" }}>{t.reply}</div>
