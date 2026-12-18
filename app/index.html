@@ -423,6 +423,15 @@ const STR = {
     measures_err_save: "השמירה נכשלה - נסה שוב", measures_err_del: "המחיקה נכשלה - נסה שוב",
     save: "שמור", cancel: "ביטול", del_confirm: "בטוח? לחץ שוב", del_measure: "מחק מדידה",
     measures_hint: "טעות הקלדה? מדידה כפולה? לחיצה על שורה פותחת עריכה - תיקון ערך, הערה אישית או מחיקה.",
+    // תוצאה קטגורית (אולטרסאונד כבד): בחירה מרשימה במקום מספר
+    ch_add_title: "הוספת תוצאה", ch_add_sub: "בחר את הממצא שמופיע בסיכום הבדיקה, ואת תאריך הבדיקה.",
+    ch_date: "תאריך הבדיקה", ch_add_btn: "שמור תוצאה", ch_add_short: "הוספה", ch_saved: "התוצאה נשמרה",
+    ch_pick_err: "בחר את הממצא מהרשימה", ch_date_err: "בחר תאריך תקין שאינו בעתיד",
+    ch_hint: "טעות? לחיצה על שורה פותחת עריכה - שינוי הממצא, הערה אישית או מחיקה.",
+    ch_upload_title: "עשית אולטרסאונד בטן עליונה?",
+    ch_upload_sub: "את ממצא הכבד מזינים כאן ידנית: בוחרים אותו מתוך סיכום הבדיקה.",
+    ch_scale: "סולם הממצאים", ch_worse: "הממצא החמיר מאז הבדיקה הקודמת · לחץ לתובנה ולצעדים",
+    ch_scale_note: "כבד תקין הוא היעד. דרגה קלה היא איתות מוקדם שעדיין הפיך; דרגה בינונית או קשה מצדיקה שיחה עם הרופא.",
     // freeview + plans + managesub
     upg_btn: "שדרוג המנוי",
     locked_chart: "כאן ייבנה גרף המעקב האישי שלך",
@@ -685,6 +694,14 @@ const STR = {
     measures_err_save: "Saving failed - try again", measures_err_del: "Deleting failed - try again",
     save: "Save", cancel: "Cancel", del_confirm: "Sure? Tap again", del_measure: "Delete measurement",
     measures_hint: "Typo? Duplicate entry? Tap a row to edit it: fix the value, add a personal note, or delete.",
+    ch_add_title: "Add a result", ch_add_sub: "Pick the finding stated in the exam summary, and the exam date.",
+    ch_date: "Exam date", ch_add_btn: "Save result", ch_add_short: "Add", ch_saved: "Result saved",
+    ch_pick_err: "Pick the finding from the list", ch_date_err: "Pick a valid date that isn't in the future",
+    ch_hint: "Made a mistake? Tap a row to edit it: change the finding, add a personal note, or delete.",
+    ch_upload_title: "Had an upper abdominal ultrasound?",
+    ch_upload_sub: "Record the liver finding here by hand: pick it from the exam summary.",
+    ch_scale: "Finding scale", ch_worse: "Worse than your previous scan · tap for the insight and next steps",
+    ch_scale_note: "A normal liver is the target. A mild grade is an early signal that is still reversible; a moderate or severe grade is worth a talk with your doctor.",
     // freeview + plans + managesub
     upg_btn: "Upgrade my plan",
     locked_chart: "Your personal tracking chart will be built right here",
@@ -1027,6 +1044,12 @@ const MARKERS_EN = {
       why: "The strongest inherited risk factor for heart disease, and most doctors never test it.",
       improve: "You can't change it, but people with a high level compensate with an especially low ApoB.",
       doctor: "Yours is normal. Nothing further needed." } },
+  liver_us: { name: "Upper abdominal ultrasound (liver)", hook: "A direct look at your liver. Fatty liver can show up here even when the enzymes are normal",
+    insight: "Your liver looked normal in 2023, and the 2025 ultrasound found mild fatty liver. That fits the rising ALT, and at this stage it's fully reversible.",
+    edu: { what: "An ultrasound of the upper abdomen shows the texture of your liver. A fatty liver looks brighter than normal, and the examiner grades it as mild, moderate or severe.",
+      why: "Fatty liver is one of the most common findings on this scan, and it usually causes no symptoms. It's linked to insulin resistance and heart risk, and left alone it can progress to inflammation and scarring of the liver.",
+      improve: "At a mild grade it's reversible: losing 5-10% of body weight, cutting back on sugar, sweet drinks and alcohol, and exercising regularly all reduce liver fat.",
+      doctor: "A moderate or severe grade, or fatty liver alongside high liver enzymes? Ask your doctor about checking for liver scarring: a FIB-4 score from routine blood tests, and elastography (FibroScan) if needed." } },
 };
 // English category names (the Hebrew names stay the data keys everywhere)
 const CATS_EN = { "לב וכלי דם": "Heart & arteries", "מטבולי": "Metabolic", "כבד": "Liver",
@@ -1117,6 +1140,7 @@ const MARKER_HOOKS = {
   alt: "הכבד לא כואב - המדד הזה מדבר בשבילו",
   ast: "השותף השקט של ALT - היחס ביניהם מספר סיפור",
   ggt: "האנזים שמסגיר עומס של אלכוהול וסוכר על הכבד",
+  liver_us: "המבט הישיר על הכבד - כבד שומני נראה כאן גם כשהאנזימים תקינים",
   vitd: "רוב הישראלים בחסר - גם במדינה מוצפת שמש",
   ferritin: "עייפות לא מוסברת? תתחיל כאן",
   egfr: "הכליות שותקות עד שמאוחר - ככה עוקבים אחריהן בזמן",
@@ -1124,6 +1148,36 @@ const MARKER_HOOKS = {
   psa: "בדיקת דם פשוטה היום במקום הפתעה בגיל 60",
   vo2: "המנבא החזק ביותר לאריכות חיים - חזק מכל בדיקת דם",
 };
+// ─── תוצאות קטגוריות ───
+// מדד שהתוצאה שלו היא ממצא מתוך רשימה ולא מספר. נשמר בטבלת results כמספר הדרגה (0 = תקין),
+// ולכן סטטוס, ציון, מגמה, היסטוריה ועריכה עובדים כמו בכל מדד:
+// optMax 0 = מיטבי, stdMax 1 = לתשומת לב, מעל זה = דורש בירור. במסך מוצגת התווית במקום המספר.
+const CHOICE_MARKERS = {
+  liver_us: {
+    he: ["כבד תקין", "כבד שומני - דרגה קלה", "כבד שומני - דרגה בינונית", "כבד שומני - דרגה קשה"],
+    en: ["Normal liver", "Fatty liver - mild", "Fatty liver - moderate", "Fatty liver - severe"],
+    heShort: ["תקין", "דרגה קלה", "דרגה בינונית", "דרגה קשה"],
+    enShort: ["Normal", "Mild", "Moderate", "Severe"],
+  },
+};
+const isChoice = (m) => !!(m && CHOICE_MARKERS[m.code]);
+const choiceLabels = (code, short) => {
+  const c = CHOICE_MARKERS[code];
+  return isEN() ? (short ? c.enShort : c.en) : (short ? c.heShort : c.he);
+};
+// ערך לתצוגה: תווית למדד קטגורי, המספר עצמו לכל מדד אחר
+const fmtV = (m, v, short) => {
+  if (!isChoice(m)) return v;
+  const l = choiceLabels(m.code, short)[Math.round(v)];
+  return l != null ? l : v;
+};
+// הגדרת המדד בצד הלקוח: משמשת את הדמו, ובמצב חי משלימה את הרשימה אם השורה עוד לא קיימת בטבלת markers
+const LIVER_US_DEF = { code: "liver_us", he: "אולטרסאונד בטן עליונה (כבד)", cat: "כבד", unit: "",
+  optMax: 0, stdMax: 1, avail: "basket", habits: ["window", "walk"],
+  edu: { what: "בדיקת אולטרסאונד של הבטן העליונה מראה את מרקם הכבד. כבד שומני נראה בהיר מהרגיל, והבודק מדרג אותו: קלה, בינונית או קשה.",
+    why: "כבד שומני הוא מהממצאים הנפוצים בבדיקה הזו, ולרוב אין לו תסמינים. הוא קשור לתנגודת אינסולין ולסיכון לבבי, ובלי טיפול הוא עלול להתקדם לדלקת ולצלקות בכבד.",
+    improve: "בדרגה קלה המצב הפיך: ירידה של 5-10% במשקל, פחות סוכר, משקאות ממותקים ואלכוהול, ופעילות גופנית סדירה מפחיתים את השומן בכבד.",
+    doctor: "דרגה בינונית או קשה, או כבד שומני לצד אנזימי כבד גבוהים? שווה לשאול את הרופא על הערכת צלקות בכבד: חישוב FIB-4 מבדיקות דם שגרתיות, ולפי הצורך אלסטוגרפיה (פיברוסקן)." } };
 let MARKERS = [
   { code: "apob", he: "ApoB", cat: "לב וכלי דם", unit: "mg/dL", optMax: 60, stdMax: 130,
     refs: [
@@ -1251,6 +1305,9 @@ let MARKERS = [
       why: "רגיש יותר מ-ALT לשינויים מוקדמים, ומנבא עצמאי לתחלואה מטבולית.",
       improve: "הפחתת אלכוהול היא המנוף המהיר ביותר; ירקות ממשפחת המצליבים תומכים.",
       doctor: "ALT במגמת עלייה? בקש GGT באותה דגימה - השילוב מדויק יותר." } },
+  { ...LIVER_US_DEF,
+    hist: [{ y: "2023", v: 0 }, { y: "2025", v: 1 }],
+    insight: "ב-2023 הכבד נראה תקין, ובאולטרסאונד של 2025 נמצא כבד שומני בדרגה קלה. זה מתיישב עם עליית ה-ALT, ובשלב הזה המצב הפיך לגמרי." },
   { code: "egfr", he: "תפקוד כליות eGFR", cat: "כליות", unit: "mL/min", optMin: 90, optMax: 110, stdMax: 120, higherBetter: true,
     hist: [{ y: "2022", v: 97 }, { y: "2023", v: 96 }, { y: "2024", v: 95 }, { y: "2025", v: 95 }],
     insight: "יציב מעל 90 - הכליות מסננות מצוין. ירידה איטית עם הגיל היא טבעית; מה שחשוב זה הקצב.",
@@ -1465,7 +1522,24 @@ const sb = (typeof supabase !== "undefined" && supabase?.createClient)
 const TIP_ICONS = { "כבד": Droplet, "לחץ דם": Heart, "מיקרוביום": Leaf, "כושר": Activity, "צום": Flame, "שינה": Sparkles };
 const dLabel = (iso) => iso.slice(8, 10) + "." + iso.slice(5, 7) + "." + iso.slice(2, 4);
 const today = () => new Date().toISOString().slice(0, 10);
+// תובנה למדד קטגורי: אין אחוזי שינוי, רק הממצא האחרון והכיוון מול הבדיקה הקודמת
+const choiceInsight = (m) => {
+  const v = m.hist[m.hist.length - 1].v, s = statusVal(m, v);
+  let pre = "";
+  if (m.hist.length > 1) {
+    const p = m.hist[m.hist.length - 2].v;
+    pre = isEN() ? (v < p ? "Improved since your previous scan. " : v > p ? "Worse than your previous scan. " : "No change since your previous scan. ")
+      : (v < p ? "שיפור מאז הבדיקה הקודמת. " : v > p ? "החמרה מאז הבדיקה הקודמת. " : "ללא שינוי מאז הבדיקה הקודמת. ");
+  }
+  if (isEN()) return pre + (s === "optimal" ? "Your latest ultrasound showed a normal liver, with no sign of fatty liver."
+    : s === "watch" ? "Mild fatty liver. At this stage it's reversible, and lifestyle changes can bring the liver back to normal."
+    : "Moderate or severe fatty liver. Worth discussing the next steps with your doctor.");
+  return pre + (s === "optimal" ? "האולטרסאונד האחרון הראה כבד תקין, בלי סימן לכבד שומני."
+    : s === "watch" ? "כבד שומני בדרגה קלה. בשלב הזה המצב הפיך, ושינוי באורח החיים יכול להחזיר את הכבד לתקין."
+    : "כבד שומני בדרגה בינונית או קשה. מומלץ לשוחח עם הרופא על המשך הבירור.");
+};
 const autoInsight = (m) => {
+  if (isChoice(m)) return choiceInsight(m);
   const v = m.hist[m.hist.length - 1].v, s = statusVal(m, v);
   let txt;
   if (isEN()) {
@@ -1534,7 +1608,14 @@ async function loadLive() {
     habits: (r.habit_keys || []).filter((h) => HABITS[h]), refs: r.refs || [],
     edu: { what: r.explanation || "", why: r.why_important || "", improve: r.how_improve || "", doctor: r.when_doctor || "" },
     hist: byCode[r.code] || [],
+    // מדד קטגורי: הספים קבועים בצד הלקוח (0 = מיטבי, 1 = לתשומת לב, 2-3 = דורש בירור)
+    ...(CHOICE_MARKERS[r.code] ? { optMin: undefined, stdMin: undefined, optMax: 0, stdMax: 1, higherBetter: false } : {}),
+    ...(r.code === LIVER_US_DEF.code && !(r.habit_keys || []).length ? { habits: LIVER_US_DEF.habits } : {}),
   }));
+  // אולטרסאונד כבד: אם השורה עוד לא נוספה לטבלת markers, ההגדרה המקומית משלימה אותה
+  if (!all.some((m) => m.code === LIVER_US_DEF.code)) {
+    all.push({ ...LIVER_US_DEF, hist: byCode[LIVER_US_DEF.code] || [] });
+  }
   MARKERS = all.filter((m) => m.hist.length);
   PENDING_MARKERS = all.filter((m) => !m.hist.length);
   MARKERS.forEach((m) => { m.insight = autoInsight(m); });
@@ -1635,6 +1716,30 @@ const RangeBar = ({ m }) => {
         <span>{T("opt_short")}{m.optMin ? ` ${m.optMin}-${m.optMax}` : ` ${T("upto")} ${m.optMax}`}</span>
         <span>{T("lab_cutoff_short")} {m.stdMax}</span>
       </div>
+    </div>
+  );
+};
+
+// סולם ממצאים למדד קטגורי (במקום מד המחוג): כל דרגה בצבע הסטטוס שלה, הממצא הנוכחי מודגש.
+// עם onPick הסולם הופך לבחירה (הוספה ועריכה של תוצאה)
+const GradeScale = ({ m, v, onPick }) => {
+  const sel = v == null ? -1 : Math.round(v);
+  return (
+    <div role={onPick ? "radiogroup" : undefined} style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+      {choiceLabels(m.code).map((l, i) => {
+        const s = statusVal(m, i), on = i === sel;
+        return (
+          <div key={i} role={onPick ? "radio" : undefined} aria-checked={onPick ? on : undefined}
+            onClick={onPick ? () => onPick(i) : undefined}
+            style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 13px", borderRadius: 12,
+              cursor: onPick ? "pointer" : "default", background: on ? ST[s].bg : "transparent",
+              border: `1px solid ${on ? ST[s].c + "99" : C.hair}`, opacity: onPick || sel < 0 || on ? 1 : 0.5 }}>
+            <span style={{ width: 9, height: 9, borderRadius: 5, background: ST[s].c, flexShrink: 0 }} />
+            <span style={{ flex: 1, fontSize: 13.5, fontWeight: on ? 700 : 500, color: C.ink }}>{l}</span>
+            {on && <Check size={15} color={ST[s].c} />}
+          </div>
+        );
+      })}
     </div>
   );
 };
@@ -2536,7 +2641,7 @@ function Home({ goTo }) {
   // אריחי "במוקד": המדדים שהכי דורשים תשומת לב + השינויים הגדולים, בסגנון אפליקציית מזג האוויר
   const sevRank = { alert: 2, watch: 1, optimal: 0 };
   const chgOf = (m) => {
-    if (m.hist.length < 2) return 0;
+    if (isChoice(m) || m.hist.length < 2) return 0;
     const a = m.hist[m.hist.length - 2].v, b = m.hist[m.hist.length - 1].v;
     return a ? Math.round(((b - a) / a) * 100) : 0;
   };
@@ -2619,7 +2724,9 @@ function Home({ goTo }) {
                     <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{mName(m)}</span>
                   </div>
                   <div style={{ marginTop: 7 }}>
-                    <span style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 700 }}>{last}</span>
+                    {isChoice(m)
+                      ? <span style={{ fontFamily: SERIF, fontSize: 19, fontWeight: 700, lineHeight: "31px" }}>{fmtV(m, last, true)}</span>
+                      : <span style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 700 }}>{last}</span>}
                     <span style={{ fontSize: 10.5, color: C.muted }}> {m.unit}</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6, fontSize: 10.5 }}>
@@ -2682,10 +2789,10 @@ function Home({ goTo }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 10 }}>
               <div>
                 <div style={{ fontFamily: SERIF, fontSize: 21, fontWeight: 700 }}>{mName(m)}</div>
-                <div style={{ fontSize: 13, color: C.muted, marginTop: 3 }}>{T("hm_rising")}</div>
+                <div style={{ fontSize: 13, color: C.muted, marginTop: 3 }}>{T(isChoice(m) ? "ch_worse" : "hm_rising")}</div>
               </div>
               <div style={{ textAlign: isEN() ? "right" : "left" }}>
-                <span style={{ fontFamily: SERIF, fontSize: 27, fontWeight: 700 }}>{m.hist[m.hist.length - 1].v}</span>
+                <span style={{ fontFamily: SERIF, fontSize: isChoice(m) ? 18 : 27, fontWeight: 700 }}>{fmtV(m, m.hist[m.hist.length - 1].v, true)}</span>
                 <span style={{ fontSize: 11.5, color: C.muted }}> {m.unit}</span>
               </div>
             </div>
@@ -2910,11 +3017,15 @@ function Measures({ m, back, onChanged }) {
       {rows.map((h) => editId === h.id ? (
         <div key={h.id} style={{ padding: "13px 0", borderTop: `1px solid ${C.hair}` }}>
           <div style={{ fontSize: 12, color: C.muted, marginBottom: 8 }}>{fd(h.d)}</div>
+          {isChoice(m) ? (
+            <GradeScale m={m} v={val === "" ? null : +val} onPick={(i) => setVal(String(i))} />
+          ) : (
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
             <input style={{ ...inp, width: 100, direction: "ltr", textAlign: "center" }} inputMode="decimal"
               value={val} onChange={(e) => setVal(e.target.value)} />
             <span style={{ fontSize: 12, color: C.muted }}>{m.unit}</span>
           </div>
+          )}
           <input style={{ ...inp, width: "100%", marginTop: 8 }} placeholder={T("measures_note_ph")}
             value={note} onChange={(e) => setNote(e.target.value)} />
           {err && <div style={{ color: C.alert, fontSize: 12.5, marginTop: 7 }}>{err}</div>}
@@ -2930,7 +3041,7 @@ function Measures({ m, back, onChanged }) {
           style={{ display: "flex", alignItems: "center", gap: 10, padding: "13px 0", borderTop: `1px solid ${C.hair}`, cursor: "pointer" }}>
           <div style={{ flex: 1 }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 7 }}>
-              <span style={{ fontWeight: 700, fontSize: 15 }}>{h.v}</span>
+              <span style={{ fontWeight: 700, fontSize: 15 }}>{fmtV(m, h.v)}</span>
               <span style={{ fontSize: 11.5, color: C.faint }}>{m.unit}</span>
               <span style={{ fontSize: 12, color: C.muted, marginInlineStart: "auto" }}>{fd(h.d)}</span>
             </div>
@@ -2940,9 +3051,77 @@ function Measures({ m, back, onChanged }) {
         </div>
       ))}
       <div style={{ fontSize: 11.5, color: C.faint, lineHeight: 1.6, padding: "9px 0" }}>
-        {T("measures_hint")}</div>
+        {T(isChoice(m) ? "ch_hint" : "measures_hint")}</div>
     </Card>
   );
+}
+
+// הוספת תוצאה למדד קטגורי (אולטרסאונד כבד): בחירת ממצא + תאריך הבדיקה + הערה.
+// נשמר בטבלת results כמו כל תוצאה, לפרופיל הפעיל (כולל בני משפחה). בדמו - בזיכרון בלבד.
+function ChoiceEntry({ m, onSaved, flat }) {
+  // התאריך של היום לפי השעון המקומי (לא UTC), כדי שבדיקה מהבוקר לא תיחסם כ"עתידית"
+  const localDay = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const [sel, setSel] = useState(null);
+  const [date, setDate] = useState(localDay());
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [ok, setOk] = useState(false);
+  const inp = { boxSizing: "border-box", background: C.bg, border: `1.5px solid ${C.line}`, borderRadius: 12,
+    padding: "9px 12px", fontSize: 14, color: C.ink, fontFamily: "inherit", outline: "none" };
+  const save = async () => {
+    if (sel == null) { setErr(T("ch_pick_err")); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > localDay()) { setErr(T("ch_date_err")); return; }
+    setBusy(true); setErr(""); setOk(false);
+    try {
+      if (LIVE) {
+        const { data: { user } } = await sb.auth.getUser();
+        const subId = ACTIVE_SUB ? ACTIVE_SUB.id : null;
+        // תוצאה אחת לכל תאריך: אותו מדד באותו תאריך לאותו פרופיל מתעדכן במקום להיכפל (כמו בהעלאה)
+        let delQ = sb.from("results").delete().eq("user_id", user.id).eq("test_date", date).eq("marker_code", m.code);
+        delQ = subId ? delQ.eq("sub_id", subId) : delQ.is("sub_id", null);
+        const { error: delErr } = await delQ;
+        if (delErr) throw delErr;
+        const { error } = await sb.from("results").insert({ user_id: user.id, sub_id: subId, marker_code: m.code,
+          value: sel, test_date: date, note: note.trim() || null });
+        if (error) throw error;
+        track("result_manual", { marker: m.code });
+        await loadLive();
+      } else {
+        const dm = MARKERS.find((x) => x.code === m.code);
+        if (dm) dm.hist = [...dm.hist, { y: dLabel(date), v: sel }];
+      }
+      setSel(null); setNote(""); setBusy(false); setOk(true);
+      if (onSaved) onSaved();
+    } catch (e) { console.warn("manual result failed", e); setBusy(false); setErr(T("measures_err_save")); }
+  };
+  const body = (
+    <>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: flat ? "0 0 4px" : "8px 0 2px" }}>
+        <Ph name="plus-circle" size={15} color={C.muted} />
+        <Label style={{ margin: 0 }}>{T("ch_add_title")}</Label>
+      </div>
+      <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.6, margin: "4px 0 11px" }}>{T("ch_add_sub")}</div>
+      {LIVE && ACTIVE_SUB && (
+        <div style={{ fontSize: 12.5, fontWeight: 600, color: "#1C8A72", marginBottom: 10 }}>
+          {isEN() ? `Saved to ${ACTIVE_SUB.name}'s profile` : `נשמר בפרופיל של ${ACTIVE_SUB.name}`}</div>
+      )}
+      <GradeScale m={m} v={sel} onPick={(i) => { setSel(i); setErr(""); setOk(false); }} />
+      <div style={{ display: "flex", gap: 10, alignItems: "center", marginTop: 12, flexWrap: "wrap" }}>
+        <span style={{ fontSize: 12.5, color: C.muted }}>{T("ch_date")}</span>
+        <input type="date" value={date} max={localDay()} onChange={(e) => { setDate(e.target.value); setErr(""); }}
+          style={{ ...inp, direction: "ltr", colorScheme: "dark" }} />
+      </div>
+      <input style={{ ...inp, width: "100%", marginTop: 10 }} placeholder={T("measures_note_ph")}
+        value={note} onChange={(e) => setNote(e.target.value)} />
+      {err && <div style={{ color: C.alert, fontSize: 12.5, marginTop: 8 }}>{err}</div>}
+      {ok && <div style={{ color: C.good, fontSize: 12.5, fontWeight: 600, marginTop: 8, display: "flex", alignItems: "center", gap: 5 }}>
+        <Check size={14} /> {T("ch_saved")}</div>}
+      <button style={{ ...btn(false, true), marginTop: 12 }} disabled={busy} onClick={save}>
+        {busy ? "..." : T("ch_add_btn")}</button>
+    </>
+  );
+  return flat ? <div>{body}</div> : <Card style={{ marginBottom: 16, padding: "10px 18px 16px" }}>{body}</Card>;
 }
 
 function MarkerDetail({ m: m0, back, goTo }) {
@@ -2970,14 +3149,21 @@ function MarkerDetail({ m: m0, back, goTo }) {
               padding: "4px 11px", border: `1px solid ${C.line}`, display: "inline-flex", alignItems: "center", gap: 4 }}>
               <Sparkles size={11} /> {T("computed_badge")}</span>)}<AvailTag m={m} /></div>
         </div>
-        {!fv && m.hist.length > 0 && (
+        {!fv && m.hist.length > 0 && !isChoice(m) && (
         <div style={{ textAlign: isEN() ? "right" : "left" }}>
           <span style={{ fontFamily: SERIF, fontSize: 40, fontWeight: 700, lineHeight: 1 }}>{m.hist[m.hist.length - 1].v}</span>
           <div style={{ fontSize: 12, color: C.muted, marginTop: 2 }}>{m.unit}</div>
         </div>
         )}
       </div>
-      {fv ? (
+      {fv && isChoice(m) ? (
+      <Card style={{ marginTop: 16, padding: "16px 16px 16px" }}>
+        <Label style={{ marginBottom: 10 }}>{T("ch_scale")}</Label>
+        <GradeScale m={m} v={null} />
+        <div style={{ fontSize: 12, color: C.muted, lineHeight: 1.65, marginTop: 10, padding: "0 2px" }}>
+          {T("ch_scale_note")}</div>
+      </Card>
+      ) : fv ? (
       <Card style={{ marginTop: 16, padding: "16px 16px 16px" }}>
         <LockedChart goTo={goTo} />
         <div style={{ display: "flex", gap: 10, marginTop: 14 }}>
@@ -2999,8 +3185,22 @@ function MarkerDetail({ m: m0, back, goTo }) {
       </Card>
       ) : (
       <Card style={{ marginTop: 16, padding: "18px 16px 12px" }}>
-        <Gauge m={m} />
-        {m.hist.length > 1 && (
+        {isChoice(m) ? <GradeScale m={m} v={m.hist.length ? m.hist[m.hist.length - 1].v : null} /> : <Gauge m={m} />}
+        {isChoice(m) && m.hist.length > 1 && (
+          <div style={{ direction: "ltr", height: 160, marginTop: 14 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={m.hist} margin={{ top: 5, right: 8, left: 0, bottom: 0 }}>
+                <ReferenceArea y1={0} y2={0.5} fill={C.good} fillOpacity={0.07} />
+                <XAxis dataKey="y" tick={{ fontSize: 11, fill: C.muted }} axisLine={false} tickLine={false} />
+                <YAxis domain={[0, 3]} ticks={[0, 1, 2, 3]} width={isEN() ? 62 : 74} interval={0}
+                  tickFormatter={(x) => fmtV(m, x, true)} tick={{ fontSize: 10.5, fill: C.muted }} axisLine={false} tickLine={false} />
+                <Tooltip formatter={(x) => [fmtV(m, x), mName(m)]} contentStyle={{ background: C.card, border: `1px solid ${C.line}`, borderRadius: 12, color: C.ink }} labelStyle={{ color: C.muted }} itemStyle={{ color: C.ink }} />
+                <Line type="stepAfter" dataKey="v" stroke={C.ink2} strokeWidth={2.5} dot={{ r: 4, fill: C.hi, stroke: C.bg, strokeWidth: 1.5 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+        {!isChoice(m) && m.hist.length > 1 && (
           <div style={{ direction: "ltr", height: 160, marginTop: 14 }}>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={m.hist} margin={{ top: 5, right: 8, left: -22, bottom: 0 }}>
@@ -3036,6 +3236,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
           </div>
         </Card>
       )}
+      {!fv && isChoice(m) && <ChoiceEntry m={m} onSaved={() => setVer((v) => v + 1)} />}
       {!fv && <Measures m={m} back={back} onChanged={() => setVer((v) => v + 1)} />}
       {m.habits.length > 0 && (
         <div onClick={() => goTo("habits")} style={{ display: "flex", gap: 10, alignItems: "center",
@@ -3089,7 +3290,8 @@ function Markers({ selected, setSelected, goTo }) {
   // בצפייה חופשית כל הקטלוג פתוח לעיון - גם מדדים שעוד אין להם תוצאה
   const list = FREEVIEW ? [...MARKERS, ...PENDING_MARKERS] : MARKERS;
   if (selected) {
-    const sel = list.find((x) => x.code === selected) || MARKERS.find((x) => x.code === selected);
+    const sel = list.find((x) => x.code === selected) || MARKERS.find((x) => x.code === selected)
+      || PENDING_MARKERS.find((x) => x.code === selected && isChoice(x));
     if (sel) return <MarkerDetail m={sel} back={() => setSelected(null)} goTo={goTo} />;
   }
   const cats = [...new Set(list.map((m) => m.cat))];
@@ -3130,8 +3332,8 @@ function Markers({ selected, setSelected, goTo }) {
                     {s ? (
                       <div style={{ display: "flex", alignItems: "center", gap: 11, flexShrink: 0, marginInlineStart: 8 }}>
                         <Spark hist={m.hist} color={ST[s].c} />
-                        <span style={{ fontFamily: SERIF, fontSize: 16.5, fontWeight: 700, minWidth: 34, textAlign: "left" }}>
-                          {m.hist[m.hist.length - 1].v}</span>
+                        <span style={{ fontFamily: SERIF, fontSize: isChoice(m) ? 14 : 16.5, fontWeight: 700, minWidth: 34, textAlign: "left", whiteSpace: "nowrap" }}>
+                          {fmtV(m, m.hist[m.hist.length - 1].v, true)}</span>
                         <Trend t={trendOf(m)} />
                       </div>
                     ) : (
@@ -3150,10 +3352,16 @@ function Markers({ selected, setSelected, goTo }) {
             <Ph name="camera" size={15} color={C.muted} /><Label>{T("pending_title")}</Label></div>
           <Card style={{ padding: "2px 18px" }}>
             {PENDING_MARKERS.map((m, i, arr) => (
-              <div key={m.code} style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
+              <div key={m.code} onClick={isChoice(m) ? () => setSelected(m.code) : undefined}
+                style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8,
+                cursor: isChoice(m) ? "pointer" : "default",
                 padding: "12px 0", borderBottom: i < arr.length - 1 ? `1px solid ${C.hair}` : "none" }}>
                 <span style={{ fontSize: 14, color: C.soft }}>{mName(m)}</span>
-                {m.avail ? <AvailTag m={m} /> : <span style={{ fontSize: 11.5, color: C.faint }}>{catName(m.cat)}</span>}
+                {isChoice(m) ? (
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 700,
+                    color: C.hi, border: `1px solid ${C.hi}55`, borderRadius: 20, padding: "3px 10px", whiteSpace: "nowrap" }}>
+                    <Ph name="plus" size={12} color={C.hi} /> {T("ch_add_short")}</span>
+                ) : m.avail ? <AvailTag m={m} /> : <span style={{ fontSize: 11.5, color: C.faint }}>{catName(m.cat)}</span>}
               </div>
             ))}
           </Card>
@@ -3218,6 +3426,9 @@ function Upload() {
   const [editIdx, setEditIdx] = useState(null);
   const [editVal, setEditVal] = useState("");
   const [pasteTxt, setPasteTxt] = useState("");
+  const [chOpen, setChOpen] = useState(false);
+  // אולטרסאונד כבד לא מגיע מדף תוצאות מעבדה - מזינים אותו ידנית, גם מכאן
+  const usM = [...MARKERS, ...PENDING_MARKERS].find((x) => x.code === "liver_us");
   const fileRef = useRef(null);
   const startUpload = () => {
     if (LIVE) { fileRef.current && fileRef.current.click(); return; }
@@ -3350,6 +3561,22 @@ function Upload() {
           style={{ ...btn(true), width: "100%", justifyContent: "center", marginTop: 12 }}>
           <Ph name="clipboard-text" size={16} /> {T("up_paste_btn")}
         </button>
+        {usM && (
+          <Card style={{ marginTop: 12, padding: "14px 18px" }}>
+            <div onClick={() => setChOpen(!chOpen)} style={{ display: "flex", alignItems: "center", gap: 11, cursor: "pointer" }}>
+              <Ph name={CAT_PH[usM.cat] ?? "sparkle"} size={18} color={C.hi} />
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 700, fontSize: 13.5 }}>{T("ch_upload_title")}</div>
+                <div style={{ fontSize: 12, color: C.muted, marginTop: 2, lineHeight: 1.5 }}>{T("ch_upload_sub")}</div>
+              </div>
+              <ChevronDown size={16} color={C.muted}
+                style={{ transform: chOpen ? "rotate(180deg)" : "none", transition: "transform .2s", flexShrink: 0 }} />
+            </div>
+            {chOpen && <div style={{ marginTop: 14, paddingTop: 12, borderTop: `1px solid ${C.hair}` }}>
+              <div style={{ fontSize: 13.5, fontWeight: 700, marginBottom: 8 }}>{mName(usM)}</div>
+              <ChoiceEntry m={usM} flat /></div>}
+          </Card>
+        )}
         <Card style={{ marginTop: 14, padding: "15px 18px" }}>
           <div style={{ fontWeight: 700, fontSize: 13.5, marginBottom: 9, display: "flex", alignItems: "center", gap: 7 }}>
             <Ph name="question" size={15} color={C.hi} /> {T("up_help_title")}
@@ -3426,7 +3653,7 @@ function Upload() {
         </div>)}
       {stage === "review" && (() => {
         const rows = LIVE && job
-          ? job.values.map((v) => ({ he: (isEN() && MARKERS_EN[v.code] && MARKERS_EN[v.code].name) || v.name_he, v: v.value, unit: v.unit, conf: v.confidence,
+          ? job.values.map((v) => ({ he: (isEN() && MARKERS_EN[v.code] && MARKERS_EN[v.code].name) || v.name_he, v: fmtV({ code: v.code }, v.value), unit: v.unit, conf: v.confidence,
               flag: v.flags.length ? v.flags.map((f) => f.msg).join(" · ") : null }))
           : parsed;
         const flagged = rows.filter((p) => p.flag).length;
