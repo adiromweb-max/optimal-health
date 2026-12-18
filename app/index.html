@@ -355,6 +355,7 @@ const setLang = (l) => {
   window.dispatchEvent(new Event("optlang"));
 };
 try { document.documentElement.setAttribute("dir", DIR()); document.documentElement.setAttribute("lang", LANG); } catch (e) {}
+try { if (LANG === "en") { const _ld = document.getElementById("loading"); if (_ld) _ld.textContent = "Loading..."; } } catch (e) {}
 function useLang() {
   const [, force] = useState(0);
   useEffect(() => {
@@ -627,6 +628,7 @@ const STR = {
     ord_p2_b: "מוכן להשקיע פעם אחת?", ord_p2: " Lp(a) בודקים פעם אחת בחיים - זו השקעה חד פעמית.",
     ord_p3_b: "רוצה את התמונה הלבבית המלאה?", ord_p3: " ApoB הוא השדרוג המשמעותי ביותר מעבר לפרופיל הרגיל.",
     ord_disclaimer: "הכיסוי והמחירים הם הערכה בלבד ומשתנים בין קופות, מסלולי ביטוח ומעבדות. ההפניה עצמה ניתנת לפי שיקול דעת הרופא.",
+    brand: "אופטימל", video_badge: "סרטון", dr_name: "ד״ר דן קרת",
   },
   en: {
     // shell
@@ -888,6 +890,7 @@ const STR = {
     ord_p2_b: "Willing to invest once?", ord_p2: " Lp(a) is tested once in a lifetime - a one-time investment.",
     ord_p3_b: "Want the full heart picture?", ord_p3: " ApoB is the most meaningful upgrade beyond the standard panel.",
     ord_disclaimer: "Coverage and prices are estimates only and vary between kupot, insurance tracks and labs. The referral itself is at the doctor's discretion.",
+    brand: "Optimal", video_badge: "Video", dr_name: "Dr. Dan Keret",
   },
 };
 const T = (k) => {
@@ -1066,7 +1069,7 @@ const Aura = ({ size = 220, o = 0.85, style }) => (
 const DocBadge = ({ style }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 12, border: "1px solid #2B3A52",
     background: "rgba(62,201,184,0.05)", borderRadius: 16, padding: "12px 15px", ...style }}>
-    <img src="dr-dan.jpg" alt="ד״ר דן קרת"
+    <img src="dr-dan.jpg" alt={T("dr_name")}
       style={{ width: 44, height: 44, borderRadius: "50%", flexShrink: 0, objectFit: "cover",
         border: `1.5px solid ${C.hi}66` }}
       onError={(e) => { e.currentTarget.style.display = "none"; }} />
@@ -1868,7 +1871,7 @@ const BrandLockup = ({ dark }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
     <BrandMark />
     <div>
-      <div style={{ fontFamily: SERIF, fontSize: 16, fontWeight: 700, lineHeight: 1.1 }}>אופטימל</div>
+      <div style={{ fontFamily: SERIF, fontSize: 16, fontWeight: 700, lineHeight: 1.1 }}>{T("brand")}</div>
       <div style={{ fontSize: 8, letterSpacing: "0.3em", color: "#8FA0B3", fontWeight: 600 }}>OPTIMAL</div>
     </div>
   </div>
@@ -1901,7 +1904,7 @@ const PlayBadge = ({ style }) => (
   <span style={{ display: "inline-flex", alignItems: "center", gap: 3, fontSize: 10, fontWeight: 700,
     color: C.hi, background: `${C.hi}14`, border: `1px solid ${C.hi}44`, borderRadius: 20,
     padding: "1.5px 7px", flexShrink: 0, verticalAlign: "middle", ...style }}>
-    <Ph name="play" size={9} /> סרטון</span>
+    <Ph name="play" size={9} /> {T("video_badge")}</span>
 );
 // ─── צפייה חופשית: כרטיס שדרוג אחיד - חם, ממותג, שורת ערך אחת לכל פיצ'ר ───
 function UpgradeCard({ goTo, title, line, from, compact, style }) {
@@ -3193,8 +3196,8 @@ async function textToItems(raw) {
     const ctx = c.getContext("2d");
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
     ctx.fillStyle = "#111"; ctx.font = FS + "px Arial, 'Heebo', sans-serif";
-    ctx.direction = "rtl"; ctx.textAlign = "right";
-    chunk.forEach((l, i) => ctx.fillText(l, W - PAD, PAD + (i + 0.8) * LH));
+    ctx.direction = DIR(); ctx.textAlign = isEN() ? "left" : "right";
+    chunk.forEach((l, i) => ctx.fillText(l, isEN() ? PAD : W - PAD, PAD + (i + 0.8) * LH));
     const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.92));
     if (blob) items.push({ blob, ext: ".jpg" });
   }
