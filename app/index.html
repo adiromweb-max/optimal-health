@@ -367,8 +367,72 @@ function useLang() {
 // STR: UI string dictionary. T(key) returns the current language's string,
 // falling back to Hebrew, then to the key itself. Keys are added per surface.
 const STR = {
-  he: {},
-  en: {},
+  he: {
+    // shell
+    nav_home: "בית", nav_markers: "מדדים", nav_upload: "העלאה", nav_habits: "הרגלים",
+    nav_order: "בדיקות", nav_tips: "טיפים", nav_admin: "ניהול",
+    upload_cta: "העלאת בדיקה", help_support: "עזרה ותמיכה", help: "עזרה",
+    clinical_badge: "בליווי קליני של ד״ר דן קרת",
+    doc_badge_sub: "הטווחים, הטיפים והתובנות באפליקציה נקבעים ומאושרים על ידו",
+    demo_banner: "מצב הדגמה · נתונים לדוגמה", demo_login: "לכניסה",
+    signout: "התנתקות מהחשבון", signout_confirm: "בטוח? לחיצה נוספת מתנתקת",
+    manage_sub: "ניהול מנוי",
+    splash_loading: "טוען את הנתונים שלך...", splash_code: "מפעיל את ההזמנה שלך...",
+    load_err1: "לא הצלחנו לטעון את הנתונים.", load_err2: "בדוק את החיבור ונסה שוב.", retry: "נסה שוב",
+    // auth
+    auth_title_1: "לגלות ולמנוע בעיות,", auth_title_2: "שנים לפני ", auth_title_hi: "שהן מגיעות לרופא",
+    auth_sub_side: "מעקב רב-שנתי אחרי בדיקות הדם שלך, מול הטווחים המיטביים - לא רק טווחי המעבדה. מצלמים דף תוצאות, והמערכת עושה את השאר.",
+    auth_sub_compact: "רפואה מונעת בפועל: מעקב רב-שנתי אחרי בדיקות הדם שלך, מול הטווחים המיטביים - לא רק טווחי המעבדה.",
+    auth_feat1: "מגמות לאורך שנים, לכל מדד", auth_feat2: "הסברים והמלצות באישור קליני",
+    auth_feat3: "עד 5 בני משפחה בחשבון אחד",
+    auth_google: "המשך עם Google", auth_or: "או עם קוד למייל", auth_email_ph: "המייל שלך",
+    auth_send: "שלח לי קוד כניסה", auth_sending: "שולח...",
+    auth_sent_1: "שלחנו מייל כניסה אל", auth_sent_2: "לחץ על הקישור שבמייל - או הזן כאן את הקוד, אם קיבלת כזה",
+    auth_verify: "כניסה", auth_checking: "בודק...", auth_other: "כתובת אחרת / שלח קוד חדש",
+    auth_err_email: "כתובת מייל לא תקינה", auth_err_send: "לא הצלחנו לשלוח את הקוד. נסה שוב בעוד רגע.",
+    auth_err_code: "הקוד לא נכון או שפג תוקפו. אפשר לשלוח קוד חדש.",
+    auth_err_google: "ההתחברות עם Google לא הצליחה - נסה שוב",
+    auth_demo: "או הצץ בהדגמה עם נתונים לדוגמה",
+    // onboarding
+    ob_title: "נעים להכיר", ob_sub: "כמה פרטים קצרים - כדי שהטווחים המיטביים יותאמו בדיוק אליך.",
+    ob_name_lbl: "איך קוראים לך?", ob_name_ph: "השם הפרטי שלך",
+    ob_sex: "מין", ob_sex_note: " · חלק מהטווחים המיטביים שונים בין גברים לנשים",
+    ob_m: "גבר", ob_f: "אישה", ob_year: "שנת לידה", ob_optional: " · לא חובה",
+    ob_save: "ממשיכים", ob_saving: "שומר...", ob_err: "השמירה לא הצליחה - נסה שוב",
+  },
+  en: {
+    // shell
+    nav_home: "Home", nav_markers: "Markers", nav_upload: "Upload", nav_habits: "Habits",
+    nav_order: "Tests", nav_tips: "Tips", nav_admin: "Admin",
+    upload_cta: "Upload results", help_support: "Help and support", help: "Help",
+    clinical_badge: "Clinically guided by Dr. Dan Keret",
+    doc_badge_sub: "Every range, tip and insight in the app is set and approved by him",
+    demo_banner: "Demo mode · Sample data", demo_login: "Sign in",
+    signout: "Sign out", signout_confirm: "Sure? Tap again to sign out",
+    manage_sub: "Manage subscription",
+    splash_loading: "Loading your data...", splash_code: "Activating your invite...",
+    load_err1: "We couldn't load your data.", load_err2: "Check your connection and try again.", retry: "Try again",
+    // auth
+    auth_title_1: "Catch and prevent problems,", auth_title_2: "years before ", auth_title_hi: "they reach the doctor",
+    auth_sub_side: "Multi-year tracking of your blood tests against optimal ranges, not just lab ranges. Snap a photo of your results and the system does the rest.",
+    auth_sub_compact: "Preventive medicine in practice: multi-year tracking of your blood tests against optimal ranges, not just lab ranges.",
+    auth_feat1: "Multi-year trends for every marker", auth_feat2: "Clinically approved explanations and advice",
+    auth_feat3: "Up to 5 family members in one account",
+    auth_google: "Continue with Google", auth_or: "or with an email code", auth_email_ph: "Your email",
+    auth_send: "Send me a sign-in code", auth_sending: "Sending...",
+    auth_sent_1: "We sent a sign-in email to", auth_sent_2: "Tap the link in the email, or enter the code here if you got one",
+    auth_verify: "Sign in", auth_checking: "Checking...", auth_other: "Different address / send a new code",
+    auth_err_email: "That email address doesn't look right", auth_err_send: "We couldn't send the code. Try again in a moment.",
+    auth_err_code: "The code is wrong or expired. You can send a new one.",
+    auth_err_google: "Google sign-in didn't work - try again",
+    auth_demo: "or take a peek at the demo with sample data",
+    // onboarding
+    ob_title: "Nice to meet you", ob_sub: "A few quick details, so your optimal ranges fit you exactly.",
+    ob_name_lbl: "What's your name?", ob_name_ph: "Your first name",
+    ob_sex: "Sex", ob_sex_note: " · Some optimal ranges differ between men and women",
+    ob_m: "Male", ob_f: "Female", ob_year: "Birth year", ob_optional: " · Optional",
+    ob_save: "Continue", ob_saving: "Saving...", ob_err: "Saving didn't work - try again",
+  },
 };
 const T = (k) => {
   const d = STR[LANG];
@@ -418,9 +482,9 @@ const DocBadge = ({ style }) => (
         border: `1.5px solid ${C.hi}66` }}
       onError={(e) => { e.currentTarget.style.display = "none"; }} />
     <div>
-      <div style={{ fontFamily: SERIF, fontSize: 14.5, fontWeight: 700, color: C.ink }}>בליווי קליני של ד״ר דן קרת</div>
+      <div style={{ fontFamily: SERIF, fontSize: 14.5, fontWeight: 700, color: C.ink }}>{T("clinical_badge")}</div>
       <div style={{ fontSize: 11.5, color: C.muted, marginTop: 2, lineHeight: 1.5 }}>
-        הטווחים, הטיפים והתובנות באפליקציה נקבעים ומאושרים על ידו</div>
+        {T("doc_badge_sub")}</div>
     </div>
   </div>
 );
@@ -1163,7 +1227,7 @@ function SignOutRow({ style }) {
   return (
     <button onClick={click} style={{ ...btn(true), width: "100%", padding: "11px 0",
       borderColor: arm ? C.alert : C.line, color: arm ? C.alert : C.muted, fontSize: 13.5, ...style }}>
-      <LogOut size={15} /> {arm ? "בטוח? לחיצה נוספת מתנתקת" : "התנתקות מהחשבון"}</button>
+      <LogOut size={15} /> {arm ? T("signout_confirm") : T("signout")}</button>
   );
 }
 // ─── ניהול מנוי גלוי תמיד בתחתית הבית - אין "דרך אגב" בביטול ───
@@ -1172,7 +1236,7 @@ function ManageSubRow({ goTo, style }) {
   return (
     <button onClick={() => goTo("managesub")} style={{ ...btn(true), width: "100%", padding: "11px 0",
       color: C.muted, fontSize: 13.5, ...style }}>
-      <Ph name="identification-badge" size={16} /> ניהול מנוי</button>
+      <Ph name="identification-badge" size={16} /> {T("manage_sub")}</button>
   );
 }
 // ─── צפייה חופשית: תג סרטון קטן ליד מדדים שיש להם פרק הסבר ───
@@ -1530,7 +1594,7 @@ function FamilySwitcher({ onChanged }) {
     // קריאת RPC במקום הוספה ישירה: שמות השדות ניטרליים, כדי שספקי אינטרנט מסונן לא יחסמו את הבקשה
     const { data: d, error } = await sb.rpc("add_sub_profile", { p_name: name,
       p_gender: sx, p_birth_year: y >= 1920 && y <= 2026 ? y : 0 });
-    if (error) { setErr("השמירה לא הצליחה - נסה שוב"); setBusy(false); return; }
+    if (error) { setErr(T("ob_err")); setBusy(false); return; }
     SUBS = [...SUBS, d];
     track("sub_profile_add");
     setNm(""); setSx(null); setYr(""); setBusy(false); setOpen(false);
@@ -1580,7 +1644,7 @@ function FamilySwitcher({ onChanged }) {
               <div style={{ fontSize: 12, color: "#8FA0B3", marginBottom: 7 }}>הוספת בן משפחה · לכל אחד מעקב נפרד משלו</div>
               <input style={inp} placeholder="השם הפרטי" value={nm} onChange={(e) => setNm(e.target.value)} />
               <div style={{ display: "flex", gap: 7, marginTop: 7 }}>
-                {[["m", "גבר"], ["f", "אישה"]].map(([v, t]) => (
+                {[["m", T("ob_m")], ["f", T("ob_f")]].map(([v, t]) => (
                   <button key={v} onClick={() => setSx(v)} style={{ flex: 1, padding: "9px 0", borderRadius: 12,
                     fontFamily: "inherit", fontSize: 13, fontWeight: 600, cursor: "pointer",
                     border: sx === v ? `1.5px solid ${C.hi}` : "1.5px solid #33445A",
@@ -1657,7 +1721,7 @@ function ProfileCompletion() {
     setBusy(true); setErr(null);
     const { error } = await sb.from("profiles").update(patch).eq("id", PROFILE.id);
     setBusy(false);
-    if (error) { setErr("השמירה לא הצליחה - נסה שוב"); return; }
+    if (error) { setErr(T("ob_err")); return; }
     track("profile_update");
     const nd = { ...d, ...patch };
     setD(nd); if (PROFILE) PROFILE.data = nd;
@@ -2858,14 +2922,14 @@ const nightBg = {
 };
 function Splash({ text }) {
   return (
-    <div dir="rtl" style={nightBg}>
+    <div dir={DIR()} style={nightBg}>
       <div style={{ width: "100%", maxWidth: 420, display: "flex", flexDirection: "column", position: "relative",
         alignItems: "center", justifyContent: "center", gap: 18, minHeight: "100vh" }}>
         <div style={{ animation: "pulse 1.6s ease-in-out infinite" }}><BrandLockup dark /></div>
         {text && <div style={{ fontSize: 13.5, color: C.muted }}>{text}</div>}
         <div style={{ position: "absolute", bottom: 36, display: "flex", alignItems: "center", gap: 7,
           fontSize: 12, color: C.muted }}>
-          <Stethoscope size={13} color={C.hi} /> בליווי קליני של ד״ר דן קרת</div>
+          <Stethoscope size={13} color={C.hi} /> {T("clinical_badge")}</div>
       </div>
     </div>
   );
@@ -2888,7 +2952,7 @@ function Auth({ onDemo }) {
       if (window.turnstile && capRef.current && capWidget.current == null) {
         try {
           capWidget.current = window.turnstile.render(capRef.current, {
-            sitekey: TURNSTILE_KEY, theme: "dark", language: "he", appearance: "interaction-only",
+            sitekey: TURNSTILE_KEY, theme: "dark", language: LANG, appearance: "interaction-only",
             callback: (t) => setCaptcha(t),
             "expired-callback": () => setCaptcha(""),
           });
@@ -2908,20 +2972,20 @@ function Auth({ onDemo }) {
     outline: "none", textAlign: "center",
   };
   const send = async () => {
-    if (!email.trim().includes("@")) { setErr("כתובת מייל לא תקינה"); return; }
+    if (!email.trim().includes("@")) { setErr(T("auth_err_email")); return; }
     setBusy(true); setErr(null);
     const { error } = await sb.auth.signInWithOtp({ email: email.trim(),
       options: { shouldCreateUser: true, ...(captcha ? { captchaToken: captcha } : {}) } });
     setBusy(false);
     resetCaptcha();
-    if (error) setErr("לא הצלחנו לשלוח את הקוד. נסה שוב בעוד רגע.");
+    if (error) setErr(T("auth_err_send"));
     else setStage("code");
   };
   const verify = async () => {
     setBusy(true); setErr(null);
     const { error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
     setBusy(false);
-    if (error) setErr("הקוד לא נכון או שפג תוקפו. אפשר לשלוח קוד חדש.");
+    if (error) setErr(T("auth_err_code"));
     else track("login", { method: "email" });
   };
   const google = async () => {
@@ -2931,7 +2995,7 @@ function Auth({ onDemo }) {
       provider: "google",
       options: { redirectTo: window.location.origin + window.location.pathname },
     });
-    if (error) { setBusy(false); setErr("ההתחברות עם Google לא הצליחה - נסה שוב"); }
+    if (error) { setBusy(false); setErr(T("auth_err_google")); }
   };
   return (
     <div dir={DIR()} style={{ ...nightBg, alignItems: "center" }}>
@@ -2954,10 +3018,10 @@ function Auth({ onDemo }) {
           <div style={{ position: "relative" }}>
             <div style={{ marginBottom: 26 }}><BrandLockup dark /></div>
             <h1 style={{ fontFamily: SERIF, fontSize: 40, fontWeight: 700, margin: "0 0 14px", lineHeight: 1.3 }}>
-              לגלות ולמנוע בעיות,<br />שנים לפני <span style={{ color: C.hi }}>שהן מגיעות לרופא</span></h1>
+              {T("auth_title_1")}<br />{T("auth_title_2")}<span style={{ color: C.hi }}>{T("auth_title_hi")}</span></h1>
             <p style={{ color: C.soft, fontSize: 15.5, lineHeight: 1.8, margin: "0 0 24px", maxWidth: 440 }}>
-              מעקב רב-שנתי אחרי בדיקות הדם שלך, מול הטווחים המיטביים - לא רק טווחי המעבדה. מצלמים דף תוצאות, והמערכת עושה את השאר.</p>
-            {["מגמות לאורך שנים, לכל מדד", "הסברים והמלצות באישור קליני", "עד 5 בני משפחה בחשבון אחד"].map((t) => (
+              {T("auth_sub_side")}</p>
+            {[T("auth_feat1"), T("auth_feat2"), T("auth_feat3")].map((t) => (
               <div key={t} style={{ display: "flex", gap: 10, alignItems: "center", fontSize: 14,
                 color: "#C8D2DE", marginBottom: 10 }}>
                 <Ph name="check-circle" size={18} color={C.hi} /> {t}</div>
@@ -2975,9 +3039,9 @@ function Auth({ onDemo }) {
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 26 }}><BrandLockup dark /></div>
             <h1 style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 700, textAlign: "center",
               margin: "0 0 8px", lineHeight: 1.4 }}>
-              לגלות ולמנוע בעיות,<br />שנים לפני <span style={{ color: C.hi }}>שהן מגיעות לרופא</span></h1>
+              {T("auth_title_1")}<br />{T("auth_title_2")}<span style={{ color: C.hi }}>{T("auth_title_hi")}</span></h1>
             <p style={{ textAlign: "center", color: C.muted, fontSize: 13.5, lineHeight: 1.65, margin: "0 0 16px" }}>
-              רפואה מונעת בפועל: מעקב רב-שנתי אחרי בדיקות הדם שלך, מול הטווחים המיטביים - לא רק טווחי המעבדה.</p>
+              {T("auth_sub_compact")}</p>
             <DocBadge style={{ margin: "0 0 24px" }} />
           </div>
           {stage === "email" ? (
@@ -2993,26 +3057,26 @@ function Auth({ onDemo }) {
                   <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
                   <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
                 </svg>
-                המשך עם Google</button>
+                {T("auth_google")}</button>
               <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "16px 0",
                 color: C.muted, fontSize: 12 }}>
                 <div style={{ flex: 1, height: 1, background: C.line }} />
-                או עם קוד למייל
+                {T("auth_or")}
                 <div style={{ flex: 1, height: 1, background: C.line }} />
               </div>
-              <input style={{ ...input, direction: "ltr" }} type="email" inputMode="email" placeholder="המייל שלך"
+              <input style={{ ...input, direction: "ltr" }} type="email" inputMode="email" placeholder={T("auth_email_ph")}
                 value={email} onChange={(e) => setEmail(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && !busy && send()} />
               <div ref={capRef} style={{ display: "flex", justifyContent: "center", marginTop: 10 }} />
               <button onClick={send} disabled={busy}
                 style={{ ...btn(), width: "100%", marginTop: 12, padding: "13px 0", fontSize: 15, opacity: busy ? 0.6 : 1 }}>
-                <Mail size={16} /> {busy ? "שולח..." : "שלח לי קוד כניסה"}</button>
+                <Mail size={16} /> {busy ? T("auth_sending") : T("auth_send")}</button>
             </div>
           ) : (
             <div className="fadeIn">
               <div style={{ textAlign: "center", fontSize: 13, color: C.soft, marginBottom: 12, lineHeight: 1.6 }}>
-                שלחנו מייל כניסה אל<br /><b dir="ltr">{email.trim()}</b><br />
-                לחץ על הקישור שבמייל - או הזן כאן את הקוד, אם קיבלת כזה</div>
+                {T("auth_sent_1")}<br /><b dir="ltr">{email.trim()}</b><br />
+                {T("auth_sent_2")}</div>
               <input style={{ ...input, direction: "ltr", letterSpacing: "0.22em", fontSize: 19, fontWeight: 700 }}
                 inputMode="numeric" maxLength={10} placeholder="● ● ● ● ● ●"
                 value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
@@ -3020,10 +3084,10 @@ function Auth({ onDemo }) {
               <button onClick={verify} disabled={busy || code.length < 6}
                 style={{ ...btn(), width: "100%", marginTop: 12, padding: "13px 0", fontSize: 15,
                   opacity: busy || code.length < 6 ? 0.6 : 1 }}>
-                {busy ? "בודק..." : "כניסה"}</button>
+                {busy ? T("auth_checking") : T("auth_verify")}</button>
               <button onClick={() => { setStage("email"); setCode(""); }}
                 style={{ ...btn(true, true), width: "100%", marginTop: 8, border: "none", color: C.muted }}>
-                כתובת אחרת / שלח קוד חדש</button>
+                {T("auth_other")}</button>
             </div>
           )}
           {err && <div style={{ textAlign: "center", color: C.alert, fontSize: 13, marginTop: 12 }}>{err}</div>}
@@ -3031,7 +3095,7 @@ function Auth({ onDemo }) {
         <div style={{ position: "relative", paddingBottom: 30, textAlign: "center" }}>
           <button onClick={onDemo} style={{ background: "none", border: "none", cursor: "pointer",
             color: C.muted, fontSize: 13, fontFamily: "inherit", textDecoration: "underline" }}>
-            או הצץ בהדגמה עם נתונים לדוגמה</button>
+            {T("auth_demo")}</button>
         </div>
       </div>
       </div>
@@ -3059,30 +3123,30 @@ function Onboarding({ onDone }) {
     // קריאת RPC במקום עדכון ישיר: שמות השדות ניטרליים, כדי שספקי אינטרנט מסונן לא יחסמו את הבקשה
     const { error } = await sb.rpc("set_profile_basics", { p_name: name.trim(), p_gender: sex,
       p_birth_year: y >= 1920 && y <= 2015 ? y : 0, p_ref: pRef });
-    if (error) { setBusy(false); setErr("השמירה לא הצליחה - נסה שוב"); return; }
+    if (error) { setBusy(false); setErr(T("ob_err")); return; }
     track("onboarding_complete");
     try { await loadLive(); } catch (e) { console.warn("reload failed", e); }
     onDone();
   };
   const lbl = { fontSize: 12.5, fontWeight: 600, color: C.soft, marginBottom: 7 };
   return (
-    <div dir="rtl" style={nightBg}>
+    <div dir={DIR()} style={nightBg}>
       <div style={{ width: "100%", maxWidth: 420, minHeight: "100vh", display: "flex", flexDirection: "column",
         justifyContent: "flex-start", padding: "max(38px, 7vh) 26px 40px", boxSizing: "border-box", position: "relative", overflow: "hidden" }}>
         <Aura style={{ top: -60, left: -40 }} o={0.4} size={280} />
         <div style={{ position: "relative" }} className="fadeIn">
           <div style={{ display: "flex", justifyContent: "center", marginBottom: 24 }}><BrandLockup dark /></div>
           <h1 style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 700, textAlign: "center", margin: "0 0 8px" }}>
-            נעים להכיר</h1>
+            {T("ob_title")}</h1>
           <p style={{ textAlign: "center", color: C.muted, fontSize: 13.5, lineHeight: 1.65, margin: "0 0 26px" }}>
-            כמה פרטים קצרים - כדי שהטווחים המיטביים יותאמו בדיוק אליך.</p>
-          <div style={lbl}>איך קוראים לך?</div>
-          <input style={input} value={name} placeholder="השם הפרטי שלך"
+            {T("ob_sub")}</p>
+          <div style={lbl}>{T("ob_name_lbl")}</div>
+          <input style={input} value={name} placeholder={T("ob_name_ph")}
             onChange={(e) => setName(e.target.value)} />
-          <div style={{ ...lbl, margin: "18px 0 7px" }}>מין
-            <span style={{ fontWeight: 400, color: C.muted }}> · חלק מהטווחים המיטביים שונים בין גברים לנשים</span></div>
+          <div style={{ ...lbl, margin: "18px 0 7px" }}>{T("ob_sex")}
+            <span style={{ fontWeight: 400, color: C.muted }}>{T("ob_sex_note")}</span></div>
           <div style={{ display: "flex", gap: 10 }}>
-            {[["m", "גבר"], ["f", "אישה"]].map(([v, t]) => (
+            {[["m", T("ob_m")], ["f", T("ob_f")]].map(([v, t]) => (
               <button key={v} onClick={() => setSex(v)} style={{ flex: 1, padding: "12px 0", borderRadius: 14,
                 fontFamily: "inherit", fontSize: 14.5, fontWeight: 600, cursor: "pointer",
                 border: sex === v ? `1.5px solid ${C.hi}` : `1.5px solid ${C.line}`,
@@ -3090,13 +3154,13 @@ function Onboarding({ onDone }) {
                 color: sex === v ? C.hi : C.soft }}>{t}</button>
             ))}
           </div>
-          <div style={{ ...lbl, margin: "18px 0 7px" }}>שנת לידה
-            <span style={{ fontWeight: 400, color: C.muted }}> · לא חובה</span></div>
+          <div style={{ ...lbl, margin: "18px 0 7px" }}>{T("ob_year")}
+            <span style={{ fontWeight: 400, color: C.muted }}>{T("ob_optional")}</span></div>
           <input style={{ ...input, direction: "ltr", textAlign: "center" }} inputMode="numeric" maxLength={4}
             placeholder="1989" value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, ""))} />
           <button onClick={save} disabled={!ok || busy}
             style={{ ...btn(), width: "100%", marginTop: 24, padding: "13px 0", fontSize: 15,
-              opacity: !ok || busy ? 0.55 : 1 }}>{busy ? "שומר..." : "ממשיכים"}</button>
+              opacity: !ok || busy ? 0.55 : 1 }}>{busy ? T("ob_saving") : T("ob_save")}</button>
           {err && <div style={{ textAlign: "center", color: C.alert, fontSize: 13, marginTop: 12 }}>{err}</div>}
           <div style={{ marginTop: 26 }}><DocBadge /></div>
         </div>
@@ -3127,16 +3191,16 @@ function Root() {
   if (session === undefined) return <Splash />;
   if (!session) return <Auth onDemo={() => setMode("demo")} />;
   if (loadErr) return (
-    <div dir="rtl" style={nightBg}>
+    <div dir={DIR()} style={nightBg}>
       <div style={{ maxWidth: 420, width: "100%", minHeight: "100vh", display: "flex", flexDirection: "column",
         alignItems: "center", justifyContent: "center", gap: 14, padding: "0 30px", boxSizing: "border-box", textAlign: "center" }}>
         <BrandLockup dark />
-        <div style={{ fontSize: 14, color: C.soft, lineHeight: 1.6 }}>לא הצלחנו לטעון את הנתונים.<br />בדוק את החיבור ונסה שוב.</div>
-        <button onClick={() => location.reload()} style={btn(false, true)}>נסה שוב</button>
+        <div style={{ fontSize: 14, color: C.soft, lineHeight: 1.6 }}>{T("load_err1")}<br />{T("load_err2")}</div>
+        <button onClick={() => location.reload()} style={btn(false, true)}>{T("retry")}</button>
       </div>
     </div>
   );
-  if (!ready) return <Splash text="טוען את הנתונים שלך..." />;
+  if (!ready) return <Splash text={T("splash_loading")} />;
   if (PROFILE && !PROFILE.onboarded && !obDone) return <Onboarding onDone={() => setObDone(true)} />;
   const email = (session?.user?.email || "").toLowerCase();
   const isAdmin = ADMIN_EMAILS.includes(email);
@@ -3159,7 +3223,7 @@ function Root() {
       setCodeBusy(false);
     })();
   }
-  if (codeBusy) return <Splash text="מפעיל את ההזמנה שלך..." />;
+  if (codeBusy) return <Splash text={T("splash_code")} />;
   return <App admin={isAdmin} />;
 }
 
@@ -4555,13 +4619,14 @@ function App({ demoBanner, admin }) {
   // מסך המנויים נגיש מתוך צפייה חופשית - מכל כפתור שדרוג
   if (tab === "plans") return <Plans back={() => setTab("home")} />;
   const tabs = [
-    { id: "home", label: "בית", ph: "house" },
-    { id: "markers", label: "מדדים", ph: "chart-line-up" },
-    { id: "upload", label: "העלאה", ph: "camera" },
-    { id: "habits", label: "הרגלים", ph: "leaf" },
-    { id: "order", label: "בדיקות", ph: "flask" },
-    { id: "tips", label: "טיפים", ph: "lightbulb" },
-    ...(admin ? [{ id: "admin", label: "ניהול", ph: "gear" }] : []),
+    { id: "home", label: T("nav_home"), ph: "house" },
+    { id: "markers", label: T("nav_markers"), ph: "chart-line-up" },
+    { id: "upload", label: T("nav_upload"), ph: "camera" },
+    { id: "habits", label: T("nav_habits"), ph: "leaf" },
+    // הזמנת בדיקות היא שירות ישראלי בלבד - במצב אנגלית הטאב מוסתר
+    ...(isEN() ? [] : [{ id: "order", label: T("nav_order"), ph: "flask" }]),
+    { id: "tips", label: T("nav_tips"), ph: "lightbulb" },
+    ...(admin ? [{ id: "admin", label: T("nav_admin"), ph: "gear" }] : []),
   ];
   const screen = (
     <>
@@ -4595,10 +4660,10 @@ function App({ demoBanner, admin }) {
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10,
       background: `${C.hi}12`, borderBottom: `1px solid ${C.hi}33`, padding: "7px 14px",
       fontSize: 12, color: C.hi, fontWeight: 600 }}>
-      מצב הדגמה · נתונים לדוגמה
+      {T("demo_banner")}
       <button onClick={() => location.reload()} style={{ background: "none", border: `1px solid ${C.hi}55`,
         borderRadius: 20, color: C.hi, fontSize: 11.5, fontWeight: 700, padding: "2px 10px",
-        cursor: "pointer", fontFamily: "inherit" }}>לכניסה</button>
+        cursor: "pointer", fontFamily: "inherit" }}>{T("demo_login")}</button>
     </div>
   ) : null;
   return (
@@ -4653,13 +4718,13 @@ function App({ demoBanner, admin }) {
                 fontFamily: "inherit", fontSize: 14.5, fontWeight: 700, color: "#0A2620",
                 background: "linear-gradient(140deg, #5BD6E0 0%, #2EC49A 55%, #1C8A72 100%)",
                 boxShadow: "0 7px 18px rgba(46,196,154,.25)" }}>
-              <Ph name="camera" size={19} color="#0A2620" /> העלאת בדיקה</button>
+              <Ph name="camera" size={19} color="#0A2620" /> {T("upload_cta")}</button>
             <div style={{ flex: 1 }} />
             <button onClick={() => setHelpOpen(true)}
               style={{ display: "flex", alignItems: "center", gap: 11, width: "100%", background: "none",
                 border: `1px solid ${C.line}`, borderRadius: 14, padding: "11px 14px", cursor: "pointer",
                 fontFamily: "inherit", fontSize: 13.5, color: C.soft }}>
-              <Ph name="chat-circle-dots" size={18} color={C.hi} /> עזרה ותמיכה</button>
+              <Ph name="chat-circle-dots" size={18} color={C.hi} /> {T("help_support")}</button>
             <ManageSubRow goTo={goTo} style={{ marginTop: 10, borderRadius: 14 }} />
             <SignOutRow style={{ marginTop: 10, borderRadius: 14 }} />
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11.5, color: C.muted,
@@ -4667,7 +4732,7 @@ function App({ demoBanner, admin }) {
               <img src="dr-dan.jpg" alt="" style={{ width: 22, height: 22, borderRadius: 11,
                 objectFit: "cover", border: `1px solid ${C.hi}55` }}
                 onError={(e) => { e.currentTarget.style.display = "none"; }} />
-              בליווי קליני של ד״ר דן קרת</div>
+              {T("clinical_badge")}</div>
           </aside>
           <div style={{ flex: 1, minWidth: 0, background: C.paper, display: "flex", flexDirection: "column" }}>
             {banner}
@@ -4685,7 +4750,7 @@ function App({ demoBanner, admin }) {
           {screen}
         </main>
         {!helpOpen && (
-          <button onClick={() => setHelpOpen(true)} aria-label="עזרה"
+          <button onClick={() => setHelpOpen(true)} aria-label={T("help")}
             style={{ position: "fixed", bottom: 96, insetInlineStart: "max(14px, calc(50% - 196px))",
               zIndex: 40, width: 42, height: 42, borderRadius: 21, background: C.card,
               border: `1px solid ${C.line}`, boxShadow: SH, cursor: "pointer",
