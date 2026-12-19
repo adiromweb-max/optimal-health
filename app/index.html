@@ -3263,14 +3263,11 @@ const DAN_VIDEOS = {
   "wAcp12V_nHQ": "תזונה בריאה למתמודדים עם סרטן הערמונית",
   "P6mebOIgZuE": "הרצאה בכנס רפואת יתר",
 };
+// סרטון אחד לכל היותר למדד, בלי חזרות בין מדדים. ldl ו-psa - בחירה של ד"ר קרת; השאר ממתינים לאישורו
 const DAN_BY_MARKER = {
-  ldl: ["Yjdq5AnnV7w", "mdcWP_kND38", "7zWl1z88Eko"], apob: ["Yjdq5AnnV7w", "mdcWP_kND38"],
-  hdl: ["hGnh2Q3QHkc"], lpa: ["mdcWP_kND38"],
-  trig: ["r8e6Xx-jDOo", "hGnh2Q3QHkc"], trig_hdl: ["r8e6Xx-jDOo", "IypqK4sol4s"],
-  glucose: ["IypqK4sol4s", "r8e6Xx-jDOo"], hba1c: ["IypqK4sol4s", "r8e6Xx-jDOo"],
-  insulin: ["r8e6Xx-jDOo", "fbfaGYkiMsI"], homa: ["r8e6Xx-jDOo", "fbfaGYkiMsI"],
-  alt: ["r8e6Xx-jDOo"], ast: ["r8e6Xx-jDOo"], ggt: ["r8e6Xx-jDOo"],
-  hscrp: ["KF9TNfBScPY"], psa: ["MBPQ6_xt6y4", "wAcp12V_nHQ"],
+  ldl: ["Yjdq5AnnV7w"], psa: ["wAcp12V_nHQ"],
+  apob: ["mdcWP_kND38"], hdl: ["hGnh2Q3QHkc"], hba1c: ["IypqK4sol4s"],
+  insulin: ["fbfaGYkiMsI"], alt: ["r8e6Xx-jDOo"], hscrp: ["KF9TNfBScPY"],
 };
 const ytId = (u) => { const x = String(u || "").match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/); return x ? x[1] : null; };
 const stripYt = (t) => String(t || "").replace(/https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\/\S+/g, "").replace(/\s{2,}/g, " ").trim();
@@ -3503,7 +3500,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
           </div>
         </Card>
       )}
-      {DAN_BY_MARKER[m.code] && <div style={{ marginTop: 14 }}><DanVideos ids={DAN_BY_MARKER[m.code]} /></div>}
+      {(() => { const inRefs = (m.refs || []).map((r) => ytId(r.en)).filter(Boolean); const ids = (DAN_BY_MARKER[m.code] || []).filter((id) => !inRefs.includes(id)); return ids.length ? <div style={{ marginTop: 14 }}><DanVideos ids={ids} /></div> : null; })()}
       {!fv && <Measures m={m} back={back} onChanged={() => setVer((v) => v + 1)} />}
       {!fv && m.cat === "כבד" && <LiverUS />}
       {m.habits.length > 0 && (
