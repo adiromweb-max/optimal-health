@@ -3272,6 +3272,8 @@ const DAN_BY_MARKER = {
   alt: ["r8e6Xx-jDOo"], ast: ["r8e6Xx-jDOo"], ggt: ["r8e6Xx-jDOo"],
   hscrp: ["KF9TNfBScPY"], psa: ["MBPQ6_xt6y4", "wAcp12V_nHQ"],
 };
+const ytId = (u) => { const x = String(u || "").match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/); return x ? x[1] : null; };
+const stripYt = (t) => String(t || "").replace(/https?:\/\/(?:www\.)?(?:youtube\.com|youtu\.be)\/\S+/g, "").replace(/\s{2,}/g, " ").trim();
 const DAN_BY_TAG = { "שינה": "5In4w0Uen5I", "צום": "8-KVaJjfTD4", "כבד": "r8e6Xx-jDOo", "מיקרוביום": "KF9TNfBScPY", "תזונה": "fbfaGYkiMsI" };
 function DanPlayer({ id, compact }) {
   const [play, setPlay] = useState(false);
@@ -3526,7 +3528,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
               <ChevronDown size={16} color={C.muted}
                 style={{ transform: open === k ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
             </div>
-            {open === k && <div style={{ fontSize: 13.5, lineHeight: 1.75, color: C.soft, padding: "0 0 15px", paddingInlineStart: 25 }}>{edu[k]}</div>}
+            {open === k && <div style={{ fontSize: 13.5, lineHeight: 1.75, color: C.soft, padding: "0 0 15px", paddingInlineStart: 25 }}>{stripYt(edu[k])}</div>}
           </div>
         ))}
       </Card>
@@ -3536,12 +3538,13 @@ function MarkerDetail({ m: m0, back, goTo }) {
             <Ph name="books" size={16} color={C.muted} />
             <Label style={{ margin: 0 }}>{T("refs_title")}</Label>
           </div>
-          {m.refs.map((r, i) => (
+          {m.refs.map((r, i) => { const yt = ytId(r.en); return (
             <div key={i} style={{ padding: "9px 0", borderTop: i > 0 ? `1px solid ${C.hair}` : "none" }}>
-              <div dir="ltr" style={{ textAlign: isEN() ? "left" : "right", fontSize: 12.5, fontWeight: 600, color: C.soft }}>{r.en}</div>
+              {yt ? <div style={{ marginBottom: 6 }}><DanPlayer id={yt} compact /></div>
+                : <div dir="ltr" style={{ textAlign: isEN() ? "left" : "right", fontSize: 12.5, fontWeight: 600, color: C.soft }}>{r.en}</div>}
               <div style={{ fontSize: 13, color: C.muted, marginTop: 2, lineHeight: 1.6 }}>{refNote(m, i, r.he)}</div>
             </div>
-          ))}
+          ); })}
           <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 8, paddingTop: 10, borderTop: `1px solid ${C.hair}` }}>
             <Ph name="stethoscope" size={14} color={C.muted} />
             <span style={{ fontSize: 12, color: C.muted }}>{T("refs_note")}</span>
