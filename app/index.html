@@ -3552,9 +3552,24 @@ function MarkerDetail({ m: m0, back, goTo }) {
   );
 }
 
+let LAST_OPENED_MARKER = null; // המדד האחרון שנפתח - כדי לחזור אליו ברשימה
+const scrollTopAll = () => { window.scrollTo(0, 0); document.querySelectorAll("main").forEach((el) => el.scrollTo(0, 0)); };
 function Markers({ selected, setSelected, goTo }) {
   // בצפייה חופשית כל הקטלוג פתוח לעיון - גם מדדים שעוד אין להם תוצאה
   const list = FREEVIEW ? [...MARKERS, ...PENDING_MARKERS] : MARKERS;
+  const [flash, setFlash] = useState(null);
+  // פתיחת מדד: תמיד מראש הדף. חזרה לרשימה: גלילה בחזרה למדד שהיית בו + הדגשה קצרה שלו
+  useEffect(() => {
+    if (selected) { LAST_OPENED_MARKER = selected; setTimeout(scrollTopAll, 0); return; }
+    if (!LAST_OPENED_MARKER) return;
+    const c = LAST_OPENED_MARKER; LAST_OPENED_MARKER = null;
+    const t1 = setTimeout(() => {
+      const el = document.querySelector(`[data-mk="${c}"]`);
+      if (el) { el.scrollIntoView({ block: "center" }); setFlash(c); }
+    }, 60);
+    const t2 = setTimeout(() => setFlash(null), 2600);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [selected]);
   if (selected) {
     const sel = list.find((x) => x.code === selected) || MARKERS.find((x) => x.code === selected);
     if (sel) return <MarkerDetail m={sel} back={() => setSelected(null)} goTo={goTo} />;
@@ -3580,9 +3595,11 @@ function Markers({ selected, setSelected, goTo }) {
               {list.filter((m) => m.cat === cat).map((m, i, arr) => {
                 const s = m.hist.length ? statusOf(m) : null;
                 return (
-                  <div key={m.code} onClick={() => setSelected(m.code)}
+                  <div key={m.code} data-mk={m.code} onClick={() => setSelected(m.code)}
                     style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
-                      padding: "14px 0", cursor: "pointer",
+                      padding: "14px 10px", margin: "0 -10px", cursor: "pointer", borderRadius: 12,
+                      background: flash === m.code ? "rgba(62,201,184,0.16)" : "transparent",
+                      boxShadow: flash === m.code ? `0 0 0 1.5px ${C.hi}88` : "none", transition: "background .5s, box-shadow .5s",
                       borderBottom: i < arr.length - 1 ? `1px solid ${C.hair}` : "none" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1, minWidth: 0 }}>
                       <div style={{ width: 8, height: 8, borderRadius: 4, flexShrink: 0,
