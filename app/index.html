@@ -658,6 +658,7 @@ const STR = {
     hb_why_b: "למה זה מתחבר לבדיקות:",
     hb_why_rest: " יותר ירקות, פירות, קטניות ומזון מותסס מורידים את הדלקת. חלון אכילה של 8 עד 12 שעות עובד ישירות על הסוכר ועל אנזימי הכבד. בבדיקה הבאה נראה את זה במספרים.",
     // tips
+    dan_explains: "ד״ר דן קרת מסביר", dan_hebrew: "", dan_lib: "סרטונים של ד״ר דן",
     tips_back: "חזרה לטיפים", tips_next: "הצעד הבא שלך", tips_signed: "נכתב ונחתם בידי",
     tips_label: "נכתב לפי הבדיקות שלך · בליווי ד״ר דן קרת", tips_title: "טיפים",
     tips_for_you: "מבוסס על הבדיקות שלך", tips_weekly: "מהשבוע",
@@ -940,6 +941,7 @@ const STR = {
     hb_why_b: "Why this connects to your tests:",
     hb_why_rest: " More vegetables, fruit, legumes and fermented food bring inflammation down. An 8 to 12 hour eating window works directly on blood sugar and liver enzymes. We'll see it in the numbers at your next test.",
     // tips
+    dan_explains: "Dr. Dan Keret explains", dan_hebrew: "Video in Hebrew", dan_lib: "Videos by Dr. Dan",
     tips_back: "Back to tips", tips_next: "Your next step", tips_signed: "Written and signed by",
     tips_label: "Written from your tests · guided by Dr. Dan Keret", tips_title: "Tips",
     tips_for_you: "Based on your tests", tips_weekly: "This week",
@@ -3243,6 +3245,106 @@ function Measures({ m, back, onChanged }) {
   );
 }
 
+// סרטונים של ד"ר דן מהערוץ שלו - מוטמעים באפליקציה, בלי לשלוח החוצה
+const DAN_VIDEOS = {
+  "Yjdq5AnnV7w": "LDL - האם מייחסים לו יותר מדי חשיבות?",
+  "mdcWP_kND38": "האם כולסטרול גבוה באמת גורם למחלות לב",
+  "IypqK4sol4s": "סוכרת או כולסטרול: מה באמת גורם למחלות לב וכלי דם",
+  "7zWl1z88Eko": "סטטינים למניעה ראשונית, בלי מחלת לב: שווה לקחת?",
+  "hGnh2Q3QHkc": "דוקטור, מה יהיה עם הכולסטרול והשומנים?",
+  "r8e6Xx-jDOo": "ההשלכות של פחמימות וסוכרים על הבריאות",
+  "fbfaGYkiMsI": "מה באמת משמין אותנו",
+  "8-KVaJjfTD4": "ארוחת בוקר וירידה במשקל: לאכול או לוותר?",
+  "vT2srG-_17Y": "אוזמפיק עובד? ואיך לא לעלות חזרה במשקל",
+  "Gp3Goe6jNGo": "הרזיה בריאה לאורך זמן: לזהות את הסיבות ולטפל בהן",
+  "KF9TNfBScPY": "להירפא בעזרת תזונה",
+  "5In4w0Uen5I": "הרצאה על בעיות שינה ואינסומניה",
+  "MBPQ6_xt6y4": "מניעה תזונתית של מחלות השפע וסרטן הערמונית",
+  "wAcp12V_nHQ": "תזונה בריאה למתמודדים עם סרטן הערמונית",
+  "P6mebOIgZuE": "הרצאה בכנס רפואת יתר",
+};
+const DAN_BY_MARKER = {
+  ldl: ["Yjdq5AnnV7w", "mdcWP_kND38", "7zWl1z88Eko"], apob: ["Yjdq5AnnV7w", "mdcWP_kND38"],
+  hdl: ["hGnh2Q3QHkc"], lpa: ["mdcWP_kND38"],
+  trig: ["r8e6Xx-jDOo", "hGnh2Q3QHkc"], trig_hdl: ["r8e6Xx-jDOo", "IypqK4sol4s"],
+  glucose: ["IypqK4sol4s", "r8e6Xx-jDOo"], hba1c: ["IypqK4sol4s", "r8e6Xx-jDOo"],
+  insulin: ["r8e6Xx-jDOo", "fbfaGYkiMsI"], homa: ["r8e6Xx-jDOo", "fbfaGYkiMsI"],
+  alt: ["r8e6Xx-jDOo"], ast: ["r8e6Xx-jDOo"], ggt: ["r8e6Xx-jDOo"],
+  hscrp: ["KF9TNfBScPY"], psa: ["MBPQ6_xt6y4", "wAcp12V_nHQ"],
+};
+const DAN_BY_TAG = { "שינה": "5In4w0Uen5I", "צום": "8-KVaJjfTD4", "כבד": "r8e6Xx-jDOo", "מיקרוביום": "KF9TNfBScPY", "תזונה": "fbfaGYkiMsI" };
+function DanPlayer({ id, compact }) {
+  const [play, setPlay] = useState(false);
+  return (
+    <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, borderRadius: compact ? 12 : 14, overflow: "hidden", background: "#000" }}>
+      {play ? (
+        <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`} title={DAN_VIDEOS[id] || "video"}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen
+          style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />
+      ) : (
+        <button onClick={() => { setPlay(true); track("dan_video", { id }); }} aria-label={DAN_VIDEOS[id]}
+          style={{ position: "absolute", inset: 0, border: 0, padding: 0, cursor: "pointer", background: "#000" }}>
+          <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy"
+            style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.85 }} />
+          <span style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)",
+            width: compact ? 46 : 60, height: compact ? 46 : 60, borderRadius: "50%", background: C.hi,
+            display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 20px rgba(0,0,0,.45)" }}>
+            <span style={{ width: 0, height: 0, borderTop: "10px solid transparent", borderBottom: "10px solid transparent",
+              borderLeft: "16px solid #101828", marginLeft: 4 }} /></span>
+        </button>
+      )}
+    </div>
+  );
+}
+function DanVideos({ ids, title }) {
+  const list = (ids || []).filter((v) => DAN_VIDEOS[v]);
+  const [cur, setCur] = useState(list[0]);
+  if (!list.length) return null;
+  return (
+    <Card style={{ marginBottom: 16, padding: 14 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 10 }}>
+        <img src="dr-dan.jpg" alt="" style={{ width: 28, height: 28, borderRadius: 14, objectFit: "cover", border: `1px solid ${C.hi}55` }}
+          onError={(e) => { e.currentTarget.style.display = "none"; }} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: 13.5, fontWeight: 700 }}>{title || T("dan_explains")}</div>
+          {isEN() && <div style={{ fontSize: 11, color: C.muted }}>{T("dan_hebrew")}</div>}
+        </div>
+      </div>
+      <DanPlayer key={cur} id={cur} />
+      <div style={{ fontSize: 13, fontWeight: 600, marginTop: 9, lineHeight: 1.45 }}>{DAN_VIDEOS[cur]}</div>
+      {list.length > 1 && (
+        <div style={{ display: "flex", gap: 8, marginTop: 10, overflowX: "auto", paddingBottom: 2 }}>
+          {list.filter((v) => v !== cur).map((v) => (
+            <button key={v} onClick={() => setCur(v)} style={{ flex: "0 0 150px", background: C.paper, border: `1px solid ${C.line}`,
+              borderRadius: 12, padding: 6, cursor: "pointer", textAlign: "inherit", fontFamily: "inherit", color: C.ink }}>
+              <img src={`https://i.ytimg.com/vi/${v}/mqdefault.jpg`} alt="" loading="lazy" style={{ width: "100%", borderRadius: 8, display: "block" }} />
+              <div style={{ fontSize: 11.5, lineHeight: 1.4, marginTop: 5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{DAN_VIDEOS[v]}</div>
+            </button>))}
+        </div>)}
+    </Card>
+  );
+}
+function DanLibrary() {
+  const ids = Object.keys(DAN_VIDEOS);
+  const [cur, setCur] = useState(null);
+  return (
+    <div style={{ marginTop: 18 }}>
+      <Label style={{ display: "block", margin: "0 2px 9px" }}>{T("dan_lib")}</Label>
+      {cur && <div style={{ marginBottom: 12 }}><DanPlayer key={cur} id={cur} />
+        <div style={{ fontSize: 13.5, fontWeight: 700, marginTop: 8 }}>{DAN_VIDEOS[cur]}</div></div>}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 10 }}>
+        {ids.map((v) => (
+          <button key={v} onClick={() => { setCur(v); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+            style={{ background: C.card, border: `1px solid ${v === cur ? C.hi : C.line}`, borderRadius: 14, padding: 7,
+              cursor: "pointer", textAlign: "inherit", fontFamily: "inherit", color: C.ink }}>
+            <img src={`https://i.ytimg.com/vi/${v}/mqdefault.jpg`} alt="" loading="lazy" style={{ width: "100%", borderRadius: 9, display: "block" }} />
+            <div style={{ fontSize: 12, lineHeight: 1.4, marginTop: 6, fontWeight: 600, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{DAN_VIDEOS[v]}</div>
+          </button>))}
+      </div>
+    </div>
+  );
+}
+
 function LiverUS() {
   const [rows, setRows] = useState(LIVE ? US_ROWS : [{ id: "d1", test_date: "2025-03-10", grade: 1 }]);
   const [add, setAdd] = useState(false);
@@ -3399,6 +3501,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
           </div>
         </Card>
       )}
+      {DAN_BY_MARKER[m.code] && <div style={{ marginTop: 14 }}><DanVideos ids={DAN_BY_MARKER[m.code]} /></div>}
       {!fv && <Measures m={m} back={back} onChanged={() => setVer((v) => v + 1)} />}
       {!fv && m.cat === "כבד" && <LiverUS />}
       {m.habits.length > 0 && (
@@ -3886,6 +3989,7 @@ function Tips() {
         <p style={{ fontSize: 15.5, lineHeight: 1.75, fontWeight: 500, margin: "0 0 14px" }}>{t.body}</p>
         {t.deep?.map((p, i) => (
           <p key={i} style={{ fontSize: 14.5, lineHeight: 1.8, color: C.soft, margin: "0 0 13px" }}>{p}</p>))}
+        {DAN_BY_TAG[t.tag] && <div style={{ marginTop: 16 }}><DanVideos ids={[DAN_BY_TAG[t.tag]]} /></div>}
         {t.action && (
           <div style={{ background: "rgba(62,201,184,0.08)", border: `1px solid ${C.hi}33`, borderRadius: 14, padding: "12px 15px", marginTop: 18 }}>
             <Label style={{ marginBottom: 5 }}>{T("tips_next")}</Label>
@@ -3965,6 +4069,7 @@ function Tips() {
           </div>
         )}
       </div>
+      <DanLibrary />
     </div>
   );
 }
@@ -5746,7 +5851,42 @@ function App({ demoBanner, admin }) {
   const [selMarker, setSelMarker] = useState(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const desk = useDesk();
-  const goTo = (t, marker) => { setTab(t); setSelMarker(marker ?? null); };
+  // ניווט עם היסטוריה: מעבר מתוך מסך (קישור פנימי) נשמר, כך שכפתור "חזרה" וכפתור החזרה של הטלפון מחזירים למקום הקודם
+  const stackRef = useRef([]);
+  const [, bump] = useState(0);
+  const pushState = () => { try { history.pushState({ opt: stackRef.current.length }, ""); } catch (e) {} };
+  const goTo = (t, marker) => {
+    stackRef.current = [...stackRef.current, { tab, sel: selMarker }]; pushState();
+    setTab(t); setSelMarker(marker ?? null); bump((n) => n + 1);
+    setTimeout(() => { window.scrollTo(0, 0); document.querySelectorAll("main").forEach((el) => el.scrollTo(0, 0)); }, 0);
+  };
+  const navTo = (t) => { stackRef.current = []; setTab(t); setSelMarker(null); bump((n) => n + 1); };
+  const selectMarker = (c) => {
+    if (c) { stackRef.current = [...stackRef.current, { tab: "markers", sel: null }]; pushState(); }
+    else { const top = stackRef.current[stackRef.current.length - 1];
+      if (top && top.tab === "markers" && !top.sel) stackRef.current = stackRef.current.slice(0, -1); }
+    setSelMarker(c); bump((n) => n + 1);
+  };
+  const goBack = () => {
+    const st = stackRef.current; if (!st.length) return false;
+    const p = st[st.length - 1]; stackRef.current = st.slice(0, -1);
+    setTab(p.tab); setSelMarker(p.sel); bump((n) => n + 1);
+    setTimeout(() => { window.scrollTo(0, 0); document.querySelectorAll("main").forEach((el) => el.scrollTo(0, 0)); }, 0); return true;
+  };
+  useEffect(() => {
+    const onPop = () => { goBack(); };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  });
+  const prev = stackRef.current[stackRef.current.length - 1];
+  const showBack = prev && !(tab === "markers" && selMarker) && !(tab === "markers" && prev.tab === "markers");
+  const prevMarker = prev && prev.sel ? [...MARKERS, ...PENDING_MARKERS].find((x) => x.code === prev.sel) : null;
+  const backBar = showBack ? (
+    <button onClick={() => { try { history.back(); } catch (e) { goBack(); } }}
+      style={{ ...btn(true, true), marginBottom: 12 }}>
+      <ArrowRight size={15} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} />
+      {prevMarker ? (isEN() ? `Back to ${mName(prevMarker)}` : `חזרה ל${mName(prevMarker)}`) : T("back")}
+    </button>) : null;
   // מסך המנויים נגיש מתוך צפייה חופשית - מכל כפתור שדרוג
   if (tab === "plans") return <Plans back={() => setTab("home")} />;
   const tabs = [
@@ -5761,7 +5901,8 @@ function App({ demoBanner, admin }) {
   const screen = (
     <>
       {tab === "home" && (FREEVIEW ? <FreeHome goTo={goTo} /> : <Home goTo={goTo} />)}
-      {tab === "markers" && <Markers selected={selMarker} setSelected={setSelMarker} goTo={goTo} />}
+      {backBar}
+      {tab === "markers" && <Markers selected={selMarker} setSelected={selectMarker} goTo={goTo} />}
       {tab === "upload" && (FREEVIEW
         ? <FreeLockedTab goTo={goTo} from="upload" label={T("flt_upload_label")} heading={T("flt_upload_heading")}
             title={T("flt_upload_title")}
@@ -5831,7 +5972,7 @@ function App({ demoBanner, admin }) {
             padding: "30px 16px 26px", boxSizing: "border-box", position: "sticky", top: 0, height: "100vh" }}>
             <div style={{ padding: "0 10px 18px" }}><BrandLockup dark /><LangToggle style={{ marginTop: 14 }} /></div>
             {tabs.filter((t) => t.id !== "upload").map(({ id, label, ph }) => (
-              <button key={id} onClick={() => goTo(id)}
+              <button key={id} onClick={() => navTo(id)}
                 style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "start",
                   background: tab === id ? "rgba(62,201,184,0.10)" : "none",
                   border: "none", borderRadius: 14, padding: "12px 14px", cursor: "pointer",
@@ -5842,7 +5983,7 @@ function App({ demoBanner, admin }) {
                   background: C.hi, boxShadow: `0 0 6px ${C.hi}`, marginInlineStart: "auto" }} />}
               </button>
             ))}
-            <button onClick={() => goTo("upload")}
+            <button onClick={() => navTo("upload")}
               style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 9, width: "100%",
                 marginTop: 18, padding: "13px 0", border: "none", borderRadius: 16, cursor: "pointer",
                 fontFamily: "inherit", fontSize: 14.5, fontWeight: 700, color: "#0A2620",
@@ -5890,7 +6031,7 @@ function App({ demoBanner, admin }) {
         <nav style={{ position: "fixed", bottom: 0, width: "100%", maxWidth: 420, background: "rgba(12,19,32,.94)",
           backdropFilter: "blur(12px)", borderTop: `1px solid ${C.line}`, display: "flex", padding: "9px 0 17px" }}>
           {tabs.map(({ id, label, ph }) => id === "upload" ? (
-            <button key={id} onClick={() => goTo(id)} aria-label={label}
+            <button key={id} onClick={() => navTo(id)} aria-label={label}
               style={{ flex: 1, background: "none", border: "none", cursor: "pointer", fontFamily: "inherit",
                 display: "flex", flexDirection: "column", alignItems: "center", gap: 3, fontSize: 10.5,
                 color: tab === id ? C.hi : C.muted, fontWeight: tab === id ? 700 : 500 }}>
@@ -5903,7 +6044,7 @@ function App({ demoBanner, admin }) {
               {label}
             </button>
           ) : (
-            <button key={id} onClick={() => goTo(id)}
+            <button key={id} onClick={() => navTo(id)}
               style={{ flex: 1, background: "none", border: "none", cursor: "pointer", fontFamily: "inherit",
                 display: "flex", flexDirection: "column", alignItems: "center", gap: 3, position: "relative",
                 color: tab === id ? C.hi : C.muted, fontWeight: tab === id ? 700 : 500, fontSize: 10.5 }}>
