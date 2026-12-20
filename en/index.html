@@ -224,6 +224,21 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 
 .feat span { font-size: 13px; color: var(--muted); }
 
 /* doctor */
+.trust-line { display:inline-flex; align-items:center; gap:8px; margin-top:16px; font-size:13.5px; color:var(--soft); text-decoration:none; }
+.trust-line i { color:var(--hi); font-size:18px; }
+.trust-line:hover span { text-decoration:underline; text-underline-offset:3px; }
+.promise { padding:84px 0; }
+.promise-head { max-width:640px; margin:0 auto 34px; text-align:center; }
+.promise-head .lock { width:64px; height:64px; margin:0 auto 18px; border-radius:20px; background:rgba(62,201,184,.12); display:flex; align-items:center; justify-content:center; }
+.promise-head .lock i { font-size:32px; color:var(--hi); }
+.promise-head p { color:var(--soft); font-size:16px; line-height:1.8; }
+.promise-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.promise-card { background:rgba(62,201,184,.06); border-radius:20px; padding:22px 20px; }
+.promise-card i { font-size:26px; color:var(--hi); display:block; margin-bottom:12px; }
+.promise-card b { display:block; font-family:var(--serif); font-size:17px; margin-bottom:6px; }
+.promise-card span { color:var(--soft); font-size:14px; line-height:1.7; }
+@media (max-width: 900px) { .promise-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width: 560px) { .promise-grid { grid-template-columns:1fr; } .promise { padding:60px 0; } }
 .doc-sec { background: linear-gradient(168deg, #10203B 0%, #0C1628 70%); border-block: 1px solid var(--hair); }
 .doc-inner { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; max-width: 820px; margin: 0 auto; }
 .doc-inner img { width: 148px; height: 148px; border-radius: 50%; object-fit: cover;
@@ -421,6 +436,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <a class="btn btn-hi" href="/app/">Start now</a>
         <a class="btn btn-ghost" href="/app/">Peek at the live demo</a>
       </div>
+      <a class="trust-line" href="#promise"><i class="ph-duotone ph-lock-key"></i><span>Your results are visible only to you. No one on our team looks at them.</span></a>
       <div class="doc-badge">
         <img src="../dr-dan.jpg" alt="Dr. Dan Keret" onerror="this.style.display='none'">
         <div><b>Clinical oversight by Dr. Dan Keret</b>
@@ -578,6 +594,23 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <blockquote>Every optimal range, every explanation and every recommendation in Optimal is written and approved by Dr. Dan Keret, the system's clinical partner - and next to the recommendations you'll find the research references they rest on.</blockquote>
         <cite>Optimal doesn't replace your doctor. It helps you get to them earlier, with the right questions.</cite>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="promise" class="promise">
+  <div class="wrap">
+    <div class="promise-head rv">
+      <div class="lock"><i class="ph-duotone ph-lock-key"></i></div>
+      <div class="sec-label">PRIVACY PROMISE</div>
+      <h2>Your results stay yours.</h2>
+      <p>Blood test results are some of the most personal information there is. So we set one simple rule, with no fine print: no one goes in to look at them.</p>
+    </div>
+    <div class="promise-grid rv d1">
+      <div class="promise-card"><i class="ph-duotone ph-user-focus"></i><b>Only you see them</b><span>Your results are stored in your account, encrypted. No one at Optimal, Dr. Keret included, looks at them.</span></div>
+      <div class="promise-card"><i class="ph-duotone ph-eye-slash"></i><b>We have no window into them</b><span>Our admin screen only shows whether tests were uploaded. Never the values.</span></div>
+      <div class="promise-card"><i class="ph-duotone ph-hand-palm"></i><b>Access only with your OK</b><span>If you ask support to check something in your data, we do it only after your explicit approval.</span></div>
+      <div class="promise-card"><i class="ph-duotone ph-prohibit"></i><b>Not for ads, not for sale</b><span>Your health data is never sold and never reaches Google, Facebook or any ad platform.</span></div>
     </div>
   </div>
 </section>

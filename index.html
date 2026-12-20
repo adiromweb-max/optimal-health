@@ -220,6 +220,21 @@ h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 
 .feat span { font-size: 13px; color: var(--muted); }
 
 /* doctor */
+.trust-line { display:inline-flex; align-items:center; gap:8px; margin-top:16px; font-size:13.5px; color:var(--soft); text-decoration:none; }
+.trust-line i { color:var(--hi); font-size:18px; }
+.trust-line:hover span { text-decoration:underline; text-underline-offset:3px; }
+.promise { padding:84px 0; }
+.promise-head { max-width:640px; margin:0 auto 34px; text-align:center; }
+.promise-head .lock { width:64px; height:64px; margin:0 auto 18px; border-radius:20px; background:rgba(62,201,184,.12); display:flex; align-items:center; justify-content:center; }
+.promise-head .lock i { font-size:32px; color:var(--hi); }
+.promise-head p { color:var(--soft); font-size:16px; line-height:1.8; }
+.promise-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.promise-card { background:rgba(62,201,184,.06); border-radius:20px; padding:22px 20px; }
+.promise-card i { font-size:26px; color:var(--hi); display:block; margin-bottom:12px; }
+.promise-card b { display:block; font-family:var(--serif); font-size:17px; margin-bottom:6px; }
+.promise-card span { color:var(--soft); font-size:14px; line-height:1.7; }
+@media (max-width: 900px) { .promise-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width: 560px) { .promise-grid { grid-template-columns:1fr; } .promise { padding:60px 0; } }
 .doc-sec { background: linear-gradient(168deg, #10203B 0%, #0C1628 70%); border-block: 1px solid var(--hair); }
 .doc-inner { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; max-width: 820px; margin: 0 auto; }
 .doc-inner img { width: 148px; height: 148px; border-radius: 50%; object-fit: cover;
@@ -415,6 +430,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <a class="btn btn-hi" href="/app/">להתחיל עכשיו</a>
         <a class="btn btn-ghost" href="/app/">הצצה בהדגמה חיה</a>
       </div>
+      <a class="trust-line" href="#promise"><i class="ph-duotone ph-lock-key"></i><span>התוצאות שלך גלויות רק לך. אף אחד בצוות לא צופה בהן.</span></a>
       <div class="doc-badge">
         <img src="dr-dan.jpg" alt="ד״ר דן קרת" onerror="this.style.display='none'">
         <div><b>בליווי קליני של ד״ר דן קרת</b>
@@ -572,6 +588,23 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <blockquote>כל טווח מיטבי, כל הסבר וכל המלצה באופטימל נכתבים ומאושרים על ידי ד״ר דן קרת, השותף הקליני של המערכת - ולצד ההמלצות תמצאו גם את האסמכתאות המחקריות שעליהן הן נשענות.</blockquote>
         <cite>אופטימל אינה מחליפה רופא. היא עוזרת לך להגיע אליו מוקדם יותר, עם שאלות נכונות.</cite>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="promise" class="promise">
+  <div class="wrap">
+    <div class="promise-head rv">
+      <div class="lock"><i class="ph-duotone ph-lock-key"></i></div>
+      <div class="sec-label">הבטחת פרטיות</div>
+      <h2>הבדיקות שלך נשארות שלך.</h2>
+      <p>תוצאות בדיקות דם הן מהמידע הכי אישי שיש. לכן קבענו כלל פשוט, בלי אותיות קטנות: אף אחד לא נכנס לראות אותן.</p>
+    </div>
+    <div class="promise-grid rv d1">
+      <div class="promise-card"><i class="ph-duotone ph-user-focus"></i><b>רק אתה רואה</b><span>התוצאות נשמרות בחשבון שלך, מוצפנות. אף אחד בצוות אופטימל, וגם לא ד״ר קרת, לא צופה בהן.</span></div>
+      <div class="promise-card"><i class="ph-duotone ph-eye-slash"></i><b>גם לנו אין חלון אליהן</b><span>מסך הניהול שלנו מראה רק אם הועלו בדיקות. אף פעם לא את הערכים עצמם.</span></div>
+      <div class="promise-card"><i class="ph-duotone ph-hand-palm"></i><b>גישה רק באישורך</b><span>אם תפנה לתמיכה ותבקש שנבדוק משהו בנתונים, נעשה את זה רק אחרי אישור מפורש שלך.</span></div>
+      <div class="promise-card"><i class="ph-duotone ph-prohibit"></i><b>לא לפרסום, לא למכירה</b><span>נתוני הבריאות שלך לא נמכרים ולא מגיעים לגוגל, לפייסבוק או לאף פלטפורמת פרסום.</span></div>
     </div>
   </div>
 </section>

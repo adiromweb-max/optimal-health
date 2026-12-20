@@ -86,6 +86,14 @@
   content: "\e3eb";
   margin-left: -1em;
 }
+.ph-duotone.ph-lock-key:before {
+  content: "\e2fe";
+  opacity: 0.2;
+}
+.ph-duotone.ph-lock-key:after {
+  content: "\e2ff";
+  margin-left: -1em;
+}
 .ph-duotone.ph-trash:before {
   content: "\e4a6";
   opacity: 0.2;
@@ -436,6 +444,10 @@ const STR = {
     auth_sub_compact: "רפואה מונעת בפועל: מעקב רב-שנתי אחרי בדיקות הדם שלך, מול הטווחים המיטביים - לא רק טווחי המעבדה.",
     auth_feat1: "מגמות לאורך שנים, לכל מדד", auth_feat2: "הסברים והמלצות באישור קליני",
     auth_feat3: "עד 5 בני משפחה בחשבון אחד",
+    pp_title: "הבדיקות שלך נשארות שלך",
+    pp_body: "אף אחד בצוות אופטימל, וגם לא ד״ר קרת, לא צופה בתוצאות הבדיקות שלך. מסך הניהול שלנו מראה רק אם הועלו בדיקות, לעולם לא את הערכים. ניגש לנתונים רק אם תבקש עזרה טכנית ותאשר את זה במפורש.",
+    pp_line: "התוצאות שלך גלויות רק לך. אף אחד בצוות לא צופה בהן.",
+    pp_more: "מדיניות הפרטיות",
     auth_google: "המשך עם Google", auth_or: "או עם קוד למייל", auth_email_ph: "המייל שלך",
     auth_send: "שלח לי קוד כניסה", auth_sending: "שולח...",
     auth_sent_1: "שלחנו מייל כניסה אל", auth_sent_2: "לחץ על הקישור שבמייל - או הזן כאן את הקוד, אם קיבלת כזה",
@@ -719,6 +731,10 @@ const STR = {
     auth_sub_compact: "Preventive medicine in practice: multi-year tracking of your blood tests against optimal ranges, not just lab ranges.",
     auth_feat1: "Multi-year trends for every marker", auth_feat2: "Clinically approved explanations and advice",
     auth_feat3: "Up to 5 family members in one account",
+    pp_title: "Your results stay yours",
+    pp_body: "No one at Optimal, Dr. Keret included, looks at your test results. Our admin screen only shows whether tests were uploaded, never the values. We access your data only if you ask for technical help and explicitly approve it.",
+    pp_line: "Your results are visible only to you. No one on our team looks at them.",
+    pp_more: "Privacy policy",
     auth_google: "Continue with Google", auth_or: "or with an email code", auth_email_ph: "Your email",
     auth_send: "Send me a sign-in code", auth_sending: "Sending...",
     auth_sent_1: "We sent a sign-in email to", auth_sent_2: "Tap the link in the email, or enter the code here if you got one",
@@ -1156,6 +1172,28 @@ const Aura = ({ size = 220, o = 0.85, style }) => (
       radial-gradient(circle at 68% 32%, #2EC49A 0%, transparent 50%),
       radial-gradient(circle at 50% 70%, #8FCBA4 0%, transparent 55%)`, ...style }} />
 );
+
+// ─── הצהרת פרטיות: אף אחד לא רואה את הבדיקות ─────────────
+function PrivacyPromise({ compact, style }) {
+  if (compact) return (
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, fontSize: 12.5,
+      color: C.soft, lineHeight: 1.5, ...style }}>
+      <Ph name="lock-key" size={15} color={C.hi} /> <span>{T("pp_line")}</span></div>
+  );
+  return (
+    <div style={{ display: "flex", gap: 13, alignItems: "flex-start", background: `${C.hi}10`, borderRadius: 18,
+      padding: "15px 16px", ...style }}>
+      <div style={{ flexShrink: 0, width: 40, height: 40, borderRadius: 13, background: `${C.hi}1f`,
+        display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Ph name="lock-key" size={21} color={C.hi} /></div>
+      <div>
+        <div style={{ fontFamily: SERIF, fontSize: 15.5, fontWeight: 700, color: C.ink, marginBottom: 4 }}>{T("pp_title")}</div>
+        <div style={{ fontSize: 13, color: C.soft, lineHeight: 1.7 }}>{T("pp_body")}{" "}
+          <a href="/privacy.html" target="_blank" rel="noopener" style={{ color: C.hi, fontWeight: 600 }}>{T("pp_more")}</a></div>
+      </div>
+    </div>
+  );
+}
 
 // ─── Dr. Keret clinical badge ───────────────────────────────
 const DocBadge = ({ style }) => (
@@ -2856,6 +2894,7 @@ function Home({ goTo }) {
           </div>
         </Card>
       </div>
+      <PrivacyPromise style={{ marginTop: 16 }} />
     </div>
   );
 }
@@ -3810,6 +3849,7 @@ function Upload() {
     <div className="fadeIn" style={{ paddingTop: 4 }}>
       <Label>{T("up_label")}</Label>
       <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 14px" }}>{T("up_title")}</h2>
+      <PrivacyPromise style={{ marginBottom: 14 }} />
       {LIVE && ACTIVE_SUB && (
         <div style={{ display: "flex", alignItems: "center", gap: 8, background: `${C.hi}12`,
           border: `1px solid ${C.hi}44`, borderRadius: 14, padding: "10px 14px", marginBottom: 12,
@@ -4270,6 +4310,7 @@ function Auth({ onDemo }) {
             </div>
           )}
           {err && <div style={{ textAlign: "center", color: C.alert, fontSize: 13, marginTop: 12 }}>{err}</div>}
+          <PrivacyPromise compact style={{ marginTop: 18 }} />
         </div>
         <div style={{ position: "relative", paddingBottom: 30, textAlign: "center" }}>
           <button onClick={onDemo} style={{ background: "none", border: "none", cursor: "pointer",
@@ -6023,6 +6064,7 @@ function App({ demoBanner, admin }) {
                 objectFit: "cover", border: `1px solid ${C.hi}55` }}
                 onError={(e) => { e.currentTarget.style.display = "none"; }} />
               {T("clinical_badge")}</div>
+            <PrivacyPromise compact style={{ justifyContent: "flex-start", padding: "10px 6px 0", fontSize: 11.5 }} />
           </aside>
           <div style={{ flex: 1, minWidth: 0, background: C.paper, display: "flex", flexDirection: "column" }}>
             {banner}
