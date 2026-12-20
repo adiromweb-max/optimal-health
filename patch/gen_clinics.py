@@ -36,7 +36,17 @@ LM_CSS = """<style>
 </style>"""
 EXTRA_CSS = """
 <style>
-.hero .wrap { grid-template-columns: .95fr 1.05fr; }
+.mob-only { display: none; }
+@media (min-width: 1021px) { .hero .wrap { grid-template-columns: .95fr 1.05fr; } }
+.pgrid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 1020px) {
+  .desk-only { display: none !important; }
+  .mob-only { display: block; }
+  .pgrid3 { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 34px; }
+  .hero .ctas .btn { width: 100%; }
+  .phone.mob-only { width: min(300px, 78vw); }
+}
 .browser { position: relative; border-radius: 18px; border: 1.5px solid #2A3A57; background: #060B14; overflow: hidden;
   box-shadow: 0 34px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(91,214,224,.06); }
 .browser .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #0B1322; border-bottom: 1px solid var(--hair); }
@@ -277,9 +287,10 @@ def page(L, video_id=None):
     </div>
     <div class="rv in d1" style="position:relative">
       <div class="aura" style="width:360px;height:360px;top:40px;inset-inline-end:-60px;opacity:.4"></div>
-      <div class="browser"><div class="bar"><span></span><span></span><span></span><em>{t['url_bar']}</em></div>
+      <div class="browser desk-only"><div class="bar"><span></span><span></span><span></span><em>{t['url_bar']}</em></div>
         <img src="{t['img']}dash{t['sfx']}.jpg" alt="{t['h1'].split('<br>')[0]}" loading="eager" width="1600" height="1012"></div>
-      <div class="hero-mob"><img src="{t['img']}m-access{t['sfx']}.jpg" alt="" loading="lazy"></div>
+      <div class="hero-mob desk-only"><img src="{t['img']}m-access{t['sfx']}.jpg" alt="" loading="lazy"></div>
+      <div class="phone mob-only" style="margin:0 auto"><img src="{t['img']}m-dash{t['sfx']}.jpg" alt="" loading="eager"></div>
     </div>
   </div>
 </section>
@@ -302,8 +313,9 @@ def page(L, video_id=None):
 
 <section id="inside" style="background:var(--paper);border-block:1px solid var(--hair)">
   <div class="wrap shot-split">
-    <div class="browser rv"><div class="bar"><span></span><span></span><span></span><em>{t['url_bar']}</em></div>
+    <div class="browser rv desk-only"><div class="bar"><span></span><span></span><span></span><em>{t['url_bar']}</em></div>
       <img src="{t['img']}patient{t['sfx']}.jpg" alt="" loading="lazy" width="1600" height="1012"></div>
+    <div class="phone mob-only rv" style="margin:0 auto"><img src="{t['img']}m-plan{t['sfx']}.jpg" alt="" loading="lazy"></div>
     <div class="rv d1">
       <div class="sec-label">{t['in_lbl']}</div>
       <h2>{t['in_h']}</h2>
@@ -315,7 +327,7 @@ def page(L, video_id=None):
 <section class="promise">
   <div class="wrap">
     <div class="promise-head rv"><div class="lock"><i class="ph-duotone ph-shield-check"></i></div><h2>{t['priv_h']}</h2></div>
-    <div class="promise-grid" style="grid-template-columns:repeat(3,1fr)">{priv}</div>
+    <div class="pgrid3">{priv}</div>
   </div>
 </section>
 
