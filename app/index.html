@@ -448,6 +448,20 @@ const STR = {
     auth_feat1: "מגמות לאורך שנים, לכל מדד", auth_feat2: "הסברים והמלצות באישור קליני",
     auth_feat3: "עד 5 בני משפחה בחשבון אחד",
     op_name: "אופטי",
+    fr_heart: "לב וכלי דם", fr_heart_r: "שומנים בדם וכלי הדם",
+    fr_sugar: "סוכר", fr_sugar_r: "סוכר ואינסולין",
+    fr_liver: "כבד", fr_liver_r: "המנקה של הגוף",
+    fr_flame: "דלקת", fr_flame_r: "דלקת שקטה בגוף",
+    fr_kidneys: "כליות", fr_kidneys_r: "מסננות את הדם",
+    fr_sun: "ויטמינים והורמונים", fr_sun_r: "האנרגיה של הגוף",
+    fr_ok: "המדד הזה אצלך בטווח המיטבי. כל הכבוד.",
+    fr_watch: "המדד הזה צריך קצת תשומת לב. בוא נראה מה עוזר.",
+    rg_1y: "שנה", rg_3y: "3 שנים", rg_all: "הכל",
+    pts_title: "כל הבדיקות", pts_vs: "לעומת הקודמת",
+    cmp_btn: "השוואת בדיקות", cmp_title: "השוואת בדיקות", cmp_label: "שני תאריכים, זה מול זה",
+    cmp_from: "מבדיקה", cmp_to: "לבדיקה", cmp_better: "השתפרו", cmp_worse: "החמירו", cmp_same: "ללא שינוי",
+    cmp_only: "נבדקו רק באחת מהבדיקות", cmp_need2: "כדי להשוות צריך לפחות שתי בדיקות בתאריכים שונים.",
+    cmp_op: "בין שתי הבדיקות {b} מדדים השתפרו ו-{w} החמירו.",
     op_empty: "היי, אני אופטי. תעלה את הבדיקות הראשונות שלך, ואני אסביר לך כל מספר בשפה פשוטה.",
     op_watch: "שמתי לב ל{n}. ",
     op_watch_cta: "בוא נראה יחד",
@@ -742,6 +756,20 @@ const STR = {
     auth_feat1: "Multi-year trends for every marker", auth_feat2: "Clinically approved explanations and advice",
     auth_feat3: "Up to 5 family members in one account",
     op_name: "Opti",
+    fr_heart: "Heart & vessels", fr_heart_r: "Blood fats and vessels",
+    fr_sugar: "Sugar", fr_sugar_r: "Sugar and insulin",
+    fr_liver: "Liver", fr_liver_r: "The body's cleaner",
+    fr_flame: "Inflammation", fr_flame_r: "Silent inflammation",
+    fr_kidneys: "Kidneys", fr_kidneys_r: "Filtering your blood",
+    fr_sun: "Vitamins & hormones", fr_sun_r: "Your body's energy",
+    fr_ok: "This marker is in your optimal range. Nice work.",
+    fr_watch: "This marker needs a little attention. Let's see what helps.",
+    rg_1y: "1 year", rg_3y: "3 years", rg_all: "All",
+    pts_title: "Every test", pts_vs: "vs previous",
+    cmp_btn: "Compare tests", cmp_title: "Compare tests", cmp_label: "Two dates, side by side",
+    cmp_from: "From test", cmp_to: "To test", cmp_better: "Improved", cmp_worse: "Worsened", cmp_same: "No change",
+    cmp_only: "Tested in only one of the two", cmp_need2: "To compare you need at least two tests on different dates.",
+    cmp_op: "Between these two tests, {b} markers improved and {w} got worse.",
     op_empty: "Hi, I'm Opti. Upload your first tests, and I'll explain every number in plain words.",
     op_watch: "I noticed your {n}. ",
     op_watch_cta: "Let's take a look",
@@ -1189,6 +1217,83 @@ const Aura = ({ size = 220, o = 0.85, style }) => (
       radial-gradient(circle at 68% 32%, #2EC49A 0%, transparent 50%),
       radial-gradient(circle at 50% 70%, #8FCBA4 0%, transparent 55%)`, ...style }} />
 );
+
+// ─── החברים של אופטי: דמות לכל מערכת בגוף ─────────────────
+const FRIEND_OF_CAT = { "לב וכלי דם": "heart", "מטבולי": "sugar", "כבד": "liver", "דלקת": "flame", "כליות": "kidneys", "תזונה": "sun", "הורמונים": "sun" };
+const friendOf = (cat) => FRIEND_OF_CAT[cat] || null;
+const friendImg = (f, worried) => `/img-opti/friend-${f}${worried ? "-worried" : ""}.png`;
+function FriendCard({ m, s }) {
+  const f = friendOf(m.cat); if (!f) return null;
+  const worried = s && s !== "optimal";
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "14px 0 4px", background: `${C.hi}10`, borderRadius: 18, padding: "10px 14px" }}>
+      <img src={friendImg(f, worried)} alt="" aria-hidden="true" className="optiBob"
+        style={{ width: 76, height: 76, objectFit: "contain", flexShrink: 0 }}
+        onError={(e) => { if (worried && !e.currentTarget.dataset.fb) { e.currentTarget.dataset.fb = 1; e.currentTarget.src = friendImg(f, false); } else e.currentTarget.style.display = "none"; }} />
+      <div style={{ flex: 1 }}>
+        <div style={{ fontFamily: SERIF, fontSize: 15, fontWeight: 700, color: C.ink }}>{T("fr_" + f)}
+          <span style={{ fontFamily: "inherit", fontSize: 11.5, fontWeight: 600, color: C.hi, marginInlineStart: 8 }}>{T("fr_" + f + "_r")}</span></div>
+        {mHook(m.code) && <div style={{ fontSize: 13.5, color: C.soft, lineHeight: 1.6, marginTop: 3 }}>{mHook(m.code)}</div>}
+        {s && <div style={{ fontSize: 12.5, color: worried ? C.watch : C.good, fontWeight: 600, marginTop: 4 }}>{T(worried ? "fr_watch" : "fr_ok")}</div>}
+      </div>
+    </div>
+  );
+}
+const histDate = (e) => e.d || `${e.y}-06-30`;
+const histKey = (e) => e.d || e.y;
+const betterDir = (m, a, b) => (Math.abs(b - a) < 1e-9 ? 0 : (m.higherBetter ? b > a : b < a) ? 1 : -1);
+function CompareTests({ back, open }) {
+  const dates = [...new Set(MARKERS.flatMap((m) => m.hist.map(histKey)))].sort((a, b) => histDate({ d: a.length > 4 ? a : null, y: a }).localeCompare(histDate({ d: b.length > 4 ? b : null, y: b })));
+  const lbl = (k) => (k.length > 4 ? dLabel(k) : k);
+  const [a, setA] = useState(dates[dates.length - 2] || null);
+  const [b, setB] = useState(dates[dates.length - 1] || null);
+  const sel = { background: C.card, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 12, padding: "10px 12px", fontSize: 14, fontFamily: "inherit" };
+  const rows = [], only = [];
+  MARKERS.forEach((m) => {
+    const ea = m.hist.find((e) => histKey(e) === a), eb = m.hist.find((e) => histKey(e) === b);
+    if (ea && eb) { const ch = ea.v ? Math.round(((eb.v - ea.v) / ea.v) * 100) : 0; rows.push({ m, va: ea.v, vb: eb.v, ch, dir: Math.abs(ch) < 1 ? 0 : betterDir(m, ea.v, eb.v) }); }
+    else if (ea || eb) only.push(m);
+  });
+  rows.sort((x, y) => (x.dir - y.dir) || (Math.abs(y.ch) - Math.abs(x.ch)));
+  const nb = rows.filter((r) => r.dir > 0).length, nw = rows.filter((r) => r.dir < 0).length, ns = rows.length - nb - nw;
+  return (
+    <div className="fadeIn">
+      <button onClick={back} style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /> {T("back")}</button>
+      <Label>{T("cmp_label")}</Label>
+      <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 14px" }}>{T("cmp_title")}</h2>
+      {dates.length < 2 ? <Card style={{ padding: 18, color: C.soft }}>{T("cmp_need2")}</Card> : (<>
+        <div style={{ display: "flex", gap: 10, marginBottom: 14 }}>
+          <label style={{ flex: 1, fontSize: 12, color: C.muted, fontWeight: 600 }}>{T("cmp_from")}
+            <select value={a} onChange={(e) => setA(e.target.value)} style={{ ...sel, marginTop: 5, width: "100%" }}>
+              {dates.map((d) => <option key={d} value={d}>{lbl(d)}</option>)}</select></label>
+          <label style={{ flex: 1, fontSize: 12, color: C.muted, fontWeight: 600 }}>{T("cmp_to")}
+            <select value={b} onChange={(e) => setB(e.target.value)} style={{ ...sel, marginTop: 5, width: "100%" }}>
+              {dates.map((d) => <option key={d} value={d}>{lbl(d)}</option>)}</select></label>
+        </div>
+        {rows.length > 0 && <OptiSays pose={nb >= nw ? "cheer" : "magnify"} size={70} text={T("cmp_op").replace("{b}", nb).replace("{w}", nw)} style={{ marginBottom: 14 }} />}
+        <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
+          {[[nb, "cmp_better", C.good], [nw, "cmp_worse", C.watch], [ns, "cmp_same", C.muted]].map(([n, k, c]) => (
+            <div key={k} style={{ flex: 1, background: `${c}14`, borderRadius: 14, padding: "10px 8px", textAlign: "center" }}>
+              <div style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, color: c }}>{n}</div>
+              <div style={{ fontSize: 11.5, color: C.soft }}>{T(k)}</div></div>))}
+        </div>
+        <Card style={{ padding: "4px 16px" }}>
+          {rows.map((r, i) => (
+            <div key={r.m.code} onClick={() => open(r.m.code)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "13px 0", cursor: "pointer",
+              borderBottom: i < rows.length - 1 ? `1px solid ${C.hair}` : "none" }}>
+              <div style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600 }}>{mName(r.m)}
+                <div style={{ fontSize: 11.5, color: C.muted, fontWeight: 500 }}>{r.m.unit}</div></div>
+              <div style={{ direction: "ltr", fontSize: 14, color: C.soft, whiteSpace: "nowrap" }}>{r.va} <span style={{ color: C.muted }}>→</span> <b style={{ color: C.ink }}>{r.vb}</b></div>
+              <span style={{ minWidth: 58, textAlign: "center", fontSize: 12, fontWeight: 700, borderRadius: 20, padding: "4px 8px", direction: "ltr",
+                color: r.dir > 0 ? C.good : r.dir < 0 ? C.watch : C.muted, background: r.dir > 0 ? `${C.good}18` : r.dir < 0 ? `${C.watch}18` : `${C.muted}14` }}>
+                {r.ch > 0 ? "+" : ""}{r.ch}%</span>
+            </div>))}
+        </Card>
+        {only.length > 0 && <div style={{ fontSize: 12.5, color: C.muted, marginTop: 12, lineHeight: 1.7 }}>{T("cmp_only")}: {only.map(mName).join(", ")}</div>}
+      </>)}
+    </div>
+  );
+}
 
 // ─── אופטי: הדמות שמלווה את המשתמש ─────────────────────────
 const OPTI_IMG = { wave: "/img-opti/opti-wave.png", cheer: "/img-opti/opti-cheer.png", magnify: "/img-opti/opti-magnify.png", meditate: "/img-opti/opti-meditate.png" };
@@ -3494,6 +3599,7 @@ function LiverUS() {
 }
 
 function MarkerDetail({ m: m0, back, goTo }) {
+  const [range, setRange] = useState("all");
   const [ver, setVer] = useState(0);
   const m = (LIVE && MARKERS.find((x) => x.code === m0.code)) || m0;
   const s = m.hist.length ? statusOf(m) : null;
@@ -3506,6 +3612,11 @@ function MarkerDetail({ m: m0, back, goTo }) {
     { k: "doctor", t: T("sec_doctor") },
   ];
   const edu = mEdu(m);
+  const histShown = (() => {
+    if (range === "all" || !m.hist.length) return m.hist;
+    const last = new Date(histDate(m.hist[m.hist.length - 1])), days = range === "1y" ? 370 : 1100;
+    return m.hist.filter((e) => (last - new Date(histDate(e))) / 864e5 <= days);
+  })();
   return (
     <div className="fadeIn">
       <button onClick={back} style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /> {T("back")}</button>
@@ -3525,7 +3636,8 @@ function MarkerDetail({ m: m0, back, goTo }) {
         </div>
         )}
       </div>
-      {mHook(m.code) && <OptiSays pose="magnify" size={70} text={mHook(m.code)} style={{ margin: "14px 0 4px" }} />}
+      {friendOf(m.cat) ? <FriendCard m={m} s={!fv && m.hist.length ? statusOf(m) : null} />
+        : mHook(m.code) && <OptiSays pose="magnify" size={70} text={mHook(m.code)} style={{ margin: "14px 0 4px" }} />}
       {fv ? (
       <Card style={{ marginTop: 16, padding: "16px 16px 16px" }}>
         <LockedChart goTo={goTo} />
@@ -3549,10 +3661,20 @@ function MarkerDetail({ m: m0, back, goTo }) {
       ) : (
       <Card style={{ marginTop: 16, padding: "18px 16px 12px" }}>
         <Gauge m={m} />
+        {m.hist.length > 1 && (() => {
+          const last = new Date(histDate(m.hist[m.hist.length - 1]));
+          const span = (last - new Date(histDate(m.hist[0]))) / 864e5;
+          return span > 400 && (
+          <div style={{ display: "flex", gap: 6, justifyContent: "center", marginTop: 14 }} role="group">
+            {[["1y", 370], ["3y", 1100], ["all", 0]].filter(([, d]) => !d || span > d).map(([k]) => (
+              <button key={k} onClick={() => setRange(k)} aria-pressed={range === k}
+                style={{ border: "none", borderRadius: 20, padding: "6px 14px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+                  background: range === k ? C.hi : `${C.hi}14`, color: range === k ? "#06211e" : C.soft }}>{T("rg_" + k)}</button>))}
+          </div>); })()}
         {m.hist.length > 1 && (
           <div style={{ direction: "ltr", height: 160, marginTop: 14 }}>
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={m.hist} margin={{ top: 5, right: 8, left: -22, bottom: 0 }}>
+              <LineChart data={histShown} margin={{ top: 5, right: 8, left: -22, bottom: 0 }}>
                 {!m.higherBetter && <ReferenceArea y1={0} y2={m.optMax} fill={C.good} fillOpacity={0.07} />}
                 {m.higherBetter && <ReferenceArea y1={m.optMin} y2={m.optMax} fill={C.good} fillOpacity={0.07} />}
                 <XAxis dataKey="y" tick={{ fontSize: 11, fill: C.muted }} axisLine={false} tickLine={false} />
@@ -3561,6 +3683,24 @@ function MarkerDetail({ m: m0, back, goTo }) {
                 <Line type="monotone" dataKey="v" stroke={C.ink2} strokeWidth={2.5} dot={{ r: 4, fill: C.hi, stroke: C.bg, strokeWidth: 1.5 }} />
               </LineChart>
             </ResponsiveContainer>
+          </div>
+        )}
+        {m.hist.length > 1 && (
+          <div style={{ marginTop: 12 }}>
+            <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: ".06em", color: C.muted, margin: "0 2px 4px" }}>{T("pts_title")}</div>
+            {[...m.hist].reverse().map((e, i, arr) => {
+              const prev = arr[i + 1]; const ch = prev && prev.v ? Math.round(((e.v - prev.v) / prev.v) * 100) : null;
+              const dir = prev ? (ch === 0 ? 0 : betterDir(m, prev.v, e.v)) : 0;
+              return (
+                <div key={histKey(e) + i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 2px",
+                  borderTop: i ? `1px solid ${C.hair}` : "none", fontSize: 13.5 }}>
+                  <span style={{ flex: 1, color: C.soft }}>{e.y}</span>
+                  <b style={{ fontFamily: SERIF, fontSize: 16 }}>{e.v}</b>
+                  <span style={{ minWidth: 62, textAlign: "center", fontSize: 11.5, fontWeight: 700, direction: "ltr",
+                    color: ch == null ? C.faint : dir > 0 ? C.good : dir < 0 ? C.watch : C.muted }}>
+                    {ch == null ? "" : `${ch > 0 ? "+" : ""}${ch}%`}</span>
+                </div>);
+            })}
           </div>
         )}
       </Card>
@@ -3643,6 +3783,7 @@ function Markers({ selected, setSelected, goTo }) {
   // בצפייה חופשית כל הקטלוג פתוח לעיון - גם מדדים שעוד אין להם תוצאה
   const list = FREEVIEW ? [...MARKERS, ...PENDING_MARKERS] : MARKERS;
   const [flash, setFlash] = useState(null);
+  const [cmp, setCmp] = useState(false);
   // פתיחת מדד: תמיד מראש הדף. חזרה לרשימה: גלילה בחזרה למדד שהיית בו + הדגשה קצרה שלו
   useEffect(() => {
     if (selected) { LAST_OPENED_MARKER = selected; setTimeout(scrollTopAll, 0); return; }
@@ -3659,6 +3800,7 @@ function Markers({ selected, setSelected, goTo }) {
     const sel = list.find((x) => x.code === selected) || MARKERS.find((x) => x.code === selected);
     if (sel) return <MarkerDetail m={sel} back={() => setSelected(null)} goTo={goTo} />;
   }
+  if (cmp && !selected) return <CompareTests back={() => setCmp(false)} open={(c) => { setCmp(false); setSelected(c); }} />;
   const cats = [...new Set(list.map((m) => m.cat))];
   return (
     <div className="fadeIn">
@@ -3668,14 +3810,20 @@ function Markers({ selected, setSelected, goTo }) {
         : (isEN()
           ? `${MARKERS.length} markers tracked` + (() => { const n = MARKERS.filter((m) => m.computed).length; return n === 1 ? " · one calculated automatically" : n > 1 ? ` · ${n} calculated automatically` : ""; })()
           : `${MARKERS.length} מדדים במעקב` + (() => { const n = MARKERS.filter((m) => m.computed).length; return n === 1 ? " · אחד מחושב אוטומטית" : n > 1 ? ` · ${n} מחושבים אוטומטית` : ""; })())}</Label>
-      <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 16px" }}>{T("markers_title")}</h2>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, margin: "6px 0 16px" }}>
+        <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: 0 }}>{T("markers_title")}</h2>
+        {!FREEVIEW && MARKERS.some((m) => m.hist.length > 1) && (
+          <button onClick={() => { setCmp(true); setTimeout(scrollTopAll, 0); }} style={{ ...btn(true, true), fontSize: 13, padding: "8px 14px", whiteSpace: "nowrap" }}>
+            <Ph name="arrows-clockwise" size={15} color={C.hi} /> {T("cmp_btn")}</button>)}
+      </div>
       {MARKERS.length > 0 && <MarkersLegend />}
       <div className="catGrid">
       {cats.map((cat) => {
         return (
           <div key={cat} style={{ marginBottom: 16 }}>
             <div style={{ display: "flex", gap: 7, alignItems: "center", marginBottom: 8, padding: "0 2px" }}>
-              <Ph name={CAT_PH[cat] ?? "sparkle"} size={15} color={C.muted} /><Label>{catName(cat)}</Label></div>
+              {friendOf(cat) ? <img src={friendImg(friendOf(cat))} alt="" aria-hidden="true" style={{ width: 30, height: 30, objectFit: "contain" }} />
+                : <Ph name={CAT_PH[cat] ?? "sparkle"} size={15} color={C.muted} />}<Label>{catName(cat)}</Label></div>
             <Card style={{ padding: "2px 18px" }}>
               {list.filter((m) => m.cat === cat).map((m, i, arr) => {
                 const s = m.hist.length ? statusOf(m) : null;
