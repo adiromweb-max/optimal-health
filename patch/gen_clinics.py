@@ -165,6 +165,7 @@ T = {
   send='שליחה', sending='שולח...', e_name='צריך שם מלא', e_contact='צריך טלפון או מייל תקינים', e_net='משהו השתבש. כדאי לנסות שוב בעוד רגע.',
   done_h='תודה, קיבלנו!', done_p='נחזור אליכם בקרוב לשיחת היכרות קצרה. בינתיים אפשר להציץ בהדגמה החיה.',
   m_fine='הפרטים משמשים רק כדי לחזור אליכם. מדיניות הפרטיות באתר.',
+  more_read='לקריאה נוספת: <a href="/guide/blood-test-tracking-clinic.html" style="color:var(--hi)">המדריך המעשי למעקב בדיקות דם במרפאה</a> · <a href="/guide/apob.html" style="color:var(--hi)">ApoB בפרקטיקה</a> · <a href="/guide/insulin-resistance-markers.html" style="color:var(--hi)">זיהוי תנגודת לאינסולין</a>',
   close='סגירה', foot_disc='המידע באופטימל נועד למעקב והכוונה בתחום הרפואה המונעת ואינו מהווה ייעוץ רפואי, אבחנה או טיפול.',
   terms='תקנון', privacy='מדיניות פרטיות', a11y='הצהרת נגישות', home='לדף הבית', copy='© אופטימל מבית A-WEB 2026 · כל הזכויות שמורות',
   sticky_b='אופטימל לקליניקות', sticky_s='מחזור המייסדים פתוח',
@@ -232,6 +233,7 @@ T = {
   send='Send', sending='Sending...', e_name='Please enter your full name', e_contact='Please enter a valid phone or email', e_net='Something went wrong. Please try again in a moment.',
   done_h='Thanks, got it!', done_p='We\'ll get back to you soon for a short intro call. Meanwhile, take a look at the live demo.',
   m_fine='Your details are used only to get back to you. See our privacy policy.',
+  more_read='Further reading: <a href="/en/guide/blood-test-tracking-clinic.html" style="color:var(--hi)">The practical guide to blood-test tracking in a clinic</a> · <a href="/en/guide/apob.html" style="color:var(--hi)">ApoB in practice</a> · <a href="/en/guide/insulin-resistance-markers.html" style="color:var(--hi)">Spotting insulin resistance</a>',
   close='Close', foot_disc='Information in Optimal is for preventive-health tracking and guidance and is not medical advice, diagnosis or treatment.',
   terms='Terms', privacy='Privacy policy', a11y='Accessibility', home='Home', copy='© Optimal by A-WEB 2026 · All rights reserved',
   sticky_b='Optimal for clinics', sticky_s='Founding cohort is open',
@@ -391,6 +393,7 @@ def page(L, video_id=None):
   <div class="wrap">
     <div style="text-align:center" class="rv"><h2>{t['faq_h']}</h2></div>
     <div class="faq rv">{faq}</div>
+    <div class="rv" style="max-width:760px;margin:22px auto 0;font-size:14px;color:var(--soft)">{t['more_read']}</div>
   </div>
 </section>
 
@@ -409,6 +412,7 @@ def page(L, video_id=None):
     <div class="brand"><span><b style="font-family:var(--serif);font-size:16px">{'אופטימל' if L=='he' else 'Optimal'}</b></span></div>
     <div class="fine">{t['foot_disc']}<br>
       <a href="{t['root']}" style="color:var(--muted)">{t['home']}</a> ·
+      <a href="{'/guide/' if L=='he' else '/en/guide/'}" style="color:var(--muted)">{'מדריכים' if L=='he' else 'Guides'}</a> ·
       <a href="/terms.html" style="color:var(--muted)">{t['terms']}</a> ·
       <a href="/privacy.html" style="color:var(--muted)">{t['privacy']}</a> ·
       <a href="/accessibility.html" style="color:var(--muted)">{t['a11y']}</a><br>{t['copy']}</div>
