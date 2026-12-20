@@ -81,7 +81,45 @@ def build_banner():
     banner.save(os.path.join(HERE, "banner.png"))
 
 
+def build_banner_en():
+    """English channel banner (Optimal, for English speakers in Israel).
+    Same composition as the Hebrew banner, mirrored for LTR: wordmark on the
+    left, Opti on the right. No divider rule: spacing carries the hierarchy."""
+    W, H = 2560, 1440
+    SW, SH = 1546, 423
+    sx0, sy0 = (W - SW) // 2, (H - SH) // 2
+    sx1, sy1 = sx0 + SW, sy0 + SH
+
+    banner = vignette_base(W, H, (sx1 - 250, sy0 + 250), 430, (18, 64, 70), 0.5)
+    dr = ImageDraw.Draw(banner)
+
+    char = Image.open(os.path.join(CROPS, "dchart.png"))
+    sc = 390 / char.size[1]
+    char = char.resize((int(char.size[0] * sc), 390), Image.LANCZOS)
+    banner.paste(char, (sx1 - 16 - char.size[0], sy1 - 12 - char.size[1]), char)
+
+    fB = ImageFont.truetype(os.path.join(FONTS, "Heebo-Black.ttf"), 150)
+    fT = ImageFont.truetype(os.path.join(FONTS, "Heebo-Medium.ttf"), 54)
+    fS = ImageFont.truetype(os.path.join(FONTS, "Heebo-Medium.ttf"), 34)
+
+    glyph = Image.open(os.path.join(CROPS, "logo-glyph.png"))
+    gs = 128
+    glyph = glyph.resize((int(glyph.size[0] * gs / glyph.size[1]), gs), Image.LANCZOS)
+    tx_left = sx0 + 48
+    word_y = sy0 + 70
+    banner.paste(glyph, (tx_left, word_y + 52), glyph)
+    wx = tx_left + glyph.size[0] + 48
+    dr.text((wx, word_y), "Optimal", font=fB, fill=MINT, anchor="la")
+
+    dr.text((wx, word_y + 222), "Normal is not optimal.", font=fT, fill=(24, 200, 180), anchor="la")
+    dr.text((wx, word_y + 296), "Preventive health for English speakers in Israel",
+            font=fS, fill=(150, 178, 186), anchor="la")
+
+    banner.save(os.path.join(HERE, "banner-en.png"))
+
+
 if __name__ == "__main__":
     build_avatar()
     build_banner()
-    print("avatar.png + banner.png written")
+    build_banner_en()
+    print("avatar.png + banner.png + banner-en.png written")
