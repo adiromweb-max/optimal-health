@@ -1,4 +1,5 @@
-p='app/index.html'
+import os
+p=os.environ.get('APP','app/index.html')
 s=open(p,encoding='utf-8').read()
 def rep(old,new,cnt=1):
     global s

@@ -382,13 +382,31 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 .steps4 .card { position: relative; }
 .steps4 .num { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--hi); line-height: 1; margin-bottom: 10px; }
 .shot-split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
-.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: 16px; justify-content: center; margin-top: 38px; }
-.tier { background: var(--paper); border: 1.5px solid var(--hair); border-radius: 24px; padding: 26px 22px; text-align: center; }
+.tiers { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 340px)); gap: 16px; justify-content: center; margin-top: 38px; }
+.tier { position: relative; background: var(--paper); border: 1.5px solid var(--hair); border-radius: 24px; padding: 28px 24px; }
+.tier h3 { font-family: var(--serif); font-size: 22px; }
+.tier .desc { font-size: 13px; color: var(--muted); margin-top: 4px; min-height: 40px; line-height: 1.6; }
+.tier .pp { display: flex; align-items: baseline; gap: 7px; margin-top: 14px; }
+.tier .pp b { font-family: var(--serif); font-size: 44px; color: var(--hi); line-height: 1; }
+.tier .pp span, .tier .pp small { font-size: 13px; color: var(--muted); }
+.tier .ynote { font-size: 12px; color: var(--muted); min-height: 18px; margin-top: 4px; }
+.tier .cap { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--ink);
+  background: rgba(62,201,184,.08); border-radius: 10px; padding: 6px 11px; }
+.tier .cap i { color: var(--hi); font-size: 16px; }
+.tier .ptag { position: absolute; top: -12px; inset-inline-start: 22px; background: var(--hi); color: #0A2620; font-size: 11px;
+  font-weight: 700; border-radius: 20px; padding: 3px 12px; }
+.tier li span { line-height: 1.55; }
+.tier em.soon { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--hi); background: rgba(62,201,184,.1);
+  border-radius: 8px; padding: 1px 7px; margin-inline-start: 4px; white-space: nowrap; }
+.billsw { display: flex; width: max-content; margin: 26px auto 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+.billsw button { border: none; background: none; color: var(--soft); font: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 18px;
+  border-radius: 10px; cursor: pointer; }
+.billsw button.on { background: var(--hi); color: #0A2620; }
 .tier.featured { border-color: rgba(62,201,184,.55); background: linear-gradient(180deg, rgba(62,201,184,.07), rgba(13,21,36,.4)); }
 .tier .range { font-size: 13px; color: var(--muted); font-weight: 600; }
 .tier .p { font-family: var(--serif); font-size: 42px; font-weight: 700; color: var(--hi); line-height: 1.1; margin-top: 8px; }
 .tier .u { font-size: 12.5px; color: var(--muted); }
-.tier ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; text-align: start; }
+.tier ul { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 8px; text-align: start; }
 .tier li { display: flex; gap: 8px; font-size: 13.5px; color: var(--soft); }
 .tier li i { color: var(--hi); font-size: 17px; flex-shrink: 0; margin-top: 2px; }
 .founders { display: flex; align-items: center; gap: 14px; max-width: 760px; margin: 26px auto 0; background: rgba(62,201,184,.07);
@@ -487,10 +505,11 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 
 <section id="pricing" style="padding-top:30px">
   <div class="wrap">
-    <div class="rv" style="text-align:center"><div class="sec-label">Pricing</div><h2>Pay per patient you track</h2><p class="lead" style="margin:0 auto">A yearly price per active patient. The bigger the clinic, the lower the price per patient.</p></div>
-    <div class="tiers"><div class="tier rv"><div class="range">Up to 50 patients</div><div class="p">59</div><div class="u">₪ a year, per patient</div><ul><li><i class="ph-duotone ph-check-circle"></i>Full patient dashboard</li><li><i class="ph-duotone ph-check-circle"></i>Test capture from a photo</li><li><i class="ph-duotone ph-check-circle"></i>Signed action plans</li><li><i class="ph-duotone ph-check-circle"></i>Personal patient access</li></ul></div><div class="tier rv featured"><div class="range">51 to 200 patients</div><div class="p">45</div><div class="u">₪ a year, per patient</div><ul><li><i class="ph-duotone ph-check-circle"></i>Full patient dashboard</li><li><i class="ph-duotone ph-check-circle"></i>Test capture from a photo</li><li><i class="ph-duotone ph-check-circle"></i>Signed action plans</li><li><i class="ph-duotone ph-check-circle"></i>Personal patient access</li></ul></div><div class="tier rv"><div class="range">Over 200 patients</div><div class="p">35</div><div class="u">₪ a year, per patient</div><ul><li><i class="ph-duotone ph-check-circle"></i>Full patient dashboard</li><li><i class="ph-duotone ph-check-circle"></i>Test capture from a photo</li><li><i class="ph-duotone ph-check-circle"></i>Signed action plans</li><li><i class="ph-duotone ph-check-circle"></i>Personal patient access</li></ul></div></div>
-    <div class="founders rv"><i class="ph-duotone ph-crown-simple"></i><div><b>Founding cohort:</b> the first clinics get full hands-on setup, team training, and a launch price they keep on future renewals.</div></div>
-    <div style="text-align:center;margin-top:24px" class="rv"><button class="btn btn-hi" data-lead>Join the founding cohort</button></div>
+    <div class="rv" style="text-align:center"><div class="sec-label">Plans</div><h2>A plan for every size of practice</h2><p class="lead" style="margin:0 auto">Billed monthly, no commitment. Pay yearly and get two months free.</p></div>
+    <div class="billsw rv" role="group"><button class="on" data-bill="m">Monthly</button><button data-bill="y">Yearly · 2 months free</button></div>
+    <div class="tiers"><div class="tier rv"><h3>Clinic</h3><div class="desc">For a private practice starting multi-year tracking</div><div class="pp"><b class="pm" data-m="290" data-y="242">290</b><span>₪ a month</span></div><div class="ynote" data-y="billed ₪2,900 yearly">&nbsp;</div><div class="cap"><i class="ph-duotone ph-users-three"></i>Up to 50 active patients</div><button class="btn btn-ghost" data-lead style="width:100%;margin-top:14px">Start free</button><ul><li><i class="ph-duotone ph-check-circle"></i><span>Patient dashboard and priorities</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Test capture from a photo or PDF</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Signed action plans and templates</span></li><li><i class="ph-duotone ph-check-circle"></i><span>A personal access code per patient</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Your logo and name in the patient view</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Flags for patients due for a re-test</span></li></ul></div><div class="tier rv featured"><div class="ptag">Best value</div><h3>Professional</h3><div class="desc">For practices with a team and many patients</div><div class="pp"><b class="pm" data-m="590" data-y="492">590</b><span>₪ a month</span></div><div class="ynote" data-y="billed ₪5,900 yearly">&nbsp;</div><div class="cap"><i class="ph-duotone ph-users-three"></i>Up to 200 active patients</div><button class="btn btn-hi" data-lead style="width:100%;margin-top:14px">Start free</button><ul><li><i class="ph-duotone ph-check-circle"></i><span>Everything in Clinic</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Up to 3 team members <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Automatic re-test reminders to patients <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Quarterly branded progress report per patient <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Clinic-wide view: trends and common flags <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Ready action-plan library guided by Dr. Dan Keret <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Data export and priority support <em class='soon'>Coming soon</em></span></li></ul></div><div class="tier rv"><h3>Private label</h3><div class="desc">For centers that want the system under their own name</div><div class="pp"><small class="from">from</small><b class="pm" data-m="1,490" data-y="1,242">1,490</b><span>₪ a month</span></div><div class="ynote" data-y="billed ₪14,900 yearly">&nbsp;</div><div class="cap"><i class="ph-duotone ph-users-three"></i>Up to 1,000 active patients</div><button class="btn btn-ghost" data-lead style="width:100%;margin-top:14px">Start free</button><ul><li><i class="ph-duotone ph-check-circle"></i><span>Everything in Professional</span></li><li><i class="ph-duotone ph-check-circle"></i><span>The system under your name, logo and colors <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Your own web address and emails in your name <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Your own app icon on the patient's phone <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Ranges and content adapted to your method <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Setup, team training and a dedicated account manager</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Bulk data intake from your lab <em class='soon'>Coming soon</em></span></li></ul></div></div>
+    <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px">Above the patient allowance: ₪4 per patient a month. Prices exclude VAT.</div>
+    <div class="founders rv"><i class="ph-duotone ph-crown-simple"></i><div><b>Founding cohort:</b> first 3 months free, full hands-on setup and team training.</div></div>
   </div>
 </section>
 
@@ -593,6 +612,12 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
   else { var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); },
     { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }); els.forEach(function (e) { io.observe(e); }); }
+  document.querySelectorAll('[data-bill]').forEach(function (b) { b.addEventListener('click', function () {
+    var y = b.dataset.bill === 'y';
+    document.querySelectorAll('[data-bill]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.tier .pm').forEach(function (p) { p.textContent = y ? p.dataset.y : p.dataset.m; });
+    document.querySelectorAll('.tier .ynote').forEach(function (n) { n.innerHTML = y ? n.dataset.y : '&nbsp;'; });
+  }); });
   function track(n) { try { gtag('event', n); } catch (e) {} }
   document.querySelectorAll('[data-demo]').forEach(function (a) { a.addEventListener('click', function () { track('clinic_demo_click'); }); });
   document.querySelectorAll('.watch .vid[data-yt]').forEach(function (el) {

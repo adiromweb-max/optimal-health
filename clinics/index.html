@@ -382,13 +382,31 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 .steps4 .card { position: relative; }
 .steps4 .num { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--hi); line-height: 1; margin-bottom: 10px; }
 .shot-split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
-.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: 16px; justify-content: center; margin-top: 38px; }
-.tier { background: var(--paper); border: 1.5px solid var(--hair); border-radius: 24px; padding: 26px 22px; text-align: center; }
+.tiers { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 340px)); gap: 16px; justify-content: center; margin-top: 38px; }
+.tier { position: relative; background: var(--paper); border: 1.5px solid var(--hair); border-radius: 24px; padding: 28px 24px; }
+.tier h3 { font-family: var(--serif); font-size: 22px; }
+.tier .desc { font-size: 13px; color: var(--muted); margin-top: 4px; min-height: 40px; line-height: 1.6; }
+.tier .pp { display: flex; align-items: baseline; gap: 7px; margin-top: 14px; }
+.tier .pp b { font-family: var(--serif); font-size: 44px; color: var(--hi); line-height: 1; }
+.tier .pp span, .tier .pp small { font-size: 13px; color: var(--muted); }
+.tier .ynote { font-size: 12px; color: var(--muted); min-height: 18px; margin-top: 4px; }
+.tier .cap { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--ink);
+  background: rgba(62,201,184,.08); border-radius: 10px; padding: 6px 11px; }
+.tier .cap i { color: var(--hi); font-size: 16px; }
+.tier .ptag { position: absolute; top: -12px; inset-inline-start: 22px; background: var(--hi); color: #0A2620; font-size: 11px;
+  font-weight: 700; border-radius: 20px; padding: 3px 12px; }
+.tier li span { line-height: 1.55; }
+.tier em.soon { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--hi); background: rgba(62,201,184,.1);
+  border-radius: 8px; padding: 1px 7px; margin-inline-start: 4px; white-space: nowrap; }
+.billsw { display: flex; width: max-content; margin: 26px auto 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+.billsw button { border: none; background: none; color: var(--soft); font: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 18px;
+  border-radius: 10px; cursor: pointer; }
+.billsw button.on { background: var(--hi); color: #0A2620; }
 .tier.featured { border-color: rgba(62,201,184,.55); background: linear-gradient(180deg, rgba(62,201,184,.07), rgba(13,21,36,.4)); }
 .tier .range { font-size: 13px; color: var(--muted); font-weight: 600; }
 .tier .p { font-family: var(--serif); font-size: 42px; font-weight: 700; color: var(--hi); line-height: 1.1; margin-top: 8px; }
 .tier .u { font-size: 12.5px; color: var(--muted); }
-.tier ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; text-align: start; }
+.tier ul { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 8px; text-align: start; }
 .tier li { display: flex; gap: 8px; font-size: 13.5px; color: var(--soft); }
 .tier li i { color: var(--hi); font-size: 17px; flex-shrink: 0; margin-top: 2px; }
 .founders { display: flex; align-items: center; gap: 14px; max-width: 760px; margin: 26px auto 0; background: rgba(62,201,184,.07);
@@ -487,10 +505,11 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 
 <section id="pricing" style="padding-top:30px">
   <div class="wrap">
-    <div class="rv" style="text-align:center"><div class="sec-label">תמחור</div><h2>משלמים לפי מספר המטופלים במעקב</h2><p class="lead" style="margin:0 auto">מחיר שנתי לכל מטופל פעיל. ככל שהקליניקה גדלה, המחיר למטופל יורד.</p></div>
-    <div class="tiers"><div class="tier rv"><div class="range">עד 50 מטופלים</div><div class="p">59</div><div class="u">ש״ח לשנה, למטופל</div><ul><li><i class="ph-duotone ph-check-circle"></i>דשבורד מטופלים מלא</li><li><i class="ph-duotone ph-check-circle"></i>קליטת בדיקות מצילום</li><li><i class="ph-duotone ph-check-circle"></i>תוכניות פעולה חתומות</li><li><i class="ph-duotone ph-check-circle"></i>גישה אישית למטופלים</li></ul></div><div class="tier rv featured"><div class="range">51 עד 200 מטופלים</div><div class="p">45</div><div class="u">ש״ח לשנה, למטופל</div><ul><li><i class="ph-duotone ph-check-circle"></i>דשבורד מטופלים מלא</li><li><i class="ph-duotone ph-check-circle"></i>קליטת בדיקות מצילום</li><li><i class="ph-duotone ph-check-circle"></i>תוכניות פעולה חתומות</li><li><i class="ph-duotone ph-check-circle"></i>גישה אישית למטופלים</li></ul></div><div class="tier rv"><div class="range">מעל 200 מטופלים</div><div class="p">35</div><div class="u">ש״ח לשנה, למטופל</div><ul><li><i class="ph-duotone ph-check-circle"></i>דשבורד מטופלים מלא</li><li><i class="ph-duotone ph-check-circle"></i>קליטת בדיקות מצילום</li><li><i class="ph-duotone ph-check-circle"></i>תוכניות פעולה חתומות</li><li><i class="ph-duotone ph-check-circle"></i>גישה אישית למטופלים</li></ul></div></div>
-    <div class="founders rv"><i class="ph-duotone ph-crown-simple"></i><div><b>מחזור המייסדים:</b> הקליניקות הראשונות מקבלות הקמה מלאה בליווי אישי, הדרכה לצוות, ומחיר השקה שנשמר להן גם בחידושים הבאים.</div></div>
-    <div style="text-align:center;margin-top:24px" class="rv"><button class="btn btn-hi" data-lead>הצטרפות למחזור המייסדים</button></div>
+    <div class="rv" style="text-align:center"><div class="sec-label">מסלולים</div><h2>מסלול לכל גודל של קליניקה</h2><p class="lead" style="margin:0 auto">חיוב חודשי, בלי התחייבות. בחיוב שנתי מקבלים חודשיים מתנה.</p></div>
+    <div class="billsw rv" role="group"><button class="on" data-bill="m">חודשי</button><button data-bill="y">שנתי · חודשיים מתנה</button></div>
+    <div class="tiers"><div class="tier rv"><h3>קליניקה</h3><div class="desc">לקליניקה פרטית שמתחילה לעבוד במעקב רב שנתי</div><div class="pp"><b class="pm" data-m="290" data-y="242">290</b><span>ש״ח לחודש</span></div><div class="ynote" data-y="בחיוב שנתי של 2,900 ש״ח">&nbsp;</div><div class="cap"><i class="ph-duotone ph-users-three"></i>עד 50 מטופלים פעילים</div><button class="btn btn-ghost" data-lead style="width:100%;margin-top:14px">להתחיל בחינם</button><ul><li><i class="ph-duotone ph-check-circle"></i><span>דשבורד מטופלים וסדר עדיפויות</span></li><li><i class="ph-duotone ph-check-circle"></i><span>קליטת בדיקות מצילום או PDF</span></li><li><i class="ph-duotone ph-check-circle"></i><span>תוכניות פעולה חתומות ותבניות</span></li><li><i class="ph-duotone ph-check-circle"></i><span>קוד גישה אישי לכל מטופל</span></li><li><i class="ph-duotone ph-check-circle"></i><span>הלוגו והשם שלכם אצל המטופל</span></li><li><i class="ph-duotone ph-check-circle"></i><span>סימון מטופלים שהגיע זמנם להיבדק</span></li></ul></div><div class="tier rv featured"><div class="ptag">הכי משתלם</div><h3>מקצועי</h3><div class="desc">לקליניקה עם צוות ומטופלים רבים</div><div class="pp"><b class="pm" data-m="590" data-y="492">590</b><span>ש״ח לחודש</span></div><div class="ynote" data-y="בחיוב שנתי של 5,900 ש״ח">&nbsp;</div><div class="cap"><i class="ph-duotone ph-users-three"></i>עד 200 מטופלים פעילים</div><button class="btn btn-hi" data-lead style="width:100%;margin-top:14px">להתחיל בחינם</button><ul><li><i class="ph-duotone ph-check-circle"></i><span>כל מה שבמסלול קליניקה</span></li><li><i class="ph-duotone ph-check-circle"></i><span>עד 3 אנשי צוות בחשבון <em class='soon'>בקרוב</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>תזכורת אוטומטית למטופל לפני בדיקה חוזרת <em class='soon'>בקרוב</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>דוח התקדמות ממותג למטופל, פעם ברבעון <em class='soon'>בקרוב</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>תמונת מצב של כל הקליניקה: מגמות ומדדים נפוצים <em class='soon'>בקרוב</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>ספריית תוכניות פעולה מוכנות בליווי ד״ר דן קרת <em class='soon'>בקרוב</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>ייצוא נתונים ותמיכה בעדיפות <em class='soon'>בקרוב</em></span></li></ul></div><div class="tier rv"><h3>מותג פרטי</h3><div class="desc">למרכזים ומכונים שרוצים מערכת בשם שלהם</div><div class="pp"><small class="from">החל מ</small><b class="pm" data-m="1,490" data-y="1,242">1,490</b><span>ש״ח לחודש</span></div><div class="ynote" data-y="בחיוב שנתי של 14,900 ש״ח">&nbsp;</div><div class="cap"><i class="ph-duotone ph-users-three"></i>עד 1,000 מטופלים פעילים</div><button class="btn btn-ghost" data-lead style="width:100%;margin-top:14px">להתחיל בחינם</button><ul><li><i class="ph-duotone ph-check-circle"></i><span>כל מה שבמסלול מקצועי</span></li><li><i class="ph-duotone ph-check-circle"></i><span>המערכת בשם, בלוגו ובצבעים שלכם <em class='soon'>בקרוב</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>כתובת אתר משלכם ומיילים בשם שלכם <em class='soon'>בקרוב</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>אייקון אפליקציה משלכם בטלפון של המטופל <em class='soon'>בקרוב</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>התאמת טווחים ותוכן לשיטה שלכם <em class='soon'>בקרוב</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>הקמה, הדרכת צוות ומנהל לקוח צמוד</span></li><li><i class="ph-duotone ph-check-circle"></i><span>קליטת נתונים מרוכזת מהמעבדה <em class='soon'>בקרוב</em></span></li></ul></div></div>
+    <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px">מעבר למכסת המטופלים: 4 ש״ח למטופל בחודש. מחירים לפני מע״מ.</div>
+    <div class="founders rv"><i class="ph-duotone ph-crown-simple"></i><div><b>מחזור המייסדים:</b> 3 חודשים ראשונים בחינם, הקמה מלאה בליווי אישי והדרכה לצוות.</div></div>
   </div>
 </section>
 
@@ -593,6 +612,12 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
   else { var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); },
     { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }); els.forEach(function (e) { io.observe(e); }); }
+  document.querySelectorAll('[data-bill]').forEach(function (b) { b.addEventListener('click', function () {
+    var y = b.dataset.bill === 'y';
+    document.querySelectorAll('[data-bill]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.tier .pm').forEach(function (p) { p.textContent = y ? p.dataset.y : p.dataset.m; });
+    document.querySelectorAll('.tier .ynote').forEach(function (n) { n.innerHTML = y ? n.dataset.y : '&nbsp;'; });
+  }); });
   function track(n) { try { gtag('event', n); } catch (e) {} }
   document.querySelectorAll('[data-demo]').forEach(function (a) { a.addEventListener('click', function () { track('clinic_demo_click'); }); });
   document.querySelectorAll('.watch .vid[data-yt]').forEach(function (el) {

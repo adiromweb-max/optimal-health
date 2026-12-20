@@ -8,7 +8,6 @@ const tt = (he, en) => (isEN() ? en : he);
 const IS_CLINIC = () => (/[?&]demo=clinic/.test(location.search)) || (!!PROFILE && !!PROFILE.data && PROFILE.data.account_type === "clinic");
 const CLINIC = () => (PROFILE && PROFILE.data && PROFILE.data.clinic) || {};
 const isLinkedSub = (s) => !!s && !!PROFILE && !!s.owner && s.owner !== PROFILE.id;
-const CLINIC_PRICE_TIERS = [[50, 59], [200, 45], [Infinity, 35]];
 const CLINIC_KINDS = [
   ["prev", "רפואה מונעת ואריכות ימים", "Preventive and longevity medicine"],
   ["family", "רפואת משפחה פרטית", "Private family practice"],
@@ -526,8 +525,8 @@ function ClinicSettings({ onClose }) {
       <div style={{ marginTop: 16, background: C.paper, borderRadius: 14, padding: "12px 14px", fontSize: 12.5, color: C.soft, lineHeight: 1.65 }}>
         <div style={{ fontWeight: 700, color: C.ink, marginBottom: 4 }}>{tt("המסלול שלך", "Your plan")}</div>
         {seats ? tt(`עד ${seats} מטופלים פעילים במעקב.`, `Up to ${seats} active patients.`) : null}{" "}
-        {tt("תמחור לשנה למטופל: 59 ש\"ח עד 50 מטופלים, 45 ש\"ח עד 200, ו-35 ש\"ח מעל 200.",
-          "Yearly price per patient: ₪59 up to 50 patients, ₪45 up to 200, ₪35 above 200.")}
+        {tt("מסלולים חודשיים לפי גודל הקליניקה, עם חודשיים מתנה בחיוב שנתי. לשינוי מסלול או הגדלת מכסה אפשר לפנות דרך עזרה ותמיכה.",
+          "Monthly plans by clinic size, with two months free on yearly billing. To change plan or raise your allowance, reach us through Help and support.")}
       </div>
       <button onClick={save} disabled={busy || c.name.trim().length < 2} style={{ ...btn(), width: "100%", marginTop: 16, padding: "12px 0",
         opacity: busy || c.name.trim().length < 2 ? 0.55 : 1 }}>{busy ? T("ob_saving") : tt("שמירה", "Save")}</button>
@@ -719,20 +718,20 @@ function JoinClinicBox({ onDone }) {
 // ─── ניהול: הפעלת קליניקה ולידים ───
 function AdminClinics() {
   const [email, setEmail] = useState("");
-  const [seats, setSeats] = useState("25");
+  const [seats, setSeats] = useState("50");
   const [msg, setMsg] = useState(null);
   const [leads, setLeads] = useState(null);
   useEffect(() => { sb.rpc("admin_list_clinic_leads").then(({ data }) => setLeads(data || [])); }, []);
   const run = async (on) => {
     setMsg(null);
-    const { data, error } = await sb.rpc("admin_set_clinic", { p_email: email.trim(), p_on: on, p_seats: parseInt(seats, 10) || 25 });
+    const { data, error } = await sb.rpc("admin_set_clinic", { p_email: email.trim(), p_on: on, p_seats: parseInt(seats, 10) || 50 });
     setMsg(error ? error.message : data && data.ok ? (on ? "הקליניקה הופעלה" : "החשבון הוחזר לרגיל") : (data && data.err) || "שגיאה");
   };
   return (
     <Card style={{ marginTop: 14 }}>
       <Label>קליניקות</Label>
       <div style={{ fontSize: 12.5, color: C.soft, margin: "8px 0", lineHeight: 1.6 }}>
-        הקליניקה נרשמת לאפליקציה רגיל, ואז מפעילים כאן את החשבון שלה למצב קליניקה (שנה, לפי מספר מטופלים).</div>
+        הקליניקה נרשמת לאפליקציה רגיל, ואז מפעילים כאן את החשבון שלה למצב קליניקה. המכסה: 50 קליניקה, 200 מקצועי, 1000 מותג פרטי.</div>
       <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
         <input style={{ ...fieldStyle, flex: 2, minWidth: 180, direction: "ltr" }} placeholder="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input style={{ ...fieldStyle, width: 80, textAlign: "center" }} value={seats} onChange={(e) => setSeats(e.target.value.replace(/\D/g, ""))} />

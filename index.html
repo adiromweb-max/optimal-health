@@ -691,8 +691,8 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       </div>
       <div class="card rv d1">
         <div class="ico"><i class="ph-duotone ph-coins"></i></div>
-        <h3>תמחור לפי מטופלים</h3>
-        <p>משלמים לפי מספר המטופלים במעקב, במדרגות שהולכות ויורדות ככל שהקליניקה גדלה.</p>
+        <h3>מסלול חודשי לפי גודל</h3>
+        <p>מנוי חודשי בלי התחייבות, מקליניקה קטנה ועד מותג פרטי בשם שלכם. בשנתי מקבלים חודשיים מתנה.</p>
       </div>
       <div class="card rv d2">
         <div class="ico"><i class="ph-duotone ph-handshake"></i></div>
@@ -876,6 +876,7 @@ document.querySelectorAll('.watch .vid[data-yt]').forEach(function(el){
 });
 </script>
 
+
 <!--LM-START-->
 <style>
 /* lead modal */
@@ -945,6 +946,12 @@ document.querySelectorAll('.watch .vid[data-yt]').forEach(function(el){
   if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
   else { var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); },
     { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }); els.forEach(function (e) { io.observe(e); }); }
+  document.querySelectorAll('[data-bill]').forEach(function (b) { b.addEventListener('click', function () {
+    var y = b.dataset.bill === 'y';
+    document.querySelectorAll('[data-bill]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.tier .pm').forEach(function (p) { p.textContent = y ? p.dataset.y : p.dataset.m; });
+    document.querySelectorAll('.tier .ynote').forEach(function (n) { n.innerHTML = y ? n.dataset.y : '&nbsp;'; });
+  }); });
   function track(n) { try { gtag('event', n); } catch (e) {} }
   document.querySelectorAll('[data-demo]').forEach(function (a) { a.addEventListener('click', function () { track('clinic_demo_click'); }); });
   document.querySelectorAll('.watch .vid[data-yt]').forEach(function (el) {

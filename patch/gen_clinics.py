@@ -63,13 +63,31 @@ EXTRA_CSS = """
 .steps4 .card { position: relative; }
 .steps4 .num { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--hi); line-height: 1; margin-bottom: 10px; }
 .shot-split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
-.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); gap: 16px; justify-content: center; margin-top: 38px; }
-.tier { background: var(--paper); border: 1.5px solid var(--hair); border-radius: 24px; padding: 26px 22px; text-align: center; }
+.tiers { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 340px)); gap: 16px; justify-content: center; margin-top: 38px; }
+.tier { position: relative; background: var(--paper); border: 1.5px solid var(--hair); border-radius: 24px; padding: 28px 24px; }
+.tier h3 { font-family: var(--serif); font-size: 22px; }
+.tier .desc { font-size: 13px; color: var(--muted); margin-top: 4px; min-height: 40px; line-height: 1.6; }
+.tier .pp { display: flex; align-items: baseline; gap: 7px; margin-top: 14px; }
+.tier .pp b { font-family: var(--serif); font-size: 44px; color: var(--hi); line-height: 1; }
+.tier .pp span, .tier .pp small { font-size: 13px; color: var(--muted); }
+.tier .ynote { font-size: 12px; color: var(--muted); min-height: 18px; margin-top: 4px; }
+.tier .cap { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--ink);
+  background: rgba(62,201,184,.08); border-radius: 10px; padding: 6px 11px; }
+.tier .cap i { color: var(--hi); font-size: 16px; }
+.tier .ptag { position: absolute; top: -12px; inset-inline-start: 22px; background: var(--hi); color: #0A2620; font-size: 11px;
+  font-weight: 700; border-radius: 20px; padding: 3px 12px; }
+.tier li span { line-height: 1.55; }
+.tier em.soon { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--hi); background: rgba(62,201,184,.1);
+  border-radius: 8px; padding: 1px 7px; margin-inline-start: 4px; white-space: nowrap; }
+.billsw { display: flex; width: max-content; margin: 26px auto 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+.billsw button { border: none; background: none; color: var(--soft); font: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 18px;
+  border-radius: 10px; cursor: pointer; }
+.billsw button.on { background: var(--hi); color: #0A2620; }
 .tier.featured { border-color: rgba(62,201,184,.55); background: linear-gradient(180deg, rgba(62,201,184,.07), rgba(13,21,36,.4)); }
 .tier .range { font-size: 13px; color: var(--muted); font-weight: 600; }
 .tier .p { font-family: var(--serif); font-size: 42px; font-weight: 700; color: var(--hi); line-height: 1.1; margin-top: 8px; }
 .tier .u { font-size: 12.5px; color: var(--muted); }
-.tier ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; text-align: start; }
+.tier ul { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 8px; text-align: start; }
 .tier li { display: flex; gap: 8px; font-size: 13.5px; color: var(--soft); }
 .tier li i { color: var(--hi); font-size: 17px; flex-shrink: 0; margin-top: 2px; }
 .founders { display: flex; align-items: center; gap: 14px; max-width: 760px; margin: 26px auto 0; background: rgba(62,201,184,.07);
@@ -117,12 +135,20 @@ T = {
   priv=[('lock-key','רק הקליניקה רואה','אף אחד בצוות אופטימל לא צופה בתוצאות. המטופל רואה רק את הפרופיל שלו.'),
         ('eye-slash','הערות פנימיות נשארות פנימיות','מה שכתבתם לעצמכם לא מגיע למטופל. הוא רואה רק תוכנית חתומה.'),
         ('link-break','ניתוק בלחיצה','אפשר לבטל קוד גישה בכל רגע, והמטופל יכול להתנתק בעצמו.')],
-  pr_lbl='תמחור', pr_h='משלמים לפי מספר המטופלים במעקב',
-  pr_sub='מחיר שנתי לכל מטופל פעיל. ככל שהקליניקה גדלה, המחיר למטופל יורד.',
-  tiers=[('עד 50 מטופלים','59',False),('51 עד 200 מטופלים','45',True),('מעל 200 מטופלים','35',False)],
-  tier_u='ש״ח לשנה, למטופל',
-  tier_li=['דשבורד מטופלים מלא','קליטת בדיקות מצילום','תוכניות פעולה חתומות','גישה אישית למטופלים'],
-  founders='<b>מחזור המייסדים:</b> הקליניקות הראשונות מקבלות הקמה מלאה בליווי אישי, הדרכה לצוות, ומחיר השקה שנשמר להן גם בחידושים הבאים.',
+  pr_lbl='מסלולים', pr_h='מסלול לכל גודל של קליניקה',
+  pr_sub='חיוב חודשי, בלי התחייבות. בחיוב שנתי מקבלים חודשיים מתנה.',
+  bill_m='חודשי', bill_y='שנתי · חודשיים מתנה',
+  per_m='ש״ח לחודש', per_y_note='בחיוב שנתי של {y} ש״ח',
+  soon='בקרוב',
+  plans=[dict(n='קליניקה', d='לקליניקה פרטית שמתחילה לעבוד במעקב רב שנתי', m=290, y=2900, cap='עד 50 מטופלים פעילים',
+              li=[('דשבורד מטופלים וסדר עדיפויות',0),('קליטת בדיקות מצילום או PDF',0),('תוכניות פעולה חתומות ותבניות',0),('קוד גישה אישי לכל מטופל',0),('הלוגו והשם שלכם אצל המטופל',0),('סימון מטופלים שהגיע זמנם להיבדק',0)]),
+         dict(n='מקצועי', d='לקליניקה עם צוות ומטופלים רבים', m=590, y=5900, cap='עד 200 מטופלים פעילים', feat=True, tag='הכי משתלם',
+              li=[('כל מה שבמסלול קליניקה',0),('עד 3 אנשי צוות בחשבון',1),('תזכורת אוטומטית למטופל לפני בדיקה חוזרת',1),('דוח התקדמות ממותג למטופל, פעם ברבעון',1),('תמונת מצב של כל הקליניקה: מגמות ומדדים נפוצים',1),('ספריית תוכניות פעולה מוכנות בליווי ד״ר דן קרת',1),('ייצוא נתונים ותמיכה בעדיפות',1)]),
+         dict(n='מותג פרטי', d='למרכזים ומכונים שרוצים מערכת בשם שלהם', m=1490, y=14900, cap='עד 1,000 מטופלים פעילים', from_=True,
+              li=[('כל מה שבמסלול מקצועי',0),('המערכת בשם, בלוגו ובצבעים שלכם',1),('כתובת אתר משלכם ומיילים בשם שלכם',1),('אייקון אפליקציה משלכם בטלפון של המטופל',1),('התאמת טווחים ותוכן לשיטה שלכם',1),('הקמה, הדרכת צוות ומנהל לקוח צמוד',0),('קליטת נתונים מרוכזת מהמעבדה',1)])],
+  extra_note='מעבר למכסת המטופלים: 4 ש״ח למטופל בחודש. מחירים לפני מע״מ.',
+  cta_plan='להתחיל בחינם',
+  founders='<b>מחזור המייסדים:</b> 3 חודשים ראשונים בחינם, הקמה מלאה בליווי אישי והדרכה לצוות.',
   faq_h='שאלות נפוצות',
   faq=[('המטופלים צריכים להתקין משהו?','לא חייבים. הקליניקה מנהלת את הכל ומעלה את הבדיקות. מטופל שרוצה לראות את הגרפים והתוכנית שלו מקבל קוד אישי, נכנס מהדפדפן בטלפון, ויכול להוסיף את האפליקציה למסך הבית.'),
        ('זה מחליף את התיק הרפואי שלנו?','לא. אופטימל היא שכבת מעקב לבדיקות דם לאורך זמן, מול טווחים מיטביים. התיק הרפואי שלכם נשאר כמו שהוא.'),
@@ -176,12 +202,20 @@ T = {
   priv=[('lock-key','Only the clinic sees it','No one on the Optimal team views results. Each patient sees only their own profile.'),
         ('eye-slash','Internal notes stay internal','Notes you write for yourself never reach the patient. They see only a signed plan.'),
         ('link-break','Disconnect in one tap','Revoke an access code any time, and patients can disconnect themselves.')],
-  pr_lbl='Pricing', pr_h='Pay per patient you track',
-  pr_sub='A yearly price per active patient. The bigger the clinic, the lower the price per patient.',
-  tiers=[('Up to 50 patients','59',False),('51 to 200 patients','45',True),('Over 200 patients','35',False)],
-  tier_u='₪ a year, per patient',
-  tier_li=['Full patient dashboard','Test capture from a photo','Signed action plans','Personal patient access'],
-  founders='<b>Founding cohort:</b> the first clinics get full hands-on setup, team training, and a launch price they keep on future renewals.',
+  pr_lbl='Plans', pr_h='A plan for every size of practice',
+  pr_sub='Billed monthly, no commitment. Pay yearly and get two months free.',
+  bill_m='Monthly', bill_y='Yearly · 2 months free',
+  per_m='₪ a month', per_y_note='billed ₪{y} yearly',
+  soon='Coming soon',
+  plans=[dict(n='Clinic', d='For a private practice starting multi-year tracking', m=290, y=2900, cap='Up to 50 active patients',
+              li=[('Patient dashboard and priorities',0),('Test capture from a photo or PDF',0),('Signed action plans and templates',0),('A personal access code per patient',0),('Your logo and name in the patient view',0),('Flags for patients due for a re-test',0)]),
+         dict(n='Professional', d='For practices with a team and many patients', m=590, y=5900, cap='Up to 200 active patients', feat=True, tag='Best value',
+              li=[('Everything in Clinic',0),('Up to 3 team members',1),('Automatic re-test reminders to patients',1),('Quarterly branded progress report per patient',1),('Clinic-wide view: trends and common flags',1),('Ready action-plan library guided by Dr. Dan Keret',1),('Data export and priority support',1)]),
+         dict(n='Private label', d='For centers that want the system under their own name', m=1490, y=14900, cap='Up to 1,000 active patients', from_=True,
+              li=[('Everything in Professional',0),('The system under your name, logo and colors',1),('Your own web address and emails in your name',1),('Your own app icon on the patient\'s phone',1),('Ranges and content adapted to your method',1),('Setup, team training and a dedicated account manager',0),('Bulk data intake from your lab',1)])],
+  extra_note='Above the patient allowance: ₪4 per patient a month. Prices exclude VAT.',
+  cta_plan='Start free',
+  founders='<b>Founding cohort:</b> first 3 months free, full hands-on setup and team training.',
   faq_h='Common questions',
   faq=[('Do patients need to install anything?','No. The clinic manages everything and uploads the tests. A patient who wants to see their graphs and plan gets a personal code, opens it in their phone browser, and can add the app to their home screen.'),
        ('Does it replace our medical records?','No. Optimal is a tracking layer for blood tests over time, against optimal ranges. Your records stay as they are.'),
@@ -214,7 +248,17 @@ def page(L, video_id=None):
     how = ''.join(f'<div class="card rv d{i%3}"><div class="num">{i+1}</div><div class="ico"><i class="ph-duotone ph-{ic}"></i></div><h3>{h}</h3><p>{p}</p></div>' for i, (ic, h, p) in enumerate(t['how']))
     feats = ''.join(f'<div class="feat"><div class="fi"><i class="ph-duotone ph-{ic}"></i></div><div><b>{h}</b><span>{p}</span></div></div>' for ic, h, p in t['feats'])
     priv = ''.join(f'<div class="promise-card rv"><i class="ph-duotone ph-{ic}"></i><b>{h}</b><span>{p}</span></div>' for ic, h, p in t['priv'])
-    tiers = ''.join(f'<div class="tier rv{" featured" if f else ""}"><div class="range">{r}</div><div class="p">{p}</div><div class="u">{t["tier_u"]}</div><ul>' + ''.join(f'<li><i class="ph-duotone ph-check-circle"></i>{x}</li>' for x in t['tier_li']) + '</ul></div>' for r, p, f in t['tiers'])
+    def plan_html(pl):
+        lis=''.join(f'<li><i class="ph-duotone ph-check-circle"></i><span>{x}{(" <em class=\'soon\'>"+t['soon']+"</em>") if c else ""}</span></li>' for x,c in pl['li'])
+        frm = ('<small class="from">' + ('החל מ' if L=='he' else 'from') + '</small>') if pl.get('from_') else ''
+        tag = f'<div class="ptag">{pl["tag"]}</div>' if pl.get('tag') else ''
+        return (f'<div class="tier rv{" featured" if pl.get("feat") else ""}">{tag}<h3>{pl["n"]}</h3><div class="desc">{pl["d"]}</div>'
+          f'<div class="pp">{frm}<b class="pm" data-m="{pl["m"]:,}" data-y="{round(pl["y"]/12):,}">{pl["m"]:,}</b><span>{t["per_m"]}</span></div>'
+          f'<div class="ynote" data-y="{t["per_y_note"].replace("{y}", format(pl["y"], ","))}">&nbsp;</div>'
+          f'<div class="cap"><i class="ph-duotone ph-users-three"></i>{pl["cap"]}</div>'
+          f'<button class="btn {"btn-hi" if pl.get("feat") else "btn-ghost"}" data-lead style="width:100%;margin-top:14px">{t["cta_plan"]}</button>'
+          f'<ul>{lis}</ul></div>')
+    tiers = ''.join(plan_html(pl) for pl in t['plans'])
     faq = ''.join(f'<details><summary>{q}<i class="ph-duotone ph-caret-down"></i></summary><div class="a">{a}</div></details>' for q, a in t['faq'])
     kinds = ''.join(f'<button type="button" data-k="{k}">{k}</button>' for k in t['kinds'])
     pats = ''.join(f'<option>{o}</option>' for o in t['pat_opts'])
@@ -334,9 +378,10 @@ def page(L, video_id=None):
 <section id="pricing" style="padding-top:30px">
   <div class="wrap">
     <div class="rv" style="text-align:center"><div class="sec-label">{t['pr_lbl']}</div><h2>{t['pr_h']}</h2><p class="lead" style="margin:0 auto">{t['pr_sub']}</p></div>
+    <div class="billsw rv" role="group"><button class="on" data-bill="m">{t['bill_m']}</button><button data-bill="y">{t['bill_y']}</button></div>
     <div class="tiers">{tiers}</div>
+    <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px">{t['extra_note']}</div>
     <div class="founders rv"><i class="ph-duotone ph-crown-simple"></i><div>{t['founders']}</div></div>
-    <div style="text-align:center;margin-top:24px" class="rv"><button class="btn btn-hi" data-lead>{t['join']}</button></div>
   </div>
 </section>
 
@@ -413,6 +458,12 @@ def page(L, video_id=None):
   if (!('IntersectionObserver' in window)) {{ els.forEach(function (e) {{ e.classList.add('in'); }}); }}
   else {{ var io = new IntersectionObserver(function (en) {{ en.forEach(function (x) {{ if (x.isIntersecting) {{ x.target.classList.add('in'); io.unobserve(x.target); }} }}); }},
     {{ threshold: 0.12, rootMargin: '0px 0px -40px 0px' }}); els.forEach(function (e) {{ io.observe(e); }}); }}
+  document.querySelectorAll('[data-bill]').forEach(function (b) {{ b.addEventListener('click', function () {{
+    var y = b.dataset.bill === 'y';
+    document.querySelectorAll('[data-bill]').forEach(function (x) {{ x.classList.toggle('on', x === b); }});
+    document.querySelectorAll('.tier .pm').forEach(function (p) {{ p.textContent = y ? p.dataset.y : p.dataset.m; }});
+    document.querySelectorAll('.tier .ynote').forEach(function (n) {{ n.innerHTML = y ? n.dataset.y : '&nbsp;'; }});
+  }}); }});
   function track(n) {{ try {{ gtag('event', n); }} catch (e) {{}} }}
   document.querySelectorAll('[data-demo]').forEach(function (a) {{ a.addEventListener('click', function () {{ track('clinic_demo_click'); }}); }});
   document.querySelectorAll('.watch .vid[data-yt]').forEach(function (el) {{
