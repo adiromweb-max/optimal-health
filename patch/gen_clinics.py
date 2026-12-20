@@ -1,5 +1,5 @@
 # Generates /clinics/index.html (he) and /en/clinics/index.html (en) from one template.
-import re, json
+import re, json, os
 base = open('index.html', encoding='utf-8').read()
 CSS = base[base.index('<style>'):base.index('</style>') + len('</style>')]
 FAVICON = re.search(r'<link rel="icon"[^>]*>', base).group(0)
@@ -168,7 +168,7 @@ T = {
   close='סגירה', foot_disc='המידע באופטימל נועד למעקב והכוונה בתחום הרפואה המונעת ואינו מהווה ייעוץ רפואי, אבחנה או טיפול.',
   terms='תקנון', privacy='מדיניות פרטיות', a11y='הצהרת נגישות', home='לדף הבית', copy='© אופטימל מבית A-WEB 2026 · כל הזכויות שמורות',
   sticky_b='אופטימל לקליניקות', sticky_s='מחזור המייסדים פתוח',
-  watch_lbl='סרטון קצר', watch_h='דקה וחצי על המערכת לקליניקות',
+  watch_lbl='סרטון קצר', watch_h='דקה אחת על המערכת לקליניקות',
  ),
  'en': dict(
   lang='en', dir='ltr', root='/en/', app='/app/', other='/clinics/', other_lbl='עב', img='/img-clinic/', sfx='-en',
@@ -235,7 +235,7 @@ T = {
   close='Close', foot_disc='Information in Optimal is for preventive-health tracking and guidance and is not medical advice, diagnosis or treatment.',
   terms='Terms', privacy='Privacy policy', a11y='Accessibility', home='Home', copy='© Optimal by A-WEB 2026 · All rights reserved',
   sticky_b='Optimal for clinics', sticky_s='Founding cohort is open',
-  watch_lbl='Short video', watch_h='Ninety seconds on Optimal for clinics',
+  watch_lbl='Short video', watch_h='One minute on Optimal for clinics',
  ),
 }
 
@@ -265,16 +265,18 @@ def page(L, video_id=None):
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t['faq']]}, ensure_ascii=False)
     watch = ''
-    if video_id:
-        watch = f'''<section id="watch" class="watch" style="padding-top:20px">
+    vf = f"img-clinic/video-{L}.mp4"
+    if os.path.exists(vf):
+        watch = f'''<section id="watch" class="watch" style="padding-top:30px">
   <div class="wrap">
     <div class="rv" style="text-align:center"><div class="sec-label">{t['watch_lbl']}</div><h2>{t['watch_h']}</h2></div>
-    <div class="vid rv" data-yt="{video_id}" role="button" tabindex="0" aria-label="{t['watch_h']}">
-      <img src="{t['img']}video{t['sfx']}.jpg" alt="{t['watch_h']}" loading="lazy" width="1280" height="720">
-      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span>
+    <div class="vid rv" style="cursor:default">
+      <video controls playsinline preload="none" poster="/img-clinic/video-{L}.jpg" style="width:100%;height:100%;display:block;background:#000"
+        onplay="try{{gtag('event','clinic_video_play')}}catch(e){{}}"><source src="/img-clinic/video-{L}.mp4" type="video/mp4"></video>
     </div>
   </div>
 </section>'''
+
     return f'''<!doctype html>
 <html lang="{t['lang']}" dir="{t['dir']}">
 <head>
