@@ -349,7 +349,10 @@
 :root[data-theme="dark"] { --bg:#0A111E; }
 body { margin:0; background:var(--bg); }
 #loading { font-family: Arial, sans-serif; text-align:center; padding:80px 16px; color:#7C8A99; }
-@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+@keyframes optiBob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+      .optiBob { animation: optiBob 4s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { .optiBob { animation: none } }
+      @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(7px) } to { opacity: 1; transform: none } }
 .fadeIn { animation: fadeIn .3s cubic-bezier(.2,.7,.3,1) }
 @keyframes glowPulse { 0%,100% { opacity: .16 } 50% { opacity: .45 } }
@@ -444,6 +447,13 @@ const STR = {
     auth_sub_compact: "רפואה מונעת בפועל: מעקב רב-שנתי אחרי בדיקות הדם שלך, מול הטווחים המיטביים - לא רק טווחי המעבדה.",
     auth_feat1: "מגמות לאורך שנים, לכל מדד", auth_feat2: "הסברים והמלצות באישור קליני",
     auth_feat3: "עד 5 בני משפחה בחשבון אחד",
+    op_name: "אופטי",
+    op_empty: "היי, אני אופטי. תעלה את הבדיקות הראשונות שלך, ואני אסביר לך כל מספר בשפה פשוטה.",
+    op_watch: "שמתי לב ל{n}. ",
+    op_watch_cta: "בוא נראה יחד",
+    op_good: "כל המדדים שבמוקד בטווח המיטבי. ככה ממשיכים.",
+    op_saved: "קיבלתי! עברתי על התוצאות ועדכנתי את התמונה שלך.",
+    op_tips: "לא צריך לשנות הכל. הרגל אחד קטן, כל יום, זה מה שמזיז את המספרים.",
     pp_title: "הבדיקות שלך נשארות שלך",
     pp_body: "אף אחד בצוות אופטימל, וגם לא ד״ר קרת, לא צופה בתוצאות הבדיקות שלך. מסך הניהול שלנו מראה רק אם הועלו בדיקות, לעולם לא את הערכים. ניגש לנתונים רק אם תבקש עזרה טכנית ותאשר את זה במפורש.",
     pp_line: "התוצאות שלך גלויות רק לך. אף אחד בצוות לא צופה בהן.",
@@ -731,6 +741,13 @@ const STR = {
     auth_sub_compact: "Preventive medicine in practice: multi-year tracking of your blood tests against optimal ranges, not just lab ranges.",
     auth_feat1: "Multi-year trends for every marker", auth_feat2: "Clinically approved explanations and advice",
     auth_feat3: "Up to 5 family members in one account",
+    op_name: "Opti",
+    op_empty: "Hi, I'm Opti. Upload your first tests, and I'll explain every number in plain words.",
+    op_watch: "I noticed your {n}. ",
+    op_watch_cta: "Let's take a look",
+    op_good: "Every marker in focus is in the optimal range. Keep it up.",
+    op_saved: "Got it! I went over your results and updated your picture.",
+    op_tips: "You don't need to change everything. One small habit, every day, is what moves the numbers.",
     pp_title: "Your results stay yours",
     pp_body: "No one at Optimal, Dr. Keret included, looks at your test results. Our admin screen only shows whether tests were uploaded, never the values. We access your data only if you ask for technical help and explicitly approve it.",
     pp_line: "Your results are visible only to you. No one on our team looks at them.",
@@ -1172,6 +1189,26 @@ const Aura = ({ size = 220, o = 0.85, style }) => (
       radial-gradient(circle at 68% 32%, #2EC49A 0%, transparent 50%),
       radial-gradient(circle at 50% 70%, #8FCBA4 0%, transparent 55%)`, ...style }} />
 );
+
+// ─── אופטי: הדמות שמלווה את המשתמש ─────────────────────────
+const OPTI_IMG = { wave: "/img-opti/opti-wave.png", cheer: "/img-opti/opti-cheer.png", magnify: "/img-opti/opti-magnify.png", meditate: "/img-opti/opti-meditate.png" };
+function OptiSays({ pose = "wave", text, cta, onCta, dark, size = 86, style }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 12, ...style }}>
+      <img src={OPTI_IMG[pose]} alt="" aria-hidden="true" className="optiBob"
+        style={{ width: size, height: size, objectFit: "contain", flexShrink: 0, filter: "drop-shadow(0 8px 14px rgba(0,0,0,.35))" }}
+        onError={(e) => { e.currentTarget.style.display = "none"; }} />
+      <div role="note" aria-label={T("op_name")} style={{ position: "relative", flex: 1, borderRadius: 18,
+        borderStartStartRadius: 6, padding: "12px 15px", fontSize: 14, lineHeight: 1.65,
+        background: dark ? "rgba(255,255,255,.08)" : `${C.hi}12`, color: dark ? "#E6ECF3" : C.ink }}>
+        <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".06em", color: C.hi, marginBottom: 2 }}>{T("op_name")}</div>
+        {text}
+        {cta && <button onClick={onCta} style={{ display: "block", marginTop: 8, background: "none", border: "none", padding: 0,
+          color: C.hi, fontWeight: 700, fontSize: 13.5, cursor: "pointer", fontFamily: "inherit" }}>{cta} {isEN() ? "→" : "←"}</button>}
+      </div>
+    </div>
+  );
+}
 
 // ─── הצהרת פרטיות: אף אחד לא רואה את הבדיקות ─────────────
 function PrivacyPromise({ compact, style }) {
@@ -2264,6 +2301,7 @@ function EmptyHome({ goTo }) {
               <div style={{ fontSize: 13.5, color: "#B9C4D2", marginTop: 10, lineHeight: 1.65 }}>
                 {T("eh_sub")}
               </div>
+              <OptiSays pose="wave" dark text={T("op_empty")} style={{ marginTop: 16 }} />
               <button onClick={() => goTo("upload")}
                 style={{ ...btn(), width: "100%", marginTop: 18, padding: "13px 0", fontSize: 14.5 }}>
                 <Camera size={17} /> {T("eh_have")}</button>
@@ -2798,6 +2836,11 @@ function Home({ goTo }) {
             })}
           </div>
         )}
+        {(() => { const top = headline[0];
+          return top && statusOf(top) !== "optimal"
+            ? <OptiSays pose="magnify" text={T("op_watch").replace("{n}", mName(top)) + (mHook(top.code) || "")}
+                cta={T("op_watch_cta")} onCta={() => goTo("markers", top.code)} style={{ margin: "4px 0 14px" }} />
+            : <OptiSays pose="cheer" text={T("op_good")} style={{ margin: "4px 0 14px" }} />; })()}
         {LIVE && !ACTIVE_SUB && <ProfileCompletion />}
         <Card style={{ padding: "15px 18px 12px" }}>
           <Label>{T("hm_systems")}</Label>
@@ -3482,6 +3525,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
         </div>
         )}
       </div>
+      {mHook(m.code) && <OptiSays pose="magnify" size={70} text={mHook(m.code)} style={{ margin: "14px 0 4px" }} />}
       {fv ? (
       <Card style={{ marginTop: 16, padding: "16px 16px 16px" }}>
         <LockedChart goTo={goTo} />
@@ -3931,10 +3975,8 @@ function Upload() {
           <Activity size={34} color={C.good} style={{ animation: "pulse 1s infinite" }} />
           <div style={{ fontWeight: 600, marginTop: 12 }}>{T("up_saving")}</div></div>)}
       {stage === "saved" && (
-        <div style={{ padding: "42px 0", textAlign: "center" }}>
-          <div style={{ width: 64, height: 64, borderRadius: 32, background: C.goodBg, margin: "0 auto",
-            display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Check size={30} color={C.good} /></div>
+        <div style={{ padding: "30px 0", textAlign: "center" }}>
+          <OptiSays pose="cheer" size={96} text={T("op_saved")} style={{ textAlign: "start", marginBottom: 6 }} />
           <h3 style={{ fontFamily: SERIF, fontSize: 23, margin: "16px 0 8px" }}>{isEN() ? `${job?.values.length} markers saved` : `${job?.values.length} מדדים נשמרו`}</h3>
           <p style={{ color: C.muted, fontSize: 14, lineHeight: 1.65 }}>
             {T("up_saved_sub1")}<br />{T("up_saved_sub2")}</p>
@@ -4015,10 +4057,8 @@ function Upload() {
             <Check size={17} /> {T("up_confirm")}</button>
         </div>); })()}
       {stage === "done" && (
-        <div style={{ padding: "42px 0", textAlign: "center" }}>
-          <div style={{ width: 64, height: 64, borderRadius: 32, background: C.goodBg, margin: "0 auto",
-            display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Check size={30} color={C.good} /></div>
+        <div style={{ padding: "30px 0", textAlign: "center" }}>
+          <OptiSays pose="cheer" size={96} text={T("op_saved")} style={{ textAlign: "start", marginBottom: 6 }} />
           <h3 style={{ fontFamily: SERIF, fontSize: 23, margin: "16px 0 8px" }}><Hi>{T("up_done_t")}</Hi></h3>
           <p style={{ color: C.muted, fontSize: 14, lineHeight: 1.65 }}>
             {T("up_done_1")}<br />{T("up_done_2")}</p>
@@ -4089,6 +4129,7 @@ function Tips() {
     <div className="fadeIn">
       <Label style={{ marginTop: 4 }}>{T("tips_label")}</Label>
       <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 14px" }}>{T("tips_title")}</h2>
+      <OptiSays pose="meditate" text={T("op_tips")} style={{ marginBottom: 14 }} />
 
       {hero && (
         <Card onClick={() => setOpen(hero.id)} style={{ position: "relative", overflow: "hidden", padding: "18px 20px" }}>
