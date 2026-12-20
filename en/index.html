@@ -381,6 +381,20 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   section { padding: 56px 0; }
   .phone.tilt { transform: none; }
 }
+
+/* video */
+.watch { padding-block: 64px; }
+.watch .vid { position: relative; max-width: 860px; margin: 26px auto 0; aspect-ratio: 16/9; border-radius: 22px; overflow: hidden;
+  background: var(--card); box-shadow: 0 30px 80px -30px rgba(0,0,0,.7), 0 0 0 1px var(--hair); cursor: pointer; }
+.watch .vid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease), filter .4s; }
+.watch .vid:hover img { transform: scale(1.025); filter: brightness(1.06); }
+.watch .vid .play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0;
+  background: var(--hi); color: #06211C; display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 0 0 10px rgba(62,201,184,.18), 0 12px 30px rgba(0,0,0,.45); transition: transform .3s var(--ease); }
+.watch .vid:hover .play { transform: scale(1.08); }
+.watch .vid .play svg { width: 30px; height: 30px; margin-inline-start: 4px; }
+.watch .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.watch .vcap { text-align: center; color: var(--muted); font-size: 14.5px; margin-top: 14px; }
 </style>
 <script src="/a11y.js" defer data-bottom="86"></script>
 </head>
@@ -491,6 +505,22 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <p><b>Then, at 45, 50, 55 - the surprise arrives.</b> One marker crosses the line, and from there it's damage-control medicine. A one-way ticket.</p>
       <p class="punch">That silent decade can be won. Optimal tracks the markers that predict your risk years ahead, and alerts you <span class="hi">while the ending can still be changed.</span></p>
     </div>
+  </div>
+</section>
+
+
+<section id="watch" class="watch">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <div class="sec-label">Episode 1</div>
+      <h2>The most dangerous word in your medical file</h2>
+      <p style="color:var(--soft);max-width:620px;margin:0 auto">Three minutes with Opti and Mr. Normal on the difference between "normal" and "optimal", and why it can buy you a decade of prevention.</p>
+    </div>
+    <div class="vid rv" data-yt="BjJgIv3ooI4" role="button" tabindex="0" aria-label="Watch: The most dangerous word in your medical file">
+      <img src="../img-video/ep01-en.jpg" alt="Watch: The most dangerous word in your medical file" loading="lazy" width="1280" height="720">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span>
+    </div>
+    <div class="vcap">Clinical oversight: Dr. Dan Keret. General information, not personal medical advice.</div>
   </div>
 </section>
 
@@ -844,5 +874,16 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 })();
 </script>
 
+
+<script>
+document.querySelectorAll('.watch .vid[data-yt]').forEach(function(el){
+  function go(){ if(el.dataset.on) return; el.dataset.on=1;
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0&modestbranding=1';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title=el.getAttribute('aria-label');
+    el.innerHTML=''; el.appendChild(f); }
+  el.addEventListener('click',go); el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} });
+});
+</script>
 </body>
 </html>
