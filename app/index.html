@@ -4579,7 +4579,7 @@ function Onboarding({ onDone }) {
 }
 function Root() {
   const [session, setSession] = useState(undefined);
-  const [mode, setMode] = useState(sb ? null : "demo");
+  const [mode, setMode] = useState(sb ? (/[?&]demo=1/.test(location.search) ? "demo" : null) : "demo");
   const [ready, setReady] = useState(false);
   const [obDone, setObDone] = useState(false);
   const [loadErr, setLoadErr] = useState(false);
@@ -6181,7 +6181,7 @@ function App({ demoBanner, admin }) {
       background: `${C.hi}12`, borderBottom: `1px solid ${C.hi}33`, padding: "7px 14px",
       fontSize: 12, color: C.hi, fontWeight: 600 }}>
       {T("demo_banner")}
-      <button onClick={() => location.reload()} style={{ background: "none", border: `1px solid ${C.hi}55`,
+      <button onClick={() => { location.href = location.pathname; }} style={{ background: "none", border: `1px solid ${C.hi}55`,
         borderRadius: 20, color: C.hi, fontSize: 11.5, fontWeight: 700, padding: "2px 10px",
         cursor: "pointer", fontFamily: "inherit" }}>{T("demo_login")}</button>
     </div>
