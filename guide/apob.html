@@ -401,6 +401,12 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 .rcard { display: block; background: var(--paper); border: 1px solid var(--hair); border-radius: 18px; padding: 18px; transition: all .2s var(--ease); }
 .rcard:hover { border-color: rgba(62,201,184,.45); transform: translateY(-3px); }
 .rcard i { color: var(--hi); font-size: 24px; }
+.rcard .ch { display: block; height: 64px; width: auto; max-width: 84px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); transition: transform .25s var(--ease); }
+.rcard:hover .ch { transform: translateY(-3px) rotate(-3deg); }
+.hubgrid .rcard .ch { height: 84px; max-width: 110px; }
+.ahero { display: flex; align-items: flex-end; gap: 18px; }
+.ahero .ach { height: 120px; width: auto; flex: none; filter: drop-shadow(0 10px 22px rgba(0,0,0,.4)); }
+@media (max-width: 720px) { .ahero .ach { height: 84px; } }
 .rcard b { display: block; font-size: 15px; margin-top: 8px; line-height: 1.5; }
 .rcard span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
 .hubgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
@@ -438,7 +444,7 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 <main>
   <div class="crumbs"><a href="/">אופטימל</a> / <a href="/guide/">מדריכים</a></div>
   <div class="kicker"><i class="ph-duotone ph-heartbeat"></i>לב וכלי דם</div>
-  <h1>ApoB: הבדיקה שמנבאת סיכון לב טוב יותר מ-LDL</h1>
+  <div class="ahero"><h1>ApoB: הבדיקה שמנבאת סיכון לב טוב יותר מ-LDL</h1><img class="ach" src="/img-opti/g/apob.webp" alt="" width="120" height="120"></div>
   <div class="meta"><span><i class="ph-duotone ph-clock"></i>7 דקות קריאה</span>
     <span><i class="ph-duotone ph-books"></i>2 מקורות מחקריים</span>
     <span><i class="ph-duotone ph-calendar-blank"></i>עודכן: דצמבר 2026</span></div>
@@ -479,7 +485,7 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 </article>
   <section class="faq" style="max-width:none;margin-top:30px;padding:0"><h2 style="font-size:24px;margin-bottom:6px">שאלות נפוצות</h2><details><summary>האם ApoB נמצא בסל הבריאות?<i class="ph-duotone ph-caret-down"></i></summary><div class="a">לא תמיד הוא חלק מהפאנל השגרתי. כדאי לשאול את הרופא, ובמקרים רבים אפשר לבצע אותו במימון פרטי במחיר נמוך.</div></details><details><summary>אם ה-LDL שלי תקין, צריך ApoB?<i class="ph-duotone ph-caret-down"></i></summary><div class="a">בעיקר אם יש טריגליצרידים גבוהים, טרום סוכרת או השמנה, כי במצבים האלו LDL עלול להמעיט בסיכון.</div></details><details><summary>כל כמה זמן לבדוק?<i class="ph-duotone ph-caret-down"></i></summary><div class="a">בדרך כלל פעם בשנה, ובזמן שינוי אורח חיים או טיפול, כל 3 עד 6 חודשים לפי הרופא.</div></details></section>
   <section class="refs body"><h2 style="font-size:22px">מקורות</h2><ol><li id="r1"><a href="https://academic.oup.com/eurheartj/article/41/1/111/5556353" target="_blank" rel="noopener">Mach F, et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020</a></li><li id="r2"><a href="https://pubmed.ncbi.nlm.nih.gov/?term=Sniderman+Apolipoprotein+B+particles+and+cardiovascular+disease+narrative+review+JAMA+Cardiol+2019" target="_blank" rel="noopener">Sniderman AD, et al. Apolipoprotein B particles and cardiovascular disease: a narrative review. JAMA Cardiol 2019</a></li></ol></section>
-  <section style="padding:30px 0 0"><h2 style="font-size:22px">עוד מדריכים</h2><div class="related"><a class="rcard" href="/guide/lpa.html"><i class="ph-duotone ph-dna"></i><b>Lp(a): הבדיקה שכדאי לעשות פעם אחת בחיים</b><span>5 דקות קריאה</span></a><a class="rcard" href="/guide/hs-crp.html"><i class="ph-duotone ph-fire"></i><b>hs-CRP: בדיקת הדלקת השקטה שמנבאת סיכון לב</b><span>9 דקות קריאה</span></a><a class="rcard" href="/guide/normal-vs-optimal-range.html"><i class="ph-duotone ph-target"></i><b>טווח תקין מול טווח מיטבי בבדיקות דם: מה ההבדל?</b><span>12 דקות קריאה</span></a></div></section>
+  <section style="padding:30px 0 0"><h2 style="font-size:22px">עוד מדריכים</h2><div class="related"><a class="rcard" href="/guide/lpa.html"><img class="ch" src="/img-opti/g/lpa.webp" alt="" loading="lazy" width="84" height="84"><b>Lp(a): הבדיקה שכדאי לעשות פעם אחת בחיים</b><span>5 דקות קריאה</span></a><a class="rcard" href="/guide/hs-crp.html"><img class="ch" src="/img-opti/g/hs-crp.webp" alt="" loading="lazy" width="84" height="84"><b>hs-CRP: בדיקת הדלקת השקטה שמנבאת סיכון לב</b><span>9 דקות קריאה</span></a><a class="rcard" href="/guide/normal-vs-optimal-range.html"><img class="ch" src="/img-opti/g/normal-vs-optimal-range.webp" alt="" loading="lazy" width="84" height="84"><b>טווח תקין מול טווח מיטבי בבדיקות דם: מה ההבדל?</b><span>12 דקות קריאה</span></a></div></section>
 </main>
 <aside class="toc"><b>בכתבה</b><a href="#what">מה ApoB מודד</a><a href="#why">למה זה עדיף על LDL</a><a href="#targets">מה היעדים</a><a href="#when">מתי במיוחד כדאי לבדוק</a><a href="#improve">מה מוריד ApoB</a><a href="#track">איך עוקבים לאורך זמן</a><a class="btn btn-hi btn-sm tcta" href="/app/?demo=1">להציץ בהדגמה</a></aside>
 </div><footer><div class="wrap foot">

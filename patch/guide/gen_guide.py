@@ -59,6 +59,12 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 .rcard { display: block; background: var(--paper); border: 1px solid var(--hair); border-radius: 18px; padding: 18px; transition: all .2s var(--ease); }
 .rcard:hover { border-color: rgba(62,201,184,.45); transform: translateY(-3px); }
 .rcard i { color: var(--hi); font-size: 24px; }
+.rcard .ch { display: block; height: 64px; width: auto; max-width: 84px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); transition: transform .25s var(--ease); }
+.rcard:hover .ch { transform: translateY(-3px) rotate(-3deg); }
+.hubgrid .rcard .ch { height: 84px; max-width: 110px; }
+.ahero { display: flex; align-items: flex-end; gap: 18px; }
+.ahero .ach { height: 120px; width: auto; flex: none; filter: drop-shadow(0 10px 22px rgba(0,0,0,.4)); }
+@media (max-width: 720px) { .ahero .ach { height: 84px; } }
 .rcard b { display: block; font-size: 15px; margin-top: 8px; line-height: 1.5; }
 .rcard span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
 .hubgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
@@ -159,7 +165,7 @@ def build(lang, mod):
         toc = ''.join(f'<a href="#{i}">{t}</a>' for i, t in a['toc'])
         refs = ''.join(f'<li id="r{k+1}"><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for k, (t, u) in enumerate(a['refs']))
         faq = ''.join(f'<details><summary>{q}<i class="ph-duotone ph-caret-down"></i></summary><div class="a">{x}</div></details>' for q, x in a['faq'])
-        rel = ''.join(f'<a class="rcard" href="{gbase}{r}.html"><i class="ph-duotone ph-{arts[r]["icon"]}"></i><b>{arts[r]["h1"]}</b><span>{arts[r]["read"]} {"דקות קריאה" if he else "min read"}</span></a>' for r in a['related'])
+        rel = ''.join(f'<a class="rcard" href="{gbase}{r}.html"><img class="ch" src="/img-opti/g/{r}.webp" alt="" loading="lazy" width="84" height="84"><b>{arts[r]["h1"]}</b><span>{arts[r]["read"]} {"דקות קריאה" if he else "min read"}</span></a>' for r in a['related'])
         tcta = (f'<a class="btn btn-hi btn-sm tcta" href="{"/clinics/" if he else "/en/clinics/"}">{"אופטימל לקליניקות" if he else "Optimal for clinics"}</a>' if a['group'] == 'b2b'
                 else f'<a class="btn btn-hi btn-sm tcta" href="/app/?demo=1">{"להציץ בהדגמה" if he else "Peek at the demo"}</a>')
         html = head(lang, a['title'], a['desc'], url, schema, alt_he, alt_en) + header(lang) + f'''
@@ -167,7 +173,7 @@ def build(lang, mod):
 <main>
   <div class="crumbs"><a href="{'/' if he else '/en/'}">{'אופטימל' if he else 'Optimal'}</a> / <a href="{gbase}">{'מדריכים' if he else 'Guides'}</a></div>
   <div class="kicker"><i class="ph-duotone ph-{a['icon']}"></i>{a['kicker']}</div>
-  <h1>{a['h1']}</h1>
+  <div class="ahero"><h1>{a['h1']}</h1><img class="ach" src="/img-opti/g/{a['slug']}.webp" alt="" width="120" height="120"></div>
   <div class="meta"><span><i class="ph-duotone ph-clock"></i>{a['read']} {'דקות קריאה' if he else 'min read'}</span>
     <span><i class="ph-duotone ph-books"></i>{len(a['refs'])} {'מקורות מחקריים' if he else 'research sources'}</span>
     <span><i class="ph-duotone ph-calendar-blank"></i>{'עודכן: דצמבר 2026' if he else 'Updated: December 2026'}</span></div>
@@ -183,7 +189,7 @@ def build(lang, mod):
     # hub
     H = mod.HUB
     hurl = SITE + gbase
-    card = lambda a: f'<a class="rcard" href="{gbase}{a["slug"]}.html"><i class="ph-duotone ph-{a["icon"]}"></i><b>{a["h1"]}</b><p>{a["desc"]}</p><span>{a["read"]} {"דקות קריאה" if he else "min read"}</span></a>'
+    card = lambda a: f'<a class="rcard" href="{gbase}{a["slug"]}.html"><img class="ch" src="/img-opti/g/{a["slug"]}.webp" alt="" loading="lazy" width="110" height="84"><b>{a["h1"]}</b><p>{a["desc"]}</p><span>{a["read"]} {"דקות קריאה" if he else "min read"}</span></a>'
     b2b = ''.join(card(a) for a in mod.ARTICLES if a['group'] == 'b2b')
     b2c = ''.join(card(a) for a in mod.ARTICLES if a['group'] == 'b2c')
     schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": H['h1'], "description": H['desc'], "url": hurl, "inLanguage": lang,
@@ -193,7 +199,7 @@ def build(lang, mod):
 <div class="wrap" style="display:block"><div class="kicker"><i class="ph-duotone ph-books"></i>{'מרכז הידע' if he else 'Knowledge center'}</div>
 <h1>{H['h1']}</h1><p class="sub" style="max-width:640px">{H['lead']}</p></div></section>
 <section style="padding:20px 0 30px"><div class="wrap"><div class="sec-label">{H['sec_b2b']}</div><div class="hubgrid">{b2b}
-<a class="rcard" href="{'/clinics/' if he else '/en/clinics/'}" style="border-color:rgba(62,201,184,.4)"><i class="ph-duotone ph-users-three"></i><b>{'אופטימל לקליניקות' if he else 'Optimal for clinics'}</b><p>{'כל המטופלים, כל המגמות, במסך אחד. הדגמה חיה בלי הרשמה.' if he else 'Every patient, every trend, on one screen. Live demo, no sign-up.'}</p></a></div></div></section>
+<a class="rcard" href="{'/clinics/' if he else '/en/clinics/'}" style="border-color:rgba(62,201,184,.4)"><img class="ch" src="/img-opti/g/clinics.webp" alt="" loading="lazy" width="110" height="84"><b>{'אופטימל לקליניקות' if he else 'Optimal for clinics'}</b><p>{'כל המטופלים, כל המגמות, במסך אחד. הדגמה חיה בלי הרשמה.' if he else 'Every patient, every trend, on one screen. Live demo, no sign-up.'}</p></a></div></div></section>
 <section style="padding:20px 0 70px"><div class="wrap"><div class="sec-label">{H['sec_b2c']}</div><div class="hubgrid">{b2c}</div></div></section>''' + footer(lang)
     open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write(html)
     return [hurl] + urls
