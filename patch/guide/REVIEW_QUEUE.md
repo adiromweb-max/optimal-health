@@ -60,3 +60,40 @@ Status legend: PENDING = not yet reviewed.
 
 ## Also changed on 2026-12-21 (links only, no new medical claims)
 - Existing guides (clinic pillar, ApoB, insulin resistance, Lp(a)) in HE and EN got internal links to the new guides and updated "related guides" cards. One new sentence each in ApoB and insulin resistance, and one extra phrase in Lp(a), pointing to hs-CRP / fatty liver.
+
+## Added 2026-12-21 (second batch): daily habit guides
+
+### 6. Fruit and vegetable servings and plant diversity. PENDING
+- https://optimal.a-webm.com/guide/fruit-vegetable-servings.html
+- https://optimal.a-webm.com/en/guide/fruit-vegetable-servings.html
+- Claims to check:
+  - Serving rules (80 g, dried fruit 30 g, juice and pulses max once a day, potatoes don't count) are from the UK NHS. Does Optimal want Israeli Ministry of Health portion definitions instead?
+  - Wang 2021 numbers come from the AHA press release; Aune 2017 percentages from the Imperial College summary.
+  - "30 plants a week" (American Gut) is observational; the article says so.
+  - ApoB link is stated as weak on purpose (pulses lower LDL about 5%; only one trial on ApoB, no effect). Please confirm this framing fits the app showing the habit next to ApoB.
+
+### 7. Fermented foods and the gut. PENDING
+- https://optimal.a-webm.com/guide/fermented-foods.html
+- https://optimal.a-webm.com/en/guide/fermented-foods.html
+- Claims to check:
+  - The Stanford trial measured an inflammatory protein panel, not hs-CRP. The article says the hs-CRP link is plausible but not tested. Please confirm wording.
+  - Caution list (salt in pickles, unpasteurized products with weakened immunity, bloating when starting fast) is general knowledge, not cited.
+  - "How to start" amounts (one serving a day, two tablespoons of sauerkraut) are practical suggestions, not from a guideline.
+
+### 8. Eating window (time-restricted eating). PENDING
+- https://optimal.a-webm.com/guide/eating-window.html
+- https://optimal.a-webm.com/en/guide/eating-window.html
+- Claims to check:
+  - Who should not do it is from Johns Hopkins (under 18, pregnancy/breastfeeding, type 1 on insulin, eating disorders). The line "anyone on other glucose-lowering medication should talk to their doctor first" is added by us.
+  - "Start at 12 hours, shorten to 10, consider 8 with supervision" and "earlier is better" are practical recommendations derived from the trials, not a guideline.
+  - The 2024 AHA abstract (91%) is described as preliminary and not peer reviewed at the time; please check whether it has since been published.
+  - The app's own target text says 8 to 12 hours and "the bigger the metabolic problem, the shorter the window". The article is a bit more cautious (start at 12, 8 only with supervision).
+
+### 9. Home blood pressure monitoring. PENDING
+- https://optimal.a-webm.com/guide/home-blood-pressure.html
+- https://optimal.a-webm.com/en/guide/home-blood-pressure.html
+- Claims to check:
+  - Protocol follows the ESH 2021 position paper: 7 days, 2 readings morning and 2 evening, one minute apart. NOTE: the app's BP log text currently says "3 readings in a row, 2-3 minutes apart, in the morning, at least 7 days". Please decide which protocol the app should show so the guide and the app match.
+  - Home thresholds: 135/85 (ESH) and 130/80 (US). The 2024 ESC home "elevated" band was not verified, so it is not in the article.
+  - Error magnitudes (bladder up to 33, arm hanging up to 20, talking up to 19, crossed legs up to 15 mmHg) are from AHA News citing ACC; they are maximums.
+  - "Above 180/120 contact your doctor" is based on the AMA summary of the 2025 AHA/ACC guideline (severe category).

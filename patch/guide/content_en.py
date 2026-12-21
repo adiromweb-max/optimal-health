@@ -3,7 +3,7 @@ REFS = {a['slug']: a['refs'] for a in HE}
 HUB = dict(
   title='Preventive Health and Blood Test Guides | Optimal',
   h1='Guides: blood tests, trends and preventive medicine',
-  desc='In-depth guides on the blood tests that predict risk years ahead: ApoB, Lp(a), HbA1c, hs-CRP, vitamin D, fatty liver and insulin resistance, normal vs optimal ranges, and multi-year tracking in a clinic. With research sources.',
+  desc='In-depth guides on the blood tests that predict risk years ahead: ApoB, Lp(a), HbA1c, hs-CRP, vitamin D, fatty liver and insulin resistance, normal vs optimal ranges, the daily habits that move them, and multi-year tracking in a clinic. With research sources.',
   lead='In-depth, sourced articles for practitioners and for anyone who wants to understand their own tests. Every guide ends with what to actually do.',
   sec_b2b='For practitioners and clinics', sec_b2c='Understanding your tests',
 )
@@ -217,12 +217,13 @@ dict(
 <p>A single ApoB value tells you where you are. Two or three over time tell you whether what you're doing works. That is exactly what Optimal shows: every value on a graph, against the optimal range.</p>
 <div class="cta-card"><div><b>All your tests on one graph</b><span>Snap your results page and Optimal lines up every marker against the optimal range and your earlier tests.</span></div><a class="btn btn-hi" href="/app/?demo=1">Peek at the demo</a></div>
 <p>ApoB tells you the particle count. <a href="/en/guide/hs-crp.html">hs-CRP</a> adds the inflammation component, and together with <a href="/en/guide/lpa.html">Lp(a)</a> they give a fuller picture of risk.</p>
+<p>The risk factor that doesn't show up in a blood test is blood pressure. See <a href="/en/guide/home-blood-pressure.html">how to measure blood pressure at home correctly</a>.</p>
 <p>Practitioners: <a href="/en/clinics/">Optimal for clinics</a> shows every patient's ApoB on one screen and flags who is trending up.</p>
 ''',
  faq=[('Is ApoB covered by the kupa?','It isn\'t always part of the routine panel. Ask your doctor; in many cases it is available privately at a low price.'),
       ('If my LDL is normal, do I need ApoB?','Especially if you have high triglycerides, prediabetes or obesity, because LDL can underestimate risk in those cases.'),
       ('How often should I test?','Usually once a year, and every 3 to 6 months during a lifestyle change or treatment, as your doctor advises.')],
- related=['lpa','hs-crp','normal-vs-optimal-range'],
+ related=['home-blood-pressure', 'lpa', 'hs-crp'],
 ),
 dict(
  slug='insulin-resistance-markers', group='b2c', icon='lightning',
@@ -258,6 +259,7 @@ dict(
 <li>Losing 5% to 10% of body weight substantially improves insulin sensitivity <sup><a href="#r1">1</a></sup>.</li>
 <li>Strength and interval training, and a Mediterranean or plant-based diet.</li>
 <li>A short walk after meals.</li>
+<li>A 10 to 12 hour eating window, with no late-night snacking. See the <a href="/en/guide/eating-window.html">eating window guide</a>.</li>
 <li>Re-test after 3 to 6 months to see the direction change.</li>
 </ul>
 <div class="cta-card"><div><b>See the trend, not just the number</b><span>Optimal calculates HOMA-IR and TG/HDL from every test and shows them on a graph over the years.</span></div><a class="btn btn-hi" href="/app/?demo=1">Peek at the demo</a></div>
@@ -267,7 +269,7 @@ dict(
  faq=[('What is the difference between HOMA-IR and HbA1c?','HOMA-IR reflects how hard the body is compensating at the time of the test, so it rises early. HbA1c reflects three months of average glucose and rises when compensation is no longer enough.'),
       ('Do I need to fast?','Yes. Insulin and glucose are measured fasting, usually at least 8 hours.'),
       ('Can I calculate TG/HDL from a routine test?','Yes. Divide triglycerides by HDL, both in mg/dL.')],
- related=['hba1c','fatty-liver-masld-markers','apob'],
+ related=['eating-window', 'hba1c', 'fatty-liver-masld-markers'],
 ),
 dict(
  slug='lpa', group='b2c', icon='dna',
@@ -347,6 +349,7 @@ dict(
 <h2 id="insulin">HbA1c vs insulin: why HbA1c arrives late</h2>
 <p>When insulin resistance starts, the pancreas compensates by releasing more insulin, and glucose stays normal. HbA1c only starts to rise when that compensation is no longer enough. So an HbA1c of 5.4% doesn't mean your metabolism is fine if fasting insulin is climbing year after year.</p>
 <p>The way to see the early stage: fasting insulin, HOMA-IR and the <a href="/en/calc/trig-hdl.html">triglyceride to HDL ratio</a>. All covered in <a href="/en/guide/insulin-resistance-markers.html">how to spot insulin resistance in blood tests</a>.</p>
+<p>A daily habit tested in trials on insulin and HbA1c: <a href="/en/guide/eating-window.html">an 8 to 12 hour eating window</a>.</p>
 
 <h2 id="cgm">HbA1c vs continuous glucose monitors (CGM)</h2>
 <p>CGMs have become popular among people without diabetes. Here is what the research says:</p>
@@ -387,7 +390,7 @@ dict(
       ('What is eAG?','Estimated average glucose, calculated from HbA1c as 28.7 times HbA1c minus 46.7. For example, an HbA1c of 5.7% corresponds to an average glucose of about 117 mg/dL.'),
       ('Should I use a CGM if I do not have diabetes?','A CGM can show your personal response to meals, but the ADA says there is currently not enough evidence to use it for diagnosis. In healthy people, brief rises above 140 mg/dL are a normal part of the day.'),
       ('How often should HbA1c be tested?','From age 35, at least every 3 years if normal, and every year with prediabetes. With overweight and another risk factor, testing starts at any age.')],
- related=['insulin-resistance-markers','fatty-liver-masld-markers','normal-vs-optimal-range'],
+ related=['eating-window', 'insulin-resistance-markers', 'fatty-liver-masld-markers'],
 ),
 dict(
  slug='fatty-liver-masld-markers', group='b2c', icon='drop', published='2026-12-21',
@@ -477,6 +480,7 @@ dict(
 <ul class="list">
 <li>Cut back on alcohol, especially once fatty liver is present.</li>
 <li>Regular physical activity, even without large weight loss.</li>
+<li>A set eating window can help you eat less, but in a fatty liver trial it added nothing beyond calorie restriction. See <a href="/en/guide/eating-window.html">what trials show on eating windows</a>.</li>
 <li>Address the related factors: glucose, blood pressure and blood lipids. Decisions on medication are the doctor's.</li>
 </ul>
 
@@ -491,7 +495,7 @@ dict(
       ('AST is higher than ALT. What does that mean?','In fatty liver ALT is usually higher than AST. The reverse can occur with alcohol, with advanced fibrosis, or from a non-liver source such as muscle. It is a reason to talk to your doctor.'),
       ('Is fatty liver reversible?','Often, yes. In a study of 293 patients, 10% weight loss led to NASH resolution in 90% and fibrosis regression in 45%.'),
       ('How often should I be tested?','At low risk, guidelines suggest recalculating FIB-4 every 1 to 3 years depending on risk factors. During a lifestyle change, liver enzymes are often rechecked every 3 to 6 months as your doctor advises.')],
- related=['insulin-resistance-markers','hba1c','normal-vs-optimal-range'],
+ related=['eating-window', 'insulin-resistance-markers', 'hba1c'],
 ),
 dict(
  slug='hs-crp', group='b2c', icon='fire', published='2026-12-21',
@@ -560,6 +564,7 @@ dict(
 <li>Omega-3 from food: two to three meals of fatty fish a week.</li>
 </ul>
 <p>Weight loss and quitting smoking lower it too. On medication, statins lowered hs-CRP by about 37% in JUPITER <sup><a href="#r4">4</a></sup>. Treatment decisions are the doctor's.</p>
+<p>Two daily habits with evidence on inflammatory markers: <a href="/en/guide/fruit-vegetable-servings.html">fruit and vegetable servings and plant diversity</a>, and <a href="/en/guide/fermented-foods.html">fermented foods</a>.</p>
 
 <h2 id="track">Tracking over time</h2>
 <p>hs-CRP is a "noisy" marker: it jumps with every cold. A single value says little; three or four measurements over time say a lot. A chart showing hs-CRP stable around 0.8 with a one-off spike to 6 in winter tells a very different story from one climbing steadily from 1.5 to 4.</p>
@@ -572,7 +577,7 @@ dict(
       ('Do I need to fast for an hs-CRP test?','Special fasting is usually not required for hs-CRP itself, but it is often drawn with lipid or glucose tests that do need fasting. It matters more to test when you are well, with no infection or injury in the past two weeks.'),
       ('Should everyone be tested?','The 2025 American College of Cardiology statement recommends measuring hs-CRP in everyone undergoing cardiovascular risk assessment, together with cholesterol. The older 2003 guidance was narrower. Ask your doctor.'),
       ('How can I lower hs-CRP?','At least 150 minutes of exercise a week, a Mediterranean diet, weight loss, quitting smoking, and fatty fish two to three times a week. When medication is needed, the decision is your doctor\'s.')],
- related=['apob','lpa','normal-vs-optimal-range'],
+ related=['fermented-foods', 'fruit-vegetable-servings', 'apob'],
 ),
 dict(
  slug='vitamin-d', group='b2c', icon='sun', published='2026-12-21',
@@ -644,6 +649,304 @@ dict(
       ('I take a supplement. Do I need testing?','Not always. If there is a medical reason or your doctor wants to confirm the dose, test about three months after starting. The right dose is your doctor\'s decision.'),
       ('What time of year is best to test?','There is no single right season, but to compare tests it is best to test in the same season each time, since levels depend on sun exposure.')],
  related=['normal-vs-optimal-range','hs-crp','blood-test-tracking-clinic'],
+),
+dict(
+ slug='fruit-vegetable-servings', group='b2c', icon='leaf', published='2026-12-21',
+ title='How Many Servings of Fruit and Vegetables a Day? The Evidence, Plant Diversity and What Counts | Optimal',
+ h1='How many servings of fruit and vegetables do you really need a day?',
+ desc='What the largest studies show on daily fruit and vegetable servings (5 vs 10), what counts as a serving (80 g), why plant diversity matters for the gut, and how it links to hs-CRP and blood lipids. Plus how to track the habit.',
+ kicker='Daily habits',
+ summary='<b>About 5 servings of fruit and vegetables a day, 2 of fruit and 3 of vegetables, are linked to the lowest mortality</b> in a study of more than two million people. A serving is about 80 g. Another meta-analysis found added benefit up to about 800 g a day, or 10 servings. Variety matters too: people eating more than 30 plant types a week had a more diverse gut microbiome.',
+ read=8,
+ toc=[('glance','At a glance: the numbers'),('how-many','How many servings: 5 or 10?'),('serving','What counts as a serving'),('which','Which produce counts, and which doesn\'t'),('diversity','Plant diversity: 30 types a week'),('markers','How it links to your blood tests'),('practical','Getting to 5 a day in practice'),('track','Tracking the habit')],
+ body='''
+<h2 id="glance">At a glance: the numbers</h2>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Number</th><th>Source</th></tr>
+<tr><td>Intake linked to lowest mortality</td><td>About 5 servings a day: 2 fruit and 3 vegetables</td><td>Wang 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Lower mortality at 5 vs 2 servings</td><td>13% all-cause, 12% cardiovascular</td><td>Wang 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Intake with the largest benefit in a meta-analysis</td><td>800 g a day (about 10 servings)</td><td>Aune 2017 <sup><a href="#r2">2</a></sup></td></tr>
+<tr><td>Serving size</td><td>80 g. Dried fruit: 30 g</td><td>NHS <sup><a href="#r5">5</a></sup></td></tr>
+<tr><td>Plant diversity</td><td>More than 30 types a week: more diverse microbiome</td><td>American Gut <sup><a href="#r4">4</a></sup></td></tr>
+</table></div>
+
+<h2 id="how-many">How many servings a day: 5 or 10?</h2>
+<p><b>According to the largest study to date, about 5 servings a day, 2 of fruit and 3 of vegetables, are linked to the longest life.</b> The study, published in Circulation in 2021, combined two US cohorts followed for up to 30 years with a pooled analysis of 26 studies covering about 1.9 million participants. Compared with 2 servings a day, 5 servings were linked to 13% lower all-cause mortality, 12% lower cardiovascular mortality, 10% lower cancer mortality and 35% lower respiratory mortality. Beyond 5 servings there was no added benefit <sup><a href="#r1">1</a></sup>.</p>
+<p>A 2017 meta-analysis of 95 studies came to a slightly different picture: benefit kept rising up to about 800 g a day, around 10 servings. Compared with very low intake, 800 g was linked to 24% lower risk of heart disease, 33% lower risk of stroke and 31% lower risk of premature death <sup><a href="#r2">2</a></sup><sup><a href="#r7">7</a></sup>.</p>
+<div class="callout"><i class="ph-duotone ph-lightbulb"></i><div><b>Reconciling the two:</b> both agree the big jump is from 0 to 2 servings up to 5. If you're at 2 today, your first target is 5. If you're already there, you can keep going. Both are observational, so they show association, not necessarily cause and effect.</div></div>
+
+<h2 id="serving">What counts as a serving?</h2>
+<p><b>A serving of fruit or vegetables is about 80 g</b>, fresh, frozen or canned <sup><a href="#r5">5</a></sup>. For fruit, that's roughly an apple, a pear, a small banana or a large mandarin <sup><a href="#r7">7</a></sup>.</p>
+<div class="tbl"><table>
+<tr><th>What you ate</th><th>How many servings</th></tr>
+<tr><td>80 g fresh, frozen or canned fruit or vegetables</td><td>One serving</td></tr>
+<tr><td>30 g dried fruit</td><td>One serving, best with a meal</td></tr>
+<tr><td>Juice or smoothie</td><td>One serving a day at most, however much you drink</td></tr>
+<tr><td>Pulses: lentils, chickpeas, beans</td><td>One serving a day at most</td></tr>
+<tr><td>Potatoes</td><td>Don't count; they're a starchy carbohydrate</td></tr>
+</table></div>
+<p class="muted">Rules per the UK National Health Service <sup><a href="#r5">5</a></sup>. Sweet potatoes, on the other hand, do count.</p>
+
+<h2 id="which">Which produce counts, and which doesn't</h2>
+<p>Not all plants are equal. In the 2021 study, leafy greens (lettuce, spinach) and foods rich in beta carotene and vitamin C (citrus, berries, carrots) were linked to benefit. Starchy vegetables such as corn and peas, fruit juices and potatoes were not linked to lower mortality <sup><a href="#r1">1</a></sup>. In the 2017 meta-analysis, apples and pears, citrus, leafy greens and cruciferous vegetables such as broccoli, cabbage and cauliflower stood out <sup><a href="#r7">7</a></sup>.</p>
+
+<h2 id="diversity">Plant diversity: 30 types a week</h2>
+<p>Beyond quantity, there's variety. In the American Gut Project, one of the world's largest microbiome studies, people who ate more than 30 plant types a week had a more diverse microbiome than those eating 10 or fewer, and fewer antibiotic resistance genes <sup><a href="#r4">4</a></sup>.</p>
+<p>"Plant type" includes vegetables, fruit, legumes, whole grains, nuts, seeds and herbs and spices. 30 sounds like a lot, but a six-vegetable salad, a handful of mixed nuts and a spiced bean stew get you there fast. This is also an observational finding, not a trial proving a health effect.</p>
+
+<h2 id="markers">How it links to your blood tests</h2>
+<div class="tbl"><table>
+<tr><th>Marker</th><th>What the research shows</th></tr>
+<tr><td><a href="/en/guide/hs-crp.html">hs-CRP</a></td><td>A meta-analysis of 83 studies found fruit and vegetable intake lowers CRP and TNF-α, two inflammatory markers <sup><a href="#r3">3</a></sup></td></tr>
+<tr><td>LDL and <a href="/en/guide/apob.html">ApoB</a></td><td>A daily serving of pulses (about 130 g) lowered LDL by about 5% across 26 trials. Only one trial measured ApoB, with no significant effect <sup><a href="#r6">6</a></sup></td></tr>
+<tr><td>Heart attack and stroke</td><td>Risk falls as intake rises, at least up to 5 servings a day <sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup></td></tr>
+</table></div>
+<p>To be straight about it: the strongest link is with disease outcomes and inflammatory markers. The direct effect on ApoB is less clear. That's why Optimal shows this habit next to hs-CRP and ApoB, so your next test shows what moves for you.</p>
+
+<h2 id="practical">Getting to 5 a day in practice</h2>
+<ul class="list">
+<li><b>A vegetable at every meal.</b> Chopped salad at breakfast, vegetables at lunch, a side at dinner: that's 3.</li>
+<li><b>Fruit as a snack.</b> An apple or mandarin instead of a snack bar: 2 more.</li>
+<li><b>Frozen is fine.</b> Frozen fruit and vegetables count exactly like fresh <sup><a href="#r5">5</a></sup>.</li>
+<li><b>Pulses once a day.</b> They count as one serving only, but they also help blood lipids.</li>
+<li><b>Eat the colors.</b> Green, orange, red and purple across the week brings you closer to 30 types.</li>
+</ul>
+
+<h2 id="track">Tracking the habit</h2>
+<p>A habit you don't measure is hard to improve. In the app's Habits tab you log how many servings you ate each day, in a second. Optimal calculates your daily average between one blood test and the next and shows it next to the change in hs-CRP and blood lipids. That way you can see whether averaging 3 servings over the last six months tells a different story from 5.</p>
+<div class="cta-card"><div><b>A one-second log, averaged between tests</b><span>In Optimal's Habits tab you log fruit and vegetable servings and see the average next to your markers at the next test.</span></div><a class="btn btn-hi" href="/app/">Open the Habits tab</a></div>
+<p>More on the inflammation marker in the <a href="/en/guide/hs-crp.html">hs-CRP guide</a>, and on the companion habit in <a href="/en/guide/fermented-foods.html">fermented foods and the gut</a>.</p>
+''',
+ faq=[('How many servings of fruit and vegetables do I need a day?','In the large 2021 study, about 5 servings a day, 2 fruit and 3 vegetables, were linked to the lowest mortality. A 2017 meta-analysis found added benefit up to about 10 servings. For most people the first target is 5.'),
+      ('How much is a serving?','About 80 g of fruit or vegetables, fresh, frozen or canned. For fruit that is roughly an apple, a pear or a large mandarin. 30 g of dried fruit counts as a serving.'),
+      ('Does fruit juice count?','At most one serving a day, however much you drink. In the 2021 study fruit juice was not linked to lower mortality.'),
+      ('Do potatoes count as a vegetable?','No. Potatoes are a starchy carbohydrate and do not count. Sweet potatoes do.'),
+      ('What does 30 plants a week mean?','A finding from the American Gut Project: people eating more than 30 plant types a week, including vegetables, fruit, legumes, whole grains, nuts and spices, had a more diverse microbiome. It is an observational finding.'),
+      ('Do fruit and vegetables lower hs-CRP?','A meta-analysis of 83 studies found fruit and vegetable intake lowers CRP and TNF-α. Individual effects vary, so it is worth tracking the trend in your tests.')],
+ related=['hs-crp','fermented-foods','apob'],
+),
+dict(
+ slug='fermented-foods', group='b2c', icon='bowl-food', published='2026-12-21',
+ title='Fermented Foods and Your Gut: What the Stanford Trial Found on Inflammation | Optimal',
+ h1='Fermented foods and your gut: what the research really shows',
+ desc='What the 2021 Stanford trial found on fermented foods, microbiome diversity and 19 inflammatory proteins, what counts as a fermented food (and why sourdough doesn\'t carry live microbes), yogurt and diabetes, who should be careful, and how to track the habit.',
+ kicker='Daily habits',
+ summary='<b>In a Stanford controlled trial, 10 weeks of a diet rich in fermented foods increased gut microbiome diversity and lowered 19 inflammatory proteins in the blood, including IL-6.</b> Participants reached about 6 servings a day on average of yogurt, kefir, kimchi, fermented vegetables and kombucha. A group on a high-fiber diet did not show the same change.',
+ read=7,
+ toc=[('glance','At a glance: what we know'),('stanford','The Stanford trial: what it found'),('what','What counts as a fermented food'),('yogurt','Yogurt and diabetes'),('caution','Who should be careful'),('practical','How to start'),('track','Tracking the habit')],
+ body='''
+<h2 id="glance">At a glance: what we know</h2>
+<div class="tbl"><table>
+<tr><th>Question</th><th>Answer</th><th>Source</th></tr>
+<tr><td>Do fermented foods change the gut?</td><td>Yes. 10 weeks increased microbial diversity</td><td>Wastyk 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Do they lower inflammation?</td><td>19 of 93 inflammatory proteins fell, including IL-6</td><td>Wastyk 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>How much did people eat?</td><td>From 0.4 servings a day at the start to 6.3 at the end</td><td>Wastyk 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Yogurt and diabetes</td><td>A daily serving linked to 18% lower risk (observational)</td><td>Chen 2014 <sup><a href="#r4">4</a></sup></td></tr>
+<tr><td>Does every fermented food contain live microbes?</td><td>No. Bread, wine and pasteurized foods don't</td><td>ISAPP 2021 <sup><a href="#r3">3</a></sup></td></tr>
+</table></div>
+
+<h2 id="stanford">The Stanford trial: what it found</h2>
+<p>In 2021 Stanford researchers published a trial in Cell in which 36 healthy adults were randomly assigned to a diet rich in fermented foods or a diet rich in fiber (legumes, seeds, whole grains, nuts, vegetables and fruit). The intervention lasted 10 weeks <sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup>.</p>
+<div class="tbl"><table>
+<tr><th></th><th>Fermented-food group</th><th>Fiber group</th></tr>
+<tr><td>Gut microbial diversity</td><td>Increased, and stayed higher after the trial ended</td><td>No average change</td></tr>
+<tr><td>Inflammatory proteins in blood</td><td>19 fell, including IL-6</td><td>None fell</td></tr>
+<tr><td>Immune cells</td><td>Four types showed less activation</td><td>No similar change</td></tr>
+</table></div>
+<p>Two things matter in reading this. First, <b>the dose was high</b>: an average of 6.3 servings a day by the end, and larger servings were linked to stronger effects <sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup>. Second, <b>the study measured a panel of inflammatory proteins, not hs-CRP</b> as a separate test. A link to <a href="/en/guide/hs-crp.html">hs-CRP</a> is plausible, since both reflect chronic inflammation, but it wasn't tested directly.</p>
+<p class="muted">This is a small trial, in healthy people, over a short time. It points in a promising direction; it doesn't prove lower disease rates.</p>
+
+<h2 id="what">What counts as a fermented food?</h2>
+<p><b>A fermented food is one made through desired microbial growth and enzymatic conversions of food components.</b> That is the definition from the International Scientific Association for Probiotics and Prebiotics (ISAPP) <sup><a href="#r3">3</a></sup>. But not every fermented food reaches your plate with live microbes:</p>
+<div class="tbl"><table>
+<tr><th>Usually with live microbes</th><th>Without live microbes</th></tr>
+<tr><td>Yogurt and kefir with live cultures</td><td>Bread, including sourdough (baked)</td></tr>
+<tr><td>Unpasteurized sauerkraut and kimchi</td><td>Pasteurized or vinegar pickles</td></tr>
+<tr><td>Some cheeses, uncooked miso</td><td>Wine, most beers, soy sauce</td></tr>
+<tr><td>Some kombuchas</td><td>Heat-treated kombucha</td></tr>
+</table></div>
+<p>One more distinction: a fermented food is not a probiotic. A probiotic requires live microbes with a demonstrated health benefit; a fermented food does not <sup><a href="#r3">3</a></sup>. In the Stanford trial, people ate mostly foods with live cultures.</p>
+
+<h2 id="yogurt">Yogurt and diabetes</h2>
+<p>An analysis of three US cohorts with more than 100,000 participants found that a daily serving of yogurt was linked to 18% lower risk of type 2 diabetes. Other dairy foods showed no similar link <sup><a href="#r4">4</a></sup>. In 2024 the US FDA allowed a qualified health claim: eating yogurt regularly, at least 2 cups (3 servings) a week, may reduce the risk of type 2 diabetes, "according to limited scientific evidence" <sup><a href="#r5">5</a></sup>. Watch the added sugar in flavored yogurts.</p>
+
+<h2 id="caution">Who should be careful?</h2>
+<ul class="list">
+<li><b>Salt:</b> pickles and kimchi are high in sodium. Anyone who needs to limit salt, for example because of <a href="/en/guide/home-blood-pressure.html">high blood pressure</a>, should watch the amount.</li>
+<li><b>Weakened immune system:</b> unpasteurized products call for a conversation with your doctor.</li>
+<li><b>Sensitive gut:</b> in some people a fast start causes bloating. Start small and build up gradually.</li>
+</ul>
+
+<h2 id="practical">How to start</h2>
+<ol class="list">
+<li>One serving a day: a cup of live-culture yogurt or kefir, or two tablespoons of sauerkraut.</li>
+<li>After two weeks, add another: pickled vegetables with a meal, or miso stirred into soup that isn't boiling.</li>
+<li>Variety, not just quantity: at least two different types a week.</li>
+<li>Read labels: "live cultures" or "unpasteurized", and little added sugar.</li>
+</ol>
+
+<h2 id="track">Tracking the habit</h2>
+<p>In the app's Habits tab you mark each day whether you ate fermented food. Optimal calculates how many days a week that happened, on average, between one blood test and the next, and shows it next to the change in hs-CRP and liver enzymes. It's not a controlled trial, but it's the best way to see what happens for you.</p>
+<div class="cta-card"><div><b>A daily check, averaged between tests</b><span>In Optimal's Habits tab you log fermented food and see the average next to your inflammation markers at the next test.</span></div><a class="btn btn-hi" href="/app/">Open the Habits tab</a></div>
+<p>The companion habit: <a href="/en/guide/fruit-vegetable-servings.html">fruit and vegetable servings and plant diversity</a>. And on the inflammation marker itself, the <a href="/en/guide/hs-crp.html">hs-CRP guide</a>.</p>
+''',
+ faq=[('What did the Stanford trial find on fermented foods?','In 36 healthy adults, 10 weeks of a fermented-food-rich diet increased gut microbial diversity and lowered 19 inflammatory proteins in the blood, including IL-6. A high-fiber group did not show the same change.'),
+      ('How much fermented food should I eat?','In the Stanford trial participants reached about 6 servings a day, and larger servings were linked to stronger effects. There is no official recommendation. Start with one serving a day and build up gradually.'),
+      ('Is sourdough bread a fermented food?','It is fermented during preparation, but baking kills the microbes, so it has no live microbes when you eat it.'),
+      ('What is the difference between fermented foods and probiotics?','A probiotic requires live microbes with a proven health benefit. A fermented food does not need to contain live microbes or have a proven benefit, so the terms are not the same.'),
+      ('Do fermented foods lower hs-CRP?','The Stanford trial measured a panel of inflammatory proteins, not hs-CRP separately. A link is plausible but not directly proven. The way to check for yourself is to track hs-CRP over time.'),
+      ('Who should avoid fermented foods?','People who need to limit salt should be careful with pickled foods. People with a weakened immune system should ask their doctor about unpasteurized products.')],
+ related=['hs-crp','fruit-vegetable-servings','fatty-liver-masld-markers'],
+),
+dict(
+ slug='eating-window', group='b2c', icon='clock', published='2026-12-21',
+ title='Eating Window (Time-Restricted Eating): What Trials Show on Glucose, HbA1c and the Liver | Optimal',
+ h1='An 8 to 12 hour eating window: what the trials really show',
+ desc='Time-restricted eating (16:8, 10 or 12 hour windows): what controlled trials found on weight, insulin, HbA1c, blood pressure and liver enzymes, why results are mixed, and who it isn\'t suitable for.',
+ kicker='Daily habits',
+ summary='<b>Time-restricted eating means eating all your meals within a fixed window, usually 8 to 12 hours a day.</b> In controlled trials it improved insulin sensitivity and blood pressure even without weight loss, and lowered HbA1c in people with diabetes. But compared with ordinary calorie restriction, it usually added no extra benefit for weight or liver fat. It isn\'t suitable in pregnancy, with eating disorders, or for people on insulin without medical supervision.',
+ read=9,
+ toc=[('glance','At a glance: what trials found'),('what','What an eating window is'),('glucose','Glucose, insulin and HbA1c'),('liver','Liver and weight'),('bp','Blood pressure and lipids'),('caveat','The 91% headline, and why to be careful with it'),('who','Who it isn\'t for'),('how','How to start well'),('track','Tracking the habit')],
+ body='''
+<h2 id="glance">At a glance: what the trials found</h2>
+<div class="tbl"><table>
+<tr><th>Trial</th><th>Who and what</th><th>Main result</th></tr>
+<tr><td>Sutton 2018</td><td>Men with prediabetes, 6-hour window ending at 3 pm, 5 weeks, same food</td><td>Insulin sensitivity improved, blood pressure fell 11/10 mmHg, no weight loss <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Wilkinson 2020</td><td>19 people with metabolic syndrome, 10-hour window, 12 weeks</td><td>3% weight loss, 11% lower LDL, blood pressure down 5/6 mmHg. No control group <sup><a href="#r2">2</a></sup></td></tr>
+<tr><td>Liu 2022</td><td>139 people with obesity, calorie restriction with or without an 8-hour window, 1 year</td><td>8.0 vs 6.3 kg. Difference not significant <sup><a href="#r3">3</a></sup></td></tr>
+<tr><td>Pavlou 2023</td><td>75 people with diabetes and obesity, noon to 8 pm, 6 months</td><td>HbA1c fell 0.91% vs control, similar to calorie restriction <sup><a href="#r4">4</a></sup></td></tr>
+<tr><td>Wei 2023</td><td>88 people with fatty liver, calorie restriction with or without an 8-hour window, 1 year</td><td>Liver fat and liver enzymes fell in both groups, with no difference between them <sup><a href="#r5">5</a></sup></td></tr>
+</table></div>
+
+<h2 id="what">What is an eating window?</h2>
+<p><b>An eating window is the span of the day between your first and last bite.</b> Time-restricted eating shortens that window, for example to 8 hours (known as 16:8), 10 or 12 hours, without necessarily changing what you eat. Many people's natural window is very long: in the Wilkinson study, participants' baseline window was 14 hours or more <sup><a href="#r2">2</a></sup>.</p>
+
+<h2 id="glucose">Glucose, insulin and HbA1c</h2>
+<p>The most interesting finding came from a small but tightly controlled trial. Men with prediabetes ate exactly the same food, once in a 12-hour window and once in a 6-hour window ending at 3 pm. In the early window, fasting insulin fell and insulin sensitivity improved, <b>with no weight loss at all</b>. Glucose itself didn't change <sup><a href="#r1">1</a></sup>. That's exactly the stage described in the <a href="/en/guide/insulin-resistance-markers.html">insulin resistance guide</a>: insulin moves before glucose.</p>
+<p>In people with type 2 diabetes, an 8-hour window (noon to 8 pm) for six months lowered <a href="/en/guide/hba1c.html">HbA1c</a> by 0.91% versus control. A calorie-restriction group reached a similar drop of 0.94%. The window group lost more weight, and no excess of low-glucose episodes was reported <sup><a href="#r4">4</a></sup>.</p>
+
+<h2 id="liver">Liver and weight</h2>
+<p>Here the picture is less exciting. In two one-year trials comparing calorie restriction plus an 8-hour window with calorie restriction alone, the differences were small and not significant: 1.8 kg in weight <sup><a href="#r3">3</a></sup>, and in fatty liver, liver fat and ALT, AST and GGT fell equally in both groups <sup><a href="#r5">5</a></sup>.</p>
+<div class="callout"><i class="ph-duotone ph-lightbulb"></i><div><b>What this means:</b> an eating window works mainly because it's a simple way to eat less and stop late-night snacking. If counting hours is easier for you than counting calories, it's a good tool. It isn't magic that works independently of how much you eat.</div></div>
+<p>On the liver, see also the <a href="/en/guide/fatty-liver-masld-markers.html">fatty liver and FIB-4 guide</a>.</p>
+
+<h2 id="bp">Blood pressure and lipids</h2>
+<p>In the early-window trial, morning blood pressure fell by 11 mmHg systolic and 10 diastolic with no weight loss <sup><a href="#r1">1</a></sup>. In the 10-hour trial in metabolic syndrome, blood pressure fell 5/6 mmHg and LDL fell 11%, but there was no control group and most participants were already on medication <sup><a href="#r2">2</a></sup>.</p>
+
+<h2 id="caveat">The 91% headline, and why to be careful with it</h2>
+<p>In 2024 an abstract presented at an American Heart Association meeting linked an eating window under 8 hours to a 91% higher risk of cardiovascular death. The data came from about 20,000 Americans, but the window was calculated from just two days of self-reported intake, and the abstract had not been peer reviewed at the time <sup><a href="#r6">6</a></sup>. It's an observational finding that can't prove cause, but it's a good reason not to shorten your window drastically without supervision, and to prefer 10 to 12 hours as a starting point.</p>
+
+<h2 id="who">Who isn't it for?</h2>
+<ul class="list">
+<li>Children and teens under 18 <sup><a href="#r7">7</a></sup>.</li>
+<li>Pregnant or breastfeeding women <sup><a href="#r7">7</a></sup>.</li>
+<li>People with type 1 diabetes on insulin, because of the risk of low blood sugar <sup><a href="#r7">7</a></sup>. Anyone on other glucose-lowering medication should talk to their doctor first.</li>
+<li>Anyone with a history of eating disorders <sup><a href="#r7">7</a></sup>.</li>
+</ul>
+<p>Everyone else: check with your doctor before starting, and contact them if headaches, dizziness or unusual symptoms appear.</p>
+
+<h2 id="how">How to start well</h2>
+<ol class="list">
+<li><b>Measure first.</b> For one week, just log when you start and finish eating. Most people find a 13 to 15 hour window.</li>
+<li><b>Start at 12 hours.</b> For example 8 am to 8 pm. Most of the gain comes from stopping late eating.</li>
+<li><b>Shorten gradually to 10.</b> With a metabolic problem and medical supervision, 8 can be considered.</li>
+<li><b>Earlier is better.</b> The trial with the best results on insulin and blood pressure finished eating early <sup><a href="#r1">1</a></sup>.</li>
+<li><b>Quality still counts.</b> A short window doesn't make up for processed food.</li>
+</ol>
+
+<h2 id="track">Tracking the habit</h2>
+<p>In the app's Habits tab you log when you started and finished eating each day. Optimal calculates your average window between one blood test and the next and shows it next to the change in HbA1c, insulin and liver enzymes. That way you can see whether an average 11-hour window over six months moved anything in your tests.</p>
+<div class="cta-card"><div><b>Your eating window, against your next test</b><span>In Optimal's Habits tab you log start and finish times and see your average window next to HbA1c and liver enzymes.</span></div><a class="btn btn-hi" href="/app/">Open the Habits tab</a></div>
+''',
+ faq=[('What is time-restricted eating?','Eating all your meals within a fixed daily window, usually 8 to 12 hours, without necessarily changing what you eat. The well-known 16:8 approach is an 8-hour window.'),
+      ('Does an eating window help weight loss more than a regular diet?','In one-year trials comparing an eating window plus calorie restriction with calorie restriction alone, the weight difference was small and not significant. The window works mainly as a simple way to eat less.'),
+      ('Does an eating window lower HbA1c?','In people with type 2 diabetes, an 8-hour window for six months lowered HbA1c by 0.91% versus control, similar to calorie restriction. Anyone on glucose-lowering medication needs medical supervision.'),
+      ('Does an eating window improve fatty liver?','In a one-year trial, liver fat and liver enzymes fell both with an eating window and with calorie restriction alone, with no difference between them. Weight loss is what moves the liver.'),
+      ('Is an 8-hour window dangerous for the heart?','A 2024 abstract linked windows under 8 hours to higher cardiovascular mortality, but it relied on two days of self-report and was not peer reviewed at the time. It does not prove cause, but it supports starting with a 10 to 12 hour window.'),
+      ('Who should not try an eating window?','Children and teens, pregnant or breastfeeding women, people with type 1 diabetes on insulin, and anyone with a history of eating disorders. Everyone else should check with their doctor.')],
+ related=['hba1c','fatty-liver-masld-markers','insulin-resistance-markers'],
+),
+dict(
+ slug='home-blood-pressure', group='b2c', icon='heartbeat', published='2026-12-21',
+ title='Home Blood Pressure Monitoring Done Right: the 7-Day Protocol, Thresholds and Common Errors | Optimal',
+ h1='Home blood pressure monitoring: how to do it right',
+ desc='How to measure blood pressure at home per the guidelines: 7 days, 2 readings morning and evening, average, thresholds (135/85 in Europe, 130/80 in the US), cuff and posture, and which mistakes raise a reading by up to 20 mmHg.',
+ kicker='Daily habits',
+ summary='<b>Proper home blood pressure monitoring means 7 days of readings, 2 in the morning and 2 in the evening one minute apart, averaged together.</b> Per the European Society of Hypertension, a home average of 135/85 or more indicates hypertension. Home readings are more reliable than a single office reading, but only when done right: the right cuff size, seated with your back supported and arm at heart level, and no talking.',
+ read=8,
+ toc=[('glance','At a glance: protocol and thresholds'),('why','Why measure at home'),('protocol','The 7-day protocol'),('posture','Posture and preparation'),('cuff','The cuff and the device'),('thresholds','Reading your average'),('errors','Common errors and how much they mislead'),('track','Tracking the habit')],
+ body='''
+<h2 id="glance">At a glance: protocol and thresholds</h2>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Recommendation</th><th>Source</th></tr>
+<tr><td>Duration</td><td>7 days, never fewer than 3</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Readings per day</td><td>2 in the morning and 2 in the evening, one minute apart</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Before measuring</td><td>5 minutes seated. No caffeine, smoking, food or exercise in the previous 30 minutes</td><td>ESH, CDC <sup><a href="#r1">1</a></sup><sup><a href="#r4">4</a></sup></td></tr>
+<tr><td>Hypertension on home average</td><td>135/85 or more (Europe). 130/80 per US guidelines</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Device</td><td>Validated upper-arm device, not a wrist device</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
+</table></div>
+
+<h2 id="why">Why measure at home?</h2>
+<p>A single office reading is affected by the stress of the visit, the trip there, and not resting before the measurement. The 2024 European guidelines recommend out-of-office measurement for diagnosis and follow-up, and prefer it over office readings where feasible <sup><a href="#r2">2</a></sup>. The 2025 US guidelines also encourage every patient with high blood pressure to learn to measure at home with a validated device <sup><a href="#r3">3</a></sup>.</p>
+<p>Home monitoring reveals two situations the clinic misses: blood pressure that is high only at the clinic, and blood pressure that is normal at the clinic but high in daily life. And, as with blood tests, <a href="/en/guide/normal-vs-optimal-range.html">the trend matters more than a single number</a>.</p>
+
+<h2 id="protocol">The 7-day protocol</h2>
+<p>Per the European Society of Hypertension (ESH) position paper <sup><a href="#r1">1</a></sup>:</p>
+<ol class="list">
+<li><b>7 consecutive days</b>, and never fewer than 3. Regular workdays are preferred.</li>
+<li><b>Morning:</b> 2 readings one minute apart, before breakfast and before blood pressure medication if you take it.</li>
+<li><b>Evening:</b> another 2 readings one minute apart.</li>
+<li><b>Average all readings.</b> That's the number you take to your doctor, not the highest or lowest reading.</li>
+</ol>
+<p class="muted">Some protocols discard the first day. Per ESH, discarding it makes little difference when you measure for 7 days <sup><a href="#r1">1</a></sup>. Some protocols add a third reading each time. What matters most is consistency.</p>
+
+<h2 id="posture">Posture and preparation</h2>
+<ul class="list">
+<li>30 minutes before: no food, caffeine, alcohol, smoking or exercise <sup><a href="#r4">4</a></sup>.</li>
+<li>Empty your bladder first <sup><a href="#r4">4</a></sup>.</li>
+<li>Sit for 5 minutes in a chair with your back supported <sup><a href="#r1">1</a></sup><sup><a href="#r4">4</a></sup>.</li>
+<li>Feet flat on the floor, legs uncrossed <sup><a href="#r4">4</a></sup>.</li>
+<li>Arm resting on a table with the cuff at heart level <sup><a href="#r4">4</a></sup>.</li>
+<li>Cuff on bare skin, snug but not tight <sup><a href="#r4">4</a></sup>.</li>
+<li>Don't talk during the reading <sup><a href="#r4">4</a></sup>.</li>
+</ul>
+
+<h2 id="cuff">The cuff and the device</h2>
+<p><b>A clinically validated upper-arm device</b> is the right choice. ESH does not recommend wrist or finger devices, and notes that monitors older than about 4 years are more likely to be inaccurate <sup><a href="#r1">1</a></sup>. The US guidelines advise against relying on cuffless devices such as smartwatches until there's more evidence <sup><a href="#r3">3</a></sup>. A list of validated devices is available on the Validated Device Listing <sup><a href="#r7">7</a></sup>.</p>
+<p><b>Cuff size matters a lot.</b> In a Johns Hopkins trial of 195 adults, a regular cuff in people who needed a large cuff raised systolic readings by 4.8 mmHg, and in those who needed an extra-large cuff by 19.5. In people who needed a small cuff, it lowered the reading by 3.6 <sup><a href="#r6">6</a></sup>. Measure your upper arm and choose a cuff by the range printed on it.</p>
+
+<h2 id="thresholds">Reading your average</h2>
+<div class="tbl"><table>
+<tr><th>Home average</th><th>Meaning per ESH</th></tr>
+<tr><td>Below 135/85</td><td>Below the home hypertension threshold</td></tr>
+<tr><td>135/85 or more</td><td>Hypertension. Equivalent to 140/90 in the clinic</td></tr>
+</table></div>
+<p>US guidelines use a lower threshold, 130/80, and ESH notes that this threshold is still debated <sup><a href="#r1">1</a></sup>. For treatment targets, the 2024 European guidelines aim for 120 to 129 systolic in most adults if treatment is well tolerated <sup><a href="#r2">2</a></sup>, and the US guidelines for below 130/80 <sup><a href="#r3">3</a></sup>.</p>
+<p class="muted">A very high single reading, or blood pressure above 180/120, calls for contacting your doctor rather than waiting for the week to end <sup><a href="#r3">3</a></sup>. This information is general and not a diagnosis.</p>
+<p>Blood pressure is an independent cardiovascular risk factor that adds to <a href="/en/guide/apob.html">ApoB</a>, <a href="/en/guide/lpa.html">Lp(a)</a> and <a href="/en/guide/hs-crp.html">hs-CRP</a>. When one of them is high, it pays to keep the others in check.</p>
+
+<h2 id="errors">Common errors and how much they mislead</h2>
+<div class="tbl"><table>
+<tr><th>Error</th><th>How much it can raise the reading</th></tr>
+<tr><td>Full bladder</td><td>Up to 33 mmHg</td></tr>
+<tr><td>Arm hanging instead of supported at heart level</td><td>Up to 20 mmHg</td></tr>
+<tr><td>Talking during the reading</td><td>Up to 19 mmHg</td></tr>
+<tr><td>Crossed legs</td><td>Up to 15 mmHg</td></tr>
+<tr><td>No back or foot support</td><td>Up to 5 mmHg</td></tr>
+</table></div>
+<p class="muted">Figures per the American Heart Association <sup><a href="#r5">5</a></sup>. These are maximums, not always the case, but they explain why a quick reading "on the go" can mislead.</p>
+
+<h2 id="track">Tracking the habit</h2>
+<p>In the blood pressure log in the app's Habits tab, you record each reading with date and time. Optimal calculates a daily average and an average of your last 7 measurement days, which is the number to bring to your doctor. Between one blood test and the next you see these averages alongside ApoB and blood lipids, so the cardiovascular picture is complete.</p>
+<div class="cta-card"><div><b>A blood pressure log with a weekly average</b><span>In Optimal's Habits tab you record readings and get a daily and weekly average ready for your doctor, next to your blood markers.</span></div><a class="btn btn-hi" href="/app/">Open the Habits tab</a></div>
+''',
+ faq=[('How do I measure blood pressure at home correctly?','For 7 days, take 2 readings in the morning and 2 in the evening one minute apart, after 5 minutes seated with your back supported, feet flat and arm at heart level. Average all the readings.'),
+      ('What counts as high blood pressure at home?','Per the European Society of Hypertension, a home average of 135/85 or more. US guidelines use a lower threshold of 130/80.'),
+      ('Is a wrist monitor good enough?','The European Society of Hypertension does not recommend it. A clinically validated upper-arm device with the right cuff size is better. Smartwatches are also not currently recommended for diagnosis.'),
+      ('Why is my home reading different from the clinic?','At the clinic, blood pressure is affected by the visit itself, the trip and lack of rest. Some people are high only at the clinic, others normal at the clinic and high in daily life. A one-week home average shows the real picture.'),
+      ('How much does cuff size matter?','A lot. In a trial of 195 adults, a regular cuff in people needing an extra-large cuff raised systolic readings by about 19.5 mmHg.'),
+      ('How often should I repeat the measurement week?','It depends on your situation and your doctor. For people starting lifestyle changes, the US guidelines mention checking office and home blood pressure again after 3 to 6 months.')],
+ related=['apob','hs-crp','normal-vs-optimal-range'],
 ),
 ]
 for a in ARTICLES: a['refs'] = REFS[a['slug']]

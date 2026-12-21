@@ -2,7 +2,7 @@
 HUB = dict(
   title='מדריכים מקצועיים לרפואה מונעת ובדיקות דם | אופטימל',
   h1='מדריכים: בדיקות דם, מגמות ורפואה מונעת',
-  desc='מדריכים מעמיקים על בדיקות הדם שמנבאות סיכון שנים מראש: ApoB, Lp(a), HbA1c, hs-CRP, ויטמין D, כבד שומני ותנגודת לאינסולין, טווח תקין מול מיטבי, ואיך מנהלים מעקב רב שנתי במרפאה. עם מקורות מחקריים.',
+  desc='מדריכים מעמיקים על בדיקות הדם שמנבאות סיכון שנים מראש: ApoB, Lp(a), HbA1c, hs-CRP, ויטמין D, כבד שומני ותנגודת לאינסולין, טווח תקין מול מיטבי, ההרגלים היומיים שמזיזים אותם, ואיך מנהלים מעקב רב שנתי במרפאה. עם מקורות מחקריים.',
   lead='כתבות עומק עם מקורות, למטפלים ולמי שרוצה להבין את הבדיקות שלו. כל מדריך מסתיים במה עושים בפועל.',
   sec_b2b='למטפלים ולקליניקות', sec_b2c='להבין את הבדיקות',
 )
@@ -244,6 +244,7 @@ dict(
 <p>ערך בודד של ApoB אומר לכם איפה אתם. שניים או שלושה ערכים לאורך זמן אומרים לכם אם מה שאתם עושים עובד. זה בדיוק מה שאופטימל מציגה: כל ערך על גרף, מול הטווח המיטבי.</p>
 <div class="cta-card"><div><b>כל הבדיקות שלך על גרף אחד</b><span>מצלמים את דף התוצאות, ואופטימל מסדרת כל מדד מול הטווח המיטבי ומול הבדיקות הקודמות.</span></div><a class="btn btn-hi" href="/app/?demo=1">להציץ בהדגמה</a></div>
 <p>ApoB מספר על מספר החלקיקים. <a href="/guide/hs-crp.html">hs-CRP</a> מוסיף את רכיב הדלקת, ויחד עם <a href="/guide/lpa.html">Lp(a)</a> הם נותנים תמונה מלאה יותר של הסיכון.</p>
+<p>גורם הסיכון שלא מופיע בבדיקת הדם הוא לחץ הדם. ראו <a href="/guide/home-blood-pressure.html">איך מודדים לחץ דם בבית נכון</a>.</p>
 <p>מטפלים ומרפאות: <a href="/clinics/">אופטימל לקליניקות</a> מראה את ApoB של כל המטופלים במסך אחד, ומסמנת מי במגמה לרעה.</p>
 ''',
  faq=[('האם ApoB נמצא בסל הבריאות?','לא תמיד הוא חלק מהפאנל השגרתי. כדאי לשאול את הרופא, ובמקרים רבים אפשר לבצע אותו במימון פרטי במחיר נמוך.'),
@@ -251,7 +252,7 @@ dict(
       ('כל כמה זמן לבדוק?','בדרך כלל פעם בשנה, ובזמן שינוי אורח חיים או טיפול, כל 3 עד 6 חודשים לפי הרופא.')],
  refs=[('Mach F, et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020','https://academic.oup.com/eurheartj/article/41/1/111/5556353'),
        ('Sniderman AD, et al. Apolipoprotein B particles and cardiovascular disease: a narrative review. JAMA Cardiol 2019','https://pubmed.ncbi.nlm.nih.gov/?term=Sniderman+Apolipoprotein+B+particles+and+cardiovascular+disease+narrative+review+JAMA+Cardiol+2019')],
- related=['lpa','hs-crp','normal-vs-optimal-range'],
+ related=['home-blood-pressure', 'lpa', 'hs-crp'],
 ),
 dict(
  slug='insulin-resistance-markers', group='b2c', icon='lightning',
@@ -287,6 +288,7 @@ dict(
 <li>ירידה של 5% עד 10% במשקל משפרת משמעותית את הרגישות לאינסולין <sup><a href="#r1">1</a></sup>.</li>
 <li>אימוני כוח ואימוני אינטרוולים, ותזונה ים תיכונית או מבוססת צמחים.</li>
 <li>הליכה קצרה אחרי ארוחות.</li>
+<li>חלון אכילה של 10 עד 12 שעות, בלי נשנוש מאוחר. ראו <a href="/guide/eating-window.html">המדריך לחלון אכילה</a>.</li>
 <li>בדיקה חוזרת אחרי 3 עד 6 חודשים, כדי לראות שהכיוון השתנה.</li>
 </ul>
 <div class="cta-card"><div><b>לראות את המגמה, לא רק את המספר</b><span>אופטימל מחשבת HOMA-IR ויחס TG/HDL מכל בדיקה, ומציגה את כולם על גרף לאורך השנים.</span></div><a class="btn btn-hi" href="/app/?demo=1">להציץ בהדגמה</a></div>
@@ -299,7 +301,7 @@ dict(
  refs=[('MDCalc: HOMA-IR, cutoffs, evidence and management','https://www.mdcalc.com/calc/3120/homa-ir-homeostatic-model-assessment-insulin-resistance'),
        ('McLaughlin T, et al. Use of metabolic markers to identify overweight individuals who are insulin resistant. Ann Intern Med 2003;139:802-9','https://pubmed.ncbi.nlm.nih.gov/14623617/'),
        ('American Diabetes Association. Standards of Care in Diabetes: Diagnosis and Classification','https://diabetesjournals.org/care/issue')],
- related=['hba1c','fatty-liver-masld-markers','apob'],
+ related=['eating-window', 'hba1c', 'fatty-liver-masld-markers'],
 ),
 dict(
  slug='lpa', group='b2c', icon='dna',
@@ -381,6 +383,7 @@ dict(
 <h2 id="insulin">HbA1c מול אינסולין: למה HbA1c מגיע מאוחר</h2>
 <p>כשהגוף מתחיל לפתח תנגודת לאינסולין, הלבלב מפצה ומפריש יותר אינסולין, והסוכר נשאר תקין. HbA1c מתחיל לעלות רק כשהפיצוי כבר לא מספיק. לכן HbA1c של 5.4% לא אומר שהמטבוליזם תקין, אם האינסולין בצום עולה משנה לשנה.</p>
 <p>הדרך לראות את השלב המוקדם: אינסולין בצום, <a href="/calc/homa-ir.html">HOMA-IR</a> ו<a href="/calc/trig-hdl.html">יחס טריגליצרידים ל-HDL</a>. הכל מפורט ב<a href="/guide/insulin-resistance-markers.html">מדריך לזיהוי תנגודת לאינסולין בבדיקות דם</a>.</p>
+<p>הרגל יומי שנבדק בניסויים על אינסולין ו-HbA1c: <a href="/guide/eating-window.html">חלון אכילה של 8 עד 12 שעות</a>.</p>
 
 <h2 id="cgm">HbA1c מול חיישן סוכר רציף (CGM)</h2>
 <p>חיישנים רציפים הפכו לפופולריים גם אצל אנשים בלי סוכרת. כדאי להכיר מה המחקר אומר עליהם:</p>
@@ -426,7 +429,7 @@ dict(
        ('Shah VN, et al. Continuous glucose monitoring profiles in healthy nondiabetic participants. J Clin Endocrinol Metab 2019;104:4356-4364','https://pmc.ncbi.nlm.nih.gov/articles/PMC7296129'),
        ('Battelino T, et al. Clinical targets for continuous glucose monitoring data interpretation: international consensus. Diabetes Care 2019','https://pubmed.ncbi.nlm.nih.gov/31177185/'),
        ('NIDDK: Clinical targets for continuous glucose monitoring data','https://www.niddk.nih.gov/health-information/professionals/diabetes-discoveries-practice/clinical-targets-for-continuous-glucose-monitoring-data')],
- related=['insulin-resistance-markers','fatty-liver-masld-markers','normal-vs-optimal-range'],
+ related=['eating-window', 'insulin-resistance-markers', 'fatty-liver-masld-markers'],
 ),
 dict(
  slug='fatty-liver-masld-markers', group='b2c', icon='drop', published='2026-12-21',
@@ -516,6 +519,7 @@ dict(
 <ul class="list">
 <li>הפחתת אלכוהול, במיוחד כשיש כבר כבד שומני.</li>
 <li>פעילות גופנית סדירה, גם בלי ירידה גדולה במשקל.</li>
+<li>חלון אכילה מוגדר יכול לעזור לאכול פחות, אבל בניסוי בכבד שומני הוא לא הוסיף על הגבלת קלוריות. ראו <a href="/guide/eating-window.html">מה הניסויים מראים על חלון אכילה</a>.</li>
 <li>טיפול בגורמים הנלווים: סוכר, לחץ דם ושומני דם. ההחלטה על טיפול תרופתי היא של הרופא.</li>
 </ul>
 
@@ -539,7 +543,7 @@ dict(
        ('University of Washington: Fibrosis-4 (FIB-4) calculator and formula','https://www.hepatitisc.uw.edu/page/clinical-calculators/fib-4'),
        ('AASLD Liver Fellow Network: Noninvasive assessment of patients with MASLD (FIB-4, VCTE, ELF thresholds)','https://aasld.org/liver-fellow-network/core-series/clinical-pearls/spare-me-jab-noninvasive-assessment-patients-masld'),
        ('MSD Manual Professional: Metabolic dysfunction-associated steatotic liver disease (MASLD)','https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/approach-to-the-patient-with-liver-disease/metabolic-dysfunction-associated-steatotic-liver-disease-masld')],
- related=['insulin-resistance-markers','hba1c','normal-vs-optimal-range'],
+ related=['eating-window', 'insulin-resistance-markers', 'hba1c'],
 ),
 dict(
  slug='hs-crp', group='b2c', icon='fire', published='2026-12-21',
@@ -608,6 +612,7 @@ dict(
 <li>אומגה 3 מהמזון: שתיים עד שלוש ארוחות דגים שמנים בשבוע.</li>
 </ul>
 <p>ירידה במשקל והפסקת עישון מורידות אותו גם כן. בטיפול תרופתי, סטטינים הורידו את hs-CRP בכ-37% במחקר JUPITER <sup><a href="#r4">4</a></sup>. ההחלטה על טיפול היא של הרופא.</p>
+<p>שני הרגלים יומיים עם ראיות על מדדי דלקת: <a href="/guide/fruit-vegetable-servings.html">מנות ירקות ופירות וגיוון צמחי</a>, ו<a href="/guide/fermented-foods.html">מזון מותסס</a>.</p>
 
 <h2 id="track">איך עוקבים לאורך זמן</h2>
 <p>hs-CRP הוא מדד "רועש": הוא קופץ עם כל הצטננות. לכן ערך בודד אומר מעט, ושלוש או ארבע מדידות לאורך זמן אומרות הרבה. גרף שמראה hs-CRP יציב סביב 0.8 עם קפיצה חד פעמית ל-6 בחורף מספר סיפור אחר לגמרי מגרף שעולה בהתמדה מ-1.5 ל-4.</p>
@@ -628,7 +633,7 @@ dict(
        ('NIH News: Single blood test predicts 30-year cardiovascular disease risks for women (Ridker PM, et al. N Engl J Med 2024)','https://www.nih.gov/news-events/news-releases/single-blood-test-predicts-30-year-cardiovascular-disease-risks-women'),
        ('ACP Internist: ACC statement recommends universal hsCRP screening (summary of thresholds)','https://immattersacp.org/weekly/archives/2025/09/30/1.htm'),
        ('Ridker PM, et al. Relationship of C-reactive protein reduction to cardiovascular event reduction following treatment with canakinumab: a secondary analysis from CANTOS. Lancet 2018;391:319-328','https://pubmed.ncbi.nlm.nih.gov/29146124/')],
- related=['apob','lpa','normal-vs-optimal-range'],
+ related=['fermented-foods', 'fruit-vegetable-servings', 'apob'],
 ),
 dict(
  slug='vitamin-d', group='b2c', icon='sun', published='2026-12-21',
@@ -706,5 +711,329 @@ dict(
        ('Maccabi Healthcare Services: eligibility for vitamin D blood test (Hebrew)','https://www.maccabi4u.co.il/eligibilites/53540/'),
        ('Labcorp: What reference ranges mean for lab test values','https://www.labcorp.com/education-events/articles/what-reference-ranges-mean-lab-test-values')],
  related=['normal-vs-optimal-range','hs-crp','blood-test-tracking-clinic'],
+),
+dict(
+ slug='fruit-vegetable-servings', group='b2c', icon='leaf', published='2026-12-21',
+ title='כמה מנות ירקות ופירות ביום באמת צריך? המחקר, גיוון צמחי ומה נחשב מנה | אופטימל',
+ h1='כמה מנות ירקות ופירות ביום באמת צריך?',
+ desc='מה המחקרים הגדולים מראים על מנות ירקות ופירות ביום (5 מול 10), מה נחשב מנה (80 גרם), למה גיוון צמחי חשוב למעי, ואיך זה קשור ל-hs-CRP ולשומני הדם. כולל איך עוקבים אחרי ההרגל.',
+ kicker='הרגלים יומיים',
+ summary='<b>כ-5 מנות ירקות ופירות ביום, 2 של פירות ו-3 של ירקות, קשורות לתמותה הנמוכה ביותר</b> במחקר של יותר משני מיליון איש. מנה היא כ-80 גרם. מטא-אנליזה אחרת מצאה תועלת נוספת עד כ-800 גרם ביום, כלומר 10 מנות. לצד הכמות, גם הגיוון חשוב: מי שאכל יותר מ-30 סוגי צמחים בשבוע היה עם מיקרוביום מגוון יותר.',
+ read=9,
+ toc=[('glance','בקצרה: המספרים'),('how-many','כמה מנות ביום: 5 או 10?'),('serving','מה נחשב מנה'),('which','אילו ירקות ופירות נספרים, ואילו לא'),('diversity','גיוון צמחי: 30 סוגים בשבוע'),('markers','איך זה מתחבר לבדיקות הדם'),('practical','איך מגיעים ל-5 ביום בפועל'),('track','איך עוקבים אחרי ההרגל')],
+ body='''
+<h2 id="glance">בקצרה: המספרים</h2>
+<div class="tbl"><table>
+<tr><th>נושא</th><th>מספר</th><th>מקור</th></tr>
+<tr><td>כמות שקשורה לתמותה הנמוכה ביותר</td><td>כ-5 מנות ביום: 2 פירות ו-3 ירקות</td><td>Wang 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>הפחתת תמותה ב-5 מנות מול 2</td><td>13% מכל סיבה, 12% לבבית</td><td>Wang 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>כמות עם התועלת הגדולה ביותר במטא-אנליזה</td><td>800 גרם ביום (כ-10 מנות)</td><td>Aune 2017 <sup><a href="#r2">2</a></sup></td></tr>
+<tr><td>גודל מנה</td><td>80 גרם. פרי יבש: 30 גרם</td><td>NHS <sup><a href="#r5">5</a></sup></td></tr>
+<tr><td>גיוון צמחי</td><td>יותר מ-30 סוגים בשבוע: מיקרוביום מגוון יותר</td><td>American Gut <sup><a href="#r4">4</a></sup></td></tr>
+</table></div>
+
+<h2 id="how-many">כמה מנות ביום: 5 או 10?</h2>
+<p><b>לפי המחקר הגדול ביותר עד היום, כ-5 מנות ביום, 2 של פירות ו-3 של ירקות, קשורות לתוחלת החיים הארוכה ביותר.</b> המחקר, שפורסם ב-Circulation ב-2021, שילב שני מחקרי עוקבה אמריקאיים עם מעקב של עד 30 שנה, ואיחוד של 26 מחקרים עם כ-1.9 מיליון משתתפים. לעומת 2 מנות ביום, 5 מנות היו קשורות לתמותה נמוכה ב-13% מכל סיבה, ב-12% ממחלות לב, ב-10% מסרטן וב-35% ממחלות נשימה. מעבר ל-5 מנות לא נמצאה תועלת נוספת <sup><a href="#r1">1</a></sup>.</p>
+<p>מטא-אנליזה של 95 מחקרים מ-2017 הגיעה לתמונה קצת אחרת: התועלת המשיכה לעלות עד כ-800 גרם ביום, כלומר כ-10 מנות. לעומת אכילה מעטה מאוד, 800 גרם היו קשורים לסיכון נמוך ב-24% למחלת לב, ב-33% לשבץ וב-31% למוות מוקדם <sup><a href="#r2">2</a></sup><sup><a href="#r7">7</a></sup>.</p>
+<div class="callout"><i class="ph-duotone ph-lightbulb"></i><div><b>איך מיישבים את הפער:</b> שני המחקרים מסכימים שהקפיצה הגדולה היא מ-0 עד 2 מנות ל-5. אם אתם היום על 2, היעד הראשון הוא 5. מי שכבר שם, יכול להמשיך לעלות. חשוב לזכור ששניהם מחקרי תצפית, כלומר מראים קשר ולא בהכרח סיבה ותוצאה.</div></div>
+
+<h2 id="serving">מה נחשב מנה?</h2>
+<p><b>מנה של ירקות או פירות היא כ-80 גרם</b>, טריים, קפואים או משומרים <sup><a href="#r5">5</a></sup>. בפירות, זה בערך תפוח, אגס, בננה קטנה או קלמנטינה גדולה <sup><a href="#r7">7</a></sup>.</p>
+<div class="tbl"><table>
+<tr><th>מה אכלתם</th><th>כמה מנות זה</th></tr>
+<tr><td>80 גרם ירק או פרי טרי, קפוא או משומר</td><td>מנה אחת</td></tr>
+<tr><td>30 גרם פרי יבש</td><td>מנה אחת, עדיף עם הארוחה</td></tr>
+<tr><td>מיץ או שייק</td><td>לכל היותר מנה אחת ביום, לא משנה כמה שותים</td></tr>
+<tr><td>קטניות: עדשים, חומוס, שעועית</td><td>לכל היותר מנה אחת ביום</td></tr>
+<tr><td>תפוחי אדמה</td><td>לא נספרים, נחשבים פחמימה</td></tr>
+</table></div>
+<p class="muted">הכללים לפי שירות הבריאות הבריטי <sup><a href="#r5">5</a></sup>. בטטה, לעומת זאת, כן נספרת.</p>
+
+<h2 id="which">אילו ירקות ופירות נספרים, ואילו לא</h2>
+<p>לא כל הצמחים שווים. במחקר של 2021, ירקות עליים (חסה, תרד), ומזונות עשירים בבטא קרוטן וויטמין C (הדרים, פירות יער, גזר) היו קשורים לתועלת. לעומת זאת, ירקות עמילניים כמו תירס ואפונה, מיצי פירות ותפוחי אדמה לא היו קשורים לירידה בתמותה <sup><a href="#r1">1</a></sup>. במטא-אנליזה של 2017 בלטו תפוחים ואגסים, הדרים, ירקות עליים וירקות ממשפחת המצליבים כמו ברוקולי, כרוב וכרובית <sup><a href="#r7">7</a></sup>.</p>
+
+<h2 id="diversity">גיוון צמחי: 30 סוגים בשבוע</h2>
+<p>מעבר לכמות, יש גם שאלה של גיוון. בפרויקט American Gut, אחד ממחקרי המיקרוביום הגדולים בעולם, מי שאכל יותר מ-30 סוגי צמחים בשבוע היה עם מיקרוביום מגוון יותר ממי שאכל 10 סוגים או פחות, וגם עם פחות גנים של עמידות לאנטיביוטיקה <sup><a href="#r4">4</a></sup>.</p>
+<p>"סוג צמח" כולל ירקות, פירות, קטניות, דגנים מלאים, אגוזים, זרעים ותבלינים. 30 נשמע הרבה, אבל סלט עם 6 ירקות, חופן אגוזים מעורבים ותבשיל קטניות עם תבלינים מגיעים לשם מהר. גם זה ממצא תצפיתי, ולא ניסוי שהוכיח השפעה על בריאות.</p>
+
+<h2 id="markers">איך זה מתחבר לבדיקות הדם</h2>
+<div class="tbl"><table>
+<tr><th>מדד</th><th>מה המחקר מראה</th></tr>
+<tr><td><a href="/guide/hs-crp.html">hs-CRP</a></td><td>מטא-אנליזה של 83 מחקרים מצאה שאכילת ירקות ופירות מורידה CRP ו-TNF-α, שני מדדי דלקת <sup><a href="#r3">3</a></sup></td></tr>
+<tr><td>LDL ו-<a href="/guide/apob.html">ApoB</a></td><td>מנה של קטניות ביום (כ-130 גרם) הורידה LDL בכ-5% ב-26 ניסויים. על ApoB היה רק ניסוי אחד, בלי השפעה מובהקת <sup><a href="#r6">6</a></sup></td></tr>
+<tr><td>אירועי לב ושבץ</td><td>הסיכון יורד ככל שהצריכה עולה, לפחות עד 5 מנות ביום <sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup></td></tr>
+</table></div>
+<p>חשוב להיות ישרים: הקשר הכי חזק הוא עם תחלואה ועם מדדי דלקת. ההשפעה הישירה על ApoB פחות ברורה. לכן באופטימל אנחנו מציגים את ההרגל לצד hs-CRP ו-ApoB, כדי שתראו בבדיקה הבאה מה זז אצלכם.</p>
+
+<h2 id="practical">איך מגיעים ל-5 ביום בפועל</h2>
+<ul class="list">
+<li><b>ירק בכל ארוחה.</b> סלט קצוץ בבוקר, ירקות בצהריים, תוספת בערב: כבר 3.</li>
+<li><b>פרי כנשנוש.</b> תפוח או קלמנטינה במקום חטיף: עוד 2.</li>
+<li><b>קפואים זה בסדר.</b> ירקות ופירות קפואים נספרים בדיוק כמו טריים <sup><a href="#r5">5</a></sup>.</li>
+<li><b>קטניות פעם ביום.</b> הן נספרות כמנה אחת בלבד, אבל תורמות גם לשומני הדם.</li>
+<li><b>לגוון לפי צבעים.</b> ירוק, כתום, אדום וסגול לאורך השבוע מקרבים אתכם ל-30 סוגים.</li>
+</ul>
+
+<h2 id="track">איך עוקבים אחרי ההרגל</h2>
+<p>הרגל שלא מודדים קשה לשפר. בלשונית ההרגלים באפליקציה מסמנים בכל יום כמה מנות אכלתם, בשנייה. אופטימל מחשבת את הממוצע היומי שלכם בין בדיקת דם אחת לבאה, ומציגה אותו ליד השינוי ב-hs-CRP ובשומני הדם. כך רואים אם 3 מנות ביום בממוצע בחצי השנה האחרונה מספרות סיפור אחר מ-5.</p>
+<div class="cta-card"><div><b>סימון של שנייה, ממוצע בין בדיקה לבדיקה</b><span>בלשונית ההרגלים באופטימל מסמנים מנות ירקות ופירות, ורואים את הממוצע לצד המדדים בבדיקה הבאה.</span></div><a class="btn btn-hi" href="/app/">לשונית ההרגלים באפליקציה</a></div>
+<p>רוצים לדעת עוד על מדד הדלקת? ראו <a href="/guide/hs-crp.html">המדריך ל-hs-CRP</a>, ועל ההרגל המשלים, <a href="/guide/fermented-foods.html">מזון מותסס והמעי</a>.</p>
+''',
+ faq=[('כמה מנות ירקות ופירות צריך ביום?','לפי המחקר הגדול של 2021, כ-5 מנות ביום, 2 פירות ו-3 ירקות, קשורות לתמותה הנמוכה ביותר. מטא-אנליזה של 2017 מצאה תועלת נוספת עד כ-10 מנות. היעד הראשון לרוב האנשים הוא 5.'),
+      ('כמה זה מנה?','כ-80 גרם ירק או פרי, טרי, קפוא או משומר. בפרי זה בערך תפוח, אגס או קלמנטינה גדולה. 30 גרם פרי יבש נחשבים מנה.'),
+      ('האם מיץ פירות נחשב?','לכל היותר מנה אחת ביום, לא משנה כמה שותים. במחקר של 2021 מיצי פירות לא היו קשורים לירידה בתמותה.'),
+      ('האם תפוחי אדמה נחשבים ירק?','לא. תפוחי אדמה נחשבים פחמימה עמילנית ולא נספרים. בטטה כן נספרת.'),
+      ('מה זה 30 צמחים בשבוע?','ממצא מפרויקט American Gut: מי שאכל יותר מ-30 סוגי צמחים בשבוע, כולל ירקות, פירות, קטניות, דגנים מלאים, אגוזים ותבלינים, היה עם מיקרוביום מגוון יותר. זה ממצא תצפיתי.'),
+      ('האם ירקות ופירות מורידים hs-CRP?','מטא-אנליזה של 83 מחקרים מצאה שאכילת ירקות ופירות מורידה CRP ו-TNF-α. ההשפעה האישית משתנה, ולכן כדאי לעקוב אחרי המגמה בבדיקות.')],
+ refs=[('Wang DD, et al. Fruit and vegetable intake and mortality: results from 2 prospective cohort studies and a meta-analysis. Circulation 2021. doi:10.1161/CIRCULATIONAHA.120.048996 (AHA news summary)','https://newsroom.heart.org/news/the-right-5-a-day-mix-is-2-fruit-and-3-vegetable-servings-for-longer-life'),
+       ('Aune D, et al. Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality: a dose-response meta-analysis. Int J Epidemiol 2017','https://pmc.ncbi.nlm.nih.gov/articles/PMC5837313'),
+       ('Hosseini B, et al. Effects of fruit and vegetable consumption on inflammatory biomarkers and immune cell populations: systematic review and meta-analysis. Am J Clin Nutr 2018;108:136-155','https://openresearch.newcastle.edu.au/articles/journal_contribution/Effects_of_fruit_and_vegetable_consumption_on_inflammatory_biomarkers_and_immune_cell_populations_a_systematic_literature_review_and_meta-analysis/29011964'),
+       ('McDonald D, et al. American Gut: an open platform for citizen science microbiome research. mSystems 2018 (UC San Diego news release)','https://jacobsschool.ucsd.edu/news/release/2543'),
+       ('NHS: 5 A Day, what counts','https://www.nhs.uk/live-well/eat-well/5-a-day/5-a-day-what-counts/'),
+       ('Ha V, et al. Effect of dietary pulse intake on established therapeutic lipid targets: a systematic review and meta-analysis. CMAJ 2014;186:E252-E262','https://pmc.ncbi.nlm.nih.gov/articles/PMC4016088'),
+       ('Imperial College London: Eating more fruit and vegetables may prevent millions of premature deaths (summary of Aune 2017)','https://www.imperial.ac.uk/news/177778/eating-more-fruits-vegetables-prevent-millions/')],
+ related=['hs-crp','fermented-foods','apob'],
+),
+dict(
+ slug='fermented-foods', group='b2c', icon='bowl-food', published='2026-12-21',
+ title='מזון מותסס והמעי: מה הניסוי של סטנפורד מצא על דלקת | אופטימל',
+ h1='מזון מותסס והמעי: מה המחקר באמת מראה',
+ desc='מה מצא הניסוי של סטנפורד מ-2021 על מזון מותסס, גיוון המיקרוביום ו-19 חלבוני דלקת, מה נחשב מזון מותסס (ולמה לחם מחמצת לא), יוגורט וסוכרת, למי צריך להיזהר, ואיך עוקבים אחרי ההרגל.',
+ kicker='הרגלים יומיים',
+ summary='<b>בניסוי מבוקר של אוניברסיטת סטנפורד, 10 שבועות של תפריט עשיר במזון מותסס הגדילו את גיוון חיידקי המעי והורידו 19 חלבוני דלקת בדם, ביניהם IL-6.</b> המשתתפים הגיעו בממוצע לכ-6 מנות ביום של יוגורט, קפיר, כימצ\'י, ירקות כבושים וקומבוצ\'ה. קבוצה שאכלה תפריט עשיר בסיבים לא הראתה את אותו שינוי.',
+ read=8,
+ toc=[('glance','בקצרה: מה ידוע'),('stanford','הניסוי של סטנפורד: מה בדיוק מצאו'),('what','מה נחשב מזון מותסס'),('yogurt','יוגורט וסוכרת'),('caution','למי צריך להיזהר'),('practical','איך מתחילים'),('track','איך עוקבים אחרי ההרגל')],
+ body='''
+<h2 id="glance">בקצרה: מה ידוע</h2>
+<div class="tbl"><table>
+<tr><th>שאלה</th><th>תשובה</th><th>מקור</th></tr>
+<tr><td>האם מזון מותסס משנה את המעי?</td><td>כן. 10 שבועות הגדילו את גיוון החיידקים</td><td>Wastyk 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>האם הוא מוריד דלקת?</td><td>19 מתוך 93 חלבוני דלקת ירדו, כולל IL-6</td><td>Wastyk 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>כמה אכלו?</td><td>מ-0.4 מנות ביום בתחילה ל-6.3 בסוף</td><td>Wastyk 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>יוגורט וסוכרת</td><td>מנה יומית קשורה לסיכון נמוך ב-18% (תצפיתי)</td><td>Chen 2014 <sup><a href="#r4">4</a></sup></td></tr>
+<tr><td>האם כל מזון מותסס מכיל חיידקים חיים?</td><td>לא. לחם, יין ומזון מפוסטר לא מכילים</td><td>ISAPP 2021 <sup><a href="#r3">3</a></sup></td></tr>
+</table></div>
+
+<h2 id="stanford">הניסוי של סטנפורד: מה בדיוק מצאו</h2>
+<p>ב-2021 פרסמו חוקרי סטנפורד ב-Cell ניסוי שבו 36 מבוגרים בריאים חולקו אקראית לשתי קבוצות: תפריט עשיר במזון מותסס, או תפריט עשיר בסיבים (קטניות, זרעים, דגנים מלאים, אגוזים, ירקות ופירות). ההתערבות נמשכה 10 שבועות <sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup>.</p>
+<div class="tbl"><table>
+<tr><th></th><th>קבוצת המזון המותסס</th><th>קבוצת הסיבים</th></tr>
+<tr><td>גיוון חיידקי המעי</td><td>עלה, ונשאר גבוה גם אחרי סוף הניסוי</td><td>ללא שינוי בממוצע</td></tr>
+<tr><td>חלבוני דלקת בדם</td><td>19 ירדו, כולל IL-6</td><td>אף אחד לא ירד</td></tr>
+<tr><td>תאי מערכת החיסון</td><td>ארבעה סוגים הראו פחות שפעול</td><td>ללא שינוי דומה</td></tr>
+</table></div>
+<p>שני דברים חשובים להבין על הממצא. ראשית, <b>הכמות הייתה גבוהה</b>: בממוצע 6.3 מנות ביום בסוף הניסוי, ומנות גדולות יותר היו קשורות להשפעה חזקה יותר <sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup>. שנית, <b>המחקר מדד פאנל של חלבוני דלקת, ולא hs-CRP</b> כבדיקה נפרדת. הקשר ל-<a href="/guide/hs-crp.html">hs-CRP</a> הגיוני, כי שניהם משקפים דלקת כרונית, אבל הוא לא נבדק ישירות.</p>
+<p class="muted">זה ניסוי קטן, באנשים בריאים, לאורך זמן קצר. הוא מראה כיוון מבטיח, לא הוכחה לירידה בתחלואה.</p>
+
+<h2 id="what">מה נחשב מזון מותסס?</h2>
+<p><b>מזון מותסס הוא מזון שנוצר מגדילה מכוונת של מיקרואורגניזמים ומפעולת האנזימים שלהם.</b> זו ההגדרה של האיגוד המדעי הבינלאומי לפרוביוטיקה ופרהביוטיקה (ISAPP) <sup><a href="#r3">3</a></sup>. אבל לא כל מזון מותסס מגיע לצלחת עם חיידקים חיים:</p>
+<div class="tbl"><table>
+<tr><th>עם חיידקים חיים (בדרך כלל)</th><th>בלי חיידקים חיים</th></tr>
+<tr><td>יוגורט וקפיר עם תרביות חיות</td><td>לחם, כולל לחם מחמצת (נאפה)</td></tr>
+<tr><td>כרוב כבוש וכימצ'י לא מפוסטרים</td><td>ירקות כבושים מפוסטרים או בחומץ</td></tr>
+<tr><td>גבינות מסוימות, מיסו לא מבושל</td><td>יין, רוב סוגי הבירה, רוטב סויה</td></tr>
+<tr><td>חלק מסוגי הקומבוצ'ה</td><td>קומבוצ'ה שעברה חימום</td></tr>
+</table></div>
+<p>עוד הבחנה: מזון מותסס אינו פרוביוטיקה. פרוביוטיקה מחייבת חיידקים חיים עם תועלת בריאותית מוכחת, ומזון מותסס לא <sup><a href="#r3">3</a></sup>. בניסוי של סטנפורד אכלו בעיקר מזונות עם תרביות חיות.</p>
+
+<h2 id="yogurt">יוגורט וסוכרת</h2>
+<p>ניתוח של שלושה מחקרי עוקבה אמריקאיים עם יותר מ-100,000 משתתפים מצא שמנה יומית של יוגורט הייתה קשורה לסיכון נמוך ב-18% לסוכרת מסוג 2. מוצרי חלב אחרים לא הראו קשר דומה <sup><a href="#r4">4</a></sup>. ב-2024 אישר ה-FDA האמריקאי טענה בריאותית מסויגת: אכילת יוגורט באופן קבוע, לפחות 2 כוסות (3 מנות) בשבוע, עשויה להפחית סיכון לסוכרת, "לפי ראיות מדעיות מוגבלות" <sup><a href="#r5">5</a></sup>. כדאי לשים לב לסוכר המוסף ביוגורטים בטעמים.</p>
+
+<h2 id="caution">למי צריך להיזהר?</h2>
+<ul class="list">
+<li><b>מלח:</b> ירקות כבושים וכימצ'י עשירים בנתרן. מי שצריך להגביל מלח, למשל בגלל <a href="/guide/home-blood-pressure.html">לחץ דם גבוה</a>, צריך לשים לב לכמות.</li>
+<li><b>מערכת חיסון מוחלשת:</b> מוצרים לא מפוסטרים דורשים התייעצות עם הרופא.</li>
+<li><b>רגישות מעי:</b> אצל חלק מהאנשים, התחלה מהירה גורמת לנפיחות. עדיף להתחיל במנה קטנה ולהעלות בהדרגה.</li>
+</ul>
+
+<h2 id="practical">איך מתחילים</h2>
+<ol class="list">
+<li>מנה אחת ביום: כוס יוגורט או קפיר עם תרביות חיות, או שתי כפות כרוב כבוש.</li>
+<li>אחרי שבועיים, עוד מנה: ירקות כבושים לצד ארוחה, או מיסו במרק שלא רותח.</li>
+<li>מגוון ולא רק כמות: לבחור שני סוגים שונים לפחות בשבוע.</li>
+<li>לבדוק תוויות: "תרביות חיות" או "לא מפוסטר", ומעט סוכר מוסף.</li>
+</ol>
+
+<h2 id="track">איך עוקבים אחרי ההרגל</h2>
+<p>בלשונית ההרגלים באפליקציה מסמנים כל יום אם אכלתם מזון מותסס. אופטימל מחשבת כמה ימים בשבוע זה קרה, בממוצע, בין בדיקת דם אחת לבאה, ומציגה את זה ליד השינוי ב-hs-CRP ובאנזימי הכבד. זה לא ניסוי מבוקר, אבל זו הדרך הכי טובה לראות מה קורה אצלכם.</p>
+<div class="cta-card"><div><b>סימון יומי, ממוצע בין בדיקה לבדיקה</b><span>בלשונית ההרגלים באופטימל מסמנים מזון מותסס, ורואים את הממוצע לצד מדדי הדלקת בבדיקה הבאה.</span></div><a class="btn btn-hi" href="/app/">לשונית ההרגלים באפליקציה</a></div>
+<p>ההרגל המשלים: <a href="/guide/fruit-vegetable-servings.html">מנות ירקות ופירות וגיוון צמחי</a>. ועל מדד הדלקת עצמו, <a href="/guide/hs-crp.html">המדריך ל-hs-CRP</a>.</p>
+''',
+ faq=[('מה מצא הניסוי של סטנפורד על מזון מותסס?','ב-36 מבוגרים בריאים, 10 שבועות של תפריט עשיר במזון מותסס הגדילו את גיוון חיידקי המעי והורידו 19 חלבוני דלקת בדם, כולל IL-6. קבוצה שאכלה הרבה סיבים לא הראתה את אותו שינוי.'),
+      ('כמה מזון מותסס צריך לאכול?','בניסוי של סטנפורד המשתתפים הגיעו לכ-6 מנות ביום, ומנות גדולות יותר היו קשורות להשפעה חזקה יותר. אין המלצה רשמית. מתחילים במנה אחת ביום ומעלים בהדרגה.'),
+      ('האם לחם מחמצת הוא מזון מותסס?','הוא מותסס בתהליך ההכנה, אבל האפייה הורגת את החיידקים, ולכן אין בו חיידקים חיים בזמן האכילה.'),
+      ('מה ההבדל בין מזון מותסס לפרוביוטיקה?','פרוביוטיקה מחייבת חיידקים חיים עם תועלת בריאותית מוכחת. מזון מותסס לא חייב להכיל חיידקים חיים או תועלת מוכחת, ולכן המונחים לא זהים.'),
+      ('האם מזון מותסס מוריד hs-CRP?','הניסוי של סטנפורד מדד פאנל של חלבוני דלקת ולא hs-CRP בנפרד. הקשר הגיוני, אבל לא הוכח ישירות. הדרך לבדוק אצלכם היא לעקוב אחרי hs-CRP לאורך זמן.'),
+      ('למי מזון מותסס לא מתאים?','מי שצריך להגביל מלח צריך להיזהר מירקות כבושים. אנשים עם מערכת חיסון מוחלשת צריכים להתייעץ עם הרופא לגבי מוצרים לא מפוסטרים.')],
+ refs=[('Wastyk HC, et al. Gut-microbiota-targeted diets modulate human immune status. Cell 2021;184:4137-4153','https://pmc.ncbi.nlm.nih.gov/articles/9020749/'),
+       ('Stanford Medicine News: Fermented-food diet increases microbiome diversity, decreases inflammatory proteins (2021)','https://med.stanford.edu/news/all-news/2021/07/fermented-food-diet-increases-microbiome-diversity-lowers-inflammation'),
+       ('Marco ML, et al. The ISAPP consensus statement on fermented foods. Nat Rev Gastroenterol Hepatol 2021;18:196-208','https://pmc.ncbi.nlm.nih.gov/articles/PMC7925329'),
+       ('Harvard T.H. Chan School of Public Health: Yogurt may reduce type 2 diabetes risk (Chen M, et al. BMC Medicine 2014)','https://hsph.harvard.edu/news/yogurt-may-reduce-type-2-diabetes-risk/'),
+       ('FDA: Qualified health claim for yogurt and reduced risk of type 2 diabetes (March 2024)','https://www.fda.gov/food/hfp-constituent-updates/fda-announces-qualified-health-claim-yogurt-and-reduced-risk-type-2-diabetes')],
+ related=['hs-crp','fruit-vegetable-servings','fatty-liver-masld-markers'],
+),
+dict(
+ slug='eating-window', group='b2c', icon='clock', published='2026-12-21',
+ title='חלון אכילה (אכילה מוגבלת בזמן): מה הניסויים מראים על סוכר, HbA1c וכבד | אופטימל',
+ h1='חלון אכילה של 8 עד 12 שעות: מה הניסויים באמת מראים',
+ desc='אכילה מוגבלת בזמן (16:8, חלון של 10 או 12 שעות): מה ניסויים מבוקרים מצאו על משקל, אינסולין, HbA1c, לחץ דם ואנזימי כבד, למה התוצאות מעורבות, ולמי זה לא מתאים.',
+ kicker='הרגלים יומיים',
+ summary='<b>אכילה מוגבלת בזמן פירושה לאכול את כל הארוחות בתוך חלון קבוע, לרוב 8 עד 12 שעות ביום.</b> בניסויים מבוקרים היא שיפרה רגישות לאינסולין ולחץ דם גם בלי ירידה במשקל, והורידה HbA1c באנשים עם סוכרת. אבל כשהשוו אותה להגבלת קלוריות רגילה, לרוב לא נמצא יתרון נוסף במשקל או בשומן בכבד. היא לא מתאימה בהריון, להפרעות אכילה, ולמי שמטופל באינסולין בלי ליווי רופא.',
+ read=10,
+ toc=[('glance','בקצרה: מה הניסויים מצאו'),('what','מה זה חלון אכילה'),('glucose','סוכר, אינסולין ו-HbA1c'),('liver','כבד ומשקל'),('bp','לחץ דם ושומנים'),('caveat','המחקר שהבהיל: 91% ולמה להיזהר ממנו'),('who','למי זה לא מתאים'),('how','איך מתחילים נכון'),('track','איך עוקבים אחרי ההרגל')],
+ body='''
+<h2 id="glance">בקצרה: מה הניסויים מצאו</h2>
+<div class="tbl"><table>
+<tr><th>ניסוי</th><th>מי ומה</th><th>התוצאה העיקרית</th></tr>
+<tr><td>Sutton 2018</td><td>גברים עם טרום סוכרת, חלון של 6 שעות שמסתיים ב-15:00, 5 שבועות, אותה כמות אוכל</td><td>רגישות לאינסולין השתפרה, לחץ הדם ירד ב-11/10 מ"מ כספית, בלי ירידה במשקל <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Wilkinson 2020</td><td>19 אנשים עם תסמונת מטבולית, חלון של 10 שעות, 12 שבועות</td><td>ירידה של 3% במשקל, של 11% ב-LDL ושל 5/6 מ"מ כספית בלחץ הדם. בלי קבוצת ביקורת <sup><a href="#r2">2</a></sup></td></tr>
+<tr><td>Liu 2022</td><td>139 אנשים עם השמנה, הגבלת קלוריות עם או בלי חלון של 8 שעות, שנה</td><td>8.0 מול 6.3 ק"ג. ההבדל לא מובהק <sup><a href="#r3">3</a></sup></td></tr>
+<tr><td>Pavlou 2023</td><td>75 אנשים עם סוכרת והשמנה, חלון 12:00 עד 20:00, חצי שנה</td><td>HbA1c ירד ב-0.91% לעומת ביקורת, בדומה להגבלת קלוריות <sup><a href="#r4">4</a></sup></td></tr>
+<tr><td>Wei 2023</td><td>88 אנשים עם כבד שומני, הגבלת קלוריות עם או בלי חלון של 8 שעות, שנה</td><td>שומן בכבד ואנזימי כבד ירדו בשתי הקבוצות, בלי הבדל ביניהן <sup><a href="#r5">5</a></sup></td></tr>
+</table></div>
+
+<h2 id="what">מה זה חלון אכילה?</h2>
+<p><b>חלון אכילה הוא פרק הזמן ביום בין הביס הראשון לביס האחרון.</b> אכילה מוגבלת בזמן מקצרת את החלון הזה, למשל ל-8 שעות (המוכר בשם 16:8), ל-10 או ל-12 שעות, בלי בהכרח לשנות מה אוכלים. אצל הרבה אנשים החלון הטבעי ארוך מאוד: במחקר של Wilkinson, החלון הבסיסי של המשתתפים היה 14 שעות ויותר <sup><a href="#r2">2</a></sup>.</p>
+
+<h2 id="glucose">סוכר, אינסולין ו-HbA1c</h2>
+<p>הממצא המעניין ביותר הגיע מניסוי קטן אבל מבוקר היטב. גברים עם טרום סוכרת קיבלו בדיוק אותו אוכל, פעם בחלון של 12 שעות ופעם בחלון של 6 שעות שהסתיים ב-15:00. בחלון המוקדם, האינסולין בצום ירד ורגישות לאינסולין השתפרה, <b>בלי שום ירידה במשקל</b>. רמת הסוכר עצמה לא השתנתה <sup><a href="#r1">1</a></sup>. זה בדיוק השלב שמתואר ב<a href="/guide/insulin-resistance-markers.html">מדריך לתנגודת לאינסולין</a>: האינסולין זז לפני הסוכר.</p>
+<p>אצל אנשים עם סוכרת מסוג 2, חלון של 8 שעות (12:00 עד 20:00) למשך חצי שנה הוריד את <a href="/guide/hba1c.html">HbA1c</a> ב-0.91% לעומת קבוצת ביקורת. קבוצה שהגבילה קלוריות הגיעה לירידה דומה, 0.94%. בקבוצת החלון הירידה במשקל הייתה גדולה יותר, ולא דווח על יותר מקרים של סוכר נמוך <sup><a href="#r4">4</a></sup>.</p>
+
+<h2 id="liver">כבד ומשקל</h2>
+<p>כאן התמונה פחות מרגשת. בשני ניסויים של שנה, כשהשוו הגבלת קלוריות עם חלון של 8 שעות להגבלת קלוריות בלבד, ההבדלים היו קטנים ולא מובהקים: 1.8 ק"ג במשקל <sup><a href="#r3">3</a></sup>, ובכבד שומני, שומן בכבד ו-ALT, AST ו-GGT שירדו בשתי הקבוצות באותה מידה <sup><a href="#r5">5</a></sup>.</p>
+<div class="callout"><i class="ph-duotone ph-lightbulb"></i><div><b>המשמעות:</b> חלון אכילה עובד בעיקר כי הוא דרך פשוטה לאכול פחות ולהפסיק לנשנש בלילה. למי שקל לו יותר לספור שעות מלספור קלוריות, זה כלי טוב. זה לא קסם שעובד בנפרד מכמות האוכל.</div></div>
+<p>לגבי הכבד, ראו גם את <a href="/guide/fatty-liver-masld-markers.html">המדריך לכבד שומני ולמדד FIB-4</a>.</p>
+
+<h2 id="bp">לחץ דם ושומנים</h2>
+<p>בניסוי עם החלון המוקדם, לחץ הדם בבוקר ירד ב-11 מ"מ כספית בעליון וב-10 בתחתון, בלי ירידה במשקל <sup><a href="#r1">1</a></sup>. בניסוי של חלון 10 שעות באנשים עם תסמונת מטבולית, לחץ הדם ירד ב-5/6 מ"מ כספית ו-LDL ירד ב-11%, אבל לא הייתה קבוצת ביקורת, ורוב המשתתפים כבר נטלו תרופות <sup><a href="#r2">2</a></sup>.</p>
+
+<h2 id="caveat">המחקר שהבהיל: 91% ולמה להיזהר ממנו</h2>
+<p>ב-2024 הוצג בכנס של איגוד הלב האמריקאי תקציר שקשר חלון אכילה של פחות מ-8 שעות לסיכון גבוה ב-91% למוות ממחלות לב. הנתונים הגיעו מכ-20,000 אמריקאים, אבל החלון חושב מתוך שני ימים בלבד של דיווח עצמי על אכילה, והתקציר לא עבר ביקורת עמיתים בזמן הפרסום <sup><a href="#r6">6</a></sup>. זה ממצא תצפיתי שלא יכול להוכיח סיבה, אבל הוא סיבה טובה לא לקצר את החלון באופן קיצוני בלי ליווי, ולהעדיף חלון של 10 עד 12 שעות כנקודת פתיחה.</p>
+
+<h2 id="who">למי זה לא מתאים?</h2>
+<ul class="list">
+<li>ילדים ובני נוער מתחת לגיל 18 <sup><a href="#r7">7</a></sup>.</li>
+<li>נשים בהריון או מניקות <sup><a href="#r7">7</a></sup>.</li>
+<li>אנשים עם סוכרת מסוג 1 שמטופלים באינסולין, בגלל סכנת סוכר נמוך <sup><a href="#r7">7</a></sup>. גם מי שנוטל תרופות אחרות להורדת סוכר צריך לדבר עם הרופא לפני.</li>
+<li>מי שיש לו היסטוריה של הפרעות אכילה <sup><a href="#r7">7</a></sup>.</li>
+</ul>
+<p>כל השאר: מומלץ להתייעץ עם הרופא לפני שמתחילים, ולפנות אליו אם מופיעים כאבי ראש, סחרחורת או תסמינים חריגים.</p>
+
+<h2 id="how">איך מתחילים נכון</h2>
+<ol class="list">
+<li><b>מודדים קודם.</b> שבוע אחד רק רושמים מתי מתחילים ומסיימים לאכול. רוב האנשים מגלים חלון של 13 עד 15 שעות.</li>
+<li><b>מתחילים ב-12 שעות.</b> למשל 8:00 עד 20:00. רוב הרווח בא מהפסקת האכילה המאוחרת.</li>
+<li><b>מקצרים בהדרגה ל-10.</b> ואם יש בעיה מטבולית ובליווי רופא, אפשר לשקול 8.</li>
+<li><b>חלון מוקדם עדיף.</b> הניסוי עם התוצאות הטובות ביותר על אינסולין ולחץ דם סיים את האכילה מוקדם <sup><a href="#r1">1</a></sup>.</li>
+<li><b>האיכות עדיין קובעת.</b> חלון קצר לא מפצה על מזון מעובד.</li>
+</ol>
+
+<h2 id="track">איך עוקבים אחרי ההרגל</h2>
+<p>בלשונית ההרגלים באפליקציה רושמים בכל יום מתי התחלתם לאכול ומתי סיימתם. אופטימל מחשבת את אורך החלון הממוצע שלכם בין בדיקת דם אחת לבאה, ומציגה אותו ליד השינוי ב-HbA1c, באינסולין ובאנזימי הכבד. כך רואים אם חלון ממוצע של 11 שעות לאורך חצי שנה הזיז משהו בבדיקות.</p>
+<div class="cta-card"><div><b>חלון האכילה שלך, מול הבדיקה הבאה</b><span>בלשונית ההרגלים באופטימל רושמים שעת התחלה וסיום, ורואים את החלון הממוצע לצד HbA1c ואנזימי הכבד.</span></div><a class="btn btn-hi" href="/app/">לשונית ההרגלים באפליקציה</a></div>
+''',
+ faq=[('מה זה אכילה מוגבלת בזמן?','אכילת כל הארוחות בתוך חלון קבוע ביום, לרוב 8 עד 12 שעות, בלי בהכרח לשנות מה אוכלים. השיטה המוכרת 16:8 היא חלון של 8 שעות.'),
+      ('האם חלון אכילה עוזר לרדת במשקל יותר מדיאטה רגילה?','בניסויים של שנה שהשוו חלון אכילה עם הגבלת קלוריות להגבלת קלוריות בלבד, ההבדל במשקל היה קטן ולא מובהק. החלון עובד בעיקר כדרך פשוטה לאכול פחות.'),
+      ('האם חלון אכילה מוריד HbA1c?','באנשים עם סוכרת מסוג 2, חלון של 8 שעות למשך חצי שנה הוריד HbA1c ב-0.91% לעומת ביקורת, בדומה להגבלת קלוריות. מי שמטופל בתרופות להורדת סוכר צריך ליווי רופא.'),
+      ('האם חלון אכילה משפר כבד שומני?','בניסוי של שנה, שומן בכבד ואנזימי הכבד ירדו גם עם חלון אכילה וגם עם הגבלת קלוריות בלבד, בלי הבדל ביניהם. ירידה במשקל היא מה שמזיז את הכבד.'),
+      ('האם חלון של 8 שעות מסוכן ללב?','תקציר מ-2024 קשר חלון קצר מ-8 שעות לתמותה לבבית גבוהה יותר, אבל הוא התבסס על יומיים של דיווח עצמי ולא עבר ביקורת עמיתים בזמן הפרסום. זה לא מוכיח סיבה, אבל מצדיק להתחיל בחלון של 10 עד 12 שעות.'),
+      ('למי אסור לעשות חלון אכילה?','ילדים ובני נוער, נשים בהריון או מניקות, אנשים עם סוכרת מסוג 1 שמטופלים באינסולין, ומי שיש לו היסטוריה של הפרעות אכילה. כל השאר מומלץ שיתייעץ עם הרופא.')],
+ refs=[('Sutton EF, et al. Early time-restricted feeding improves insulin sensitivity, blood pressure, and oxidative stress even without weight loss in men with prediabetes. Cell Metab 2018;27:1212-1221','https://pmc.ncbi.nlm.nih.gov/articles/PMC5990470/'),
+       ('Wilkinson MJ, et al. Ten-hour time-restricted eating reduces weight, blood pressure, and atherogenic lipids in patients with metabolic syndrome. Cell Metab 2020;31:92-104','https://pmc.ncbi.nlm.nih.gov/articles/PMC6953486'),
+       ('Liu D, et al. Calorie restriction with or without time-restricted eating in weight loss. N Engl J Med 2022;386:1495-1504','https://pubmed.ncbi.nlm.nih.gov/35443107/'),
+       ('Pavlou V, et al. Effect of time-restricted eating on weight loss in adults with type 2 diabetes: a randomized clinical trial. JAMA Netw Open 2023;6:e2339337','https://pmc.ncbi.nlm.nih.gov/articles/PMC10611992'),
+       ('Wei X, et al. Effects of time-restricted eating on nonalcoholic fatty liver disease: the TREATY-FLD randomized clinical trial. JAMA Netw Open 2023;6:e233513','https://pmc.ncbi.nlm.nih.gov/articles/PMC10024204'),
+       ('American Heart Association Newsroom: 8-hour time-restricted eating linked to a 91% higher risk of cardiovascular death (preliminary abstract, 2024)','https://newsroom.heart.org/news/8-hour-time-restricted-eating-linked-to-a-91-higher-risk-of-cardiovascular-death'),
+       ('Johns Hopkins Medicine: Intermittent fasting, what is it, and how does it work?','https://www.hopkinsmedicine.org/health/wellness-and-prevention/intermittent-fasting-what-is-it-and-how-does-it-work')],
+ related=['hba1c','fatty-liver-masld-markers','insulin-resistance-markers'],
+),
+dict(
+ slug='home-blood-pressure', group='b2c', icon='heartbeat', published='2026-12-21',
+ title='מדידת לחץ דם בבית נכון: פרוטוקול 7 הימים, ספים ושגיאות נפוצות | אופטימל',
+ h1='מדידת לחץ דם בבית: איך עושים את זה נכון',
+ desc='איך מודדים לחץ דם בבית לפי ההנחיות: 7 ימים, 2 מדידות בבוקר ו-2 בערב, ממוצע, ספים (135/85 לפי האירופאים, 130/80 לפי האמריקאים), שרוול ותנוחה, ואילו טעויות מעלות את הקריאה ב-20 מ"מ כספית.',
+ kicker='הרגלים יומיים',
+ summary='<b>מדידה ביתית נכונה של לחץ דם היא 7 ימים של מדידות, 2 בבוקר ו-2 בערב בהפרש של דקה, וממוצע של כולן.</b> לפי האגודה האירופית ליתר לחץ דם, ממוצע ביתי של 135/85 ומעלה מתאים ליתר לחץ דם. מדידה ביתית אמינה יותר מקריאה בודדת במרפאה, אבל רק אם עושים אותה נכון: שרוול בגודל מתאים, ישיבה עם גב נתמך וזרוע בגובה הלב, ובלי לדבר.',
+ read=9,
+ toc=[('glance','בקצרה: הפרוטוקול והספים'),('why','למה למדוד בבית'),('protocol','פרוטוקול 7 הימים'),('posture','תנוחה והכנה'),('cuff','השרוול והמכשיר'),('thresholds','איך קוראים את הממוצע'),('errors','טעויות נפוצות ובכמה הן מטעות'),('track','איך עוקבים אחרי ההרגל')],
+ body='''
+<h2 id="glance">בקצרה: הפרוטוקול והספים</h2>
+<div class="tbl"><table>
+<tr><th>נושא</th><th>ההמלצה</th><th>מקור</th></tr>
+<tr><td>משך</td><td>7 ימים, לא פחות מ-3</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>מדידות ביום</td><td>2 בבוקר ו-2 בערב, דקה ביניהן</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>לפני מדידה</td><td>5 דקות ישיבה. בלי קפה, עישון, אוכל או פעילות ב-30 הדקות שלפני</td><td>ESH, CDC <sup><a href="#r1">1</a></sup><sup><a href="#r4">4</a></sup></td></tr>
+<tr><td>יתר לחץ דם בממוצע ביתי</td><td>135/85 ומעלה (אירופה). 130/80 לפי ההנחיות האמריקאיות</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>מכשיר</td><td>מכשיר זרוע מתוקף, לא מכשיר שורש כף יד</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
+</table></div>
+
+<h2 id="why">למה למדוד בבית?</h2>
+<p>קריאה בודדת במרפאה מושפעת מהלחץ של הביקור, מהדרך, ומכך שלא נחים לפני המדידה. ההנחיות האירופיות מ-2024 ממליצות על מדידה מחוץ למרפאה לאבחון ולמעקב, ורואות בה עדיפה על מדידה במרפאה כשזה אפשרי <sup><a href="#r2">2</a></sup>. גם ההנחיות האמריקאיות מ-2025 מעודדות כל מטופל עם לחץ דם גבוה ללמוד למדוד בבית במכשיר מתוקף <sup><a href="#r3">3</a></sup>.</p>
+<p>מדידה ביתית חושפת שני מצבים שהמרפאה מפספסת: לחץ דם שגבוה רק במרפאה, ולחץ דם שתקין במרפאה אבל גבוה ביום יום. ושוב, כמו בבדיקות הדם, <a href="/guide/normal-vs-optimal-range.html">המגמה חשובה יותר ממספר בודד</a>.</p>
+
+<h2 id="protocol">פרוטוקול 7 הימים</h2>
+<p>לפי נייר העמדה של האגודה האירופית ליתר לחץ דם (ESH) <sup><a href="#r1">1</a></sup>:</p>
+<ol class="list">
+<li><b>7 ימים רצופים</b>, ולא פחות מ-3. עדיף ימי עבודה רגילים.</li>
+<li><b>בבוקר:</b> 2 מדידות בהפרש של דקה, לפני ארוחת הבוקר ולפני תרופות ללחץ דם, אם נוטלים.</li>
+<li><b>בערב:</b> עוד 2 מדידות בהפרש של דקה.</li>
+<li><b>ממוצע של כל המדידות.</b> זה המספר שמביאים לרופא, לא הקריאה הגבוהה או הנמוכה ביותר.</li>
+</ol>
+<p class="muted">יש פרוטוקולים שמשמיטים את היום הראשון. לפי ESH, להשמטה יש השפעה קטנה כשמודדים 7 ימים <sup><a href="#r1">1</a></sup>. חלק מהפרוטוקולים מוסיפים מדידה שלישית בכל פעם. העיקר הוא עקביות.</p>
+
+<h2 id="posture">תנוחה והכנה</h2>
+<ul class="list">
+<li>30 דקות לפני: בלי אוכל, קפאין, אלכוהול, עישון או פעילות גופנית <sup><a href="#r4">4</a></sup>.</li>
+<li>להתרוקן לפני המדידה <sup><a href="#r4">4</a></sup>.</li>
+<li>לשבת 5 דקות בכיסא עם גב נתמך <sup><a href="#r1">1</a></sup><sup><a href="#r4">4</a></sup>.</li>
+<li>כפות הרגליים על הרצפה, בלי רגל על רגל <sup><a href="#r4">4</a></sup>.</li>
+<li>הזרוע מונחת על שולחן, כשהשרוול בגובה הלב <sup><a href="#r4">4</a></sup>.</li>
+<li>השרוול על עור חשוף, צמוד אבל לא חונק <sup><a href="#r4">4</a></sup>.</li>
+<li>לא לדבר בזמן המדידה <sup><a href="#r4">4</a></sup>.</li>
+</ul>
+
+<h2 id="cuff">השרוול והמכשיר</h2>
+<p><b>מכשיר זרוע מתוקף קלינית</b> הוא הבחירה הנכונה. ESH לא ממליצה על מכשירי שורש כף יד או אצבע, ומציינת שמכשירים בני יותר מכ-4 שנים נוטים יותר לאי דיוק <sup><a href="#r1">1</a></sup>. ההנחיות האמריקאיות ממליצות לא להסתמך על מכשירים בלי שרוול, כמו שעונים חכמים, עד שיהיו ראיות נוספות <sup><a href="#r3">3</a></sup>. רשימה של מכשירים מתוקפים זמינה באתר Validated Device Listing <sup><a href="#r7">7</a></sup>.</p>
+<p><b>גודל השרוול משנה הרבה.</b> בניסוי של ג'ונס הופקינס על 195 מבוגרים, שרוול רגיל אצל מי שצריך שרוול גדול העלה את הלחץ העליון ב-4.8 מ"מ כספית, ואצל מי שצריך שרוול גדול במיוחד ב-19.5. אצל מי שצריך שרוול קטן, הוא הוריד את הקריאה ב-3.6 <sup><a href="#r6">6</a></sup>. מודדים את היקף הזרוע ובוחרים שרוול לפי הטווח שכתוב עליו.</p>
+
+<h2 id="thresholds">איך קוראים את הממוצע</h2>
+<div class="tbl"><table>
+<tr><th>ממוצע ביתי</th><th>פירוש לפי ESH</th></tr>
+<tr><td>מתחת ל-135/85</td><td>לא עומד בסף ליתר לחץ דם ביתי</td></tr>
+<tr><td>135/85 ומעלה</td><td>יתר לחץ דם. מקביל ל-140/90 במרפאה</td></tr>
+</table></div>
+<p>ההנחיות האמריקאיות משתמשות בסף נמוך יותר, 130/80, ו-ESH מציינת שהסף הזה עדיין שנוי במחלוקת <sup><a href="#r1">1</a></sup>. לגבי יעד הטיפול, ההנחיות האירופיות מ-2024 מכוונות ל-120 עד 129 בעליון אצל רוב המבוגרים, אם הטיפול נסבל <sup><a href="#r2">2</a></sup>, וההנחיות האמריקאיות ל-מתחת ל-130/80 <sup><a href="#r3">3</a></sup>.</p>
+<p class="muted">מדידה אחת גבוהה מאוד, או לחץ דם מעל 180/120, דורשת פנייה לרופא ולא המתנה לסוף השבוע <sup><a href="#r3">3</a></sup>. המידע כללי ואינו תחליף לאבחנה.</p>
+<p>לחץ דם הוא גורם סיכון לבבי עצמאי, שמצטרף ל-<a href="/guide/apob.html">ApoB</a>, ל-<a href="/guide/lpa.html">Lp(a)</a> ול-<a href="/guide/hs-crp.html">hs-CRP</a>. כשאחד מהם גבוה, שווה להקפיד על כל השאר.</p>
+
+<h2 id="errors">טעויות נפוצות ובכמה הן מטעות</h2>
+<div class="tbl"><table>
+<tr><th>טעות</th><th>כמה היא יכולה להעלות את הקריאה</th></tr>
+<tr><td>שלפוחית מלאה</td><td>עד 33 מ"מ כספית</td></tr>
+<tr><td>זרוע תלויה במקום נתמכת בגובה הלב</td><td>עד 20 מ"מ כספית</td></tr>
+<tr><td>דיבור בזמן המדידה</td><td>עד 19 מ"מ כספית</td></tr>
+<tr><td>רגל על רגל</td><td>עד 15 מ"מ כספית</td></tr>
+<tr><td>בלי תמיכה לגב או לרגליים</td><td>עד 5 מ"מ כספית</td></tr>
+</table></div>
+<p class="muted">המספרים לפי איגוד הלב האמריקאי <sup><a href="#r5">5</a></sup>. אלה ערכים מרביים, לא תמיד, אבל הם מסבירים למה מדידה מהירה "על הדרך" יכולה להטעות.</p>
+
+<h2 id="track">איך עוקבים אחרי ההרגל</h2>
+<p>ביומן לחץ הדם בלשונית ההרגלים באפליקציה רושמים כל מדידה עם התאריך והשעה. אופטימל מחשבת ממוצע יומי וממוצע של 7 ימי המדידה האחרונים, שהוא המספר שמביאים לרופא. בין בדיקת דם אחת לבאה רואים את הממוצעים האלה לצד ApoB ושומני הדם, כך שהתמונה הלבבית מלאה.</p>
+<div class="cta-card"><div><b>יומן לחץ דם עם ממוצע שבועי</b><span>בלשונית ההרגלים באופטימל רושמים מדידות, ומקבלים ממוצע יומי ושבועי מוכן לרופא, לצד מדדי הדם.</span></div><a class="btn btn-hi" href="/app/">לשונית ההרגלים באפליקציה</a></div>
+''',
+ faq=[('איך מודדים לחץ דם בבית נכון?','במשך 7 ימים, 2 מדידות בבוקר ו-2 בערב בהפרש של דקה, אחרי 5 דקות ישיבה עם גב נתמך, רגליים על הרצפה וזרוע בגובה הלב. מחשבים ממוצע של כל המדידות.'),
+      ('מה נחשב לחץ דם גבוה במדידה ביתית?','לפי האגודה האירופית ליתר לחץ דם, ממוצע ביתי של 135/85 ומעלה. ההנחיות האמריקאיות משתמשות בסף נמוך יותר, 130/80.'),
+      ('האם מכשיר שורש כף יד מספיק?','האגודה האירופית לא ממליצה עליו. עדיף מכשיר זרוע מתוקף קלינית עם שרוול בגודל מתאים. גם שעונים חכמים לא מומלצים כרגע לאבחון.'),
+      ('למה הלחץ בבית שונה מהמרפאה?','במרפאה הלחץ מושפע מהביקור עצמו, מהדרך ומחוסר מנוחה. יש אנשים שהלחץ שלהם גבוה רק במרפאה, ואחרים שתקין במרפאה וגבוה ביום יום. ממוצע ביתי של שבוע מראה את התמונה האמיתית.'),
+      ('כמה גודל השרוול משנה?','הרבה. בניסוי על 195 מבוגרים, שרוול רגיל אצל מי שצריך שרוול גדול במיוחד העלה את הלחץ העליון בכ-19.5 מ"מ כספית.'),
+      ('כל כמה זמן לחזור על שבוע המדידות?','זה תלוי במצב ובהנחיית הרופא. אצל מי שמתחיל שינוי באורח חיים, ההנחיות האמריקאיות מזכירות מעקב של לחץ דם במרפאה ובבית אחרי 3 עד 6 חודשים.')],
+ refs=[('Parati G, et al. Home blood pressure monitoring: methodology, clinical relevance and practical application. ESH position paper. J Hypertens 2021;39:1742-1767','https://pmc.ncbi.nlm.nih.gov/articles/PMC9904446'),
+       ('McEvoy JW, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. Eur Heart J 2024','https://academic.oup.com/eurheartj/article/45/44/4682/7823549'),
+       ('AMA: New BP guideline, 5 things physicians should know (2025 AHA/ACC High Blood Pressure Guideline)','https://www.ama-assn.org/delivering-care/new-bp-guideline-5-things-physicians-should-know'),
+       ('CDC: Measuring your blood pressure','https://www.cdc.gov/high-blood-pressure/measure/index.html'),
+       ('American Heart Association News: The rules for measuring blood pressure, and why they exist (2024)','https://www.heart.org/en/news/2024/06/25/the-rules-for-measuring-blood-pressure-'),
+       ('Ishigami J, et al. Effects of cuff size on the accuracy of blood pressure readings: the Cuff(SZ) randomized crossover trial. JAMA Intern Med 2023 (AMA summary)','https://www.ama-assn.org/public-health/prevention-wellness/accurate-bp-measurement-one-cuff-size-does-not-fit-all'),
+       ('US Blood Pressure Validated Device Listing (VDL)','https://www.validatebp.org/devices')],
+ related=['apob','hs-crp','normal-vs-optimal-range'],
 ),
 ]
