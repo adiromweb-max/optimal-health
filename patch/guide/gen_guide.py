@@ -8,7 +8,8 @@ CSS = base[base.index('<style>'):base.index('</style>') + len('</style>')]
 FAVICON = re.search(r'<link rel="icon"[^>]*>', base).group(0)
 BRAND_SVG = base[base.index('<svg width="34"'):base.index('</svg>', base.index('<svg width="34"')) + 6]
 SITE = 'https://optimal.a-webm.com'
-TODAY = '2026-12-20'
+TODAY = '2026-12-21'
+FIRST_PUBLISHED = '2026-12-20'
 
 EXTRA = """<style>
 .art { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; align-items: start; padding-top: 40px; padding-bottom: 70px; }
@@ -146,7 +147,7 @@ def build(lang, mod):
         alt_he = f"{SITE}/guide/{a['slug']}.html"; alt_en = f"{SITE}/en/guide/{a['slug']}.html"
         schema = [
           {"@context": "https://schema.org", "@type": "Article", "headline": a['h1'], "description": a['desc'], "inLanguage": lang,
-           "datePublished": TODAY, "dateModified": TODAY, "mainEntityOfPage": url,
+           "datePublished": a.get('published', FIRST_PUBLISHED), "dateModified": TODAY, "mainEntityOfPage": url,
            "author": {"@type": "Organization", "name": "Optimal"}, "publisher": {"@type": "Organization", "name": "Optimal by A-WEB"},
            "image": f"{SITE}/img-clinic/dash{'' if he else '-en'}.jpg"},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -200,6 +201,9 @@ def build(lang, mod):
 u = build('he', content_he) + build('en', content_en)
 # sitemap
 sm = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
+# refresh lastmod of guide URLs that were rebuilt
+for x in u:
+    sm = re.sub(r'(<loc>' + re.escape(x) + r'</loc><lastmod>)[0-9-]+(</lastmod>)', r'\g<1>' + TODAY + r'\g<2>', sm)
 add = ''.join(f'  <url><loc>{x}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>{"0.8" if x.endswith("/") else "0.7"}</priority></url>\n' for x in u if x not in sm)
 sm = sm.replace('</urlset>', add + '</urlset>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
