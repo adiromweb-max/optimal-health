@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<script src="/consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X2NYQF1KZH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-X2NYQF1KZH');</script>
 <script type="application/ld+json">
@@ -50,7 +51,7 @@ h1 { font-family:var(--serif); font-weight:700; font-size:clamp(27px,4.6vw,40px)
 .nums input { width:100%; background:var(--paper); border:1.5px solid var(--line); border-radius:12px;
   padding:12px 14px; font-size:18px; color:var(--ink); font-family:inherit; outline:none; }
 .nums input:focus { border-color:var(--hi); }
-.hint { font-size:11.5px; color:var(--faint); margin-top:8px; }
+.hint { font-size:11.5px; color:var(--muted); margin-top:8px; }
 .result { margin-top:18px; border-radius:18px; padding:20px; display:none; }
 .result.show { display:block; }
 .result .score { font-family:var(--serif); font-size:46px; font-weight:700; line-height:1; }
@@ -105,7 +106,8 @@ h1 { font-family:var(--serif); font-weight:700; font-size:clamp(27px,4.6vw,40px)
 .rv.in { opacity:1; transform:none; }
 .d1 { transition-delay:.1s } .d2 { transition-delay:.2s } .d3 { transition-delay:.3s }
 @media (max-width:560px) { .os-grid { grid-template-columns:1fr; } }
-footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px; color:var(--faint); line-height:1.8; }
+footer a, .hint a, p a { text-decoration: underline; text-underline-offset: 2px; }
+footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px; color:var(--muted); line-height:1.8; }
 
 .hero-ico { width:58px; height:58px; margin:0 auto 16px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   background:radial-gradient(circle at 35% 30%, rgba(62,201,184,.22), rgba(62,201,184,.05)); border:1px solid rgba(62,201,184,.3);
@@ -118,6 +120,7 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
 .bdg i { color:var(--hi); font-size:15px; }
 </style>
 <noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
+<script src="/a11y.js" defer data-bottom="18"></script>
 </head>
 <body>
 
@@ -230,7 +233,7 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
 
 <footer>
   <div class="wrap">
-    אופטימל מבית A-WEB · כל הזכויות שמורות · <a href="/terms.html" style="color:var(--faint)">תקנון</a> · <a href="/privacy.html" style="color:var(--faint)">פרטיות</a>
+    אופטימל מבית A-WEB · כל הזכויות שמורות · <a href="/terms.html" style="color:var(--soft);text-decoration:underline">תקנון</a> · <a href="/privacy.html" style="color:var(--soft);text-decoration:underline">פרטיות</a>
     <br>המידע בדף זה אינו מהווה ייעוץ רפואי. בכל שאלה רפואית יש לפנות לרופא המטפל.
   </div>
 </footer>

@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A111E">
+<title>Optimal for Clinics | Every patient's blood tests on one screen</title>
+<meta name="description" content="Blood-test tracking for doctors, dietitians and testing centers in Israel: every patient against optimal ranges, multi-year trends, signed action plans and personal patient access. Join the founding cohort.">
+<link rel="canonical" href="https://optimal.a-webm.com/en/clinics/">
+<link rel="alternate" hreflang="he" href="https://optimal.a-webm.com/clinics/">
+<link rel="alternate" hreflang="en" href="https://optimal.a-webm.com/en/clinics/">
+<link rel="alternate" hreflang="x-default" href="https://optimal.a-webm.com/clinics/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Optimal for Clinics | Every patient's blood tests on one screen">
+<meta property="og:description" content="Blood-test tracking for doctors, dietitians and testing centers in Israel: every patient against optimal ranges, multi-year trends, signed action plans and personal patient access. Join the founding cohort.">
+<meta property="og:url" content="https://optimal.a-webm.com/en/clinics/">
+<meta property="og:image" content="https://optimal.a-webm.com/img-clinic/dash-en.jpg">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+<script src="/consent.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X2NYQF1KZH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X2NYQF1KZH');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do patients need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. The clinic manages everything and uploads the tests. A patient who wants to see their graphs and plan gets a personal code, opens it in their phone browser, and can add the app to their home screen."}}, {"@type": "Question", "name": "Does it replace our medical records?", "acceptedAnswer": {"@type": "Answer", "text": "No. Optimal is a tracking layer for blood tests over time, against optimal ranges. Your records stay as they are."}}, {"@type": "Question", "name": "Which tests are captured?", "acceptedAnswer": {"@type": "Answer", "text": "The common preventive-medicine blood tests: lipids and ApoB, glucose and insulin, liver, kidneys, inflammation, vitamins and more, from any Israeli kupa or lab."}}, {"@type": "Question", "name": "Who sets the optimal ranges?", "acceptedAnswer": {"@type": "Answer", "text": "Ranges and explanations are set and approved with the clinical guidance of Dr. Dan Keret. Treatment decisions always stay yours."}}, {"@type": "Question", "name": "What about privacy?", "acceptedAnswer": {"@type": "Answer", "text": "Only the clinic sees its patients' data. No one on the Optimal team views results, and each patient sees only their own profile."}}, {"@type": "Question", "name": "How do we start?", "acceptedAnswer": {"@type": "Answer", "text": "Leave your details in the short form, and we'll get back to you for an intro call, open the account and guide the setup."}}]}</script>
+<style>
+:root {
+  --bg: #0A111E; --paper: #0D1524; --card: #151F31;
+  --ink: #F2F5FA; --soft: #BAC5D5; --muted: #7E8BA0; --faint: #55617A;
+  --line: #222F48; --hair: #1B2740; --hi: #3EC9B8; --hi2: #5BD6E0; --deep: #1C8A72;
+  --serif: 'Frank Ruhl Libre', serif; --sans: 'Heebo', sans-serif;
+  --ease: cubic-bezier(.2,.7,.3,1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.aura { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, rgba(91,214,224,.5), rgba(46,196,154,.25) 45%, transparent 70%);
+  animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(0,0) scale(1) } to { transform: translate(18px,-22px) scale(1.07) } }
+@keyframes glowPulse { 0%,100% { opacity: .18 } 50% { opacity: .5 } }
+
+/* scroll reveal */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: .1s } .rv.d2 { transition-delay: .2s } .rv.d3 { transition-delay: .3s }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none } .aura { animation: none } }
+
+/* header */
+header { position: sticky; top: 0; z-index: 50; background: rgba(10,17,30,.82); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hair); }
+.nav { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand b { font-family: var(--serif); font-size: 17px; display: block; line-height: 1.05; }
+.brand small { font-size: 8px; letter-spacing: .3em; color: var(--muted); font-weight: 600; }
+.nav .links { display: flex; gap: 20px; font-size: 13.5px; color: var(--soft); font-weight: 500; }
+.nav .links a { transition: color .2s; }
+.nav .links a:hover { color: var(--hi); }
+.nav .cta { margin-inline-start: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  font-family: var(--sans); font-weight: 700; border-radius: 16px; transition: transform .18s var(--ease), box-shadow .18s, border-color .18s, color .18s; }
+.btn-hi { background: linear-gradient(140deg, #5BD6E0 0%, #2EC49A 55%, #1C8A72 100%); color: #0A2620;
+  padding: 13px 28px; font-size: 15px; box-shadow: 0 8px 22px rgba(46,196,154,.28); border: none; }
+.btn-hi:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(46,196,154,.4); }
+.btn-ghost { border: 1.5px solid var(--line); color: var(--soft); padding: 12px 24px; font-size: 14.5px; background: none; }
+.btn-ghost:hover { border-color: var(--hi); color: var(--hi); transform: translateY(-2px); }
+.btn-sm { padding: 9px 20px; font-size: 13.5px; border-radius: 13px; }
+
+/* hero */
+.hero { position: relative; padding: 72px 0 40px; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.dan-more { margin-top: 12px; max-width: 460px; }
+.dan-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 700; color: var(--hi); }
+.dan-more summary::-webkit-details-marker { display: none; }
+.dan-more summary i { transition: transform .25s; font-size: 13px; }
+.dan-more[open] summary i { transform: rotate(180deg); }
+.dan-more p { margin: 10px 0 0; font-size: 13px; color: var(--soft); line-height: 1.8; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+  color: var(--hi); border: 1px solid rgba(62,201,184,.4); background: rgba(62,201,184,.08);
+  border-radius: 20px; padding: 6px 14px; margin-bottom: 20px; }
+h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 5vw, 52px); line-height: 1.22; }
+h1 .hi { color: var(--hi); }
+.hero p.sub { color: var(--soft); font-size: 17px; max-width: 490px; margin: 18px 0 28px; line-height: 1.75; }
+.hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.doc-badge { display: flex; align-items: center; gap: 12px; margin-top: 30px; border: 1px solid var(--line);
+  background: rgba(13,21,36,.6); border-radius: 18px; padding: 12px 16px; max-width: 420px; }
+.doc-badge img { width: 44px; height: 44px; border-radius: 22px; object-fit: cover; border: 1.5px solid rgba(62,201,184,.5); }
+.doc-badge b { font-size: 13.5px; display: block; }
+.doc-badge span { font-size: 12px; color: var(--muted); }
+
+/* phone mock */
+.phone { position: relative; width: min(330px, 80vw); margin: 0 auto;
+  border-radius: 38px; border: 1.5px solid #2A3A57; background: #060B14; padding: 10px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(91,214,224,.06); }
+.phone img { display: block; width: 100%; border-radius: 29px; }
+.phone.tilt { transform: rotate(-2.2deg); }
+.float-chip { position: absolute; display: flex; align-items: center; gap: 8px; background: rgba(13,21,36,.92);
+  border: 1px solid var(--line); border-radius: 14px; padding: 9px 14px; font-size: 12px; font-weight: 600;
+  color: var(--soft); box-shadow: 0 12px 30px rgba(0,0,0,.4); backdrop-filter: blur(6px); }
+.trend-card { position: absolute; top: 2px; inset-inline-end: -36px; width: 268px;
+  background: rgba(13,21,36,.94); border: 1px solid var(--line); border-radius: 18px;
+  padding: 14px 16px 12px; transform: rotate(2.4deg); box-shadow: 0 18px 44px rgba(0,0,0,.45);
+  backdrop-filter: blur(6px); }
+.tc-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px;
+  font-weight: 700; margin-bottom: 7px; }
+.tc-head .tc-years { color: var(--muted); font-weight: 600; font-size: 11px; direction: ltr; }
+.tc-note { font-size: 11px; color: var(--muted); margin-top: 7px; line-height: 1.55; }
+@media (max-width: 1020px) { .trend-card { display: none; } }
+
+/* sections */
+section { position: relative; padding: 76px 0; }
+.sec-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--hi); margin-bottom: 10px; }
+h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.3; margin-bottom: 14px; }
+.lead { color: var(--soft); font-size: 15.5px; max-width: 640px; line-height: 1.8; }
+
+.calc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 430px)); gap: 16px; justify-content: center; margin-top: 34px; }
+.ccard { display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+  padding: 24px 22px; color: var(--ink); text-align: right; transition: all .22s var(--ease); }
+.ccard:hover { border-color: rgba(62,201,184,.55); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.ccard i { font-size: 27px; color: var(--hi); }
+.ccard b { display: block; font-family: var(--serif); font-size: 18px; margin: 10px 0 6px; }
+.ccard span { font-size: 13px; color: var(--muted); line-height: 1.7; display: block; }
+.ccard em { font-style: normal; color: var(--hi); font-size: 13px; font-weight: 700; display: inline-block; margin-top: 12px; }
+@media (max-width: 760px) { .calc-cards { grid-template-columns: 1fr; } }
+
+/* pain narrative */
+.pain { background: var(--paper); border-block: 1px solid var(--hair); }
+.pain .story { max-width: 680px; }
+.pain .story p { color: var(--soft); font-size: 16.5px; line-height: 1.95; margin-bottom: 18px; }
+.pain .story p b { color: var(--ink); }
+.pain .punch { font-family: var(--serif); font-size: clamp(20px, 2.6vw, 26px); color: var(--ink);
+  margin: 28px 0 0; line-height: 1.6; }
+.pain .punch .hi { color: var(--hi); }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 38px; }
+.card { background: var(--paper); border: 1px solid var(--hair); border-radius: 22px; padding: 26px 24px;
+  transition: transform .25s var(--ease), border-color .25s, box-shadow .25s; }
+.card:hover { transform: translateY(-5px); border-color: rgba(62,201,184,.4); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.card .ico { width: 54px; height: 54px; border-radius: 17px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(140deg, rgba(91,214,224,.16), rgba(46,196,154,.06));
+  border: 1px solid rgba(62,201,184,.35); box-shadow: inset 0 0 18px rgba(62,201,184,.08); margin-bottom: 16px; }
+.card .ico i { font-size: 27px; color: var(--hi); }
+.card h3 { font-size: 16.5px; margin-bottom: 8px; }
+.card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+.stepnum { font-family: var(--serif); font-size: 13px; color: var(--faint); font-weight: 700; margin-bottom: 6px; }
+
+/* journey path (מסלול שלבים) */
+.journey { position: relative; margin-top: 50px; }
+.jpath { position: absolute; top: 24px; left: 0; width: 100%; height: 120px; opacity: .55; }
+.jpath path { stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 13;
+  animation: dashmove 22s linear infinite; }
+@keyframes dashmove { to { stroke-dashoffset: -640 } }
+.jstep { display: flex; flex-direction: column; align-items: center; position: relative; }
+.bubble { position: relative; width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper); border: 1.5px solid rgba(62,201,184,.55);
+  box-shadow: 0 0 0 8px rgba(62,201,184,.06), 0 16px 34px rgba(0,0,0,.45);
+  margin-bottom: 20px; animation: floaty 5.5s ease-in-out infinite; }
+.jstep:nth-child(2) .bubble { animation-delay: 1.3s }
+.jstep:nth-child(3) .bubble { animation-delay: 2.6s }
+.bubble i { font-size: 32px; color: var(--hi); }
+.bubble .bnum { position: absolute; top: -7px; inset-inline-end: -7px; width: 27px; height: 27px; border-radius: 50%;
+  background: linear-gradient(140deg,#5BD6E0,#2EC49A); color: #0A2620; font-family: var(--serif);
+  font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-9px) } }
+.jstep .card { width: 100%; text-align: center; }
+.orb { position: absolute; border-radius: 50%; border: 1.5px solid rgba(91,214,224,.45);
+  animation: floaty 6s ease-in-out infinite; pointer-events: none; }
+
+/* split */
+.split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 48px; align-items: center; }
+.feat-list { display: flex; flex-direction: column; gap: 15px; margin-top: 26px; }
+.feat { display: flex; gap: 14px; align-items: flex-start; }
+.feat .fi { width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center;
+  justify-content: center; background: rgba(62,201,184,.1); border: 1px solid rgba(62,201,184,.3); }
+.feat .fi i { font-size: 19px; color: var(--hi); }
+.feat b { font-size: 14.5px; display: block; }
+.feat span { font-size: 13px; color: var(--muted); }
+
+/* doctor */
+.trust-line { display:inline-flex; align-items:center; gap:8px; margin-top:16px; font-size:13.5px; color:var(--soft); text-decoration:none; }
+.trust-line i { color:var(--hi); font-size:18px; }
+.trust-line:hover span { text-decoration:underline; text-underline-offset:3px; }
+.promise { padding:84px 0; }
+.promise-head { max-width:640px; margin:0 auto 34px; text-align:center; }
+.promise-head .lock { width:64px; height:64px; margin:0 auto 18px; border-radius:20px; background:rgba(62,201,184,.12); display:flex; align-items:center; justify-content:center; }
+.promise-head .lock i { font-size:32px; color:var(--hi); }
+.promise-head p { color:var(--soft); font-size:16px; line-height:1.8; }
+.promise-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.promise-card { background:rgba(62,201,184,.06); border-radius:20px; padding:22px 20px; }
+.promise-card i { font-size:26px; color:var(--hi); display:block; margin-bottom:12px; }
+.promise-card b { display:block; font-family:var(--serif); font-size:17px; margin-bottom:6px; }
+.promise-card span { color:var(--soft); font-size:14px; line-height:1.7; }
+@media (max-width: 900px) { .promise-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width: 560px) { .promise-grid { grid-template-columns:1fr; } .promise { padding:60px 0; } }
+.doc-sec { background: linear-gradient(168deg, #10203B 0%, #0C1628 70%); border-block: 1px solid var(--hair); }
+.doc-inner { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; max-width: 820px; margin: 0 auto; }
+.doc-inner img { width: 148px; height: 148px; border-radius: 50%; object-fit: cover;
+  border: 2px solid rgba(62,201,184,.55); box-shadow: 0 0 0 10px rgba(62,201,184,.07); }
+.doc-inner blockquote { font-family: var(--serif); font-size: 19px; line-height: 1.65; color: var(--ink); }
+.doc-inner cite { display: block; font-style: normal; font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+/* clinics */
+.clinic-cta { margin-top: 30px; display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap; border: 1px solid rgba(62,201,184,.35); background: rgba(62,201,184,.06);
+  border-radius: 22px; padding: 22px 26px; }
+.clinic-cta b { font-family: var(--serif); font-size: 17.5px; display: block; }
+.clinic-cta span { font-size: 13px; color: var(--muted); display: block; margin-top: 4px; max-width: 460px; line-height: 1.7; }
+
+/* pricing */
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 18px; justify-content: center; margin-top: 40px; }
+.plan { position: relative; background: var(--paper); border: 1.5px solid var(--hair); border-radius: 26px; padding: 30px 28px;
+  transition: transform .25s var(--ease), border-color .25s; }
+.plan:hover { transform: translateY(-4px); }
+.plan.featured { border-color: rgba(62,201,184,.55); background: linear-gradient(180deg, rgba(62,201,184,.07), rgba(13,21,36,.4)); }
+.plan .tag { position: absolute; top: -12px; inset-inline-start: 24px; background: var(--hi); color: #0A2620;
+  font-size: 11px; font-weight: 700; border-radius: 20px; padding: 3px 13px; }
+.plan h3 { font-family: var(--serif); font-size: 21px; text-align: center; }
+.price { display: flex; align-items: center; justify-content: center; gap: 11px; margin: 12px 0 8px; }
+.price b { font-family: var(--serif); font-size: 40px; color: var(--hi); font-weight: 700; line-height: 1; }
+.price em { font-style: normal; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink);
+  background: rgba(62,201,184,.13); border: 1px solid rgba(62,201,184,.45); border-radius: 12px; padding: 4px 14px; }
+.permonth { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; text-align: center; }
+.was { font-size: 16px; color: var(--soft); margin-top: 10px; text-align: center; }
+.was s { color: var(--soft); font-weight: 600; text-decoration-color: rgba(255,107,107,.95); text-decoration-thickness: 2.5px; }
+.plan ul { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; width: max-content; max-width: 100%; margin-inline: auto; }
+.plan li { display: flex; gap: 9px; font-size: 13.5px; color: var(--soft); align-items: flex-start; }
+.plan li i { color: var(--hi); font-size: 17px; flex-shrink: 0; margin-top: 2px; }
+.price-promise { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 26px auto 0;
+  max-width: 560px; font-size: 13.5px; color: var(--soft); background: rgba(62,201,184,.07);
+  border: 1px solid rgba(62,201,184,.3); border-radius: 16px; padding: 13px 18px; }
+.price-promise i { color: var(--hi); font-size: 19px; flex-shrink: 0; }
+
+/* faq */
+.faq { max-width: 760px; margin: 36px auto 0; }
+.faq details { border-bottom: 1px solid var(--hair); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; padding: 19px 4px; font-size: 15.5px; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary i { color: var(--muted); transition: transform .2s; flex-shrink: 0; }
+.faq details[open] summary i { transform: rotate(180deg); color: var(--hi); }
+.faq .a { color: var(--soft); font-size: 14px; line-height: 1.8; padding: 0 4px 20px; max-width: 680px; }
+
+/* final cta */
+.final { text-align: center; }
+.final .inner { position: relative; background: linear-gradient(168deg, #16294A 0%, #0E1B33 60%, #0B1526 100%);
+  border: 1px solid var(--line); border-radius: 30px; padding: 64px 28px; overflow: hidden; }
+
+footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
+.foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.foot .fine a { text-decoration: underline; text-underline-offset: 2px; }
+.foot .fine { font-size: 11.5px; color: var(--muted); max-width: 520px; line-height: 1.7; }
+.foot a.mail { color: var(--muted); font-size: 12.5px; }
+.foot a.mail:hover { color: var(--hi); }
+
+/* Opti mascot */
+.opti { pointer-events: none; user-select: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 16px 28px rgba(0,0,0,.45)); }
+@keyframes optiFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+@keyframes optiRock { 0%,100% { transform: rotate(-2.5deg) } 50% { transform: rotate(2.5deg) } }
+@keyframes optiBreathe { 0%,100% { transform: scale(1) } 50% { transform: scale(1.02) } }
+@keyframes optiPop { 0% { transform: translateY(16px) scale(.92); opacity: 0 }
+  62% { transform: translateY(-6px) scale(1.03); opacity: 1 } 100% { transform: none; opacity: 1 } }
+.opti-float { animation: optiFloat 4s ease-in-out infinite; }
+.opti-rock { animation: optiRock 5.5s ease-in-out infinite; transform-origin: 50% 88%; }
+.opti-breathe { animation: optiBreathe 6s ease-in-out infinite; }
+.opti-hero { position: absolute; bottom: -8px; inset-inline-start: -26px; height: 150px; z-index: 2; }
+.opti-calc { position: absolute; top: 2px; inset-inline-end: 26px; height: 140px; }
+.opti-price { position: absolute; bottom: calc(100% - 42px); inset-inline-end: 20px; height: 112px; opacity: 0; }
+#pricing .plans { margin-top: 64px; }
+.opti-price.pop { animation: optiPop .65s var(--ease) .25s forwards; }
+.opti-zen { text-align: center; margin-top: 46px; }
+.opti-zen img { height: 120px; }
+.opti-meet { text-align: center; }
+.opti-meet .vid-card { position: relative; max-width: 400px; margin: 30px auto 0; border-radius: 26px;
+  overflow: hidden; border: 1px solid rgba(123,224,210,.22); background: #0B1526;
+  box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+.opti-meet video { display: block; width: 100%; height: auto; }
+@media (max-width: 1020px) { .opti-meet .vid-card { max-width: 320px; } }
+@media (max-width: 1020px) {
+  .opti-hero { height: 88px; bottom: -6px; inset-inline-start: 4px; }
+  .opti-calc { position: static; display: block; height: 84px; margin: 0 auto 14px; }
+  .opti-price { height: 88px; bottom: calc(100% - 30px); inset-inline-end: 12px; }
+  #pricing .plans { margin-top: 76px; }
+  .opti-zen { margin-top: 34px; }
+  .opti-zen img { height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opti-float, .opti-rock, .opti-breathe { animation: none; }
+  .opti-price, .opti-price.pop { animation: none; opacity: 1; }
+}
+
+/* mobile nav + sticky cta */
+.burger { display: none; background: none; border: 1.5px solid var(--line); border-radius: 12px;
+  width: 42px; height: 42px; cursor: pointer; color: var(--soft); align-items: center; justify-content: center; }
+.mnav, .stickycta { display: none; }
+@media (max-width: 880px) {
+  .nav .links { display: none; }
+  .burger { display: flex; }
+  .nav { gap: 12px; }
+  .nav .cta { margin-inline-start: auto; }
+  .nav .cta .btn { padding: 10px 16px; font-size: 13px; }
+  .mnav { display: block; position: fixed; top: 64px; left: 0; right: 0; z-index: 49;
+    background: rgba(10,17,30,.97); backdrop-filter: blur(14px); border-bottom: 1px solid var(--hair);
+    transform: translateY(-10px); opacity: 0; pointer-events: none; transition: all .25s var(--ease); }
+  .mnav.open { transform: none; opacity: 1; pointer-events: auto; }
+  .mnav a { display: block; padding: 16px 24px; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--hair); }
+  .mnav a:last-child { border-bottom: none; }
+  .mnav a i { color: var(--hi); margin-inline-end: 10px; font-size: 17px; vertical-align: -2px; }
+  .stickycta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 48; display: flex; align-items: center;
+    gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(10,17,30,.96); backdrop-filter: blur(12px); border-top: 1px solid var(--hair);
+    transform: translateY(110%); transition: transform .3s var(--ease); }
+  .stickycta.show { transform: none; }
+  .stickycta .t { flex: 1; min-width: 0; }
+  .stickycta b { font-size: 13.5px; display: block; }
+  .stickycta span { font-size: 11px; color: var(--muted); }
+}
+@media (max-width: 1020px) {
+  .hero { padding: 44px 0 26px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 44px; }
+  .grid3 { grid-template-columns: 1fr; gap: 30px; }
+  .grid3 .card { text-align: center; }
+  .grid3 .card .ico { margin-inline: auto; }
+  .jpath { display: none; }
+  .journey { margin-top: 36px; }
+  .jstep:not(:last-child)::after { content: ""; position: absolute; bottom: -26px; height: 24px; width: 0;
+    border-inline-start: 2px dashed rgba(62,201,184,.4); inset-inline-start: 50%; }
+  .split { grid-template-columns: 1fr; gap: 36px; }
+  .split .phone { order: -1; }
+  .doc-inner { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .clinic-box { grid-template-columns: 1fr; padding: 34px 24px; gap: 30px; }
+  .plans { grid-template-columns: 1fr; }
+  section { padding: 56px 0; }
+  .phone.tilt { transform: none; }
+}
+
+/* video */
+.watch { padding-block: 64px; }
+.watch .vid { position: relative; max-width: 860px; margin: 26px auto 0; aspect-ratio: 16/9; border-radius: 22px; overflow: hidden;
+  background: var(--card); box-shadow: 0 30px 80px -30px rgba(0,0,0,.7), 0 0 0 1px var(--hair); cursor: pointer; }
+.watch .vid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease), filter .4s; }
+.watch .vid:hover img { transform: scale(1.025); filter: brightness(1.06); }
+.watch .vid .play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0;
+  background: var(--hi); color: #06211C; display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 0 0 10px rgba(62,201,184,.18), 0 12px 30px rgba(0,0,0,.45); transition: transform .3s var(--ease); }
+.watch .vid:hover .play { transform: scale(1.08); }
+.watch .vid .play svg { width: 30px; height: 30px; margin-inline-start: 4px; }
+.watch .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.watch .vcap { text-align: center; color: var(--muted); font-size: 14.5px; margin-top: 14px; }
+</style>
+
+<style>
+.mob-only { display: none; }
+@media (min-width: 1021px) { .hero .wrap { grid-template-columns: .95fr 1.05fr; } }
+.pgrid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 1020px) {
+  .desk-only { display: none !important; }
+  .mob-only { display: block; }
+  .pgrid3 { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 34px; }
+  .hero .ctas .btn { width: 100%; }
+  .phone.mob-only { width: min(300px, 78vw); }
+}
+.browser { position: relative; border-radius: 18px; border: 1.5px solid #2A3A57; background: #060B14; overflow: hidden;
+  box-shadow: 0 34px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(91,214,224,.06); }
+.browser .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #0B1322; border-bottom: 1px solid var(--hair); }
+.browser .bar span { width: 9px; height: 9px; border-radius: 50%; background: #23314A; }
+.browser .bar em { font-style: normal; font-size: 11px; color: var(--faint); margin-inline-start: 10px; direction: ltr; }
+.browser img { display: block; width: 100%; }
+.hero-mob { position: absolute; width: 150px; bottom: -34px; inset-inline-start: -26px; border-radius: 24px; border: 1.5px solid #2A3A57;
+  background: #060B14; padding: 6px; box-shadow: 0 24px 50px rgba(0,0,0,.55); transform: rotate(-3deg); }
+.hero-mob img { display: block; width: 100%; border-radius: 18px; }
+.aud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+.aud .card h3 { font-family: var(--serif); font-size: 18px; }
+.aud .card p { margin-top: 6px; }
+.steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 38px; counter-reset: s; }
+.steps4 .card { position: relative; }
+.steps4 .num { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--hi); line-height: 1; margin-bottom: 10px; }
+.shot-split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
+.tiers { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 340px)); gap: 16px; justify-content: center; margin-top: 38px; }
+.tier { position: relative; background: var(--paper); border: 1.5px solid var(--hair); border-radius: 24px; padding: 28px 24px; }
+.tier h3 { font-family: var(--serif); font-size: 22px; }
+.tier .desc { font-size: 13px; color: var(--muted); margin-top: 4px; min-height: 40px; line-height: 1.6; }
+.tier .pp { display: flex; align-items: baseline; gap: 7px; margin-top: 14px; }
+.tier .pp b { font-family: var(--serif); font-size: 44px; color: var(--hi); line-height: 1; }
+.tier .pp span, .tier .pp small { font-size: 13px; color: var(--muted); }
+.tier .ynote { font-size: 12px; color: var(--muted); min-height: 18px; margin-top: 4px; }
+.tier .cap { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--ink);
+  background: rgba(62,201,184,.08); border-radius: 10px; padding: 6px 11px; }
+.tier .cap i { color: var(--hi); font-size: 16px; }
+.tier .ptag { position: absolute; top: -12px; inset-inline-start: 22px; background: var(--hi); color: #0A2620; font-size: 11px;
+  font-weight: 700; border-radius: 20px; padding: 3px 12px; }
+.tier li span { line-height: 1.55; }
+.tier em.soon { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--hi); background: rgba(62,201,184,.1);
+  border-radius: 8px; padding: 1px 7px; margin-inline-start: 4px; white-space: nowrap; }
+.billsw { display: flex; width: max-content; margin: 26px auto 0; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+.billsw button { border: none; background: none; color: var(--soft); font: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 18px;
+  border-radius: 10px; cursor: pointer; }
+.billsw button.on { background: var(--hi); color: #0A2620; }
+.tier.featured { border-color: rgba(62,201,184,.55); background: linear-gradient(180deg, rgba(62,201,184,.07), rgba(13,21,36,.4)); }
+.tier .range { font-size: 13px; color: var(--muted); font-weight: 600; }
+.tier .p { font-family: var(--serif); font-size: 42px; font-weight: 700; color: var(--hi); line-height: 1.1; margin-top: 8px; }
+.tier .u { font-size: 12.5px; color: var(--muted); }
+.tier ul { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 8px; text-align: start; }
+.tier li { display: flex; gap: 8px; font-size: 13.5px; color: var(--soft); }
+.tier li i { color: var(--hi); font-size: 17px; flex-shrink: 0; margin-top: 2px; }
+.founders { display: flex; align-items: center; gap: 14px; max-width: 760px; margin: 26px auto 0; background: rgba(62,201,184,.07);
+  border: 1px solid rgba(62,201,184,.3); border-radius: 18px; padding: 16px 20px; font-size: 14px; color: var(--soft); line-height: 1.7; }
+.founders i { color: var(--hi); font-size: 26px; flex-shrink: 0; }
+@media (max-width: 1020px) {
+  .aud, .steps4 { grid-template-columns: 1fr 1fr; }
+  .shot-split { grid-template-columns: 1fr; }
+  .tiers { grid-template-columns: 1fr; }
+  .hero-mob { width: 110px; inset-inline-start: -6px; bottom: -24px; }
+}
+@media (max-width: 560px) { .aud, .steps4 { grid-template-columns: 1fr; } .lm .row { grid-template-columns: 1fr; } }
+</style>
+<script src="/a11y.js" defer data-bottom="86"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/en/" aria-label="Optimal"><svg width="34" height="34" viewBox="0 0 36 36" style="overflow:visible">
+        <defs><linearGradient id="g1" x1="1" y1="0.6" x2="0" y2="0">
+          <stop offset="0" stop-color="#1E8F76"/><stop offset=".5" stop-color="#2EC49A"/><stop offset="1" stop-color="#5BD6E0"/>
+        </linearGradient></defs>
+        <path d="M 26.03 6.53 A 14 14 0 1 1 9.97 6.53" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 6.53 26.03 A 14 14 0 0 1 9.97 6.53" fill="none" stroke="#49CFD0" stroke-width="3.9" stroke-linecap="round" opacity="0.85"/>
+        <circle cx="9.97" cy="6.53" r="4.6" fill="#3FC9DC" style="animation: glowPulse 2.6s ease-in-out infinite"/>
+        <circle cx="9.97" cy="6.53" r="2.1" fill="#BFF4EE"/>
+        <circle cx="12.6" cy="22" r="1.3" fill="#2EC49A" opacity="0.85"/>
+        <circle cx="17.8" cy="18.4" r="1.6" fill="#3CC9C0"/>
+        <circle cx="23.2" cy="14.4" r="1.9" fill="#5BD6E0"/>
+      </svg><span><b>Optimal</b><small>FOR CLINICS</small></span></a>
+    <nav class="links"><a href="#who">Who it's for</a><a href="#how">How it works</a><a href="#inside">Inside</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/clinics/" style="font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:5px 10px;color:var(--muted)">עב</a></nav>
+    <div class="cta"><button class="btn btn-hi btn-sm" data-lead>Join</button></div>
+    <button class="burger" id="burger" aria-label="menu"><i class="ph-duotone ph-list" style="font-size:21px"></i></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav"><a href="#who">Who it's for</a><a href="#how">How it works</a><a href="#inside">Inside</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/clinics/">עב</a></nav>
+
+<section class="hero">
+  <div class="aura" style="width:480px;height:480px;top:-160px;inset-inline-start:-120px;opacity:.5"></div>
+  <div class="wrap">
+    <div class="rv in">
+      <div class="kicker"><i class="ph-duotone ph-first-aid-kit"></i>For doctors, clinics and testing centers</div>
+      <h1>All your patients,<br><span class="hi">all their trends, on one screen.</span></h1>
+      <p class="sub">Upload a photo of the lab page and every marker is lined up against the optimal range and the patient's previous tests. See at a glance who needs attention, who is due for a re-test, and sign them an action plan that waits in their app.</p>
+      <div class="ctas">
+        <button class="btn btn-hi" data-lead>Join the founding cohort</button>
+        <a class="btn btn-ghost" href="/app/?demo=clinic" data-demo>See the live clinic demo</a>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:12px">No sign-up. Sample data only.</div>
+    </div>
+    <div class="rv in d1" style="position:relative">
+      <div class="aura" style="width:360px;height:360px;top:40px;inset-inline-end:-60px;opacity:.4"></div>
+      <div class="browser desk-only"><div class="bar"><span></span><span></span><span></span><em>optimal.a-webm.com/app</em></div>
+        <img src="/img-clinic/dash-en.jpg" alt="All your patients," loading="eager" width="1600" height="1012"></div>
+      <div class="hero-mob desk-only"><img src="/img-clinic/m-access-en.jpg" alt="" loading="lazy"></div>
+      <div class="phone mob-only" style="margin:0 auto"><img src="/img-clinic/m-dash-en.jpg" alt="" loading="eager"></div>
+    </div>
+  </div>
+</section>
+
+<section id="watch" class="watch" style="padding-top:30px">
+  <div class="wrap">
+    <div class="rv" style="text-align:center"><div class="sec-label">Short video</div><h2>One minute on Optimal for clinics</h2></div>
+    <div class="vid rv" style="cursor:default">
+      <video controls playsinline preload="none" poster="/img-clinic/video-en.jpg" style="width:100%;height:100%;display:block;background:#000"
+        onplay="try{gtag('event','clinic_video_play')}catch(e){}"><source src="/img-clinic/video-en.mp4" type="video/mp4"></video>
+    </div>
+  </div>
+</section>
+
+<section id="who" class="pain">
+  <div class="wrap">
+    <div class="rv" style="text-align:center"><div class="sec-label">Who it's for</div><h2>Built for practitioners who follow patients over time</h2></div>
+    <div class="aud"><div class="card rv d0"><div class="ico"><i class="ph-duotone ph-heartbeat"></i></div><h3>Preventive and longevity medicine</h3><p>Multi-year tracking against optimal ranges, the language you already speak with patients.</p></div><div class="card rv d1"><div class="ico"><i class="ph-duotone ph-stethoscope"></i></div><h3>Private family practice</h3><p>See every patient at once and know who to call back for a re-test.</p></div><div class="card rv d2"><div class="ico"><i class="ph-duotone ph-leaf"></i></div><h3>Dietitians and naturopaths</h3><p>Show patients, on a graph, how the nutrition you built is moving their markers.</p></div><div class="card rv d0"><div class="ico"><i class="ph-duotone ph-flask"></i></div><h3>Testing and biohacking centers</h3><p>Your client gets more than a results page: tracking, trends and a reason to come back.</p></div></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="rv" style="text-align:center"><div class="sec-label">How it works</div><h2>Four steps, no manual typing</h2></div>
+    <div class="steps4"><div class="card rv d0"><div class="num">1</div><div class="ico"><i class="ph-duotone ph-user-plus"></i></div><h3>Add a patient</h3><p>Name, birth year and file number. Thirty seconds.</p></div><div class="card rv d1"><div class="num">2</div><div class="ico"><i class="ph-duotone ph-camera"></i></div><h3>Snap the lab page</h3><p>From any kupa or lab, photo or PDF. Values are read automatically and you confirm.</p></div><div class="card rv d2"><div class="num">3</div><div class="ico"><i class="ph-duotone ph-chart-line-up"></i></div><h3>See what changed</h3><p>Every marker against the optimal range and earlier tests: who improved, who slipped, who is overdue.</p></div><div class="card rv d0"><div class="num">4</div><div class="ico"><i class="ph-duotone ph-signature"></i></div><h3>Sign a plan</h3><p>A short action plan in your name, plus a personal code so the patient can view it in the app.</p></div></div>
+  </div>
+</section>
+
+<section id="inside" style="background:var(--paper);border-block:1px solid var(--hair)">
+  <div class="wrap shot-split">
+    <div class="browser rv desk-only"><div class="bar"><span></span><span></span><span></span><em>optimal.a-webm.com/app</em></div>
+      <img src="/img-clinic/patient-en.jpg" alt="" loading="lazy" width="1600" height="1012"></div>
+    <div class="phone mob-only rv" style="margin:0 auto"><img src="/img-clinic/m-plan-en.jpg" alt="" loading="lazy"></div>
+    <div class="rv d1">
+      <div class="sec-label">Inside</div>
+      <h2>A dashboard that answers one question: who needs me now</h2>
+      <div class="feat-list"><div class="feat"><div class="fi"><i class="ph-duotone ph-warning-circle"></i></div><div><b>Automatic priorities</b><span>Patients sorted by urgency: flagged markers, worsening trends, and overdue tests.</span></div></div><div class="feat"><div class="fi"><i class="ph-duotone ph-clock-countdown"></i></div><div><b>Re-test reminders</b><span>Set how often each patient should test, and the dashboard flags who is past due.</span></div></div><div class="feat"><div class="fi"><i class="ph-duotone ph-clipboard-text"></i></div><div><b>Signed action plans</b><span>Clear steps, a short note and the next test date, signed in your name, with ready templates.</span></div></div><div class="feat"><div class="fi"><i class="ph-duotone ph-device-mobile-camera"></i></div><div><b>Personal patient access</b><span>A personal code per patient: they see only their own graphs and plan, read-only.</span></div></div><div class="feat"><div class="fi"><i class="ph-duotone ph-paint-brush"></i></div><div><b>Your branding</b><span>Your logo and clinic name appear in the patient's app, next to your plan.</span></div></div><div class="feat"><div class="fi"><i class="ph-duotone ph-first-aid-kit"></i></div><div><b>Clinically guided ranges</b><span>Optimal ranges and explanations are set and approved with Dr. Dan Keret.</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="wrap">
+    <div class="promise-head rv"><div class="lock"><i class="ph-duotone ph-shield-check"></i></div><h2>Your patients' data stays yours</h2></div>
+    <div class="pgrid3"><div class="promise-card rv"><i class="ph-duotone ph-lock-key"></i><b>Only the clinic sees it</b><span>No one on the Optimal team views results. Each patient sees only their own profile.</span></div><div class="promise-card rv"><i class="ph-duotone ph-eye-slash"></i><b>Internal notes stay internal</b><span>Notes you write for yourself never reach the patient. They see only a signed plan.</span></div><div class="promise-card rv"><i class="ph-duotone ph-link-break"></i><b>Disconnect in one tap</b><span>Revoke an access code any time, and patients can disconnect themselves.</span></div></div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:30px">
+  <div class="wrap">
+    <div class="rv" style="text-align:center"><div class="sec-label">Plans</div><h2>A plan for every size of practice</h2><p class="lead" style="margin:0 auto">Billed monthly, no commitment. Pay yearly and get two months free.</p></div>
+    <div class="billsw rv" role="group"><button class="on" data-bill="m">Monthly</button><button data-bill="y">Yearly · 2 months free</button></div>
+    <div class="tiers"><div class="tier rv"><h3>Clinic</h3><div class="desc">For a private practice starting multi-year tracking</div><div class="pp"><b class="pm" data-m="290" data-y="242">290</b><span>₪ a month</span></div><div class="ynote" data-y="billed ₪2,900 yearly">&nbsp;</div><div class="cap"><i class="ph-duotone ph-users-three"></i>Up to 50 active patients</div><button class="btn btn-ghost" data-lead style="width:100%;margin-top:14px">Start free</button><ul><li><i class="ph-duotone ph-check-circle"></i><span>Patient dashboard and priorities</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Test capture from a photo or PDF</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Signed action plans and templates</span></li><li><i class="ph-duotone ph-check-circle"></i><span>A personal access code per patient</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Your logo and name in the patient view</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Flags for patients due for a re-test</span></li></ul></div><div class="tier rv featured"><div class="ptag">Best value</div><h3>Professional</h3><div class="desc">For practices with a team and many patients</div><div class="pp"><b class="pm" data-m="590" data-y="492">590</b><span>₪ a month</span></div><div class="ynote" data-y="billed ₪5,900 yearly">&nbsp;</div><div class="cap"><i class="ph-duotone ph-users-three"></i>Up to 200 active patients</div><button class="btn btn-hi" data-lead style="width:100%;margin-top:14px">Start free</button><ul><li><i class="ph-duotone ph-check-circle"></i><span>Everything in Clinic</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Up to 3 team members <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Automatic re-test reminders to patients <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Quarterly branded progress report per patient <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Clinic-wide view: trends and common flags <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Ready action-plan library guided by Dr. Dan Keret <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Data export and priority support <em class='soon'>Coming soon</em></span></li></ul></div><div class="tier rv"><h3>Private label</h3><div class="desc">For centers that want the system under their own name</div><div class="pp"><small class="from">from</small><b class="pm" data-m="1,490" data-y="1,242">1,490</b><span>₪ a month</span></div><div class="ynote" data-y="billed ₪14,900 yearly">&nbsp;</div><div class="cap"><i class="ph-duotone ph-users-three"></i>Up to 1,000 active patients</div><button class="btn btn-ghost" data-lead style="width:100%;margin-top:14px">Start free</button><ul><li><i class="ph-duotone ph-check-circle"></i><span>Everything in Professional</span></li><li><i class="ph-duotone ph-check-circle"></i><span>The system under your name, logo and colors <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Your own web address and emails in your name <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Your own app icon on the patient's phone <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Ranges and content adapted to your method <em class='soon'>Coming soon</em></span></li><li><i class="ph-duotone ph-check-circle"></i><span>Setup, team training and a dedicated account manager</span></li><li><i class="ph-duotone ph-check-circle"></i><span>Bulk data intake from your lab <em class='soon'>Coming soon</em></span></li></ul></div></div>
+    <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px">Above the patient allowance: ₪4 per patient a month. Prices exclude VAT.</div>
+    <div class="founders rv"><i class="ph-duotone ph-crown-simple"></i><div><b>Founding cohort:</b> first 3 months free, full hands-on setup and team training.</div></div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div style="text-align:center" class="rv"><h2>Common questions</h2></div>
+    <div class="faq rv"><details><summary>Do patients need to install anything?<i class="ph-duotone ph-caret-down"></i></summary><div class="a">No. The clinic manages everything and uploads the tests. A patient who wants to see their graphs and plan gets a personal code, opens it in their phone browser, and can add the app to their home screen.</div></details><details><summary>Does it replace our medical records?<i class="ph-duotone ph-caret-down"></i></summary><div class="a">No. Optimal is a tracking layer for blood tests over time, against optimal ranges. Your records stay as they are.</div></details><details><summary>Which tests are captured?<i class="ph-duotone ph-caret-down"></i></summary><div class="a">The common preventive-medicine blood tests: lipids and ApoB, glucose and insulin, liver, kidneys, inflammation, vitamins and more, from any Israeli kupa or lab.</div></details><details><summary>Who sets the optimal ranges?<i class="ph-duotone ph-caret-down"></i></summary><div class="a">Ranges and explanations are set and approved with the clinical guidance of Dr. Dan Keret. Treatment decisions always stay yours.</div></details><details><summary>What about privacy?<i class="ph-duotone ph-caret-down"></i></summary><div class="a">Only the clinic sees its patients' data. No one on the Optimal team views results, and each patient sees only their own profile.</div></details><details><summary>How do we start?<i class="ph-duotone ph-caret-down"></i></summary><div class="a">Leave your details in the short form, and we'll get back to you for an intro call, open the account and guide the setup.</div></details></div>
+    <div class="rv" style="max-width:760px;margin:22px auto 0;font-size:14px;color:var(--soft)">Further reading: <a href="/en/guide/blood-test-tracking-clinic.html" style="color:var(--hi)">The practical guide to blood-test tracking in a clinic</a> · <a href="/en/guide/apob.html" style="color:var(--hi)">ApoB in practice</a> · <a href="/en/guide/insulin-resistance-markers.html" style="color:var(--hi)">Spotting insulin resistance</a></div>
+  </div>
+</section>
+
+<section class="final" style="padding-top:10px">
+  <div class="wrap"><div class="inner rv">
+    <div class="aura" style="width:380px;height:380px;top:-120px;inset-inline-start:30%;opacity:.4"></div>
+    <div style="position:relative"><h2>The first clinics are building this with us</h2><p class="lead" style="margin:14px auto 30px">Limited places in the founding cohort. Leave your details and we'll get back to you.</p>
+      <div class="ctas" style="justify-content:center;display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn btn-hi" data-lead style="padding:15px 36px;font-size:16px">Join the founding cohort</button>
+        <a class="btn btn-ghost" href="/app/?demo=clinic" data-demo>See the live clinic demo</a></div></div>
+  </div></div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand"><span><b style="font-family:var(--serif);font-size:16px">Optimal</b></span></div>
+    <div class="fine">Information in Optimal is for preventive-health tracking and guidance and is not medical advice, diagnosis or treatment.<br>
+      <a href="/en/" style="color:var(--muted)">Home</a> ·
+      <a href="/en/guide/" style="color:var(--muted)">Guides</a> ·
+      <a href="/terms.html" style="color:var(--muted)">Terms</a> ·
+      <a href="/privacy.html" style="color:var(--muted)">Privacy policy</a> ·
+      <a href="/accessibility.html" style="color:var(--muted)">Accessibility</a><br>© Optimal by A-WEB 2026 · All rights reserved</div>
+  </div>
+</footer>
+
+<div class="stickycta" id="stickyCta"><div class="t"><b>Optimal for clinics</b><span>Founding cohort is open</span></div><button class="btn btn-hi btn-sm" data-lead>Join</button></div>
+
+<!--LM-START-->
+<style>
+/* lead modal */
+.lm { position: fixed; inset: 0; z-index: 100; background: rgba(5,9,17,.72); backdrop-filter: blur(6px); display: none;
+  align-items: center; justify-content: center; padding: 18px; }
+.lm.open { display: flex; }
+.lm .box { position: relative; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; background: var(--card);
+  border: 1px solid var(--line); border-radius: 26px; padding: 28px 26px 24px; box-shadow: 0 40px 90px rgba(0,0,0,.6);
+  animation: lmIn .35s var(--ease); }
+@keyframes lmIn { from { opacity: 0; transform: translateY(14px) scale(.98) } to { opacity: 1; transform: none } }
+.lm .x { position: absolute; top: 14px; inset-inline-end: 14px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 22px; }
+.lm h3 { font-family: var(--serif); font-size: 24px; line-height: 1.3; }
+.lm .sub { font-size: 13.5px; color: var(--soft); margin-top: 6px; line-height: 1.7; }
+.lm label { display: block; font-size: 12.5px; font-weight: 700; color: var(--soft); margin: 13px 0 6px; }
+.lm input, .lm select, .lm textarea { width: 100%; background: var(--paper); border: 1.5px solid var(--line); border-radius: 13px;
+  padding: 11px 13px; font: inherit; font-size: 14.5px; color: var(--ink); outline: none; transition: border-color .2s; }
+.lm input:focus, .lm select:focus, .lm textarea:focus { border-color: var(--hi); }
+.lm .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lm .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.lm .kinds button { padding: 10px 8px; border-radius: 12px; border: 1.5px solid var(--line); background: none; color: var(--soft);
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; line-height: 1.35; }
+.lm .kinds button.on { border-color: var(--hi); color: var(--hi); background: rgba(62,201,184,.1); }
+.lm .err { color: #E08A78; font-size: 12.5px; margin-top: 10px; min-height: 1em; }
+.lm .done { text-align: center; padding: 18px 4px 6px; }
+.lm .done i { font-size: 54px; color: var(--hi); }
+.lm .fine { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+@media (max-width: 560px) { .lm .row { grid-template-columns: 1fr; } }
+</style>
+<div class="lm" id="lm" role="dialog" aria-modal="true" aria-labelledby="lmh">
+  <div class="box" dir="ltr">
+    <button class="x" id="lmx" aria-label="Close"><i class="ph-duotone ph-x"></i></button>
+    <form id="lf" novalidate>
+      <h3 id="lmh">Join the founding cohort</h3>
+      <div class="sub">A few quick details and we'll get back to you for an intro call.</div>
+      <label for="f_name">Full name</label><input id="f_name" autocomplete="name" required>
+      <label for="f_clinic">Clinic name</label><input id="f_clinic" autocomplete="organization">
+      <label>Field</label><div class="kinds"><button type="button" data-k="Preventive and longevity medicine">Preventive and longevity medicine</button><button type="button" data-k="Private family practice">Private family practice</button><button type="button" data-k="Dietitians and naturopaths">Dietitians and naturopaths</button><button type="button" data-k="Testing or biohacking center">Testing or biohacking center</button></div>
+      <div class="row">
+        <div><label for="f_phone">Phone</label><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"></div>
+        <div><label for="f_email">Email</label><input id="f_email" type="email" inputmode="email" autocomplete="email" dir="ltr"></div>
+      </div>
+      <label for="f_pat">About how many patients a year?</label><select id="f_pat"><option value=""></option><option>Up to 50</option><option>50 to 200</option><option>200 to 500</option><option>Over 500</option></select>
+      <label for="f_note">Anything we should know? (optional)</label><textarea id="f_note" rows="2"></textarea>
+      <div class="err" id="lerr" aria-live="polite"></div>
+      <button class="btn btn-hi" id="lsend" type="submit" style="width:100%;margin-top:6px">Send</button>
+      <div class="fine">Your details are used only to get back to you. See our privacy policy.</div>
+    </form>
+    <div class="done" id="ldone" hidden>
+      <i class="ph-duotone ph-check-circle"></i>
+      <h3 style="margin-top:10px">Thanks, got it!</h3>
+      <div class="sub">We'll get back to you soon for a short intro call. Meanwhile, take a look at the live demo.</div>
+      <a class="btn btn-ghost" href="/app/?demo=clinic" style="margin-top:18px">See the live clinic demo</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var burger = document.getElementById('burger'), mnav = document.getElementById('mnav');
+  burger.addEventListener('click', function () { mnav.classList.toggle('open'); });
+  mnav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { mnav.classList.remove('open'); }); });
+  var sticky = document.getElementById('stickyCta');
+  var onScroll = function () { var nearEnd = window.scrollY + window.innerHeight > document.body.scrollHeight - 420;
+    sticky.classList.toggle('show', window.scrollY > 650 && !nearEnd); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
+  else { var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }); els.forEach(function (e) { io.observe(e); }); }
+  document.querySelectorAll('[data-bill]').forEach(function (b) { b.addEventListener('click', function () {
+    var y = b.dataset.bill === 'y';
+    document.querySelectorAll('[data-bill]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.tier .pm').forEach(function (p) { p.textContent = y ? p.dataset.y : p.dataset.m; });
+    document.querySelectorAll('.tier .ynote').forEach(function (n) { n.innerHTML = y ? n.dataset.y : '&nbsp;'; });
+  }); });
+  function track(n) { try { gtag('event', n); } catch (e) {} }
+  document.querySelectorAll('[data-demo]').forEach(function (a) { a.addEventListener('click', function () { track('clinic_demo_click'); }); });
+  document.querySelectorAll('.watch .vid[data-yt]').forEach(function (el) {
+    function go() { if (el.dataset.on) return; el.dataset.on = 1; var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + el.dataset.yt + '?autoplay=1&rel=0&modestbranding=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = el.getAttribute('aria-label');
+      el.innerHTML = ''; el.appendChild(f); track('clinic_video_play'); }
+    el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+})();
+</script>
+<script>
+(function () {
+  function track(n) { try { gtag('event', n); } catch (e) {} }
+  var lm = document.getElementById('lm'), lf = document.getElementById('lf'), done = document.getElementById('ldone');
+  var err = document.getElementById('lerr'), send = document.getElementById('lsend'), kind = '';
+  function open() { lm.classList.add('open'); document.body.style.overflow = 'hidden'; track('clinic_lead_open');
+    setTimeout(function () { document.getElementById('f_name').focus(); }, 60); }
+  function close() { lm.classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-lead]').forEach(function (b) { b.addEventListener('click', open); });
+  document.getElementById('lmx').addEventListener('click', close);
+  lm.addEventListener('click', function (e) { if (e.target === lm) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lm.classList.contains('open')) close(); });
+  lm.querySelectorAll('.kinds button').forEach(function (b) { b.addEventListener('click', function () {
+    lm.querySelectorAll('.kinds button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); kind = b.dataset.k; }); });
+  if (/[?&]join=1/.test(location.search)) open();
+  var M = {"name": "Please enter your full name", "contact": "Please enter a valid phone or email", "net": "Something went wrong. Please try again in a moment.", "send": "Send", "sending": "Sending..."};
+  lf.addEventListener('submit', function (e) {
+    e.preventDefault(); err.textContent = '';
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var name = v('f_name'), phone = v('f_phone'), email = v('f_email');
+    if (name.length < 2) { err.textContent = M.name; return; }
+    if (!/^[0-9+\- ]{9,15}$/.test(phone) && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = M.contact; return; }
+    send.disabled = true; send.textContent = M.sending;
+    var K = 'sb_publishable_kzXi2Qrr3WZY2_f1b-KkQg_F8z-3WPE';
+    fetch('https://uxgdffvovqtntwjywlsk.supabase.co/rest/v1/rpc/clinic_lead', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: K, Authorization: 'Bearer ' + K },
+      body: JSON.stringify({ p_name: name, p_clinic: v('f_clinic'), p_kind: kind, p_phone: phone, p_email: email,
+        p_patients: v('f_pat'), p_note: v('f_note'), p_lang: 'en', p_src: (document.referrer || '').slice(0, 100) + ' ' + location.search }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) { lf.hidden = true; done.hidden = false; track('clinic_lead_submit'); return; }
+        err.textContent = d && d.err === 'contact' ? M.contact : d && d.err === 'name' ? M.name : M.net;
+        send.disabled = false; send.textContent = M.send; })
+      .catch(function () { err.textContent = M.net; send.disabled = false; send.textContent = M.send; });
+  });
+})();
+</script>
+<!--LM-END-->
+</body>
+</html>
