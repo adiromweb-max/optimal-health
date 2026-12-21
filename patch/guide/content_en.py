@@ -625,7 +625,7 @@ dict(
 <h2 id="cadence">How often should you test?</h2>
 <ul class="list">
 <li><b>No medical reason, no change:</b> frequent testing isn't needed. In Israel's Maccabi health fund, for example, the test is covered once every two years, and an earlier repeat needs approval <sup><a href="#r5">5</a></sup>.</li>
-<li><b>After starting or changing a supplement:</b> not before about three months. With a half-life of about 15 days, it takes a few months for the level to settle, and testing too early shows a level that hasn't reached its plateau.</li>
+<li><b>After starting or changing a supplement:</b> usually after about six months, and not before three. With a half-life of about 15 days, it takes a few months for the level to settle, and testing too early shows a level that hasn't reached its plateau.</li>
 <li><b>In the same season:</b> vitamin D depends on sun exposure. Comparing a September test with a February test mixes season with real change.</li>
 </ul>
 
@@ -644,9 +644,9 @@ dict(
 ''',
  faq=[('What is a normal vitamin D level?','Per the NIH and IOM, 20 ng/mL (50 nmol/L) or more is adequate for most people, and below 12 indicates deficiency. The Endocrine Society set a target of 30 in 2011, but in 2024 concluded there is not enough evidence for a target level.'),
       ('How do I convert ng/mL to nmol/L?','Multiply by 2.5. 20 ng/mL is 50 nmol/L, and 30 is 75.'),
-      ('How often should vitamin D be tested?','Without a medical reason frequent testing is not needed, and the 2024 guideline advises against routinely testing healthy people. After starting a supplement, test no sooner than about three months, ideally in the same season.'),
+      ('How often should vitamin D be tested?','Without a medical reason frequent testing is not needed, and the 2024 guideline advises against routinely testing healthy people. After starting a supplement, test usually after about six months (not before three), ideally in the same season.'),
       ('Can vitamin D be too high?','Yes, but it is rare and almost always due to high-dose supplements. Per the NIH, toxicity usually occurs above 150 ng/mL, and levels above about 50 to 60 are best avoided.'),
-      ('I take a supplement. Do I need testing?','Not always. If there is a medical reason or your doctor wants to confirm the dose, test about three months after starting. The right dose is your doctor\'s decision.'),
+      ('I take a supplement. Do I need testing?','Not always. If there is a medical reason or your doctor wants to confirm the dose, test about six months after starting. The right dose is your doctor\'s decision.'),
       ('What time of year is best to test?','There is no single right season, but to compare tests it is best to test in the same season each time, since levels depend on sun exposure.')],
  related=['normal-vs-optimal-range','hs-crp','blood-test-tracking-clinic'],
 ),
