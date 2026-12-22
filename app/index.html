@@ -959,8 +959,8 @@ const STR = {
     sv_total: "סה״כ מנות היום",
     win_from: "התחלתי לאכול", win_to: "סיימתי לאכול", win_save: "שמור להיום", win_saved: "נשמר להיום",
     win_hours: "שעות", win_ok: "בתוך היעד", win_long: "מעל 12 שעות", win_short: "פחות מ-8 שעות",
-    win_goal: "היעד: חלון של 8 עד 12 שעות. ככל שהבעיה המטבולית משמעותית יותר, כדאי לכוון לחלון קצר יותר.",
-    bp_t: "יומן לחץ דם ביתי", bp_sub: "2 מדידות בבוקר ו-2 בערב, דקה ביניהן, 7 ימים ברצף. הממוצע של כולן הוא המספר שקובע.",
+    win_goal: "היעד: חלון של 8 עד 12 שעות. זה משפר את רגישות האינסולין ואת התסמונת המטבולית. ככל שהבעיה המטבולית משמעותית יותר, כדאי לכוון לחלון קצר יותר.",
+    bp_t: "יומן לחץ דם ביתי", bp_sub: "3 מדידות בבוקר ו-3 בערב, 2 דקות ביניהן, 7 ימים ברצף. הממוצע של כולן הוא המספר שקובע.",
     bp_open: "פתח את היומן", bp_close: "סגור", bp_date: "תאריך", bp_time: "שעה", bp_reading: "מדידה",
     bp_sys: "עליון", bp_dia: "תחתון", bp_pulse: "דופק", bp_save: "שמור מדידות", bp_saving: "שומר...",
     bp_need: "צריך לפחות מדידה אחת מלאה (עליון ותחתון)", bp_err: "השמירה נכשלה, נסה שוב",
@@ -982,7 +982,7 @@ const STR = {
     hb_window_aria: "הפעל חלון אכילה",
     hb_aff3: "משפיע על: אנזים כבד ALT · המוגלובין מסוכרר ←",
     hb_why_b: "למה זה מתחבר לבדיקות:",
-    hb_why_rest: " יותר ירקות, פירות, קטניות ומזון מותסס מורידים את הדלקת. חלון אכילה של 8 עד 12 שעות עובד ישירות על הסוכר ועל אנזימי הכבד. בדף של כל מדד תראה את ממוצע ההרגלים שלך בתקופה שבין הבדיקות, ליד השינוי בתוצאה.",
+    hb_why_rest: " יותר ירקות, פירות, קטניות ומזון מותסס מורידים את הדלקת. חלון אכילה של 8 עד 12 שעות עובד ישירות על הסוכר, על האינסולין ועל אנזימי הכבד, ומשפר גם את התסמונת המטבולית. בדף של כל מדד תראה את ממוצע ההרגלים שלך בתקופה שבין הבדיקות, ליד השינוי בתוצאה.",
     // tips
     dan_explains: "ד״ר דן קרת מסביר", dan_hebrew: "", dan_lib: "סרטונים של ד״ר דן",
     tips_back: "חזרה לטיפים", tips_next: "הצעד הבא שלך", tips_signed: "נכתב ונחתם בידי",
@@ -1275,8 +1275,8 @@ const STR = {
     sv_total: "Total servings today",
     win_from: "Started eating", win_to: "Finished eating", win_save: "Save for today", win_saved: "Saved for today",
     win_hours: "hours", win_ok: "Within target", win_long: "Over 12 hours", win_short: "Under 8 hours",
-    win_goal: "Target: an 8 to 12 hour window. The bigger the metabolic problem, the shorter the window worth aiming for.",
-    bp_t: "Home blood pressure log", bp_sub: "2 readings in the morning and 2 in the evening, a minute apart, for 7 days in a row. The average of all of them is the number that counts.",
+    win_goal: "Target: an 8 to 12 hour window. It improves insulin sensitivity and metabolic syndrome. The bigger the metabolic problem, the shorter the window worth aiming for.",
+    bp_t: "Home blood pressure log", bp_sub: "3 readings in the morning and 3 in the evening, 2 minutes apart, for 7 days in a row. The average of all of them is the number that counts.",
     bp_open: "Open the log", bp_close: "Close", bp_date: "Date", bp_time: "Time", bp_reading: "Reading",
     bp_sys: "Systolic", bp_dia: "Diastolic", bp_pulse: "Pulse", bp_save: "Save readings", bp_saving: "Saving...",
     bp_need: "Enter at least one full reading (systolic and diastolic)", bp_err: "Saving failed, please try again",
@@ -1298,7 +1298,7 @@ const STR = {
     hb_window_aria: "Toggle eating window",
     hb_aff3: "Affects: ALT liver enzyme · HbA1c →",
     hb_why_b: "Why this connects to your tests:",
-    hb_why_rest: " More vegetables, fruit, legumes and fermented food bring inflammation down. An 8 to 12 hour eating window works directly on blood sugar and liver enzymes. Each marker's page shows your habit averages for the period between tests, next to the change in the result.",
+    hb_why_rest: " More vegetables, fruit, legumes and fermented food bring inflammation down. An 8 to 12 hour eating window works directly on blood sugar, insulin and liver enzymes, and also improves metabolic syndrome. Each marker's page shows your habit averages for the period between tests, next to the change in the result.",
     // tips
     dan_explains: "Dr. Dan Keret explains", dan_hebrew: "Video in Hebrew", dan_lib: "Videos by Dr. Dan",
     tips_back: "Back to tips", tips_next: "Your next step", tips_signed: "Written and signed by",
@@ -1382,7 +1382,7 @@ const MARKERS_EN = {
     insight: "You've nearly doubled the value since 2022 and reached the optimal range. The supplement is working - keep the same dose.",
     edu: { what: "A hormone your body makes from sunlight; the test measures the reserve in your blood.",
       why: "Immunity, bone, muscle and mood. Most people run low despite plenty of sun around them.",
-      improve: "A daily supplement of 1000-2000 IU with a meal that contains fat. Retest after 3 months.",
+      improve: "A daily supplement of 1000-2000 IU with a meal that contains fat. Retest after 6 months.",
       doctor: "Below 20? A loading dose under a doctor's guidance. Above 80? Dial it down." } },
   ldl: { name: "LDL cholesterol", hook: "The familiar 'bad cholesterol', and why it doesn't tell the whole story alone",
     insight: "A consistent four-year decline into the optimal range. Together with the falling ApoB, an excellent lipid picture.",
@@ -1739,7 +1739,7 @@ let MARKERS = [
     habits: [],
     edu: { what: "הורמון שהגוף מייצר מהשמש; הבדיקה מודדת את המאגר בדם.",
       why: "חיסון, עצם, שריר ומצב רוח. רוב הישראלים בחסר למרות השמש.",
-      improve: "תוסף יומי 1000-2000 יחידות עם ארוחה שומנית. בדיקה חוזרת אחרי 3 חודשים.",
+      improve: "תוסף יומי 1000-2000 יחידות עם ארוחה שומנית. בדיקה חוזרת אחרי 6 חודשים.",
       doctor: "מתחת 20 - מינון העמסה בליווי רופא. מעל 80 - להוריד." } },
   { code: "ldl", he: "כולסטרול LDL", cat: "לב וכלי דם", unit: "mg/dL", optMax: 100, stdMax: 130,
     hist: [{ y: "2022", v: 118 }, { y: "2023", v: 112 }, { y: "2024", v: 104 }, { y: "2025", v: 96 }],
@@ -1931,7 +1931,7 @@ let TIPS = [
     body: "לא צריך צום קיצוני. כשמרכזים את האכילה בחלון קבוע של 8 עד 12 שעות ביום, האינסולין יורד והכבד מקבל הפסקה יומית מהעומס.",
     deep: ["בשעות ללא אוכל הגוף עובר ממצב אחסון למצב תחזוקה: האינסולין יורד והתאים מפנים משאבים לתיקון ומיחזור.",
       "הצעד הראשון פשוט: להקדים את ארוחת הערב, ומהסיום שלה ועד הארוחה הראשונה למחרת לשתות רק מים, תה או קפה בלי סוכר ובלי חלב. חלון של 12 שעות זה כבר הישג מטבולי.",
-      "ככל שהבעיה המטבולית משמעותית יותר, למשל סוכר בצום גבוה, תנגודת לאינסולין או כבד שומני, כדאי לצמצם בהדרגה את החלון אל מתחת ל-12 שעות, עד 8 שעות. מי שמקבל טיפול תרופתי לסוכרת, יתאם את זה קודם עם הרופא."] },
+      "ככל שהבעיה המטבולית משמעותית יותר, למשל סוכר בצום גבוה, תנגודת לאינסולין או כבד שומני, כדאי לצמצם בהדרגה את החלון אל מתחת ל-12 שעות, עד 8 שעות. מי שמקבל טיפול תרופתי לסוכרת או ללחץ דם, יתאם את זה קודם עם הרופא."] },
   { id: 6, tag: "שינה", icon: Sparkles, title: "חדר קריר, שינה עמוקה",
     body: "חדר של 18-20 מעלות ומקלחת חמה לפני השינה - שדרוג עמוק בלי אף גאדג׳ט." },
 ];
@@ -1963,7 +1963,7 @@ const TIPS_EN = {
     body: "No extreme fasting needed. Keeping your eating inside a steady 8 to 12 hour window each day lowers insulin and gives your liver a daily break.",
     deep: ["In the hours without food, the body shifts from storage mode to maintenance mode: insulin drops and cells redirect resources to repair and recycling.",
       "The first step is simple: eat dinner earlier, and from the end of dinner until your first meal the next day drink only water, tea or coffee with no sugar and no milk. A 12-hour window is already a metabolic win.",
-      "The bigger the metabolic problem, such as high fasting glucose, insulin resistance or fatty liver, the more it is worth gradually narrowing the window below 12 hours, down to 8. If you take medication for diabetes, coordinate this with your doctor first."] },
+      "The bigger the metabolic problem, such as high fasting glucose, insulin resistance or fatty liver, the more it is worth gradually narrowing the window below 12 hours, down to 8. If you take medication for diabetes or blood pressure, coordinate this with your doctor first."] },
   6: { title: "A cool room, deeper sleep",
     body: "A bedroom at 18-20 degrees and a warm shower before bed - a deep upgrade with zero gadgets." },
 };
@@ -4529,6 +4529,7 @@ function UploadInner() {
           style={{ ...btn(true), width: "100%", justifyContent: "center", marginTop: 12 }}>
           <Ph name="clipboard-text" size={16} /> {T("up_paste_btn")}
         </button>
+        <div style={{ marginTop: 14 }}><LiverUS /></div>
         <Card style={{ marginTop: 14, padding: "15px 18px" }}>
           <div style={{ fontWeight: 700, fontSize: 13.5, marginBottom: 9, display: "flex", alignItems: "center", gap: 7 }}>
             <Ph name="question" size={15} color={C.hi} /> {T("up_help_title")}

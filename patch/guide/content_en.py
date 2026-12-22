@@ -870,9 +870,9 @@ dict(
  slug='home-blood-pressure', group='b2c', icon='heartbeat', published='2026-12-21',
  title='Home Blood Pressure Monitoring Done Right: the 7-Day Protocol, Thresholds and Common Errors | Optimal',
  h1='Home blood pressure monitoring: how to do it right',
- desc='How to measure blood pressure at home per the guidelines: 7 days, 2 readings morning and evening, average, thresholds (135/85 in Europe, 130/80 in the US), cuff and posture, and which mistakes raise a reading by up to 20 mmHg.',
+ desc='How to measure blood pressure at home: 7 days, 3 readings morning and evening, average, thresholds (135/85 in Europe, 130/80 in the US), cuff and posture, and which mistakes raise a reading by up to 20 mmHg.',
  kicker='Daily habits',
- summary='<b>Proper home blood pressure monitoring means 7 days of readings, 2 in the morning and 2 in the evening one minute apart, averaged together.</b> Per the European Society of Hypertension, a home average of 135/85 or more indicates hypertension. Home readings are more reliable than a single office reading, but only when done right: the right cuff size, seated with your back supported and arm at heart level, and no talking.',
+ summary='<b>Proper home blood pressure monitoring means 7 days of readings, 3 in the morning and 3 in the evening two minutes apart, averaged together.</b> Per the European Society of Hypertension, a home average of 135/85 or more indicates hypertension. Home readings are more reliable than a single office reading, but only when done right: the right cuff size, seated with your back supported and arm at heart level, and no talking.',
  read=8,
  toc=[('glance','At a glance: protocol and thresholds'),('why','Why measure at home'),('protocol','The 7-day protocol'),('posture','Posture and preparation'),('cuff','The cuff and the device'),('thresholds','Reading your average'),('errors','Common errors and how much they mislead'),('track','Tracking the habit')],
  body='''
@@ -880,7 +880,7 @@ dict(
 <div class="tbl"><table>
 <tr><th>Topic</th><th>Recommendation</th><th>Source</th></tr>
 <tr><td>Duration</td><td>7 days, never fewer than 3</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
-<tr><td>Readings per day</td><td>2 in the morning and 2 in the evening, one minute apart</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Readings per day</td><td>3 in the morning and 3 in the evening, two minutes apart. European guidelines settle for 2 readings one minute apart; Optimal follows Dr. Dan Keret's recommendation</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
 <tr><td>Before measuring</td><td>5 minutes seated. No caffeine, smoking, food or exercise in the previous 30 minutes</td><td>ESH, CDC <sup><a href="#r1">1</a></sup><sup><a href="#r4">4</a></sup></td></tr>
 <tr><td>Hypertension on home average</td><td>135/85 or more (Europe). 130/80 per US guidelines</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
 <tr><td>Device</td><td>Validated upper-arm device, not a wrist device</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
@@ -894,8 +894,8 @@ dict(
 <p>Per the European Society of Hypertension (ESH) position paper <sup><a href="#r1">1</a></sup>:</p>
 <ol class="list">
 <li><b>7 consecutive days</b>, and never fewer than 3. Regular workdays are preferred.</li>
-<li><b>Morning:</b> 2 readings one minute apart, before breakfast and before blood pressure medication if you take it.</li>
-<li><b>Evening:</b> another 2 readings one minute apart.</li>
+<li><b>Morning:</b> 3 readings two minutes apart, before breakfast and before blood pressure medication if you take it.</li>
+<li><b>Evening:</b> another 3 readings two minutes apart.</li>
 <li><b>Average all readings.</b> That's the number you take to your doctor, not the highest or lowest reading.</li>
 </ol>
 <p class="muted">Some protocols discard the first day. Per ESH, discarding it makes little difference when you measure for 7 days <sup><a href="#r1">1</a></sup>. Some protocols add a third reading each time. What matters most is consistency.</p>
@@ -940,7 +940,7 @@ dict(
 <p>In the blood pressure log in the app's Habits tab, you record each reading with date and time. Optimal calculates a daily average and an average of your last 7 measurement days, which is the number to bring to your doctor. Between one blood test and the next you see these averages alongside ApoB and blood lipids, so the cardiovascular picture is complete.</p>
 <div class="cta-card"><div><b>A blood pressure log with a weekly average</b><span>In Optimal's Habits tab you record readings and get a daily and weekly average ready for your doctor, next to your blood markers.</span></div><a class="btn btn-hi" href="/app/">Open the Habits tab</a></div>
 ''',
- faq=[('How do I measure blood pressure at home correctly?','For 7 days, take 2 readings in the morning and 2 in the evening one minute apart, after 5 minutes seated with your back supported, feet flat and arm at heart level. Average all the readings.'),
+ faq=[('How do I measure blood pressure at home correctly?','For 7 days, take 3 readings in the morning and 3 in the evening two minutes apart, after 5 minutes seated with your back supported, feet flat and arm at heart level. Average all the readings.'),
       ('What counts as high blood pressure at home?','Per the European Society of Hypertension, a home average of 135/85 or more. US guidelines use a lower threshold of 130/80.'),
       ('Is a wrist monitor good enough?','The European Society of Hypertension does not recommend it. A clinically validated upper-arm device with the right cuff size is better. Smartwatches are also not currently recommended for diagnosis.'),
       ('Why is my home reading different from the clinic?','At the clinic, blood pressure is affected by the visit itself, the trip and lack of rest. Some people are high only at the clinic, others normal at the clinic and high in daily life. A one-week home average shows the real picture.'),
