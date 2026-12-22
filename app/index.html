@@ -778,7 +778,7 @@ const STR = {
     above: "מעל", upto: "עד",
     fv_gap: "תקין במעבדה עדיין לא אומר מיטבי - הפער בין שני הטווחים הוא בדיוק מה שאופטימל עוקבת אחריו בשבילך.",
     your_insight: "התובנה שלך",
-    video_strip: "אופטי מסביר את המדד הזה בדקותיים", video_title: "סרטון הסבר",
+    video_strip: "אופטי מסביר את המדד הזה בכמה דקות", video_title: "סרטון הסבר",
     habits_improve: "הרגלים שמשפרים את המדד:",
     refs_title: "העוגן המדעי",
     refs_note: "הטווחים, התוכן והאסמכתאות במדד זה נקבעים ונחתמים בידי הסמכות הקלינית של אופטימל",
@@ -1094,7 +1094,7 @@ const STR = {
     above: "Above", upto: "Up to",
     fv_gap: "Normal at the lab still doesn't mean optimal. The gap between those two ranges is exactly what Optimal tracks for you.",
     your_insight: "Your insight",
-    video_strip: "Opti explains this marker in two minutes", video_title: "Explainer video",
+    video_strip: "Opti explains this marker in a few minutes", video_title: "Explainer video",
     habits_improve: "Habits that improve this marker:",
     refs_title: "The science behind it",
     refs_note: "The ranges, content and references for this marker are set and signed off by Optimal's clinical authority",
@@ -1668,7 +1668,9 @@ const testList = () => (typeof isEN === "function" && isEN() ? TEST_LIST_EN : TE
 
 // ─── Data (unchanged from v3) ───────────────────────────────
 // סרטוני הסבר מהערוץ: קוד מדד -> מזהה סרטון יוטיוב. מתמלא כשפרקים עולים לערוץ.
-const MARKER_VIDEOS = {};
+// סרטוני הערוץ לפי שפה. אנגלית מוצגת רק כשיש פרק באנגלית.
+const MARKER_VIDEOS_BY_LANG = { he: { apob: "jXejzfwYhs0" }, en: {} };
+const MARKER_VIDEOS = new Proxy({}, { get: (_, k) => (MARKER_VIDEOS_BY_LANG[LANG] || {})[k] });
 // קו סקרנות: שורת משיכה אחת לכל מדד ברשימה - מוצגת לכולם, מושכת פנימה להסבר
 const MARKER_HOOKS = {
   apob: "המספר שחשוב יותר מהכולסטרול הכללי",

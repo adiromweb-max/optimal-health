@@ -204,6 +204,9 @@ dict(
  related=['apob','hba1c','blood-test-tracking-clinic'],
 ),
 dict(
+ video=dict(id='jXejzfwYhs0', name='הכולסטרול שלך מסתיר ממך משהו (ApoB)', date='2026-12-22', dur='PT3M28S',
+   desc='אופטי ומר כולסטרול מסבירים מה זה ApoB, למה LDL תקין לא תמיד מספיק, ומה עושים כששני המדדים לא מסכימים.',
+   cap='הפרק בערוץ של אופטימל: מה זה ApoB, בשלוש וחצי דקות.'),
  slug='apob', group='b2c', icon='heartbeat',
  title='ApoB: הבדיקה שמנבאת סיכון לב טוב יותר מ-LDL | אופטימל',
  h1='ApoB: הבדיקה שמנבאת סיכון לב טוב יותר מ-LDL',
