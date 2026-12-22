@@ -39,10 +39,10 @@ dict(
 <tr><th>Marker</th><th>Common reference point</th><th>Source</th></tr>
 <tr><td>ApoB</td><td>Below 100, 80 or 65 mg/dL by risk level</td><td>ESC/EAS 2019 <sup><a href="#r1">1</a></sup></td></tr>
 <tr><td>Lp(a)</td><td>Above 50 mg/dL (about 125 nmol/L) indicates higher risk</td><td>EAS 2022 <sup><a href="#r2">2</a></sup></td></tr>
-<tr><td>HbA1c</td><td>5.7% to 6.4% is prediabetes</td><td>ADA <sup><a href="#r5">5</a></sup></td></tr>
-<tr><td>HOMA-IR</td><td>No single cutoff; 2 to 3 used in practice, 2.5 and above in NHANES</td><td>MDCalc <sup><a href="#r3">3</a></sup></td></tr>
+<tr><td>HbA1c</td><td>5.7% to 6.4% is prediabetes per the ADA. Israeli health funds mark normal up to 5.7%, with prediabetes from 5.8% to 6.4%</td><td>ADA <sup><a href="#r5">5</a></sup></td></tr>
+<tr><td>HOMA-IR</td><td>Optimal up to 1, normal up to 2.5, above 2.5 means insulin resistance (the NHANES cutoff)</td><td>MDCalc <sup><a href="#r3">3</a></sup></td></tr>
 <tr><td>TG to HDL</td><td>3.0 and above (mg/dL units) identifies insulin resistance</td><td>McLaughlin 2003 <sup><a href="#r4">4</a></sup></td></tr>
-<tr><td>hs-CRP</td><td>Below 1 low risk, 1 to 3 average, above 3 high</td><td>AHA/CDC 2003 <sup><a href="#r6">6</a></sup></td></tr>
+<tr><td>CRP</td><td>Below 1 mg/L low risk, 1 to 3 average, above 3 high. Israeli health funds mark normal up to 5 (or 0.5 mg/dL)</td><td>AHA/CDC 2003 <sup><a href="#r6">6</a></sup></td></tr>
 </table></div>
 <p class="muted">Why the lab range isn't enough, and how an optimal range is built: <a href="/en/guide/normal-vs-optimal-range.html">normal vs optimal range</a>. The table is a starting point, not a substitute for clinical judgment. In Optimal, optimal ranges and explanations are set with the clinical guidance of Dr. Dan Keret.</p>
 <h2 id="cadence">How often to test</h2>
@@ -129,14 +129,15 @@ dict(
 <tr><th>Marker</th><th>What's usually tested</th><th>Evidence-based decision point</th><th>Guide</th></tr>
 <tr><td>ApoB</td><td>Not always in the routine panel</td><td>Target below 100, 80 or 65 mg/dL by risk <sup><a href="#r4">4</a></sup></td><td><a href="/en/guide/apob.html">ApoB guide</a></td></tr>
 <tr><td>Lp(a)</td><td>Rarely tested</td><td>50 mg/dL (125 nmol/L) or more enhances risk <sup><a href="#r6">6</a></sup></td><td><a href="/en/guide/lpa.html">Lp(a) guide</a></td></tr>
-<tr><td>HbA1c</td><td>In the routine panel</td><td>Below 5.7% normal, 5.7% to 6.4% prediabetes <sup><a href="#r5">5</a></sup></td><td><a href="/en/guide/hba1c.html">HbA1c guide</a></td></tr>
+<tr><td>HbA1c</td><td>In the routine panel</td><td>Israeli health funds: normal up to 5.7%, prediabetes 5.8% to 6.4%. The ADA starts prediabetes at 5.7% <sup><a href="#r5">5</a></sup></td><td><a href="/en/guide/hba1c.html">HbA1c guide</a></td></tr>
 <tr><td>Fasting glucose</td><td>In the routine panel</td><td>100 to 125 mg/dL is prediabetes <sup><a href="#r5">5</a></sup></td><td><a href="/en/guide/hba1c.html">HbA1c vs glucose</a></td></tr>
-<tr><td>HOMA-IR</td><td>Not calculated on most reports</td><td>No single cutoff; 2 to 3 used in practice</td><td><a href="/en/guide/insulin-resistance-markers.html">Insulin resistance</a></td></tr>
-<tr><td>Triglyceride to HDL</td><td>Not calculated</td><td>3.0 or more points to insulin resistance</td><td><a href="/en/calc/trig-hdl.html">Calculator</a></td></tr>
+<tr><td>HOMA-IR</td><td>Not calculated on most reports</td><td>Optimal up to 1, normal up to 2.5, above 2.5 insulin resistance</td><td><a href="/en/guide/insulin-resistance-markers.html">Insulin resistance</a></td></tr>
+<tr><td>Triglyceride to HDL</td><td>Not calculated</td><td>Optimal up to 2. 3.0 or more points to insulin resistance</td><td><a href="/en/calc/trig-hdl.html">Calculator</a></td></tr>
 <tr><td>ALT</td><td>Lab upper limit</td><td>Truly healthy: 29 to 33 IU/L in men, 19 to 25 in women <sup><a href="#r3">3</a></sup></td><td><a href="/en/guide/fatty-liver-masld-markers.html">Fatty liver markers</a></td></tr>
-<tr><td>Triglycerides</td><td>In the lipid panel</td><td>Persistently 175 mg/dL or more enhances risk <sup><a href="#r6">6</a></sup></td><td><a href="/en/guide/fatty-liver-masld-markers.html">Fatty liver markers</a></td></tr>
-<tr><td>hs-CRP</td><td>Often standard CRP instead</td><td>Below 1 low, 1 to 3 average, above 3 high (mg/L) <sup><a href="#r8">8</a></sup></td><td><a href="/en/guide/hs-crp.html">hs-CRP guide</a></td></tr>
-<tr><td>Vitamin D</td><td>25(OH)D</td><td>No consensus: 20 ng/mL per the IOM, 30 per the Endocrine Society in 2011 <sup><a href="#r7">7</a></sup></td><td><a href="/en/guide/vitamin-d.html">Vitamin D guide</a></td></tr>
+<tr><td>Triglycerides</td><td>In the lipid panel</td><td>Normal up to 150 mg/dL, optimal up to 100. US guidelines treat persistently 175 or more as risk-enhancing <sup><a href="#r6">6</a></sup></td><td><a href="/en/guide/fatty-liver-masld-markers.html">Fatty liver markers</a></td></tr>
+<tr><td>CRP</td><td>Israeli health funds run standard CRP, normal up to 5 mg/L (0.5 mg/dL)</td><td>Optimal up to 1 mg/L (0.1 mg/dL). Below 1 low, 1 to 3 average, above 3 high <sup><a href="#r8">8</a></sup></td><td><a href="/en/guide/hs-crp.html">CRP guide</a></td></tr>
+<tr><td>Fasting insulin</td><td>Not in most panels, but covered</td><td>Optimal up to 5 uIU/mL</td><td><a href="/en/guide/insulin-resistance-markers.html">Insulin resistance</a></td></tr>
+<tr><td>Vitamin D</td><td>25(OH)D</td><td>No consensus: 20 ng/mL per the IOM, 30 per the Endocrine Society in 2011 <sup><a href="#r7">7</a></sup>. Optimal's target: 40 to 70</td><td><a href="/en/guide/vitamin-d.html">Vitamin D guide</a></td></tr>
 </table></div>
 <p class="muted">The table summarizes decision points from guidelines and studies and does not replace medical judgment. The right target for each person depends on their overall risk, which the doctor determines.</p>
 
@@ -241,7 +242,7 @@ dict(
 <p>The most direct measure of compensation. There is no single cutoff across labs, so it matters most to look at <b>your own trend</b> over time, from the same lab. Insulin that rises gradually between tests deserves attention even when it is within range.</p>
 <h2 id="homa">HOMA-IR</h2>
 <p>A calculated index combining fasting glucose and insulin: glucose (mg/dL) times insulin, divided by 405.</p>
-<p>There is no single accepted cutoff. Values of 2 to 3 are used in practice, and the US NHANES study used 2.5 and above <sup><a href="#r1">1</a></sup>. Cutoffs are lower in Asian populations.</p>
+<p>Optimal's target: <b>optimal up to 1, normal up to 2.5, and above 2.5 means insulin resistance</b>. That is also the cutoff the US NHANES study used <sup><a href="#r1">1</a></sup>. Cutoffs are lower in Asian populations.</p>
 <h2 id="tghdl">Triglyceride to HDL ratio</h2>
 <p>Calculated from any routine lipid panel. In a study in the Annals of Internal Medicine, a ratio of 3.0 or more (mg/dL units) identified overweight people with insulin resistance <sup><a href="#r2">2</a></sup>. <a href="/en/calc/trig-hdl.html">Ratio calculator</a>.</p>
 <h2 id="a1c">HbA1c</h2>
@@ -384,7 +385,7 @@ dict(
 <div class="cta-card"><div><b>HbA1c, glucose and insulin on one chart</b><span>Optimal plots all three over the years, calculates HOMA-IR from each test, and shows what moved first.</span></div><a class="btn btn-hi" href="/app/?demo=1">Peek at the demo</a></div>
 <p>Practitioners: <a href="/en/clinics/">Optimal for clinics</a> automatically flags patients whose HbA1c enters the prediabetes range or rises on two consecutive tests.</p>
 ''',
- faq=[('Is an HbA1c of 5.6% normal?','Per the American Diabetes Association, below 5.7% is normal. Still, look at the trend: if it has crept up in recent years, or fasting insulin is high, it is worth discussing with your doctor.'),
+ faq=[('Is an HbA1c of 5.6% normal?','Yes. Most Israeli health funds count up to 5.7% as normal, with prediabetes from 5.8% to 6.4% (Maccabi recently moved its cutoff to 5.6%). Still, look at the trend: if it has crept up in recent years, or fasting insulin is high, it is worth discussing with your doctor.'),
       ('Do I need to fast for an HbA1c test?','No. HbA1c reflects a three-month average and is not affected by your last meal. If glucose or insulin are drawn at the same time, those do require at least 8 hours of fasting.'),
       ('How can HbA1c be normal while fasting glucose is high?','The two measure different things: one moment in the morning versus a three-month average. A consistent gap is a reason for a work-up with your doctor, since conditions such as anemia can affect HbA1c.'),
       ('What is eAG?','Estimated average glucose, calculated from HbA1c as 28.7 times HbA1c minus 46.7. For example, an HbA1c of 5.7% corresponds to an average glucose of about 117 mg/dL.'),
@@ -436,7 +437,7 @@ dict(
 <p>For fatty liver to be classed as MASLD, at least one of these five is needed <sup><a href="#r9">9</a></sup>:</p>
 <div class="tbl"><table>
 <tr><th>Criterion</th><th>Threshold</th></tr>
-<tr><td>Weight or waist</td><td>BMI above 25 (above 23 in Asian populations), or waist above 94 cm in men and 80 cm in women</td></tr>
+<tr><td>Weight or waist</td><td>BMI above 25 (above 23 in Asian populations), or waist above 94 cm in men and 80 cm in women. The metabolic syndrome definition uses higher cutoffs: above 102 cm in men and 88 in women, or a waist-to-hip ratio above 0.9 in men and 0.85 in women</td></tr>
 <tr><td>Glucose</td><td>Fasting glucose 100 mg/dL or more, or <a href="/en/guide/hba1c.html">HbA1c</a> 5.7% or more, or type 2 diabetes</td></tr>
 <tr><td>Blood pressure</td><td>130/85 or more, or on treatment</td></tr>
 <tr><td>Triglycerides</td><td>150 mg/dL or more, or on lipid-lowering treatment</td></tr>
@@ -465,7 +466,7 @@ dict(
 <h2 id="next">What comes after FIB-4?</h2>
 <ol class="list">
 <li><b>Low FIB-4:</b> keep following up. Per AASLD, recalculate every 1 to 2 years with diabetes, prediabetes or two or more metabolic risk factors, and every 2 to 3 years otherwise <sup><a href="#r8">8</a></sup>.</li>
-<li><b>FIB-4 of 1.3 or more:</b> a second test, usually FibroScan (liver stiffness) or the ELF blood test. A FibroScan below 8 kPa suggests low risk <sup><a href="#r8">8</a></sup>.</li>
+<li><b>FIB-4 of 1.3 or more:</b> a second test, usually FibroScan (liver stiffness) or the ELF blood test. A FibroScan below 8 kPa suggests low risk <sup><a href="#r8">8</a></sup>. In Israel, health funds don't calculate FIB-4 routinely, and FibroScan referrals usually come from a liver specialist. So it's worth calculating FIB-4 yourself and bringing the result to your doctor.</li>
 <li><b>Intermediate or high results:</b> assessment by a liver specialist, who decides on further work-up.</li>
 </ol>
 <p>Per the European guidelines, who should be actively checked: people with type 2 diabetes, people with abdominal obesity plus at least one more metabolic risk factor, and people with abnormal liver tests <sup><a href="#r3">3</a></sup>.</p>
@@ -531,6 +532,7 @@ dict(
 
 <h2 id="units">The units trap: mg/L vs mg/dL</h2>
 <p>Guideline cutoffs (1, 2 and 3) are in <b>mg/L</b>. Some labs report CRP in <b>mg/dL</b>, a unit 10 times larger. A value of 0.3 mg/dL equals 3 mg/L, already at the high-risk threshold, even though it looks like a small number.</p>
+<div class="callout"><i class="ph-duotone ph-map-pin"></i><div><b>In Israel, in practice:</b> health funds run standard CRP, not hs-CRP, and reports mark normal up to 5 mg/L (0.5 mg/dL). At Optimal, following Dr. Dan Keret, the optimal target is up to 1 mg/L (0.1 mg/dL), and above 5 (0.5) signals inflammation.</div></div>
 <div class="callout"><i class="ph-duotone ph-warning-circle"></i><div><b>Rule of thumb:</b> if your result is in mg/dL, multiply by 10 before comparing with the table. A good tracking system does this conversion automatically, so a multi-year chart never mixes units.</div></div>
 
 <h2 id="why">Why inflammation matters for the heart: what the studies show</h2>
@@ -631,7 +633,8 @@ dict(
 
 <h2 id="high">When is the level too high?</h2>
 <p>Vitamin D toxicity is rare and almost always comes from high-dose supplements, not from sun or food. Per the NIH, in toxicity the level is usually above 150 ng/mL (375 nmol/L), and it shows up mainly as high blood calcium <sup><a href="#r1">1</a></sup>. The US Food and Nutrition Board advises avoiding levels above about 50 to 60 ng/mL <sup><a href="#r1">1</a></sup>.</p>
-<p>The adult upper intake limit is 4,000 IU (100 mcg) a day, and the recommended intake is 600 IU up to age 70 and 800 IU above 70 <sup><a href="#r1">1</a></sup>. The right dose for each person is the doctor's decision.</p>
+<p>The adult upper intake limit is 4,000 IU (100 mcg) a day, and the recommended intake is 600 IU up to age 70 and 800 IU above 70 <sup><a href="#r1">1</a></sup>. The right dose for each person is the doctor's decision.*</p>
+<p class="muted">* Dr. Dan Keret, Optimal's clinical advisor, recommends a target of 40 to 70 ng/mL. Reaching it usually takes 4,000 to 6,000 IU a day, more than the general upper limit, so only under a doctor's supervision with repeat blood tests.</p>
 
 <h2 id="evidence">What did the large trials find?</h2>
 <p>The US VITAL trial tested 2,000 IU of vitamin D3 a day against placebo. The supplement did not reduce heart attacks, strokes or cardiovascular deaths, did not reduce the main cancer types, and in the ancillary study of 25,871 participants over 5.3 years it did not reduce fractures either <sup><a href="#r1">1</a></sup>. These trials are part of why the 2024 guideline dropped the target for healthy people.</p>
@@ -834,7 +837,7 @@ dict(
 <p>In the early-window trial, morning blood pressure fell by 11 mmHg systolic and 10 diastolic with no weight loss <sup><a href="#r1">1</a></sup>. In the 10-hour trial in metabolic syndrome, blood pressure fell 5/6 mmHg and LDL fell 11%, but there was no control group and most participants were already on medication <sup><a href="#r2">2</a></sup>.</p>
 
 <h2 id="caveat">The 91% headline, and why to be careful with it</h2>
-<p>In 2024 an abstract presented at an American Heart Association meeting linked an eating window under 8 hours to a 91% higher risk of cardiovascular death. The data came from about 20,000 Americans, but the window was calculated from just two days of self-reported intake, and the abstract had not been peer reviewed at the time <sup><a href="#r6">6</a></sup>. It's an observational finding that can't prove cause, but it's a good reason not to shorten your window drastically without supervision, and to prefer 10 to 12 hours as a starting point.</p>
+<p>In 2024 an abstract presented at an American Heart Association meeting linked an eating window under 8 hours to a 91% higher risk of cardiovascular death. The data came from about 20,000 Americans, but the window was calculated from just two days of self-reported intake, and the abstract had not been peer reviewed at the time <sup><a href="#r6">6</a></sup>. The people themselves were different too: those with the short window were on average younger, more often men, with a higher BMI and more food insecurity, a group with other risk factors <sup><a href="#r8">8</a></sup>. It's an observational finding that can't prove cause, but it's a good reason not to shorten your window drastically without supervision, and to prefer 10 to 12 hours as a starting point.</p>
 
 <h2 id="who">Who isn't it for?</h2>
 <ul class="list">
@@ -870,9 +873,9 @@ dict(
  slug='home-blood-pressure', group='b2c', icon='heartbeat', published='2026-12-21',
  title='Home Blood Pressure Monitoring Done Right: the 7-Day Protocol, Thresholds and Common Errors | Optimal',
  h1='Home blood pressure monitoring: how to do it right',
- desc='How to measure blood pressure at home per the guidelines: 7 days, 2 readings morning and evening, average, thresholds (135/85 in Europe, 130/80 in the US), cuff and posture, and which mistakes raise a reading by up to 20 mmHg.',
+ desc='How to measure blood pressure at home: 7 days, 3 readings morning and/or evening 2 minutes apart, average, thresholds (135/85 in Europe, 130/80 in the US), cuff and posture, and which mistakes raise a reading by up to 20 mmHg.',
  kicker='Daily habits',
- summary='<b>Proper home blood pressure monitoring means 7 days of readings, 2 in the morning and 2 in the evening one minute apart, averaged together.</b> Per the European Society of Hypertension, a home average of 135/85 or more indicates hypertension. Home readings are more reliable than a single office reading, but only when done right: the right cuff size, seated with your back supported and arm at heart level, and no talking.',
+ summary='<b>Proper home blood pressure monitoring means 7 days of readings, 3 readings in the morning and/or evening, 2 minutes apart, averaged together.</b> Per the European Society of Hypertension, a home average of 135/85 or more indicates hypertension. Home readings are more reliable than a single office reading, but only when done right: the right cuff size, seated with your back supported and arm at heart level, and no talking.',
  read=8,
  toc=[('glance','At a glance: protocol and thresholds'),('why','Why measure at home'),('protocol','The 7-day protocol'),('posture','Posture and preparation'),('cuff','The cuff and the device'),('thresholds','Reading your average'),('errors','Common errors and how much they mislead'),('track','Tracking the habit')],
  body='''
@@ -880,7 +883,7 @@ dict(
 <div class="tbl"><table>
 <tr><th>Topic</th><th>Recommendation</th><th>Source</th></tr>
 <tr><td>Duration</td><td>7 days, never fewer than 3</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
-<tr><td>Readings per day</td><td>2 in the morning and 2 in the evening, one minute apart</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Readings per day</td><td>At Optimal: 3 readings in the morning and/or evening, 2 minutes apart. The European guideline: 2 morning and 2 evening, one minute apart</td><td>Dr. Dan Keret, ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
 <tr><td>Before measuring</td><td>5 minutes seated. No caffeine, smoking, food or exercise in the previous 30 minutes</td><td>ESH, CDC <sup><a href="#r1">1</a></sup><sup><a href="#r4">4</a></sup></td></tr>
 <tr><td>Hypertension on home average</td><td>135/85 or more (Europe). 130/80 per US guidelines</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
 <tr><td>Device</td><td>Validated upper-arm device, not a wrist device</td><td>ESH 2021 <sup><a href="#r1">1</a></sup></td></tr>
@@ -894,8 +897,8 @@ dict(
 <p>Per the European Society of Hypertension (ESH) position paper <sup><a href="#r1">1</a></sup>:</p>
 <ol class="list">
 <li><b>7 consecutive days</b>, and never fewer than 3. Regular workdays are preferred.</li>
-<li><b>Morning:</b> 2 readings one minute apart, before breakfast and before blood pressure medication if you take it.</li>
-<li><b>Evening:</b> another 2 readings one minute apart.</li>
+<li><b>Morning and/or evening:</b> 3 readings in a row, 2 minutes apart. In the morning, measure before breakfast and before blood pressure medication if you take it.</li>
+<li><b>The European guideline</b> settles for 2 readings in the morning and 2 in the evening, one minute apart. At Optimal, following Dr. Dan Keret, we recommend 3.</li>
 <li><b>Average all readings.</b> That's the number you take to your doctor, not the highest or lowest reading.</li>
 </ol>
 <p class="muted">Some protocols discard the first day. Per ESH, discarding it makes little difference when you measure for 7 days <sup><a href="#r1">1</a></sup>. Some protocols add a third reading each time. What matters most is consistency.</p>
@@ -940,7 +943,7 @@ dict(
 <p>In the blood pressure log in the app's Habits tab, you record each reading with date and time. Optimal calculates a daily average and an average of your last 7 measurement days, which is the number to bring to your doctor. Between one blood test and the next you see these averages alongside ApoB and blood lipids, so the cardiovascular picture is complete.</p>
 <div class="cta-card"><div><b>A blood pressure log with a weekly average</b><span>In Optimal's Habits tab you record readings and get a daily and weekly average ready for your doctor, next to your blood markers.</span></div><a class="btn btn-hi" href="/app/">Open the Habits tab</a></div>
 ''',
- faq=[('How do I measure blood pressure at home correctly?','For 7 days, take 2 readings in the morning and 2 in the evening one minute apart, after 5 minutes seated with your back supported, feet flat and arm at heart level. Average all the readings.'),
+ faq=[('How do I measure blood pressure at home correctly?','For 7 days, take 3 readings in the morning and/or evening 2 minutes apart, after 5 minutes seated with your back supported, feet flat and arm at heart level. Average all the readings.'),
       ('What counts as high blood pressure at home?','Per the European Society of Hypertension, a home average of 135/85 or more. US guidelines use a lower threshold of 130/80.'),
       ('Is a wrist monitor good enough?','The European Society of Hypertension does not recommend it. A clinically validated upper-arm device with the right cuff size is better. Smartwatches are also not currently recommended for diagnosis.'),
       ('Why is my home reading different from the clinic?','At the clinic, blood pressure is affected by the visit itself, the trip and lack of rest. Some people are high only at the clinic, others normal at the clinic and high in daily life. A one-week home average shows the real picture.'),
