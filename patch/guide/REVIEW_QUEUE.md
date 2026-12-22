@@ -97,3 +97,64 @@ Status legend: PENDING = not yet reviewed.
   - Home thresholds: 135/85 (ESH) and 130/80 (US). The 2024 ESC home "elevated" band was not verified, so it is not in the article.
   - Error magnitudes (bladder up to 33, arm hanging up to 20, talking up to 19, crossed legs up to 15 mmHg) are from AHA News citing ACC; they are maximums.
   - "Above 180/120 contact your doctor" is based on the AMA summary of the 2025 AHA/ACC guideline (severe category).
+
+## Added 2026-12-22 (third batch): marker guides chosen from Hebrew search data
+Keyword volumes behind the choice: patch/guide/KEYWORDS.md.
+
+### 10. Ferritin. PENDING
+- https://optimal.a-webm.com/guide/ferritin.html
+- https://optimal.a-webm.com/en/guide/ferritin.html
+- Claims to check:
+  - Optimal range 50 to 200 is justified with one RCT (Vaucher 2012, CMAJ: non-anemic women, ferritin below 50, fatigue down 48% vs 29%). Is that the framing you want?
+  - "The lower limit printed on Israeli reports is fairly low, so 18 or 25 is usually marked normal": not sourced. Please confirm for Clalit / Maccabi / Meuhedet / Leumit.
+  - Transferrin saturation above 45% as the overload signal comes from a 2023 review citing expert consensus (some sources use 50%).
+  - "Recheck ferritin about three months after starting iron" is practical guidance, not from a guideline. The app's own text says coffee should be kept away from the iron meal; the NIH source does not mention coffee/tea, so the article does not say it.
+  - Men and postmenopausal women with iron deficiency anemia: GI work-up wording (AGA), framed as early detection of hidden bleeding, not as cancer.
+
+### 11. TSH. PENDING
+- https://optimal.a-webm.com/guide/tsh.html
+- https://optimal.a-webm.com/en/guide/tsh.html
+- Claims to check:
+  - The app's optimal TSH up to 2.5 is presented next to the counter view (BMJ 2019 against treating subclinical hypothyroidism). The article says 2.5 to 4.2 means "pay attention", not "treat". Please confirm.
+  - "Most labs' upper limit is around 4 to 5 mIU/L" is general; Israeli lab ranges not checked.
+  - Symptom lists for hypo/hyperthyroidism, "test in the morning", and "not during acute illness" are general knowledge, not cited.
+  - Ashkenazi centenarian study (Atzmon 2009) used as an age example: median about 2 vs about 1.6 in controls.
+
+### 12. Creatinine and eGFR. PENDING
+- https://optimal.a-webm.com/guide/creatinine-egfr.html
+- https://optimal.a-webm.com/en/guide/creatinine-egfr.html
+- Claims to check:
+  - KDIGO 2024 says a change of more than 20% in eGFR warrants evaluation. The app's marker text says "a drop of more than 5 points a year". Please decide whether the app text should match (KDIGO wording is about >20% between tests; >5/yr is the older "rapid decline" definition).
+  - Israeli reports: creatinine in mg/dL with eGFR calculated automatically. Please confirm, and whether kupot use CKD-EPI 2021.
+  - Optimal range 90 to 110 vs KDIGO (60 to 89 without albuminuria is not CKD). Article explains both; check the tone.
+  - ACR (urine albumin) recommendation is framed as "ask your doctor if you have diabetes or high blood pressure". KDIGO excerpt says "people at risk" without naming groups.
+
+### 13. Triglycerides. PENDING
+- https://optimal.a-webm.com/guide/triglycerides.html
+- https://optimal.a-webm.com/en/guide/triglycerides.html
+- Claims to check:
+  - Fasting: article follows EAS/EFLM 2016 (non-fasting fine, repeat fasting above 440) but adds that Israeli kupot usually ask for a 10 to 12 hour fast, mainly for glucose. The Israeli part is not sourced.
+  - Lifestyle numbers (20% to 50%, sugar and fructose limits, exercise 20% to 30%) are from the AHA 2011 statement via its news release.
+  - REDUCE-IT: described as prescription EPA 4 g/day, not generalizable to supplements. Please check you are happy mentioning it at all.
+  - TG/HDL ratio: optimal up to 2, 3 or more suggests insulin resistance (same as existing guides).
+
+### 14. LDL cholesterol. PENDING
+- https://optimal.a-webm.com/guide/ldl-cholesterol.html
+- https://optimal.a-webm.com/en/guide/ldl-cholesterol.html
+- Claims to check:
+  - Targets by risk from ESC/EAS 2019 (116 / 100 / 70 / 55). The 2025 ESC update was not checked; please confirm nothing changed for these numbers.
+  - "Israeli reports usually mark LDL normal up to about 130" (matches the app's stdMax) and "many labs calculate LDL by Friedewald": please confirm for Israeli labs.
+  - "When one family member has FH, first-degree relatives including children are usually tested" is general knowledge, not cited.
+  - Optimal range up to 100 vs ESC low-risk target 116: article says people at higher risk need a lower target set with the doctor.
+
+### 15. How to read blood tests (pillar). PENDING
+- https://optimal.a-webm.com/guide/how-to-read-blood-tests.html
+- https://optimal.a-webm.com/en/guide/how-to-read-blood-tests.html
+- Claims to check:
+  - "Reference ranges cover the middle 95% of healthy people" (Testing.com). Fine as a lay explanation?
+  - Reference change value example (potassium 14.5%) is from a lab-medicine teaching article; the article says each marker has its own threshold and does not give others.
+  - "Infection raises CRP and ferritin for weeks" and "small isolated deviation usually means repeat test" are general guidance.
+  - The panel table (CBC, lipids, glucose, liver, kidneys, deficiencies) describes typical Israeli panels; please check nothing important is missing (B12 has no guide yet).
+
+## Also changed on 2026-12-22 (links only)
+- Related cards updated in normal-vs-optimal-range, ApoB, insulin resistance, hs-CRP and home blood pressure to point to the new guides. One new sentence in ApoB (HE and EN) linking to the LDL guide.

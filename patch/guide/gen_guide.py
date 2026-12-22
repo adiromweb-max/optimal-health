@@ -8,7 +8,7 @@ CSS = base[base.index('<style>'):base.index('</style>') + len('</style>')]
 FAVICON = re.search(r'<link rel="icon"[^>]*>', base).group(0)
 BRAND_SVG = base[base.index('<svg width="34"'):base.index('</svg>', base.index('<svg width="34"')) + 6]
 SITE = 'https://optimal.a-webm.com'
-TODAY = '2026-12-21'
+TODAY = '2026-12-22'
 FIRST_PUBLISHED = '2026-12-20'
 
 EXTRA = """<style>

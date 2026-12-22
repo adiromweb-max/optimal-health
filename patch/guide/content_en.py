@@ -3,7 +3,7 @@ REFS = {a['slug']: a['refs'] for a in HE}
 HUB = dict(
   title='Preventive Health and Blood Test Guides | Optimal',
   h1='Guides: blood tests, trends and preventive medicine',
-  desc='In-depth guides on the blood tests that predict risk years ahead: ApoB, Lp(a), HbA1c, hs-CRP, vitamin D, fatty liver and insulin resistance, normal vs optimal ranges, the daily habits that move them, and multi-year tracking in a clinic. With research sources.',
+  desc='In-depth guides on the blood tests that predict risk years ahead: how to read your results, LDL, ApoB, triglycerides, Lp(a), HbA1c, hs-CRP, ferritin, TSH, creatinine and eGFR, vitamin D, fatty liver and insulin resistance, normal vs optimal ranges, the daily habits that move them, and multi-year tracking in a clinic. With research sources.',
   lead='In-depth, sourced articles for practitioners and for anyone who wants to understand their own tests. Every guide ends with what to actually do.',
   sec_b2b='For practitioners and clinics', sec_b2c='Understanding your tests',
 )
@@ -176,7 +176,7 @@ dict(
       ('Is the optimal range the same for everyone?','No. Risk-based targets, such as ApoB targets, change with a person\'s risk level. A chart giving one optimal range for everyone is a reason to check its source.'),
       ('My value is normal but rising. What should I do?','Two consecutive tests trending the wrong way are a good reason to talk to your doctor, even within range. It is often the stage when lifestyle change works best.'),
       ('Who sets the optimal ranges in Optimal?','They are derived from clinical guidelines and studies and set with the clinical guidance of Dr. Dan Keret. They are for guidance and are not a diagnosis.')],
- related=['apob','hba1c','blood-test-tracking-clinic'],
+ related=['how-to-read-blood-tests','apob','hba1c'],
 ),
 dict(
  slug='apob', group='b2c', icon='heartbeat',
@@ -192,7 +192,7 @@ dict(
 <p>Every fat particle that can penetrate the artery wall (LDL, VLDL and similar) carries exactly one apolipoprotein B molecule. So ApoB is effectively a <b>count of the harmful particles</b>, not a measure of how much cholesterol they carry.</p>
 <h2 id="why">Why it beats LDL</h2>
 <p>LDL measures how much cholesterol the particles carry. But damage to the artery depends mostly on how many particles hit the wall. When particles are small and numerous, common in insulin resistance, LDL can look reasonable while the particle count is high.</p>
-<p>The European lipid guidelines note that ApoB is especially useful when LDL underestimates risk: high triglycerides, diabetes, obesity, or very low LDL <sup><a href="#r1">1</a></sup>.</p>
+<p>The European lipid guidelines note that ApoB is especially useful when LDL underestimates risk: high triglycerides, diabetes, obesity, or very low LDL <sup><a href="#r1">1</a></sup>. For LDL itself, the targets by risk level, and when calculated LDL is wrong, see the <a href="/en/guide/ldl-cholesterol.html">LDL cholesterol guide</a>.</p>
 <h2 id="targets">The targets</h2>
 <div class="tbl"><table>
 <tr><th>Risk level</th><th>ApoB target</th></tr>
@@ -224,7 +224,7 @@ dict(
  faq=[('Is ApoB covered by the kupa?','It isn\'t always part of the routine panel. Ask your doctor; in many cases it is available privately at a low price.'),
       ('If my LDL is normal, do I need ApoB?','Especially if you have high triglycerides, prediabetes or obesity, because LDL can underestimate risk in those cases.'),
       ('How often should I test?','Usually once a year, and every 3 to 6 months during a lifestyle change or treatment, as your doctor advises.')],
- related=['home-blood-pressure', 'lpa', 'hs-crp'],
+ related=['ldl-cholesterol','lpa','hs-crp'],
 ),
 dict(
  slug='insulin-resistance-markers', group='b2c', icon='lightning',
@@ -270,7 +270,7 @@ dict(
  faq=[('What is the difference between HOMA-IR and HbA1c?','HOMA-IR reflects how hard the body is compensating at the time of the test, so it rises early. HbA1c reflects three months of average glucose and rises when compensation is no longer enough.'),
       ('Do I need to fast?','Yes. Insulin and glucose are measured fasting, usually at least 8 hours.'),
       ('Can I calculate TG/HDL from a routine test?','Yes. Divide triglycerides by HDL, both in mg/dL.')],
- related=['eating-window', 'hba1c', 'fatty-liver-masld-markers'],
+ related=['triglycerides','eating-window','hba1c'],
 ),
 dict(
  slug='lpa', group='b2c', icon='dna',
@@ -579,7 +579,7 @@ dict(
       ('Do I need to fast for an hs-CRP test?','Special fasting is usually not required for hs-CRP itself, but it is often drawn with lipid or glucose tests that do need fasting. It matters more to test when you are well, with no infection or injury in the past two weeks.'),
       ('Should everyone be tested?','The 2025 American College of Cardiology statement recommends measuring hs-CRP in everyone undergoing cardiovascular risk assessment, together with cholesterol. The older 2003 guidance was narrower. Ask your doctor.'),
       ('How can I lower hs-CRP?','At least 150 minutes of exercise a week, a Mediterranean diet, weight loss, quitting smoking, and fatty fish two to three times a week. When medication is needed, the decision is your doctor\'s.')],
- related=['fermented-foods', 'fruit-vegetable-servings', 'apob'],
+ related=['ferritin','fermented-foods','apob'],
 ),
 dict(
  slug='vitamin-d', group='b2c', icon='sun', published='2026-12-21',
@@ -949,7 +949,530 @@ dict(
       ('Why is my home reading different from the clinic?','At the clinic, blood pressure is affected by the visit itself, the trip and lack of rest. Some people are high only at the clinic, others normal at the clinic and high in daily life. A one-week home average shows the real picture.'),
       ('How much does cuff size matter?','A lot. In a trial of 195 adults, a regular cuff in people needing an extra-large cuff raised systolic readings by about 19.5 mmHg.'),
       ('How often should I repeat the measurement week?','It depends on your situation and your doctor. For people starting lifestyle changes, the US guidelines mention checking office and home blood pressure again after 3 to 6 months.')],
- related=['apob','hs-crp','normal-vs-optimal-range'],
+ related=['creatinine-egfr','apob','hs-crp'],
+),
+dict(
+ slug='ferritin', group='b2c', icon='drop-half', published='2026-12-22',
+ title='Low or High Ferritin: What Your Iron Stores Test Means | Optimal',
+ h1='Ferritin: what a low or high result means, and the optimal range',
+ desc='What a ferritin test measures, why low ferritin shows up long before anemia, the WHO cutoffs, when high ferritin points to inflammation rather than iron overload, and how to take iron the right way.',
+ kicker='Deficiencies and nutrition',
+ summary='<b>Ferritin is the protein that stores iron in the body, and its blood level reflects the size of your iron stores.</b> Low ferritin is the first sign of iron deficiency and appears before hemoglobin drops. According to the WHO, in a healthy adult a value below 15 ng/mL indicates deficiency, and with inflammation the cutoff rises to 70. High ferritin is most often caused by inflammation, fatty liver or alcohol, not necessarily by iron overload.',
+ read=9,
+ toc=[('glance','At a glance: what the number means'),('what','What ferritin measures'),('stages','Why ferritin falls before hemoglobin'),('low','What counts as low ferritin'),('optimal','Normal vs optimal: why 50'),('causes','Why ferritin is low'),('high','High ferritin: inflammation or iron overload'),('iron','How to take iron correctly'),('next','What to do now')],
+ body='''
+<h2 id="glance">At a glance: what the number means</h2>
+<div class="tbl"><table>
+<tr><th>Ferritin (ng/mL)</th><th>Meaning</th><th>Source</th></tr>
+<tr><td>Below 15</td><td>Iron deficiency in a healthy adult</td><td>WHO 2020 <sup><a href="#r2">2</a></sup></td></tr>
+<tr><td>Below 45</td><td>Iron deficiency very likely in someone with anemia</td><td>AGA 2020 <sup><a href="#r3">3</a></sup></td></tr>
+<tr><td>Below 70</td><td>Possible iron deficiency when there is active inflammation or infection</td><td>WHO 2020 <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>50 to 200</td><td>Optimal range in Optimal</td><td>Dr. Dan Keret</td></tr>
+<tr><td>Above 150 in menstruating women, above 200 in men and non-menstruating women</td><td>Possible iron overload in a healthy person. Needs a work-up, not a diagnosis</td><td>WHO 2020 <sup><a href="#r1">1</a></sup></td></tr>
+</table></div>
+<p class="muted">ng/mL and µg/L are exactly the same unit, so no conversion is needed between reports.</p>
+
+<h2 id="what">What does ferritin measure?</h2>
+<p><b>Ferritin is a protein that stores iron inside cells, mainly in the liver, spleen and bone marrow. A small amount reaches the blood, and the blood level reflects the size of the store.</b> So ferritin answers a different question from hemoglobin: hemoglobin tells you how much iron is in use right now in red blood cells; ferritin tells you how much is left in the warehouse.</p>
+<p>Ferritin has one weakness worth knowing: it is also an inflammation protein. During inflammation, infection or chronic illness the liver makes more ferritin, and the level rises even though stores have not grown <sup><a href="#r7">7</a></sup>. That is why ferritin is always read together with an inflammation marker such as <a href="/en/guide/hs-crp.html">CRP</a>.</p>
+
+<h2 id="stages">Why does ferritin fall before hemoglobin?</h2>
+<p>Iron deficiency does not start with anemia. According to the NIH Office of Dietary Supplements it develops in three stages <sup><a href="#r5">5</a></sup>:</p>
+<div class="tbl"><table>
+<tr><th>Stage</th><th>What happens in the body</th><th>What the test shows</th></tr>
+<tr><td>1. Depleted stores</td><td>The body draws on stored iron</td><td>Ferritin falls, hemoglobin normal</td></tr>
+<tr><td>2. Iron-deficient blood production</td><td>Stores are empty; less iron reaches blood production</td><td>Low ferritin, falling transferrin saturation, hemoglobin usually still normal</td></tr>
+<tr><td>3. Iron deficiency anemia</td><td>The body can no longer make enough hemoglobin</td><td>Hemoglobin below 13 g/dL in men and 12 in women</td></tr>
+</table></div>
+<p>In practice: a normal blood count does not rule out iron deficiency. If only hemoglobin is checked, the problem is found at stage three.</p>
+
+<h2 id="low">What counts as low ferritin?</h2>
+<p>There is no single number, because the cutoff depends on the situation:</p>
+<ul class="list">
+<li><b>Healthy adult, no inflammation:</b> in 2020 the WHO set ferritin below 15 ng/mL as iron deficiency from age 5 upward, and below 12 in children under 5 <sup><a href="#r2">2</a></sup>.</li>
+<li><b>Someone with anemia:</b> the American Gastroenterological Association (AGA) recommends a cutoff of 45. At that cutoff the test catches about 85% of iron deficiency cases with very few false alarms <sup><a href="#r3">3</a></sup>.</li>
+<li><b>With inflammation or infection:</b> because inflammation pushes ferritin up artificially, the WHO suggests a higher cutoff, 70 in adults and 30 in children under 5 <sup><a href="#r1">1</a></sup>.</li>
+</ul>
+<div class="callout"><i class="ph-duotone ph-map-pin"></i><div><b>On your health fund report:</b> the test usually appears as FERRITIN, and the lower limit printed next to it is fairly low. So a value of 18 or 25 will usually be marked normal, even though it is far from the optimal range. Look at the number itself, not just the flag.</div></div>
+
+<h2 id="optimal">Normal vs optimal: why 50?</h2>
+<p>The cutoff of 15 is designed to catch clear deficiency. But there is evidence that people between 15 and 50 can also feel it. In a randomized controlled trial published in CMAJ in 2012, 198 fatigued women without anemia and with ferritin below 50 received iron or placebo for 12 weeks. Fatigue fell by about 48% in the iron group versus about 29% with placebo <sup><a href="#r4">4</a></sup>.</p>
+<p>That is why Optimal's optimal range for ferritin is <b>50 to 200 ng/mL</b>. Below 50 it is worth finding the cause and talking to your doctor, even if the report says "normal". Above 200 it is worth finding out why, as explained below. More on the two kinds of range in <a href="/en/guide/normal-vs-optimal-range.html">normal vs optimal range</a>.</p>
+
+<h2 id="causes">Why is ferritin low?</h2>
+<p>Iron deficiency has three possible causes: too little iron coming in, poor absorption, or blood loss. According to the NIH, the groups at risk are <sup><a href="#r5">5</a></sup>:</p>
+<ul class="list">
+<li><b>Premenopausal women and teenage girls:</b> because of menstrual losses. Their daily requirement is 18 mg, versus 8 mg for men.</li>
+<li><b>Pregnancy:</b> the requirement rises to 27 mg a day.</li>
+<li><b>Frequent blood donors.</b></li>
+<li><b>Digestive conditions:</b> celiac disease, inflammatory bowel disease, and stomach or bowel surgery.</li>
+<li><b>Vegetarian or vegan diets:</b> plant iron is absorbed less well. A mixed diet absorbs about 14% to 18% of its iron; a vegetarian diet about 5% to 12%.</li>
+</ul>
+<div class="callout"><i class="ph-duotone ph-first-aid-kit"></i><div><b>Men and postmenopausal women:</b> in these groups iron deficiency anemia always needs a work-up. The AGA recommends examining the digestive tract, because hidden bleeding there is a common cause and finding it early allows timely treatment. It also recommends a blood test for celiac disease <sup><a href="#r3">3</a></sup>. This work-up is done with your doctor.</div></div>
+
+<h2 id="high">High ferritin: inflammation or iron overload?</h2>
+<p>Most of the time high ferritin does not mean too much iron in the body. Common causes <sup><a href="#r7">7</a></sup>:</p>
+<ul class="list">
+<li><b>Inflammation or infection:</b> ferritin rises as part of the inflammatory response.</li>
+<li><b>Fatty liver and metabolic syndrome:</b> about a third of people with fatty liver have high ferritin. See the <a href="/en/guide/fatty-liver-masld-markers.html">fatty liver guide</a>.</li>
+<li><b>Alcohol:</b> disrupts how the body regulates iron.</li>
+<li><b>True iron overload:</b> for example hemochromatosis, an inherited condition in which the body absorbs too much iron.</li>
+</ul>
+<p>How do you tell them apart? The WHO stresses that ferritin alone should not be used to identify iron overload <sup><a href="#r1">1</a></sup>. The key companion test is <b>transferrin saturation</b>: by expert consensus a value above 45% raises suspicion of iron overload, whereas in inflammation saturation is usually low <sup><a href="#r7">7</a></sup>. If your ferritin is high, ask your doctor to check iron, transferrin saturation, CRP and liver enzymes together.</p>
+
+<h2 id="iron">How to take iron correctly</h2>
+<p>Whether to take iron, and how much, is your doctor's decision. Taking iron "just in case" without testing can hide the cause of the deficiency, and in someone with iron overload it does harm. When iron is recommended, a few evidence-based principles:</p>
+<ul class="list">
+<li><b>Vitamin C improves absorption</b> of plant iron. Calcium may reduce absorption, so it is advised to take calcium and iron supplements at different times <sup><a href="#r5">5</a></sup>.</li>
+<li><b>Every other day:</b> in two trials in women with low iron stores, one dose every other day was absorbed better than a daily dose (21.8% vs 16.3%). The reason: an iron dose raises the hormone hepcidin, which blocks absorption of the next dose for about a day <sup><a href="#r6">6</a></sup>.</li>
+<li><b>Side effects:</b> doses of 45 mg a day or more often cause nausea and constipation <sup><a href="#r5">5</a></sup>. If that happens, talk to your doctor about a different dose or product rather than stopping on your own.</li>
+<li><b>Retest:</b> ferritin is usually rechecked about three months after starting treatment, to confirm the stores are actually filling.</li>
+</ul>
+
+<h2 id="next">What to do now</h2>
+<ol class="list">
+<li><b>Find the exact value</b> on the report (FERRITIN), not just the "normal" flag.</li>
+<li><b>Check whether CRP was in the same draw.</b> If CRP is high, ferritin may look better than it really is.</li>
+<li><b>Below 50, or unexplained fatigue:</b> see your doctor to find the cause. Men and postmenopausal women with anemia need a work-up even without symptoms.</li>
+<li><b>Above 200:</b> ask for transferrin saturation, CRP and liver enzymes.</li>
+<li><b>Enter your values in <a href="/app/">the Optimal app</a></b> and see the line over the years. Ferritin drifting from 90 to 30 tells you something a single test does not.</li>
+</ol>
+<div class="cta-card"><div><b>Ferritin on a chart, against the optimal range</b><span>Optimal shows ferritin next to hemoglobin and CRP, so you can see whether a drop is a trend and whether inflammation is hiding a deficiency.</span></div><a class="btn btn-hi" href="/app/?demo=1">Peek at the demo</a></div>
+<p>Not sure how to read the rest of your report? The <a href="/en/guide/how-to-read-blood-tests.html">guide to reading blood tests</a> walks through it step by step.</p>
+''',
+ faq=[('What is a low ferritin level?','According to the WHO, in a healthy adult a value below 15 ng/mL indicates iron deficiency. In someone with anemia, the American Gastroenterological Association uses a cutoff of 45. Optimal\'s optimal range is 50 to 200.'),
+      ('Can I be iron deficient with normal hemoglobin?','Yes. Ferritin falls first, and hemoglobin only drops at a late stage of deficiency. A normal blood count does not rule out iron deficiency.'),
+      ('Why is my ferritin high?','Common causes are inflammation or infection, fatty liver, metabolic syndrome and alcohol. True iron overload is less common. To tell them apart, doctors check transferrin saturation, iron, CRP and liver enzymes.'),
+      ('Can ferritin look normal even with iron deficiency?','Yes, during inflammation. Ferritin rises with inflammation, so the WHO suggests a higher cutoff in that situation, 70 in adults. Read ferritin together with CRP.'),
+      ('Do I need to fast for a ferritin test?','Ferritin itself does not need fasting, but it is often drawn with other tests that do. It matters more to test when you are well, without an active infection.'),
+      ('How long does it take to raise ferritin?','It depends on the cause, the dose and absorption. Ferritin is usually rechecked about three months after starting treatment. Treatment and dosing are your doctor\'s decision.'),
+      ('Is it better to take iron daily or every other day?','In trials in women with low stores, one dose every other day was absorbed better than a daily dose. Ask your doctor whether that suits you.')],
+ related=['hs-crp','fatty-liver-masld-markers','how-to-read-blood-tests'],
+),
+dict(
+ slug='tsh', group='b2c', icon='butterfly', published='2026-12-22',
+ title='High or Low TSH: How to Read Your Thyroid Test | Optimal',
+ h1='TSH: how to read your thyroid test, and when a high value really matters',
+ desc='What a TSH test measures, what high or low TSH means, why the range changes with age, what subclinical hypothyroidism is and when it is treated, and which supplements distort the result.',
+ kicker='Hormones',
+ summary='<b>TSH is the hormone the brain sends to the thyroid gland to switch it on, and it is the first blood test for thyroid function.</b> High TSH usually means the gland is underactive; low TSH means it is overactive. One high value is not enough for a diagnosis: the test is repeated, free T4 is checked, and age is taken into account, because TSH rises naturally over the years.',
+ read=9,
+ toc=[('glance','At a glance: what the value means'),('what','What TSH measures'),('high','High TSH: what it means'),('low','Low TSH: what it means'),('range','The normal range, and why it is debated'),('age','TSH and age'),('subclinical','Subclinical hypothyroidism: treat or not'),('test','How to test correctly'),('next','What to do now')],
+ body='''
+<h2 id="glance">At a glance: what the value means</h2>
+<div class="tbl"><table>
+<tr><th>TSH</th><th>Free T4</th><th>Likely meaning</th></tr>
+<tr><td>High</td><td>Low</td><td>Underactive thyroid (hypothyroidism) <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>High</td><td>Normal</td><td>Subclinical hypothyroidism. Repeat the test before drawing conclusions</td></tr>
+<tr><td>Low</td><td>High</td><td>Overactive thyroid (hyperthyroidism) <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Low</td><td>Normal</td><td>Subclinical hyperthyroidism, or a medication effect. Needs a work-up</td></tr>
+<tr><td>Normal</td><td>Normal</td><td>In most people the gland is working properly <sup><a href="#r1">1</a></sup></td></tr>
+</table></div>
+<p class="muted">The unit on reports is mIU/L, sometimes written mU/L. They are the same.</p>
+
+<h2 id="what">What does TSH measure?</h2>
+<p><b>TSH (thyroid-stimulating hormone) is released by the pituitary gland and tells the thyroid to make hormones.</b> It works like a thermostat: when thyroid hormone in the blood falls, the brain raises TSH to "push" the gland; when it is high, the brain lowers TSH. So TSH moves in the opposite direction to thyroid function.</p>
+<p>According to the American Thyroid Association, TSH is the best first test. When it is abnormal, <b>free T4</b> (FT4) is added, which measures the hormone that actually reaches the tissues <sup><a href="#r1">1</a></sup>.</p>
+
+<h2 id="high">High TSH: what does it mean?</h2>
+<p>High TSH means the brain is trying to make the gland work harder because it is not producing enough. When free T4 is also low, this is hypothyroidism <sup><a href="#r1">1</a></sup>. Typical symptoms develop slowly: fatigue, feeling cold, weight gain, constipation and dry skin.</p>
+<p>The most common cause is an autoimmune condition called Hashimoto's thyroiditis. To identify it, doctors test <b>TPO antibodies</b>. Positive antibodies in someone with hypothyroidism point to Hashimoto's. They help with diagnosis, but there is no point tracking them over time: follow-up is done with TSH and free T4 <sup><a href="#r1">1</a></sup>.</p>
+
+<h2 id="low">Low TSH: what does it mean?</h2>
+<p>Low TSH usually means there is too much thyroid hormone in the blood and the brain is "taking its foot off the gas". When free T4 is high, this is hyperthyroidism <sup><a href="#r1">1</a></sup>. Typical symptoms are a fast heartbeat, weight loss, tremor, sweating and trouble sleeping. Low TSH can also appear in someone whose thyroid hormone dose is too high, so the doctor will review the dose.</p>
+
+<h2 id="range">The normal range, and why it is debated</h2>
+<p>In most labs the upper limit for TSH is around 4 to 5 mIU/L, and it varies between labs. Whether that is the right limit has occupied endocrinology for twenty years:</p>
+<div class="tbl"><table>
+<tr><th>Position</th><th>The argument</th></tr>
+<tr><td>Narrow the range to around 2.5</td><td>According to the National Academy of Clinical Biochemistry, more than 95% of truly healthy people are below 2.5. Higher values in the population partly reflect undiagnosed early Hashimoto's <sup><a href="#r3">3</a></sup></td></tr>
+<tr><td>Keep the wide range</td><td>Treating people with mildly raised TSH did not improve symptoms or quality of life in trials, and a narrow range would turn many people into "patients" without benefit <sup><a href="#r4">4</a></sup></td></tr>
+</table></div>
+<p>In Optimal, the optimal range for TSH is <b>up to 2.5</b>, and normal is up to 4.2. A value between 2.5 and 4.2 does not mean "treat"; it means <b>pay attention</b>: watch the trend over the years, and if you have symptoms, ask your doctor for free T4 and TPO antibodies. More on this logic in <a href="/en/guide/normal-vs-optimal-range.html">normal vs optimal range</a>.</p>
+
+<h2 id="age">TSH and age</h2>
+<p>TSH rises naturally with age. In an analysis of the US NHANES survey, among people without thyroid disease the 97.5th percentile of TSH was about 3.6 at ages 20 to 29 and rose to about 7.5 from age 80 <sup><a href="#r2">2</a></sup>. In the same analysis, about 70% of older adults with TSH above 4.5 were within the expected range for their age <sup><a href="#r2">2</a></sup>.</p>
+<p>A study of Ashkenazi Jewish centenarians found higher TSH than in younger control groups, a median of about 2 versus about 1.6 <sup><a href="#r6">6</a></sup>. The takeaway: a TSH of 5 in a 30-year-old woman and in an 82-year-old man are two different stories.</p>
+
+<h2 id="subclinical">Subclinical hypothyroidism: treat or not?</h2>
+<p>Subclinical hypothyroidism means TSH is high but free T4 is normal. It is common and usually does not need treatment. In 2019 the BMJ published a recommendation from an international expert panel, based on the available trials <sup><a href="#r4">4</a></sup><sup><a href="#r5">5</a></sup>:</p>
+<ul class="list">
+<li>Thyroid hormone did not improve quality of life, fatigue, mood or thyroid symptoms.</li>
+<li>The recommendation is <b>not to treat</b> most adults with subclinical hypothyroidism.</li>
+<li>It does not apply to women who are pregnant or planning pregnancy, to TSH above 20, to people aged 30 or younger, or to those with severe symptoms. In these situations the decision is individual, with your doctor.</li>
+</ul>
+<p>What is done instead? The test is repeated. TSH varies from test to test, so one high value is not enough for a diagnosis. Tracking over time shows whether the value is stable, rising or back in range.</p>
+
+<h2 id="test">How to test correctly</h2>
+<ul class="list">
+<li><b>Biotin:</b> biotin supplements (vitamin B7, common in hair and nail supplements) can cause false thyroid test results. The American Thyroid Association advises stopping biotin two days before the test <sup><a href="#r1">1</a></sup>.</li>
+<li><b>The pill and pregnancy:</b> estrogen raises total T4 and T3. In these situations TSH and free T4 are preferred, as they usually stay reliable <sup><a href="#r1">1</a></sup>.</li>
+<li><b>Same time, same lab:</b> when comparing over time, test in the morning, under similar conditions, at the same lab.</li>
+<li><b>Not during acute illness:</b> serious illness can temporarily change thyroid tests.</li>
+</ul>
+
+<h2 id="next">What to do now</h2>
+<ol class="list">
+<li><b>Find TSH on your report</b> and the range the lab prints next to it.</li>
+<li><b>TSH above 2.5 without symptoms:</b> note it and compare with the next test. A trend matters more than a single value.</li>
+<li><b>TSH above the range, or above 2.5 with symptoms:</b> ask your doctor for a repeat test with free T4 and TPO antibodies.</li>
+<li><b>Low TSH:</b> see your doctor, especially with a fast heartbeat, weight loss or tremor.</li>
+<li><b>Taking biotin?</b> Stop two days before the next test.</li>
+<li><b>Enter your values in <a href="/app/">the Optimal app</a></b> to see the line over the years.</li>
+</ol>
+<div class="cta-card"><div><b>TSH over the years, not just one test</b><span>Optimal shows every TSH value against the optimal range and your previous tests, so a slow rise that no single test flags is easy to see.</span></div><a class="btn btn-hi" href="/app/?demo=1">Peek at the demo</a></div>
+<p>Fatigue is also a common sign of low iron. If your thyroid is fine, have a look at the <a href="/en/guide/ferritin.html">ferritin guide</a>.</p>
+''',
+ faq=[('What is a normal TSH level?','In most labs the upper limit is around 4 to 5 mIU/L; it varies between labs and rises with age. In Optimal the optimal range is up to 2.5 and normal is up to 4.2.'),
+      ('What does high TSH mean?','Usually that the thyroid is underactive and the brain is trying to stimulate it. To know whether it is hypothyroidism, free T4 is also checked. One high value is not enough for a diagnosis, and the test is repeated.'),
+      ('What does low TSH mean?','Usually that there is too much thyroid hormone in the blood, from an overactive gland or too high a dose of treatment. Free T4 is checked and you should see your doctor.'),
+      ('Should subclinical hypothyroidism be treated?','In most adults, no. The 2019 BMJ recommendation found treatment did not improve symptoms or quality of life. It does not apply to pregnancy, TSH above 20, age 30 or younger, or severe symptoms. Decide with your doctor.'),
+      ('Do I need to fast for a TSH test?','No special fasting is needed for TSH. It matters more to stop biotin two days before and to test under similar conditions each time.'),
+      ('Does TSH rise with age?','Yes. In people without thyroid disease, the upper values gradually rise with age, so a slightly high value in an older person is often normal for their age.'),
+      ('What are TPO antibodies?','Antibodies found in Hashimoto\'s thyroiditis, the most common cause of an underactive thyroid. They help with diagnosis, but follow-up is done with TSH and free T4.')],
+ related=['ferritin','normal-vs-optimal-range','how-to-read-blood-tests'],
+),
+dict(
+ slug='creatinine-egfr', group='b2c', icon='flask', published='2026-12-22',
+ title='Creatinine and eGFR: How to Read Your Kidney Function Test | Optimal',
+ h1='Creatinine and eGFR: how to read your kidney function test',
+ desc='What high or low creatinine means, how eGFR is calculated, the KDIGO stages of kidney disease, why you also need a urine protein test, and what distorts the result: meat, creatine and exercise.',
+ kicker='Kidneys',
+ summary='<b>Creatinine is a muscle waste product that the kidneys filter, and eGFR is an estimate of the filtration rate calculated from it.</b> An eGFR of 90 or more is normal, and below 60 for at least three months defines chronic kidney disease. One abnormal value is not a diagnosis: creatinine is affected by muscle mass, eating meat, creatine supplements and hard exercise, so the test is repeated and a urine protein test is added.',
+ read=8,
+ toc=[('glance','At a glance: eGFR stages'),('what','What creatinine and eGFR measure'),('ckd','When is it kidney disease'),('acr','The test most people miss: urine protein'),('false','What distorts creatinine'),('optimal','Normal vs optimal'),('trend','Why the pace matters more than the number'),('next','What to do now')],
+ body='''
+<h2 id="glance">At a glance: eGFR stages</h2>
+<div class="tbl"><table>
+<tr><th>Stage</th><th>eGFR (mL/min/1.73 m²)</th><th>Description</th></tr>
+<tr><td>G1</td><td>90 or more</td><td>Normal or high</td></tr>
+<tr><td>G2</td><td>60 to 89</td><td>Mildly decreased. On its own, without another sign of damage, this is not kidney disease</td></tr>
+<tr><td>G3a</td><td>45 to 59</td><td>Mildly to moderately decreased</td></tr>
+<tr><td>G3b</td><td>30 to 44</td><td>Moderately to severely decreased</td></tr>
+<tr><td>G4</td><td>15 to 29</td><td>Severely decreased</td></tr>
+<tr><td>G5</td><td>Below 15</td><td>Kidney failure</td></tr>
+</table></div>
+<p class="muted">Per the 2024 KDIGO guideline <sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup>. A stage is assigned only after the value has stayed there for at least three months.</p>
+
+<h2 id="what">What do creatinine and eGFR measure?</h2>
+<p><b>Creatinine is a substance muscles produce all the time, and the kidneys clear it into the urine. When the kidneys filter less, blood creatinine rises.</b> The catch is that creatinine also depends on muscle mass: a muscular person has higher creatinine than a slim older person, even when both have identical kidneys.</p>
+<p>So the lab calculates <b>eGFR</b> from creatinine: an estimate of how much blood the kidneys filter per minute, adjusted for age and sex. According to the National Kidney Foundation, eGFR tells you more than creatinine alone, because a "normal" creatinine differs from person to person <sup><a href="#r3">3</a></sup>. Current guidance is to use a validated equation that does not include race <sup><a href="#r1">1</a></sup>.</p>
+<div class="callout"><i class="ph-duotone ph-map-pin"></i><div><b>On an Israeli health fund report:</b> creatinine usually appears as CREATININE in mg/dL, with eGFR calculated automatically next to it. Reports from abroad sometimes give creatinine in µmol/L: to convert to mg/dL, divide by 88.4.</div></div>
+
+<h2 id="ckd">When is it kidney disease?</h2>
+<p>According to KDIGO, chronic kidney disease is damage to kidney structure or function lasting <b>more than three months</b>, with eGFR below 60 or a marker of damage such as protein in the urine <sup><a href="#r2">2</a></sup>. Two important rules from the guideline <sup><a href="#r1">1</a></sup>:</p>
+<ul class="list">
+<li><b>One abnormal value is not a diagnosis.</b> A low eGFR on one test can come from a temporary injury such as dehydration or illness. Repeat the test to confirm.</li>
+<li><b>A change of more than 20%</b> between tests exceeds normal variability and warrants evaluation.</li>
+</ul>
+
+<h2 id="acr">The test most people miss: urine protein</h2>
+<p>eGFR measures how much the kidneys filter. It does not measure whether they "leak". For that there is a urine test called the <b>albumin-to-creatinine ratio (ACR)</b>, sometimes called a microalbumin test. KDIGO recommends testing people at risk of kidney disease with both eGFR and urine albumin <sup><a href="#r1">1</a></sup>:</p>
+<div class="tbl"><table>
+<tr><th>Category</th><th>ACR (mg/g)</th><th>Meaning</th></tr>
+<tr><td>A1</td><td>Below 30</td><td>Normal to mildly increased</td></tr>
+<tr><td>A2</td><td>30 to 300</td><td>Moderately increased</td></tr>
+<tr><td>A3</td><td>Above 300</td><td>Severely increased</td></tr>
+</table></div>
+<p>Protein in the urine can appear years before eGFR falls, especially in people with diabetes or high blood pressure. That is exactly the stage when a lot can still be done. If you have either, ask your doctor about the test. On tracking blood pressure at home, see <a href="/en/guide/home-blood-pressure.html">home blood pressure monitoring</a>.</p>
+
+<h2 id="false">What distorts creatinine?</h2>
+<p>The National Kidney Foundation lists factors that change creatinine regardless of kidney function <sup><a href="#r3">3</a></sup>:</p>
+<div class="tbl"><table>
+<tr><th>Raise creatinine (eGFR looks lower than it is)</th><th>Lower creatinine (eGFR looks higher than it is)</th></tr>
+<tr><td>A lot of cooked meat at the meal before the test</td><td>Vegetarian or vegan diet</td></tr>
+<tr><td>Creatine supplements</td><td>Low muscle mass</td></tr>
+<tr><td>Intense exercise in the days before the test</td><td>Pregnancy</td></tr>
+<tr><td>High muscle mass</td><td>Amputation or muscle-wasting disease</td></tr>
+<tr><td>Some medicines, for example trimethoprim and fenofibrate</td><td>Severe liver disease</td></tr>
+</table></div>
+<p>When in doubt, KDIGO recommends adding <b>cystatin C</b>, a marker that does not depend on muscle mass, and calculating eGFR from both markers together <sup><a href="#r1">1</a></sup><sup><a href="#r2">2</a></sup>. This is especially relevant for heavy lifters, people taking creatine, and slim older adults.</p>
+
+<h2 id="optimal">Normal vs optimal</h2>
+<p>In Optimal, the optimal range for eGFR is <b>90 to 110</b>. An eGFR of 75 in a 70-year-old with no urine protein is not kidney disease by the guidelines, but it is a reason to keep watching. The same 75 in a 35-year-old raises a different question. Context decides: age, blood pressure, blood sugar, urine protein, and the trend.</p>
+
+<h2 id="trend">Why the pace matters more than the number</h2>
+<p>Kidneys do not hurt. Declining function can progress for years without any symptom, so the main way to catch it early is to look at the line. An eGFR drifting from 95 to 78 over four years is "normal" on every individual test, but the line tells a story worth showing your doctor.</p>
+<div class="cta-card"><div><b>eGFR on one line over the years</b><span>Optimal shows eGFR against the optimal range and your previous tests, and highlights a continuing decline even when each value looks normal on its own.</span></div><a class="btn btn-hi" href="/app/?demo=1">Peek at the demo</a></div>
+
+<h2 id="next">What to do now</h2>
+<ol class="list">
+<li><b>Find eGFR on your report</b>, not just creatinine.</li>
+<li><b>eGFR below 60, or a drop of more than 20% from the previous test:</b> see your doctor for a repeat test.</li>
+<li><b>Diabetes or high blood pressure?</b> Ask your doctor about a urine albumin test (ACR).</li>
+<li><b>Taking creatine or training hard?</b> Tell your doctor and consider asking for cystatin C. Before the next test, avoid intense exercise and a large meat meal the day before.</li>
+<li><b>Enter your values in <a href="/app/">the Optimal app</a></b> to see the pace over the years.</li>
+</ol>
+<p>The kidneys are closely tied to blood pressure and blood sugar. Related markers: <a href="/en/guide/hba1c.html">HbA1c</a> and <a href="/en/guide/home-blood-pressure.html">home blood pressure</a>.</p>
+''',
+ faq=[('What is a normal eGFR?','An eGFR of 90 or more is normal. Between 60 and 89, without another sign of damage such as urine protein, it is not kidney disease. Below 60 for more than three months defines chronic kidney disease. Optimal\'s optimal range is 90 to 110.'),
+      ('Why is my creatinine high?','It can reflect reduced kidney function, but also high muscle mass, a large meat meal, creatine supplements, hard exercise or some medicines. Repeat the test before drawing conclusions, and cystatin C is sometimes added.'),
+      ('What does low creatinine mean?','Usually low muscle mass, a vegetarian diet or pregnancy. Most of the time it means nothing for the kidneys, but it can make eGFR look better than it is.'),
+      ('Do creatine supplements harm the kidneys?','Creatine raises blood creatinine, so eGFR looks lower even when the kidneys are healthy. Tell your doctor you take it. When in doubt, cystatin C helps tell the difference.'),
+      ('What is an ACR test?','A urine test measuring the ratio of albumin to creatinine. It detects protein "leaking" from the kidneys, which can appear before eGFR falls. Below 30 mg/g is normal.'),
+      ('Do I need to fast for a creatinine test?','Usually no special fasting is needed, but avoid a large meat meal and hard exercise the day before, and drink as usual.')],
+ related=['home-blood-pressure','hba1c','how-to-read-blood-tests'],
+),
+dict(
+ slug='triglycerides', group='b2c', icon='drop', published='2026-12-22',
+ title='High Triglycerides: Normal Levels and How to Lower Them | Optimal',
+ h1='Triglycerides: what is normal, and what actually lowers them',
+ desc='What counts as normal triglycerides (below 150, optimal below 100), what a high value means, whether you need to fast, the link to insulin resistance, and the changes that lower them by 20% to 50%.',
+ kicker='Heart and blood vessels',
+ summary='<b>Triglycerides are the main fat circulating in the blood, measured in the lipid panel together with cholesterol.</b> Below 150 mg/dL is normal, and according to the American Heart Association below 100 is optimal. Triglycerides respond quickly to lifestyle: cutting sugar and alcohol, exercise and weight loss can lower them by 20% to 50%. Above 500 there is a risk of pancreatitis.',
+ read=8,
+ toc=[('glance','At a glance: the values'),('what','What triglycerides are'),('fasting','Do you need to fast?'),('why','Why a high value matters'),('ratio','The ratio to HDL cholesterol'),('causes','What raises triglycerides'),('lower','What lowers them'),('next','What to do now')],
+ body='''
+<h2 id="glance">At a glance: the values</h2>
+<div class="tbl"><table>
+<tr><th>Triglycerides (mg/dL)</th><th>Meaning</th><th>Source</th></tr>
+<tr><td>Below 100</td><td>Optimal</td><td>AHA 2011 <sup><a href="#r2">2</a></sup>, and optimal in Optimal</td></tr>
+<tr><td>Below 150</td><td>Normal</td><td>NHLBI <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>150 to 199</td><td>Borderline high</td><td>NHLBI <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>175 or more, persistently</td><td>A "risk-enhancing factor" in US guidelines</td><td>ACC/AHA 2018 <sup><a href="#r5">5</a></sup></td></tr>
+<tr><td>200 to 499</td><td>High</td><td>NHLBI <sup><a href="#r1">1</a></sup></td></tr>
+<tr><td>Above 500</td><td>Very high. Risk of acute pancreatitis</td><td>NHLBI <sup><a href="#r1">1</a></sup></td></tr>
+</table></div>
+<p class="muted">Some reports give triglycerides in mmol/L. To convert to mg/dL, multiply by about 88.5: 1.7 mmol/L is about 150.</p>
+
+<h2 id="what">What are triglycerides?</h2>
+<p><b>Triglycerides are the form in which the body stores and transports fat for energy.</b> Calories not burned right away, especially from sugar, refined carbohydrates and alcohol, are turned into triglycerides in the liver and sent through the blood for storage. That is why they rise after a meal and respond strongly to what you eat and drink.</p>
+
+<h2 id="fasting">Do you need to fast before the test?</h2>
+<p>Usually not. According to a 2016 consensus of the European Atherosclerosis Society and the European laboratory medicine federation, fasting is not routinely required for a lipid profile. After a usual meal, triglycerides rise on average by up to about 26 mg/dL, which is clinically insignificant <sup><a href="#r4">4</a></sup>. In a non-fasting test, 175 or more is flagged as abnormal.</p>
+<p>When should you fast? When non-fasting triglycerides are above 440 <sup><a href="#r4">4</a></sup> (US guidance: 400 or more <sup><a href="#r5">5</a></sup>), the test is repeated fasting. And if you track the trend over the years, test under the same conditions each time, fasting or not, so the comparison is fair.</p>
+<div class="callout"><i class="ph-duotone ph-map-pin"></i><div><b>In Israel in practice:</b> health funds usually ask for a 10 to 12 hour fast before lipid and glucose tests, mainly because of the glucose test. If your referral asks you to fast, fast, and keep the same conditions next time.</div></div>
+
+<h2 id="why">Why does a high value matter?</h2>
+<p>Triglycerides carry two different messages, depending on the level:</p>
+<ul class="list">
+<li><b>150 to 499:</b> usually a sign of a metabolic problem. US guidelines treat a persistent 175 or more as a factor that raises heart risk <sup><a href="#r5">5</a></sup>, and it usually comes with low HDL, belly fat and <a href="/en/guide/insulin-resistance-markers.html">insulin resistance</a>.</li>
+<li><b>Above 500:</b> here there is an immediate risk of acute pancreatitis <sup><a href="#r1">1</a></sup>. A value like this needs a doctor soon.</li>
+</ul>
+<p>In 2011 the American Heart Association set an optimal level of below 100 mg/dL. It is worth knowing what it says: this level reflects the benefit of a healthy lifestyle, <b>not a target for drug treatment</b> <sup><a href="#r3">3</a></sup>.</p>
+
+<h2 id="ratio">The ratio to HDL cholesterol</h2>
+<p>One of the most useful things to do with triglycerides is to divide them by HDL (both in mg/dL). In Optimal a ratio of <b>up to 2</b> is optimal, and 3 or more points to insulin resistance. You can work it out in the <a href="/en/calc/trig-hdl.html">triglyceride-to-HDL calculator</a> and read more in the <a href="/en/guide/insulin-resistance-markers.html">insulin resistance guide</a>.</p>
+
+<h2 id="causes">What raises triglycerides?</h2>
+<p>According to the US National Heart, Lung, and Blood Institute (NHLBI), the main causes are <sup><a href="#r1">1</a></sup>:</p>
+<ul class="list">
+<li><b>Lifestyle:</b> a diet high in sugar and fat, alcohol, and little physical activity.</li>
+<li><b>Medical conditions:</b> overweight, diabetes, kidney and liver disease, and thyroid disease.</li>
+<li><b>Medicines:</b> some drugs for breast cancer and HIV, and sometimes, mildly, blood pressure drugs.</li>
+<li><b>Genetics:</b> inherited disorders of fat metabolism.</li>
+</ul>
+<p>Because of the thyroid link, anyone with high triglycerides and no clear explanation can ask the doctor to check <a href="/en/guide/tsh.html">TSH</a> too.</p>
+
+<h2 id="lower">What lowers them?</h2>
+<p>According to the American Heart Association statement, combining lifestyle changes can lower triglycerides by 20% to 50%, and doing all of them together by more than 50% <sup><a href="#r3">3</a></sup>:</p>
+<div class="tbl"><table>
+<tr><th>Change</th><th>What the statement recommends</th></tr>
+<tr><td>Added sugar</td><td>Under 5% to 10% of calories: about 100 calories a day for women and 150 for men</td></tr>
+<tr><td>Sugary drinks</td><td>No more than about a liter (36 oz) a week</td></tr>
+<tr><td>Fructose</td><td>No more than 50 to 100 g a day, from processed and natural sources</td></tr>
+<tr><td>Fat</td><td>Replace saturated and trans fat with unsaturated fat</td></tr>
+<tr><td>Exercise</td><td>At least 150 minutes a week of moderate activity such as brisk walking. On its own it adds a 20% to 30% drop</td></tr>
+<tr><td>Alcohol</td><td>Limit it, and above 500 consider stopping completely</td></tr>
+</table></div>
+<p>An <a href="/en/guide/eating-window.html">eating window</a> and weight loss fit in well here, because both address the insulin resistance behind most cases.</p>
+<p><b>What about omega-3?</b> In the REDUCE-IT trial, a prescription drug containing pure EPA at 4 grams a day cut cardiovascular events by 25% in people already on statins with triglycerides of 135 to 499 <sup><a href="#r6">6</a></sup>. The researchers stressed that the result cannot be generalized to other omega-3 products. Treatment like this is your doctor's decision.</p>
+
+<h2 id="next">What to do now</h2>
+<ol class="list">
+<li><b>Find triglycerides and HDL on your report</b>, and work out <a href="/en/calc/trig-hdl.html">the ratio</a>.</li>
+<li><b>150 to 499:</b> also check fasting glucose, <a href="/en/guide/hba1c.html">HbA1c</a> and liver enzymes, and agree a plan with your doctor.</li>
+<li><b>Above 500:</b> see your doctor soon.</li>
+<li><b>Start with one change</b> from the table, and retest after three months under the same conditions.</li>
+<li><b>Enter your values in <a href="/app/">the Optimal app</a></b>, which calculates the HDL ratio automatically and shows the trend.</li>
+</ol>
+<div class="cta-card"><div><b>Triglycerides and the HDL ratio on one chart</b><span>Optimal calculates the ratio for every test, shows it against the optimal range, and shows whether your change is working.</span></div><a class="btn btn-hi" href="/app/?demo=1">Peek at the demo</a></div>
+''',
+ faq=[('What is a normal triglyceride level?','Below 150 mg/dL is normal. The American Heart Association defines below 100 as optimal, which is also Optimal\'s optimal range.'),
+      ('Do I need to fast for a triglyceride test?','Usually not required. After a usual meal they rise slightly, on average by up to about 26 mg/dL. If a non-fasting value is very high, the test is repeated fasting. For comparisons over time, test under the same conditions each time.'),
+      ('What causes high triglycerides?','Usually a combination of sugar, refined carbohydrates and alcohol, little exercise and excess weight. Diabetes, kidney, liver and thyroid disease, some medicines and genetics can also raise them.'),
+      ('How can I lower triglycerides fast?','They respond relatively quickly: cut added sugar and sugary drinks, limit alcohol, get 150 minutes of activity a week and lose weight. According to the American Heart Association, the combination can lower them by 20% to 50%.'),
+      ('Are high triglycerides dangerous?','A persistent value of 175 or more raises heart risk according to US guidelines, and above 500 there is a risk of acute pancreatitis. A high value is also a common sign of insulin resistance.'),
+      ('Do omega-3 supplements lower triglycerides?','The strongest trial, REDUCE-IT, tested a high-dose prescription drug of pure EPA, and the researchers stressed it cannot be generalized to other products. Ask your doctor.')],
+ related=['insulin-resistance-markers','ldl-cholesterol','eating-window'],
+),
+dict(
+ slug='ldl-cholesterol', group='b2c', icon='heartbeat', published='2026-12-22',
+ title='LDL Cholesterol: What Is Normal, and Why Your Target Depends on You | Optimal',
+ h1='LDL cholesterol: what is normal, and why the target depends on your risk',
+ desc='What counts as normal LDL, why the target changes with risk (116, 100, 70 or 55 mg/dL), why calculated LDL can be wrong when triglycerides are high, when high LDL is inherited, and what cumulative exposure means.',
+ kicker='Heart and blood vessels',
+ summary='<b>LDL cholesterol ("bad cholesterol") is the best-established cause of atherosclerosis.</b> There is no single normal value: under European guidelines the target is below 116 mg/dL at low risk, 100 at moderate risk, 70 at high risk and 55 at very high risk. How long it stays high also matters: the damage accumulates over years, so lowering it early is worth more.',
+ read=9,
+ toc=[('glance','At a glance: LDL targets'),('what','What LDL is'),('cause','Why LDL causes atherosclerosis'),('targets','Why there is no single normal value'),('calc','Calculated LDL: when it is wrong'),('high','LDL of 190 or more'),('beyond','Beyond LDL: ApoB and Lp(a)'),('next','What to do now')],
+ body='''
+<h2 id="glance">At a glance: LDL targets</h2>
+<div class="tbl"><table>
+<tr><th>Risk level</th><th>LDL target (mg/dL)</th><th>Source</th></tr>
+<tr><td>Low</td><td>Below 116 (should be considered)</td><td>ESC/EAS 2019 <sup><a href="#r2">2</a></sup></td></tr>
+<tr><td>Moderate</td><td>Below 100</td><td>ESC/EAS 2019 <sup><a href="#r2">2</a></sup></td></tr>
+<tr><td>High</td><td>Below 70</td><td>ESC/EAS 2019 <sup><a href="#r2">2</a></sup></td></tr>
+<tr><td>Very high</td><td>Below 55, plus at least a 50% reduction from baseline</td><td>ESC/EAS 2019 <sup><a href="#r2">2</a></sup></td></tr>
+<tr><td>Anyone aged 20 to 75 with LDL of 190 or more</td><td>Statin treatment under US guidelines</td><td>ACC/AHA 2018 <sup><a href="#r3">3</a></sup></td></tr>
+</table></div>
+<p class="muted">In Optimal, the optimal range for LDL is up to 100 mg/dL and normal is up to 130. People at high risk need a lower target, set with their doctor.</p>
+
+<h2 id="what">What is LDL?</h2>
+<p><b>LDL is a particle that carries cholesterol in the blood. The test measures how much cholesterol is inside LDL particles.</b> When there are many of these particles, some enter the artery wall, get stuck there and start the process of atherosclerosis. That is why it is called "bad cholesterol", even though it is the same cholesterol in a different carrier.</p>
+
+<h2 id="cause">Why does LDL cause atherosclerosis?</h2>
+<p>A 2017 consensus statement from the European Atherosclerosis Society concluded that LDL <b>causes</b> atherosclerotic heart disease, based on genetic, population and clinical trial evidence <sup><a href="#r1">1</a></sup>. Three practical conclusions from that statement:</p>
+<ul class="list">
+<li><b>Every reduction helps:</b> in trials, each drop of about 39 mg/dL in LDL cut cardiovascular events by about 22% over about five years, regardless of which treatment lowered it.</li>
+<li><b>The benefit builds over time:</b> about 10% in the first year, about 16% after two years and about 20% after three.</li>
+<li><b>Lifetime exposure is what counts:</b> genetic studies show that people who live with lower LDL all their lives get up to three times the benefit seen in the short trials.</li>
+</ul>
+<p>In practice: an LDL of 140 at age 35 is not "fine because it is early". It adds up.</p>
+
+<h2 id="targets">Why is there no single normal value?</h2>
+<p>On Israeli health fund reports LDL is usually marked normal up to about 130. But guidelines do not look at the lab range; they look at <b>personal risk</b>: age, smoking, blood pressure, diabetes, kidney disease, family history and existing heart disease <sup><a href="#r2">2</a></sup>. The same LDL of 110 can be excellent for a healthy 30-year-old and far from target for someone with diabetes.</p>
+<p>US guidelines add a list of "risk-enhancing factors" that shift the decision: persistent LDL of 160 or more, persistent triglycerides of 175 or more, ApoB of 130 or more, hs-CRP of 2 or more, and Lp(a) of 50 mg/dL or more <sup><a href="#r3">3</a></sup>. When the treatment decision is unclear, they note that a coronary artery calcium (CAC) scan can help <sup><a href="#r3">3</a></sup>.</p>
+
+<h2 id="calc">Calculated LDL: when it is wrong</h2>
+<p>Many labs do not measure LDL directly; they calculate it from total cholesterol, HDL and triglycerides using the Friedewald equation. It works well in most cases but has two weak spots <sup><a href="#r4">4</a></sup>:</p>
+<ul class="list">
+<li><b>Triglycerides above 400:</b> the equation is not validated in this range and should not be relied on.</li>
+<li><b>Low LDL with high triglycerides:</b> the equation tends to underestimate LDL. Newer equations such as Martin/Hopkins are more accurate here.</li>
+</ul>
+<p>If your triglycerides are high, ask your doctor about direct LDL or <a href="/en/guide/apob.html">ApoB</a>, which does not depend on an equation.</p>
+<div class="callout"><i class="ph-duotone ph-info"></i><div><b>You do not need to fast for LDL:</b> under US guidelines a non-fasting lipid profile is fine for risk assessment and a baseline LDL in untreated adults <sup><a href="#r3">3</a></sup>. If non-fasting triglycerides are 400 or more, the test is repeated. More in the <a href="/en/guide/triglycerides.html">triglycerides guide</a>.</div></div>
+
+<h2 id="high">LDL of 190 or more</h2>
+<p>An LDL of 190 mg/dL or more is a special case. US guidelines recommend statin treatment at ages 20 to 75 without needing a risk calculation <sup><a href="#r3">3</a></sup>. A value like this raises suspicion of <b>familial hypercholesterolemia</b>, an inherited condition in which LDL is high from birth. The European consensus notes that early lowering makes particular sense here <sup><a href="#r1">1</a></sup>. When one person in a family is diagnosed, first-degree relatives, including children, are usually tested too.</p>
+
+<h2 id="beyond">Beyond LDL: ApoB and Lp(a)</h2>
+<p>LDL measures how much cholesterol is in the particles, not how many particles there are. <a href="/en/guide/apob.html">ApoB</a> counts the particles themselves, so it is more accurate when the two diverge, especially in people with high triglycerides or insulin resistance. <a href="/en/guide/lpa.html">Lp(a)</a> is an inherited particle that LDL does not reflect at all, and it is tested once in a lifetime.</p>
+
+<h2 id="next">What to do now</h2>
+<ol class="list">
+<li><b>Find LDL on your report</b>, and check whether it says calculated or direct.</li>
+<li><b>Understand your risk level</b> with your doctor. That sets the target, not the report flag.</li>
+<li><b>LDL of 190 or more:</b> see your doctor and ask about familial hypercholesterolemia and testing relatives.</li>
+<li><b>High triglycerides?</b> Ask for ApoB or direct LDL.</li>
+<li><b>Test Lp(a) once</b> if it has not been done.</li>
+<li><b>Enter your values in <a href="/app/">the Optimal app</a></b> and watch the trend. Because exposure accumulates, the line over the years matters.</li>
+</ol>
+<div class="cta-card"><div><b>LDL, ApoB and Lp(a) in one place</b><span>Optimal shows your lipid markers together, against the optimal range and your previous tests, so you arrive at your doctor with the full picture.</span></div><a class="btn btn-hi" href="/app/?demo=1">Peek at the demo</a></div>
+''',
+ faq=[('What is a normal LDL level?','There is no single value. Reports usually mark LDL normal up to about 130, but under European guidelines the target depends on risk: below 116 at low risk, 100 moderate, 70 high and 55 very high. Optimal\'s optimal range is up to 100.'),
+      ('Do I need to fast for a cholesterol test?','Under US and European guidance, a non-fasting test is fine for most people. If non-fasting triglycerides are very high, the test is repeated fasting. If your health fund asks you to fast because glucose is in the same draw, fast.'),
+      ('What is the difference between calculated and direct LDL?','Calculated LDL is estimated from total cholesterol, HDL and triglycerides with an equation. Direct LDL is measured in the lab. When triglycerides are high the equation can be wrong, and direct LDL or ApoB is better.'),
+      ('What does an LDL of 190 mean?','It is a very high value that raises suspicion of familial hypercholesterolemia. US guidelines recommend statin treatment at ages 20 to 75 in this case. See your doctor and consider testing relatives.'),
+      ('How do I lower LDL?','A diet lower in saturated fat and higher in fiber and pulses, exercise and weight loss help. When medication is needed, your doctor decides based on your risk. What matters is the reduction itself and time: the benefit grows over the years.'),
+      ('If my LDL is normal, should I test ApoB?','Sometimes. In people with high triglycerides, insulin resistance or diabetes, ApoB can be high even when LDL looks normal. Ask your doctor.')],
+ related=['apob','lpa','triglycerides'],
+),
+dict(
+ slug='how-to-read-blood-tests', group='b2c', icon='magnifying-glass', published='2026-12-22',
+ title='How to Read Blood Test Results: A Step-by-Step Guide | Optimal',
+ h1='How to read your blood test results, step by step',
+ desc='A practical guide to reading blood test results: what the range and flags mean, why an out-of-range value is not always a problem, when a change between tests is real, what distorts results, and what to ask your doctor.',
+ kicker='Understanding your tests',
+ summary='<b>To read a blood test correctly, look at four things: the value, the unit, the lab\'s range, and the change since your last test.</b> The reference range is built so that about 95% of healthy people fall inside it, so even a healthy person will sometimes get a flagged value. On the other hand, a "normal" value that moved a lot since the last test can matter more than a flagged one. The report is a starting point for a conversation with your doctor, not a diagnosis.',
+ read=9,
+ toc=[('glance','At a glance: four things to check'),('range','What a reference range is'),('flag','Flagged values: when to worry'),('normal','Normal values that still matter'),('change','When a change between tests is real'),('noise','What distorts results'),('panels','What is on the report: the main panels'),('doctor','Questions for your doctor'),('next','What to do now')],
+ body='''
+<h2 id="glance">At a glance: four things to check on every line</h2>
+<div class="tbl"><table>
+<tr><th>What to check</th><th>Why</th><th>Example</th></tr>
+<tr><td>The value</td><td>The number itself, not just the flag next to it</td><td>Ferritin 18 marked "normal"</td></tr>
+<tr><td>The unit</td><td>The same marker is reported in different units</td><td>CRP of 0.3 mg/dL equals 3 mg/L</td></tr>
+<tr><td>The range</td><td>Varies between labs, sometimes by age and sex</td><td>The TSH upper limit differs between labs</td></tr>
+<tr><td>The change</td><td>Direction matters as much as the number</td><td>eGFR falling from 95 to 78 over a few years</td></tr>
+</table></div>
+
+<h2 id="range">What is a reference range?</h2>
+<p><b>The reference range ("normal range") is the range of values measured in a large group of healthy people.</b> For most tests it covers the middle 95% of that group, so about 5% of healthy people fall outside it <sup><a href="#r2">2</a></sup>.</p>
+<p>This has three consequences:</p>
+<ul class="list">
+<li><b>Ranges differ between labs.</b> Different methods give different ranges, and a new method can change a range <sup><a href="#r3">3</a></sup>. Always compare with the range printed on your own report.</li>
+<li><b>Ranges can change over time.</b> Vitamin D is an example: the "sufficient" threshold in guidance dropped from 30 to 20 ng/mL <sup><a href="#r3">3</a></sup>.</li>
+<li><b>"Normal" means "usual in the population", not "optimal".</b> If most people have a particular problem, the range widens. More in <a href="/en/guide/normal-vs-optimal-range.html">normal vs optimal range</a>.</li>
+</ul>
+
+<h2 id="flag">Flagged values: when to worry</h2>
+<p>A value outside the range is usually marked H (high) or L (low), or in color. According to the US National Library of Medicine, such a value <b>may or may not be a sign of a problem</b> <sup><a href="#r1">1</a></sup>. Common reasons a healthy person gets a flag:</p>
+<ul class="list">
+<li><b>Statistical chance:</b> about 5% of healthy people are outside the range. The more markers on the report, the greater the chance one of them is flagged <sup><a href="#r2">2</a></sup>.</li>
+<li><b>Test preparation:</b> food, hard exercise, medicines or supplements <sup><a href="#r1">1</a></sup>.</li>
+<li><b>A small deviation:</b> an ALT of 44 with a limit of 42 is very different from an ALT of 140.</li>
+</ul>
+<p>The practical rule: a small, isolated deviation without symptoms is usually a reason to repeat the test and talk to your doctor, not to panic. A large deviation, or several related abnormal values (for example several liver enzymes together), calls for seeing a doctor sooner.</p>
+
+<h2 id="normal">Normal values that still matter</h2>
+<p>The reverse matters just as much. Because the population range is wide, a person can go through a meaningful change and stay inside it <sup><a href="#r4">4</a></sup>. Examples:</p>
+<div class="tbl"><table>
+<tr><th>Marker</th><th>Why "normal" does not tell the whole story</th><th>Guide</th></tr>
+<tr><td>Ferritin</td><td>The lower limit is low, and 15 to 50 can already cause fatigue</td><td><a href="/en/guide/ferritin.html">Ferritin</a></td></tr>
+<tr><td>LDL</td><td>The target depends on your risk, not the lab range</td><td><a href="/en/guide/ldl-cholesterol.html">LDL</a></td></tr>
+<tr><td>HbA1c</td><td>A slow rise over years comes before prediabetes</td><td><a href="/en/guide/hba1c.html">HbA1c</a></td></tr>
+<tr><td>eGFR</td><td>A gradual decline can run for years inside the range</td><td><a href="/en/guide/creatinine-egfr.html">Creatinine and eGFR</a></td></tr>
+<tr><td>TSH</td><td>The upper limit is debated and rises with age</td><td><a href="/en/guide/tsh.html">TSH</a></td></tr>
+<tr><td>CRP</td><td>The report says normal up to 5, but for heart risk values below 1 are what count</td><td><a href="/en/guide/hs-crp.html">CRP</a></td></tr>
+</table></div>
+
+<h2 id="change">When is a change between tests real?</h2>
+<p>Every value moves a little from test to test, even with no change in the body. There are two reasons: <b>biological variation</b> (the body is not constant, and values fluctuate around your personal set point) and <b>analytical variation</b> (no instrument is perfectly precise). Combining the two gives the "reference change value": the change that is bigger than the noise <sup><a href="#r4">4</a></sup>.</p>
+<p>An example from the literature: for potassium, a change must exceed about 14.5% to be statistically significant <sup><a href="#r4">4</a></sup>. Each marker has its own threshold. "Noisy" markers such as triglycerides or CRP have a high threshold; stable ones a lower one. For kidney function, for example, the international guideline says a change of more than 20% in eGFR warrants evaluation <sup><a href="#r5">5</a></sup>.</p>
+<div class="callout"><i class="ph-duotone ph-lightbulb"></i><div><b>The bottom line:</b> a small change between two tests is usually noise. A consistent trend across three or four tests is almost always real. To see it, you need all your tests on one line.</div></div>
+
+<h2 id="noise">What distorts results?</h2>
+<p>Many "abnormalities" are created before the test, not in the body. Common causes:</p>
+<ul class="list">
+<li><b>Food and drink:</b> mainly affect glucose and triglycerides. After a usual meal triglycerides rise on average by up to about 26 mg/dL <sup><a href="#r6">6</a></sup>.</li>
+<li><b>Hard exercise:</b> temporarily raises creatinine and can change other values too <sup><a href="#r7">7</a></sup><sup><a href="#r1">1</a></sup>.</li>
+<li><b>A large meat meal and creatine supplements:</b> raise creatinine, so eGFR looks lower than it is <sup><a href="#r7">7</a></sup>.</li>
+<li><b>Biotin:</b> biotin supplements distort thyroid tests. Stopping two days before is advised <sup><a href="#r8">8</a></sup>.</li>
+<li><b>Infection or illness:</b> raise CRP and ferritin for weeks.</li>
+<li><b>Periods, medicines and supplements:</b> all can change values <sup><a href="#r1">1</a></sup>.</li>
+</ul>
+<p>To compare fairly over time: same lab, same time in the morning, same fasting conditions, and not while ill.</p>
+
+<h2 id="panels">What is on the report: the main panels</h2>
+<div class="tbl"><table>
+<tr><th>Panel</th><th>Usually includes</th><th>What it tells you</th></tr>
+<tr><td>Blood count (CBC)</td><td>Hemoglobin, white cells, platelets</td><td>Anemia, infection, clotting</td></tr>
+<tr><td>Lipids</td><td>Total cholesterol, LDL, HDL, triglycerides</td><td>Heart risk. See <a href="/en/guide/ldl-cholesterol.html">LDL</a> and <a href="/en/guide/triglycerides.html">triglycerides</a></td></tr>
+<tr><td>Glucose</td><td>Fasting glucose, HbA1c</td><td>Diabetes and prediabetes. See <a href="/en/guide/hba1c.html">HbA1c</a></td></tr>
+<tr><td>Liver</td><td>ALT, AST, GGT</td><td>Fatty liver and metabolic load. See <a href="/en/guide/fatty-liver-masld-markers.html">fatty liver</a></td></tr>
+<tr><td>Kidneys</td><td>Creatinine, eGFR</td><td>Filtration. See <a href="/en/guide/creatinine-egfr.html">creatinine and eGFR</a></td></tr>
+<tr><td>Deficiencies and hormones</td><td>Ferritin, B12, vitamin D, TSH</td><td>Fatigue, energy, stores. See <a href="/en/guide/ferritin.html">ferritin</a>, <a href="/en/guide/vitamin-d.html">vitamin D</a>, <a href="/en/guide/tsh.html">TSH</a></td></tr>
+</table></div>
+<p>A ratio that is not on most reports but you can work out yourself: the <a href="/en/calc/trig-hdl.html">triglyceride-to-HDL ratio</a>. HOMA-IR, from fasting glucose and insulin, is explained in the <a href="/en/guide/insulin-resistance-markers.html">insulin resistance guide</a>.</p>
+
+<h2 id="doctor">Questions for your doctor</h2>
+<p>The US National Library of Medicine advises talking with your doctor about what your results mean, even when they are normal <sup><a href="#r1">1</a></sup>. Questions worth bringing:</p>
+<ul class="list">
+<li>Which value on this report matters most for me, given my age and history?</li>
+<li>Has this value changed since my last test, and is the change meaningful?</li>
+<li>Should the test be repeated, and when?</li>
+<li>Is there a follow-up test worth adding (for example ApoB, free T4, transferrin saturation, urine albumin)?</li>
+<li>What is my target for this marker, not just the normal range?</li>
+</ul>
+
+<h2 id="next">What to do now</h2>
+<ol class="list">
+<li><b>Download the report</b> from your health fund's website or app.</li>
+<li><b>Go through every line</b> with the four questions: value, unit, range, change.</li>
+<li><b>Mark</b> flagged values, and normal values that moved a lot.</li>
+<li><b>Upload the report to <a href="/app/">the Optimal app</a></b>: it shows every value against the optimal range and your previous tests, and unifies units.</li>
+<li><b>Bring the questions above</b> to your doctor.</li>
+</ol>
+<div class="cta-card"><div><b>All your tests on one line</b><span>Optimal converts units, shows every marker against the optimal range, and shows what moved since your last test. No digging through files.</span></div><a class="btn btn-hi" href="/app/?demo=1">Peek at the demo</a></div>
+''',
+ faq=[('How do I read blood test results?','On every line check four things: the value, the unit, the range the lab prints, and the change since your last test. A flagged value is a reason to talk to your doctor, not a diagnosis.'),
+      ('What does H or L next to a value mean?','H means above the range and L below it. The reference range usually covers about 95% of healthy people, so even a healthy person will sometimes get a flag. A small, isolated deviation usually just calls for a repeat test.'),
+      ('Why do normal ranges differ between labs?','Different methods and instruments give slightly different results, and each lab sets its range for its own method. Always compare with the range on your report, and ideally track at the same lab.'),
+      ('Does a normal value mean everything is fine?','Not always. The population range is wide, and a meaningful change in one person can stay inside it. A consistent trend over several tests matters even when each value is normal on its own.'),
+      ('When is a change between two tests meaningful?','When it is bigger than the normal fluctuation of the marker and the instrument. Each marker has its own threshold. A small change is usually noise; a consistent trend across three or four tests is almost always real.'),
+      ('What can distort blood test results?','Eating before the test, hard exercise, a large meat meal, supplements such as biotin and creatine, medicines, periods, and an infection or illness in recent weeks.'),
+      ('Can I interpret my blood tests myself?','You can understand the report and arrive at your doctor prepared, which is the aim of this guide. Diagnosis and treatment decisions belong to your doctor, who sees the full picture.')],
+ related=['normal-vs-optimal-range','ferritin','blood-test-tracking-clinic'],
 ),
 ]
 for a in ARTICLES: a['refs'] = REFS[a['slug']]
