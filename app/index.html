@@ -839,6 +839,7 @@ const STR = {
     inc_3: "ההסברים וההמלצות של ד\"ר דן קרת לכל מדד",
     inc_4: "מגמות, תובנות, תזכורות והרגלים יומיים",
     inc_5: "עד 5 פרופילים משפחתיים בחשבון אחד",
+    inc_5b: "פרופיל משפחתי נוסף, עד 5 בחשבון: ",
     ms_gift_ok: "המתנה נרשמה, נוסיף אותה למנוי שלך",
     ms_err: "משהו השתבש בדרך - נסה שוב עוד רגע",
     ms_cancel_ok: "הביטול נרשם אצלנו ויושלם בקרוב",
@@ -851,6 +852,60 @@ const STR = {
     ms_account: "החשבון שלי", ms_included: "מה כלול במנוי",
     ms_support: "שינוי פרטים, שדרוג או כל שאלה - דרך כפתור העזרה, ואנחנו מסדרים הכל בכתב, בלי טלפונים.",
     ms_cancel_link: "ביטול מנוי",
+    // תשלום דרך גרואו
+    pay_title: "תשלום מאובטח", pay_name: "שם מלא, פרטי ומשפחה", pay_phone: "טלפון נייד",
+    pay_name_err: "צריך שם פרטי ושם משפחה", pay_phone_err: "צריך מספר נייד ישראלי, למשל 0501234567",
+    pay_agree_a: "קראתי ואני מאשר/ת את ", pay_terms: "התקנון", pay_and: " ואת ", pay_refunds: "מדיניות הביטול",
+    pay_agree_err: "כדי להמשיך צריך לאשר את התקנון ומדיניות הביטול",
+    pay_going: "מעבירים לדף התשלום...", pay_total: "לתשלום",
+    pay_err: "לא הצלחנו לפתוח את דף התשלום. נסו שוב בעוד רגע.",
+    pay_err_cfg: "התשלום עוד לא פתוח. נסו שוב בקרוב, או כתבו לנו.",
+    pay_err_state: "אי אפשר לרכוש את המסלול הזה מהחשבון שלך כרגע. לשאלות, כתבו לנו.",
+    pay_secure: "התשלום מתבצע בדף המאובטח של גרואו (משולם). פרטי הכרטיס לא נשמרים אצלנו.",
+    pay_renews_y: "מתחדש אוטומטית כל שנה. אפשר לבטל את החידוש בכל עת.",
+    pay_once_y: "תשלום אחד לשנה, בלי חיוב אוטומטי. בסוף השנה מחדשים מכאן בלחיצה.",
+    pay_renews_m: "חיוב חודשי בלי התחייבות. אפשר להפסיק בכל עת.",
+    pay_addon_d: "פרופיל נוסף במעקב לשנה שלמה, למשל להורה או לילד.",
+    pay_vat_incl: "כולל מע\"מ", pay_plus_vat: "לפני מע\"מ", per_year: "לשנה", per_month: "לחודש",
+    pay_soon: "ההצטרפות בתשלום נפתחת ממש בקרוב",
+    pn_single_year: "מנוי אופטימל שנתי", pn_family_year: "מנוי משפחה שנתי, עד 5 פרופילים", pn_addon_year: "פרופיל משפחה נוסף לשנה",
+    pn_clinic: "קליניקה", pn_pro: "מקצועי", pn_private: "מותג פרטי", pn_m: "חודשי", pn_y: "שנתי", pn_tier: "מסלול ",
+    plans_fam_join: "הצטרפות למסלול משפחה", plans_fam_price: "מסלול משפחה, עד 5 פרופילים:",
+    plans_addon_have: "כבר יש לך מנוי? אפשר להוסיף פרופיל בודד מניהול המנוי.",
+    pr_wait_t: "התשלום התקבל", pr_wait_d: "מפעילים את המנוי שלך, זה לוקח כמה שניות...",
+    pr_ok_t: "המנוי פעיל", pr_ok_d: "הכל פתוח. תודה שהצטרפת לאופטימל.", pr_go: "ממשיכים",
+    pr_slow_d: "התשלום נקלט וההפעלה לוקחת קצת יותר זמן מהרגיל. היא תושלם לבד ברקע. אם תוך כמה דקות המנוי עדיין לא פתוח, כתבו לנו בפניות.",
+    pr_fail_t: "התשלום לא הושלם", pr_fail_d: "לא בוצע חיוב. אפשר לנסות שוב, עם אותו כרטיס או עם כרטיס אחר.",
+    pr_cancel_t: "התשלום בוטל", pr_cancel_d: "לא בוצע חיוב. אפשר לחזור למסלולים בכל רגע, או להמשיך כרגיל.",
+    pr_back_plans: "חזרה למסלולים", pr_review_d: "התשלום התקבל ואנחנו בודקים אותו. נפעיל את המנוי מיד בסיום הבדיקה, ונעדכן אותך.",
+    ms_to: " עד ", ms_plan_lbl: "המסלול שלך", ms_grow_renews: "מתחדש אוטומטית ב-", ms_grow_ends: "החידוש כבוי. המנוי פעיל עד ",
+    ms_grow_once: "תשלום שנתי בלי חידוש אוטומטי. בתוקף עד ", ms_grow_month: "חיוב חודשי. התקופה הנוכחית עד ",
+    ms_grow_expired: "תקופת המנוי הסתיימה ב-",
+    ms_past_due: "החיוב האחרון לא עבר. גרואו שלחה לך הודעה עם קישור לעדכון הכרטיס. הגישה נשארת פתוחה עד ",
+    ms_cancel_pending: "ביקשת להפסיק את החיובים. אנחנו מסיימים את זה מול חברת הסליקה, ולא יהיה חיוב נוסף.",
+    ms_renew_btn: "חידוש לשנה נוספת", ms_addon_btn: "הוספת פרופיל משפחה", ms_change_plan: "שינוי מסלול הקליניקה",
+    ms_history: "היסטוריית תשלומים", ms_hist_empty: "עוד אין תשלומים בחשבון.", ms_extra: "פרופילים נוספים במנוי: ",
+    ms_refund_tag: "ביקשת ביטול והחזר", ms_founders_tag: "כולל 3 חודשי מייסדים",
+    pst_paid: "שולם", pst_failed: "לא עבר", pst_refunded: "הוחזר", pst_review: "בבדיקה", pst_pending: "ממתין",
+    mc_h: "ביטול המנוי", mc_loading: "בודקים את פרטי המנוי...",
+    mc_refund_t: "ביטול עסקה והחזר כספי", mc_refund_d1: "את/ה בתוך תקופת הביטול שבחוק, עד ",
+    mc_refund_est: "החזר משוער: ", mc_fee: "אחרי דמי ביטול של ", mc_used: " ושימוש של ", mc_days: " ימים",
+    mc_refund_note: "ההחזר יבוצע תוך 14 ימים, לאותו כרטיס שבו שילמת.", mc_refund_btn: "ביטול והחזר",
+    mc_ext: "אני אדם עם מוגבלות, אזרח/ית ותיק/ה או עולה חדש/ה (זכות ביטול של 4 חודשים)",
+    mc_stop_t: "כיבוי החידוש", mc_stop_d: "המנוי נשאר פעיל עד ", mc_stop_d2: ", ולא יהיה חיוב נוסף.", mc_stop_btn: "לא לחדש את המנוי",
+    mc_month_t: "הפסקת החיוב החודשי", mc_month_d: "החיובים החודשיים ייפסקו. הקליניקה נשארת פעילה עד ",
+    mc_none_d: "המנוי שלך לא מתחדש אוטומטית, כך שאין חיוב עתידי לבטל. הוא בתוקף עד ",
+    mc_none_d2: ". לכל שאלה, אנחנו בפניות.", mc_after: "אחרי תקופת הביטול אין החזר, והמנוי נשאר פעיל עד סוף התקופה ששולמה.",
+    mc_ok_refund: "הבקשה התקבלה. ההחזר יגיע לכרטיס שלך תוך 14 ימים, ולא יהיה חיוב נוסף.",
+    mc_ok_stop: "החידוש כבוי. המנוי פעיל עד ", mc_policy: "מדיניות הביטול המלאה", mc_confirm: "בטוח? לחיצה נוספת מאשרת",
+    fs_addon_t: "הגעת למספר הפרופילים במנוי שלך. פרופיל נוסף: ", fs_addon_btn: "הוספת פרופיל",
+    fs_full_err: "כדי להוסיף בן משפחה צריך עוד פרופיל במנוי.",
+    cp_title: "מסלול הקליניקה", cp_monthly: "חודשי", cp_yearly: "שנתי, חודשיים מתנה",
+    cp_upto_a: "עד ", cp_upto_b: " מטופלים פעילים", cp_current: "המסלול הנוכחי", cp_pick: "בחירה",
+    cp_yearly_note: "בחיוב שנתי של ", cp_vat_note: "המחירים לפני מע\"מ, שיתווסף בתשלום.",
+    cp_founders: "מחזור המייסדים: 3 חודשים ראשונים בחינם. הם מתווספים לתקופה ששילמת, פעם אחת לחשבון.",
+    cp_private_note: "מותג פרטי: זה מחיר הבסיס. התאמות מיוחדות בתיאום איתנו.",
+    cp_overage: "מעבר למכסת המטופלים: 4 ש\"ח למטופל בחודש, בתיאום איתנו.",
     // upload
     up_label: "בלי הקלדה, בלי טפסים", up_title: "העלאת תוצאות",
     up_err_parse: "הפענוח נכשל - נסה שוב",
@@ -1155,6 +1210,7 @@ const STR = {
     inc_3: "Dr. Dan Keret's explanations and advice for every marker",
     inc_4: "Trends, insights, reminders and daily habits",
     inc_5: "Up to 5 family profiles in one account",
+    inc_5b: "Extra family profiles, up to 5 in one account: ",
     ms_gift_ok: "The gift is recorded, we'll add it to your plan",
     ms_err: "Something went wrong along the way - try again in a moment",
     ms_cancel_ok: "Your cancellation is recorded and will be completed shortly",
@@ -1167,6 +1223,60 @@ const STR = {
     ms_account: "My account", ms_included: "What's included in the plan",
     ms_support: "Changing details, upgrading or any question: use the help button, and we'll sort it all out in writing, no phone calls.",
     ms_cancel_link: "Cancel subscription",
+    // Grow payments
+    pay_title: "Secure checkout", pay_name: "Full name, first and last", pay_phone: "Mobile phone",
+    pay_name_err: "Please enter a first and a last name", pay_phone_err: "Please enter an Israeli mobile number, for example 0501234567",
+    pay_agree_a: "I have read and agree to the ", pay_terms: "terms", pay_and: " and the ", pay_refunds: "cancellation policy",
+    pay_agree_err: "To continue, please agree to the terms and the cancellation policy",
+    pay_going: "Taking you to the payment page...", pay_total: "To pay",
+    pay_err: "We couldn't open the payment page. Please try again in a moment.",
+    pay_err_cfg: "Payments aren't open yet. Please try again soon, or write to us.",
+    pay_err_state: "This plan can't be bought from your account right now. Questions? Write to us.",
+    pay_secure: "You pay on the secure page of Grow (Meshulam). We never store your card details.",
+    pay_renews_y: "Renews automatically every year. You can turn off renewal at any time.",
+    pay_once_y: "One payment for the year, no automatic charge. At the end of the year you renew here with one tap.",
+    pay_renews_m: "Billed monthly, no commitment. Stop any time.",
+    pay_addon_d: "One more tracked profile for a full year, for a parent or a child for example.",
+    pay_vat_incl: "incl. VAT", pay_plus_vat: "excl. VAT", per_year: "a year", per_month: "a month",
+    pay_soon: "Paid signup is opening very soon",
+    pn_single_year: "Optimal yearly plan", pn_family_year: "Family yearly plan, up to 5 profiles", pn_addon_year: "Extra family profile for a year",
+    pn_clinic: "Clinic", pn_pro: "Professional", pn_private: "Private label", pn_m: "monthly", pn_y: "yearly", pn_tier: "",
+    plans_fam_join: "Join the family plan", plans_fam_price: "Family plan, up to 5 profiles:",
+    plans_addon_have: "Already have a plan? You can add a single profile from Manage subscription.",
+    pr_wait_t: "Payment received", pr_wait_d: "Activating your plan, this takes a few seconds...",
+    pr_ok_t: "Your plan is active", pr_ok_d: "Everything is open. Thank you for joining Optimal.", pr_go: "Continue",
+    pr_slow_d: "Your payment went through and activation is taking a little longer than usual. It will finish in the background. If your plan still isn't open in a few minutes, write to us through support.",
+    pr_fail_t: "The payment didn't go through", pr_fail_d: "Nothing was charged. You can try again, with the same card or another one.",
+    pr_cancel_t: "Payment cancelled", pr_cancel_d: "Nothing was charged. You can go back to the plans any time, or carry on as usual.",
+    pr_back_plans: "Back to plans", pr_review_d: "Your payment arrived and we're checking it. We'll open your plan as soon as the check is done, and let you know.",
+    ms_to: " to ", ms_plan_lbl: "Your plan", ms_grow_renews: "Renews automatically on ", ms_grow_ends: "Renewal is off. Your plan stays active until ",
+    ms_grow_once: "Yearly payment without automatic renewal. Valid until ", ms_grow_month: "Billed monthly. The current period runs until ",
+    ms_grow_expired: "Your plan period ended on ",
+    ms_past_due: "The last charge didn't go through. Grow sent you a message with a link to update your card. Access stays open until ",
+    ms_cancel_pending: "You asked to stop the charges. We're finishing it with the payment company, and there will be no further charge.",
+    ms_renew_btn: "Renew for another year", ms_addon_btn: "Add a family profile", ms_change_plan: "Change clinic plan",
+    ms_history: "Payment history", ms_hist_empty: "No payments on this account yet.", ms_extra: "Extra profiles in your plan: ",
+    ms_refund_tag: "Refund requested", ms_founders_tag: "includes 3 founders' months",
+    pst_paid: "Paid", pst_failed: "Didn't go through", pst_refunded: "Refunded", pst_review: "Being checked", pst_pending: "Pending",
+    mc_h: "Cancel your plan", mc_loading: "Checking your plan...",
+    mc_refund_t: "Cancel with a refund", mc_refund_d1: "You're within the legal cancellation period, until ",
+    mc_refund_est: "Estimated refund: ", mc_fee: "after a cancellation fee of ", mc_used: " and ", mc_days: " days of use",
+    mc_refund_note: "The refund is made within 14 days, to the same card you paid with.", mc_refund_btn: "Cancel and refund",
+    mc_ext: "I'm a person with a disability, a senior citizen or a new immigrant (4 month cancellation right)",
+    mc_stop_t: "Turn off renewal", mc_stop_d: "Your plan stays active until ", mc_stop_d2: ", and there will be no further charge.", mc_stop_btn: "Don't renew my plan",
+    mc_month_t: "Stop the monthly charge", mc_month_d: "The monthly charges stop. The clinic stays active until ",
+    mc_none_d: "Your plan doesn't renew automatically, so there's no future charge to cancel. It's valid until ",
+    mc_none_d2: ". For any question, we're here through support.", mc_after: "After the cancellation period there's no refund, and the plan stays active until the end of the paid period.",
+    mc_ok_refund: "Request received. The refund will reach your card within 14 days, and there will be no further charge.",
+    mc_ok_stop: "Renewal is off. Your plan stays active until ", mc_policy: "Full cancellation policy", mc_confirm: "Sure? Tap again to confirm",
+    fs_addon_t: "You've reached the number of profiles in your plan. Another profile: ", fs_addon_btn: "Add a profile",
+    fs_full_err: "To add a family member you need another profile in your plan.",
+    cp_title: "Clinic plan", cp_monthly: "Monthly", cp_yearly: "Yearly, two months free",
+    cp_upto_a: "Up to ", cp_upto_b: " active patients", cp_current: "Current plan", cp_pick: "Choose",
+    cp_yearly_note: "Billed yearly at ", cp_vat_note: "Prices exclude VAT, which is added at checkout.",
+    cp_founders: "Founders' cycle: your first 3 months are free. They're added on top of the period you pay for, once per account.",
+    cp_private_note: "Private label: this is the base price. Custom setups are arranged with us.",
+    cp_overage: "Beyond the patient allowance: ₪4 per patient a month, arranged with us.",
     // upload
     up_label: "No typing, no forms", up_title: "Upload results",
     up_err_parse: "Reading the page failed - try again",
@@ -2003,10 +2113,57 @@ const SB_KEY = "sb_publishable_kzXi2Qrr3WZY2_f1b-KkQg_F8z-3WPE";
 const ADMIN_EMAILS = ["adialon27@gmail.com", "adiromweb@gmail.com"];
 // גישה מלאה בלי תשלום - הצוות הקליני והמייסדים
 const FREE_EMAILS = [...ADMIN_EMAILS, "ddkeret@zahav.net.il"];
-// קישורי תשלום - ימולאו ברגע שהסליקה בגרואו באוויר. null = כפתור "נפתח בקרוב"
-const PAY_URLS = { single: null, family: null };
+// תשלום דרך גרואו: כל כפתור תשלום קורא לפונקציה grow-checkout, שמחזירה את דף התשלום המאובטח.
+// false = הכפתורים חוזרים למצב "נפתח בקרוב". הסכום נקבע תמיד בשרת (grow-core.ts), המחירים כאן לתצוגה בלבד.
+const PAY_ENABLED = true;
+// true רק אם בגרואו הוגדר דף הוראת קבע שנתי (GROW_PAGE_CODE_YEARLY בשרת). אחרת המנוי השנתי הוא תשלום אחד לשנה.
+const PAY_YEARLY_RENEWS = false;
+// מחזור המייסדים לקליניקות פתוח (צריך להתאים ל-FOUNDERS_OPEN בשרת)
+const CLINIC_FOUNDERS_OPEN = true;
 const PLAN_PRICES = { single: 249, family: 449, addon: 99 };
 const PLAN_WAS = { single: 450, family: 1300 };
+const VAT_RATE = 0.18;
+// מסלולי קליניקה: מחיר חודשי ושנתי לפני מע"מ, ומכסת מטופלים פעילים
+const CLINIC_TIERS = [
+  { id: "clinic", seats: 50, m: 290, y: 2900 },
+  { id: "pro", seats: 200, m: 590, y: 5900 },
+  { id: "private", seats: 1000, m: 1490, y: 14900 },
+];
+const withVat = (n) => Math.round(n * (1 + VAT_RATE) * 100) / 100;
+// כל המסלולים בתשלום, לתצוגה: מחיר לתשלום (כולל מע"מ), תקופה, ומחיר לפני מע"מ לקליניקות
+const PAY_PLANS = {
+  single_year: { kind: "single", period: "year", price: PLAN_PRICES.single },
+  family_year: { kind: "family", period: "year", price: PLAN_PRICES.family },
+  addon_year: { kind: "addon", period: "year", price: PLAN_PRICES.addon },
+  ...Object.fromEntries(CLINIC_TIERS.flatMap((t) => [
+    [t.id + "_month", { kind: "clinic", tier: t.id, period: "month", base: t.m, price: withVat(t.m), seats: t.seats }],
+    [t.id + "_year", { kind: "clinic", tier: t.id, period: "year", base: t.y, price: withVat(t.y), seats: t.seats }],
+  ])),
+};
+const payPlanName = (id) => {
+  const p = PAY_PLANS[id];
+  if (!p) return id;
+  if (p.kind !== "clinic") return T("pn_" + id);
+  return T("pn_tier") + T("pn_" + p.tier) + " · " + T(p.period === "month" ? "pn_m" : "pn_y");
+};
+const money = (n) => {
+  const v = Number(n);
+  const t = v.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 });
+  return isEN() ? `₪${t}` : `${t} ש"ח`;
+};
+const fmtPayDay = (iso) => iso ? iso.slice(8, 10) + "." + iso.slice(5, 7) + "." + iso.slice(0, 4) : "";
+let MY_PAYMENTS = [];       // היסטוריית התשלומים של המשתמש (my_payments)
+let OPEN_PLANS = false;     // אחרי תשלום שבוטל: לפתוח ישר את מסך המסלולים
+// חזרה מדף התשלום של גרואו: ?pay=success|cancel&pid=<payment id>
+const PAY_RET = (() => {
+  try {
+    const q = new URLSearchParams(location.search);
+    const st = (q.get("pay") || "").replace(/\?.*$/, ""), pid = q.get("pid") || "";
+    if (st !== "success" && st !== "cancel") return null;
+    const m = pid.match(/^[0-9a-f-]{36}/i);   // גרואו עשויה להוסיף פרמטרים משלה אחרי הכתובת
+    return { state: st, pid: m ? m[0] : null };
+  } catch (e) { return null; }
+})();
 const TURNSTILE_KEY = "0x4AAAAAAGeLXAaC6kqoTIot"; // מפתח ציבורי - חסימת בוטים בהרשמה
 // לכידת קוד הזמנה מהקישור (?code=) - נשמר עד אחרי ההרשמה וממומש אוטומטית
 try {
@@ -2064,7 +2221,7 @@ const mInsight = (m) => {
 
 async function loadLive() {
   const { data: { user } } = await sb.auth.getUser();
-  const [mk, rs, tp, pf, hl, sp, bp, us] = await Promise.all([
+  const [mk, rs, tp, pf, hl, sp, bp, us, pm] = await Promise.all([
     sb.from("markers").select("*").eq("active", true).order("sort"),
     sb.from("results").select("id,marker_code,value,test_date,sub_id,note").order("test_date"),
     sb.from("tips").select("*").eq("active", true).order("published_at", { ascending: false }),
@@ -2073,7 +2230,9 @@ async function loadLive() {
     sb.from("sub_profiles").select("*").order("created_at"),
     sb.from("bp_readings").select("id,sub_id,taken_at,sys,dia,pulse").order("taken_at"),
     sb.from("liver_us").select("id,sub_id,test_date,grade,note").order("test_date"),
+    sb.rpc("my_payments").then((r) => r, () => ({ data: null })),
   ]);
+  MY_PAYMENTS = (pm && !pm.error && Array.isArray(pm.data)) ? pm.data : [];
   SUBS = sp.data || [];
   RAW_RESULTS = rs.data || [];
   MK_ROWS = mk.data || [];
@@ -2849,8 +3008,9 @@ function EmptyHome({ goTo }) {
   );
 }
 // ─── משפחה: תתי פרופילים ───
-// כל מנוי פעיל יכול להוסיף פרופילים (הורים, ילדים); חיוב לפי פרופיל ייאכף כשהסליקה תעלה
-const canFamily = () => !!PROFILE && (FREE_EMAILS.includes(PROFILE.email) || !!PROFILE.data.plan);
+// כמה בני משפחה אפשר להוסיף: familyAllowance() (מנוי משפחה: 4, מנוי יחיד: לפי פרופילים נוספים ששולמו). נאכף גם במסד.
+const canFamily = () => !!PROFILE && familyAllowance() > 0;
+const ownSubsCount = () => SUBS.filter((x) => !isLinkedSub(x)).length;
 async function setActiveSub(s) {
   if (DEMO_CLINIC) { demoSetSub(s); return; }
   try { s ? localStorage.setItem("opt_sub", s.id) : localStorage.removeItem("opt_sub"); } catch (e) {}
@@ -2865,6 +3025,7 @@ function FamilySwitcher({ onChanged }) {
   const [sx, setSx] = useState(null);
   const [yr, setYr] = useState("");
   const [delArm, setDelArm] = useState(null);
+  const [pay, setPay] = useState(null);
   if (!LIVE || IS_CLINIC()) return null;
   const switchTo = async (s) => {
     if (busy || (s ? ACTIVE_SUB && ACTIVE_SUB.id === s.id : !ACTIVE_SUB)) return;
@@ -2880,7 +3041,7 @@ function FamilySwitcher({ onChanged }) {
     // קריאת RPC במקום הוספה ישירה: שמות השדות ניטרליים, כדי שספקי אינטרנט מסונן לא יחסמו את הבקשה
     const { data: d, error } = await sb.rpc("add_sub_profile", { p_name: name,
       p_gender: sx, p_birth_year: y >= 1920 && y <= 2026 ? y : 0 });
-    if (error) { setErr(T("ob_err")); setBusy(false); return; }
+    if (error) { setErr(/family_profiles_full/.test(error.message || "") ? T("fs_full_err") : T("ob_err")); setBusy(false); return; }
     SUBS = [...SUBS, d];
     track("sub_profile_add");
     setNm(""); setSx(null); setYr(""); setBusy(false); setOpen(false);
@@ -2913,7 +3074,7 @@ function FamilySwitcher({ onChanged }) {
           <button key={s.id} style={chip(ACTIVE_SUB && ACTIVE_SUB.id === s.id)} onClick={() => switchTo(s)}>
             {isLinkedSub(s) && <Ph name="first-aid-kit" size={12} style={{ marginInlineEnd: 4 }} />}{s.name}</button>
         ))}
-        {canFamily() && SUBS.filter((x) => !isLinkedSub(x)).length < 4 && (
+        {((canFamily() && ownSubsCount() < familyAllowance()) || (canBuyAddon() && ownSubsCount() < 4)) && (
           <button style={{ ...chip(false), borderStyle: "dashed" }} onClick={() => { setOpen(!open); setErr(null); }}>
             {T("fs_add_chip")}</button>
         )}
@@ -2926,7 +3087,7 @@ function FamilySwitcher({ onChanged }) {
       {open && (
         <div className="fadeIn" style={{ marginTop: 10, border: "1px solid #33445A", borderRadius: 16,
           padding: "14px 14px 12px", background: "rgba(13,23,40,0.65)" }}>
-          {canFamily() && SUBS.filter((x) => !isLinkedSub(x)).length < 4 ? (
+          {canFamily() && ownSubsCount() < familyAllowance() ? (
             <div>
               <div style={{ fontSize: 12, color: "#8FA0B3", marginBottom: 7 }}>{T("fs_add_title")}</div>
               <input style={inp} placeholder={T("fs_name_ph")} value={nm} onChange={(e) => setNm(e.target.value)} />
@@ -2946,6 +3107,13 @@ function FamilySwitcher({ onChanged }) {
                 style={{ ...btn(), width: "100%", marginTop: 9, padding: "10px 0", fontSize: 13.5,
                   opacity: busy || nm.trim().length < 2 || !sx ? 0.55 : 1 }}>
                 {busy ? T("ob_saving") : T("fs_add")}</button>
+            </div>
+          ) : canBuyAddon() && ownSubsCount() < 4 ? (
+            <div style={{ fontSize: 12.5, color: "#B9C4D2", lineHeight: 1.6 }}>
+              {T("fs_addon_t")}{money(PLAN_PRICES.addon)} {T("per_year")}.
+              {PAY_ENABLED && (
+                <button onClick={() => setPay("addon_year")} style={{ ...btn(false, true), display: "flex", marginTop: 9, fontSize: 13 }}>
+                  <Ph name="user-plus" size={15} color="#0A2620" /> {T("fs_addon_btn")}</button>)}
             </div>
           ) : !canFamily() ? (
             <div style={{ fontSize: 12.5, color: "#B9C4D2", lineHeight: 1.6 }}>
@@ -2981,6 +3149,7 @@ function FamilySwitcher({ onChanged }) {
           <JoinClinicBox />
         </div>
       )}
+      {pay && <PayForm plan={pay} onClose={() => setPay(null)} />}
     </div>
   );
 }
@@ -5044,6 +5213,7 @@ function Root() {
   const [obDone, setObDone] = useState(false);
   const [loadErr, setLoadErr] = useState(false);
   const [codeBusy, setCodeBusy] = useState(false);
+  const [payDone, setPayDone] = useState(false);
   useEffect(() => {
     if (!sb) return;
     sb.auth.getSession().then(({ data }) => setSession(data.session ?? null));
@@ -5108,11 +5278,245 @@ function Root() {
     })();
   }
   if (codeBusy) return <Splash text={T("splash_code")} />;
+  // חזרה מדף התשלום של גרואו: מסך המתנה עד שהמנוי מופעל, ואז ממשיכים לאפליקציה
+  if (PAY_RET && !payDone) return <PayReturn ret={PAY_RET} onDone={(plans) => { OPEN_PLANS = !!plans; setPayDone(true); }} />;
   return <App admin={isAdmin} />;
+}
+
+// ─── תשלום דרך גרואו: עזרים משותפים ───
+const activeAddons = () => MY_PAYMENTS.filter((p) => p.plan === "addon_year" && p.status === "paid" && p.period_end && p.period_end >= today()).length;
+// כמה פרופילים נוספים (מעבר לבעל החשבון) מותר להחזיק. אותו כלל כמו family_allowance() במסד ו-familyAllowance() בשרת
+const familyAllowance = () => {
+  if (!PROFILE) return 0;
+  const d = PROFILE.data || {};
+  if (FREE_EMAILS.includes(PROFILE.email) || d.account_type === "clinic") return 4;
+  if (d.plan_source === "grow") {
+    if (!d.plan_until || d.plan_until < today()) return 0;
+    return d.plan === "family" ? 4 : Math.min(4, activeAddons());
+  }
+  return d.plan ? 4 : 0;  // חשבונות מלפני הסליקה (קוד הזמנה, אישור ידני): בלי שינוי
+};
+const growActive = () => !!PROFILE && PROFILE.data?.plan_source === "grow" && !!PROFILE.data?.plan_until && PROFILE.data.plan_until >= today();
+const canBuyAddon = () => growActive() && PROFILE.data.plan !== "family" && PROFILE.data.account_type !== "clinic" && activeAddons() < 4;
+async function startCheckout(plan, payer) {
+  const { data, error } = await sb.functions.invoke("grow-checkout", { body: {
+    plan, fullName: payer.name, phone: payer.phone, email: PROFILE?.email || "", lang: isEN() ? "en" : "he" } });
+  if (!error && data && typeof data.url === "string" && /^https:\/\//.test(data.url)) return data.url;
+  let code = (data && data.error) || null;
+  try { if (!code && error && error.context && typeof error.context.json === "function") code = (await error.context.json()).error; } catch (e) {}
+  throw new Error(code || "network");
+}
+// טופס קצר לפני דף התשלום: שם ונייד (גרואו דורשת אותם), אישור תקנון, ואז מעבר לדף המאובטח
+function PayForm({ plan, onClose }) {
+  useLang();
+  const p = PAY_PLANS[plan];
+  const [name, setName] = useState(() => { try { return localStorage.getItem("opt_pay_name") || PROFILE?.data?.name || ""; } catch (e) { return ""; } });
+  const [phone, setPhone] = useState(() => { try { return localStorage.getItem("opt_pay_phone") || ""; } catch (e) { return ""; } });
+  const [agree, setAgree] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  if (!p) return null;
+  const nameOk = name.trim().split(/\s+/).filter((w) => w.length >= 2).length >= 2;
+  const ph = phone.replace(/[^\d+]/g, "").replace(/^\+?972/, "0");
+  const phoneOk = /^05\d{8}$/.test(ph);
+  const go = async () => {
+    if (busy) return;
+    if (!nameOk) { setErr(T("pay_name_err")); return; }
+    if (!phoneOk) { setErr(T("pay_phone_err")); return; }
+    if (!agree) { setErr(T("pay_agree_err")); return; }
+    setBusy(true); setErr(null);
+    try { localStorage.setItem("opt_pay_name", name.trim()); localStorage.setItem("opt_pay_phone", ph); } catch (e) {}
+    try { track("begin_checkout", { plan, value: p.price, currency: "ILS" }); } catch (e) {}
+    try {
+      const url = await startCheckout(plan, { name: name.trim(), phone: ph });
+      location.href = url;
+    } catch (e) {
+      const c = e && e.message;
+      setErr(c === "full_name" ? T("pay_name_err") : c === "phone" ? T("pay_phone_err")
+        : c === "not_configured" ? T("pay_err_cfg")
+        : ["no_active_plan", "family_includes", "max_profiles", "clinic_account"].includes(c) ? T("pay_err_state")
+        : T("pay_err"));
+      setBusy(false);
+    }
+  };
+  const note = p.period === "month" ? T("pay_renews_m") : PAY_YEARLY_RENEWS ? T("pay_renews_y") : T("pay_once_y");
+  return (
+    <Sheet title={T("pay_title")} onClose={busy ? () => {} : onClose}>
+      <div style={{ background: `${C.hi}12`, borderRadius: 16, padding: "14px 16px", marginTop: 6 }}>
+        <div style={{ fontSize: 14.5, fontWeight: 700 }}>{payPlanName(plan)}</div>
+        {plan === "addon_year" && <div style={{ fontSize: 12.5, color: C.soft, marginTop: 4, lineHeight: 1.6 }}>{T("pay_addon_d")}</div>}
+        <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 8 }}>
+          <span style={{ fontSize: 12.5, color: C.muted }}>{T("pay_total")}</span>
+          <span style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, color: C.hi }}>{money(p.price)}</span>
+          <span style={{ fontSize: 12, color: C.muted }}>{T(p.period === "month" ? "per_month" : "per_year")} · {T("pay_vat_incl")}</span>
+        </div>
+        <div style={{ fontSize: 12.5, color: C.soft, marginTop: 6, lineHeight: 1.6 }}>{note}</div>
+      </div>
+      <FieldLbl>{T("pay_name")}</FieldLbl>
+      <input style={fieldStyle} value={name} autoComplete="name" onChange={(e) => setName(e.target.value)} />
+      <FieldLbl>{T("pay_phone")}</FieldLbl>
+      <input style={{ ...fieldStyle, direction: "ltr", textAlign: isEN() ? "left" : "right" }} inputMode="tel" autoComplete="tel"
+        placeholder="050-0000000" value={phone} onChange={(e) => setPhone(e.target.value)} />
+      <label style={{ display: "flex", gap: 9, alignItems: "flex-start", marginTop: 14, fontSize: 12.5, color: C.soft, lineHeight: 1.6, cursor: "pointer" }}>
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ marginTop: 3, accentColor: C.hi }} />
+        <span>{T("pay_agree_a")}<a href="/terms.html" target="_blank" style={{ color: C.hi }}>{T("pay_terms")}</a>{T("pay_and")}
+          <a href="/refunds.html" target="_blank" style={{ color: C.hi }}>{T("pay_refunds")}</a></span>
+      </label>
+      {err && <div style={{ color: C.alert, fontSize: 12.5, marginTop: 10 }}>{err}</div>}
+      <button onClick={go} disabled={busy} style={{ ...btn(), width: "100%", marginTop: 14, padding: "13px 0", fontSize: 15, opacity: busy ? 0.6 : 1 }}>
+        <Ph name="lock-simple" size={16} color="#0A2620" /> {busy ? T("pay_going") : T("plans_pay")}</button>
+      <div style={{ fontSize: 11.5, color: C.muted, textAlign: "center", marginTop: 10, lineHeight: 1.6 }}>{T("pay_secure")}</div>
+    </Sheet>
+  );
+}
+// בחירת מסלול קליניקה: חודשי או שנתי, שלוש רמות, ואז טופס התשלום
+function ClinicPlanPicker({ onClose }) {
+  useLang();
+  const d = PROFILE?.data || {};
+  const [yearly, setYearly] = useState(d.plan_period === "year");
+  const [pay, setPay] = useState(null);
+  const founders = CLINIC_FOUNDERS_OPEN && !d.founders_used && d.plan_source !== "clinic" && d.plan_source !== "clinic_code";
+  const cur = d.plan_source === "grow" && d.plan_until && d.plan_until >= today() ? d.plan_tier : null;
+  if (pay) return <PayForm plan={pay} onClose={() => setPay(null)} />;
+  const sw = (on) => ({ flex: 1, padding: "9px 0", borderRadius: 100, fontFamily: "inherit", fontSize: 13, fontWeight: 700, cursor: "pointer",
+    border: "none", background: on ? C.hi : "transparent", color: on ? "#0A2620" : C.soft });
+  return (
+    <Sheet title={T("cp_title")} onClose={onClose}>
+      <div style={{ display: "flex", gap: 4, background: C.paper, borderRadius: 100, padding: 4, marginTop: 8 }}>
+        <button style={sw(!yearly)} onClick={() => setYearly(false)}>{T("cp_monthly")}</button>
+        <button style={sw(yearly)} onClick={() => setYearly(true)}>{T("cp_yearly")}</button>
+      </div>
+      {founders && (
+        <div style={{ display: "flex", gap: 9, alignItems: "flex-start", background: `${C.hi}12`, borderRadius: 14,
+          padding: "11px 13px", marginTop: 12, fontSize: 12.5, color: C.soft, lineHeight: 1.6 }}>
+          <Ph name="crown-simple" size={17} color={C.hi} style={{ flexShrink: 0, marginTop: 1 }} />{T("cp_founders")}</div>
+      )}
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 12 }}>
+        {CLINIC_TIERS.map((t) => {
+          const id = t.id + (yearly ? "_year" : "_month");
+          const isCur = cur === t.id;
+          return (
+            <div key={t.id} style={{ background: isCur ? `${C.hi}14` : C.paper, borderRadius: 16, padding: "14px 15px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ fontSize: 15, fontWeight: 700 }}>{T("pn_" + t.id)}</span>
+                {isCur && <span style={{ fontSize: 10.5, fontWeight: 700, color: C.hi, background: `${C.hi}22`, borderRadius: 12, padding: "2px 9px" }}>{T("cp_current")}</span>}
+                <span style={{ marginInlineStart: "auto", fontFamily: SERIF, fontSize: 20, fontWeight: 700 }}>{money(yearly ? Math.round(t.y / 12) : t.m)}</span>
+                <span style={{ fontSize: 11.5, color: C.muted }}>{T("per_month")}</span>
+              </div>
+              <div style={{ fontSize: 12, color: C.muted, marginTop: 4, lineHeight: 1.6 }}>
+                {T("cp_upto_a")}{t.seats.toLocaleString("en-US")}{T("cp_upto_b")}
+                {yearly ? <> · {T("cp_yearly_note")}{money(t.y)}</> : null} · {T("pay_plus_vat")}</div>
+              {t.id === "private" && <div style={{ fontSize: 11.5, color: C.muted, marginTop: 3 }}>{T("cp_private_note")}</div>}
+              <button onClick={() => setPay(id)} style={{ ...btn(!isCur ? false : true, true), marginTop: 10, width: "100%", fontSize: 13 }}>
+                {isCur ? T("ms_renew_btn") : T("cp_pick")}</button>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ fontSize: 11.5, color: C.muted, marginTop: 12, lineHeight: 1.65 }}>{T("cp_vat_note")} {T("cp_overage")}</div>
+    </Sheet>
+  );
+}
+// אחרי החזרה מדף התשלום: מחכים שהשרת יאשר ויפעיל את המנוי, ואז ממשיכים
+function PayReturn({ ret, onDone }) {
+  useLang();
+  const [st, setSt] = useState(ret.state === "cancel" ? "cancel" : "wait"); // wait | ok | fail | slow | review | cancel
+  useEffect(() => {
+    if (ret.state === "success") { try { track("purchase_return"); } catch (e) {} }
+    if (st !== "wait") return;
+    let alive = true, n = 0;
+    const tick = async () => {
+      if (!alive) return;
+      n++;
+      try {
+        const { data } = await sb.rpc("my_payments");
+        const row = Array.isArray(data) ? (ret.pid ? data.find((x) => x.id === ret.pid) : data[0]) : null;
+        if (row && row.status === "paid") {
+          await loadLive();
+          if (!alive) return;
+          try { track("purchase", { plan: row.plan, value: +row.amount, currency: "ILS", transaction_id: row.id }); } catch (e) {}
+          setSt("ok"); return;
+        }
+        if (row && row.status === "failed") { setSt("fail"); return; }
+        if (row && row.status === "review") { setSt("review"); return; }
+      } catch (e) {}
+      if (n >= 30) { setSt("slow"); return; }
+      setTimeout(tick, 2500);
+    };
+    tick();
+    return () => { alive = false; };
+  }, []);
+  const clean = () => { try { history.replaceState(null, "", location.pathname); } catch (e) {} };
+  const done = (plans) => { clean(); onDone(plans); };
+  const view = {
+    wait: { icon: "hourglass-medium", t: T("pr_wait_t"), d: T("pr_wait_d") },
+    ok: { icon: "check-circle", t: T("pr_ok_t"), d: T("pr_ok_d") },
+    slow: { icon: "hourglass-medium", t: T("pr_wait_t"), d: T("pr_slow_d") },
+    review: { icon: "magnifying-glass", t: T("pr_wait_t"), d: T("pr_review_d") },
+    fail: { icon: "warning-circle", t: T("pr_fail_t"), d: T("pr_fail_d") },
+    cancel: { icon: "x", t: T("pr_cancel_t"), d: T("pr_cancel_d") },
+  }[st];
+  return (
+    <div dir={DIR()} style={nightBg}>
+      <div style={{ width: "100%", maxWidth: 420, minHeight: "100vh", display: "flex", flexDirection: "column",
+        justifyContent: "center", padding: "0 28px", boxSizing: "border-box", position: "relative", overflow: "hidden" }}>
+        <Aura style={{ top: -60, left: -40 }} o={0.45} size={300} />
+        <div style={{ position: "relative", textAlign: "center" }} className="fadeIn">
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 22 }}><BrandLockup dark /></div>
+          <div style={{ width: 74, height: 74, borderRadius: 37, margin: "0 auto 20px", background: "rgba(62,201,184,0.12)",
+            display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Ph name={view.icon} size={34} color={st === "fail" ? C.alert : C.hi} /></div>
+          <h1 style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 700, margin: "0 0 10px", lineHeight: 1.35 }}>{view.t}</h1>
+          <p style={{ color: C.soft, fontSize: 14.5, lineHeight: 1.7, margin: 0 }}>{view.d}</p>
+          {st !== "wait" && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 26 }}>
+              {(st === "fail" || st === "cancel") && (
+                <button onClick={() => done(true)} style={{ ...btn(), padding: "13px 0", fontSize: 15 }}>{T("pr_back_plans")}</button>)}
+              <button onClick={() => done(false)} style={{ ...btn(st === "fail" || st === "cancel"), padding: "13px 0", fontSize: 15 }}>{T("pr_go")}</button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+// היסטוריית התשלומים במסך ניהול המנוי
+function PayHistory() {
+  const rows = MY_PAYMENTS.filter((p) => p.status !== "pending" || (Date.now() - new Date(p.created_at).getTime()) < 864e5);
+  const tone = { paid: [C.good, C.goodBg], refunded: [C.muted, C.paper], failed: [C.alert, C.alertBg], review: [C.watch, C.watchBg], pending: [C.watch, C.watchBg] };
+  return (
+    <Card style={{ marginTop: 12 }}>
+      <Label>{T("ms_history")}</Label>
+      {!rows.length && <div style={{ fontSize: 13, color: C.muted, marginTop: 10 }}>{T("ms_hist_empty")}</div>}
+      <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 10 }}>
+        {rows.map((p) => {
+          const [c, bg] = tone[p.status] || tone.pending;
+          return (
+            <div key={p.id} style={{ background: C.paper, borderRadius: 14, padding: "10px 12px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ fontSize: 13, fontWeight: 600, flex: 1, minWidth: 0 }}>{payPlanName(p.plan)}</span>
+                <span style={{ fontSize: 13, fontWeight: 700 }}>{money(p.status === "refunded" && p.refund_amount ? p.refund_amount : p.amount)}</span>
+                <span style={{ fontSize: 10.5, fontWeight: 700, color: c, background: bg, borderRadius: 12, padding: "2px 9px" }}>{T("pst_" + p.status)}</span>
+              </div>
+              <div style={{ fontSize: 11.5, color: C.muted, marginTop: 4 }}>
+                {fmtPayDay((p.paid_at || p.created_at || "").slice(0, 10))}
+                {p.card_suffix ? <> · <span style={{ direction: "ltr", unicodeBidi: "embed" }}>•••• {p.card_suffix}</span></> : null}
+                {p.period_end && p.status === "paid" ? <> · {fmtPayDay(p.period_start)}{T("ms_to")}{fmtPayDay(p.period_end)}</> : null}
+                {p.founders_bonus ? <> · {T("ms_founders_tag")}</> : null}
+                {p.refund_requested_at && p.status === "paid" ? <> · {T("ms_refund_tag")}</> : null}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </Card>
+  );
 }
 
 // ─── מסך בחירת מנוי + מימוש קוד הזמנה ────────────────────
 function Plans({ back }) {
+  const [pay, setPay] = useState(null);         // מסלול שנבחר לתשלום: פותח את טופס התשלום
+  const [picker, setPicker] = useState(false);  // בחירת מסלול קליניקה
   const [showCode, setShowCode] = useState(false);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -5162,6 +5566,7 @@ function Plans({ back }) {
     fontFamily: "inherit", outline: "none", direction: "ltr", textAlign: "center",
     letterSpacing: "0.08em", textTransform: "uppercase" };
   const FEAT = [T("plan_f1"), T("plan_f2"), T("plan_f3"), T("plan_f4"), T("plan_f5")];
+  const isClinicAcct = PROFILE?.data?.account_type === "clinic";
   return (
     <div dir={DIR()} style={nightBg}>
       <div style={{ width: "100%", maxWidth: 420, minHeight: "100vh", display: "flex", flexDirection: "column",
@@ -5200,9 +5605,10 @@ function Plans({ back }) {
                   <Ph name="check-circle" size={16} color={C.hi} style={{ flexShrink: 0, marginTop: 1 }} />{f}</div>
               ))}
             </div>
-            {PAY_URLS.single ? (
-              <a href={PAY_URLS.single} style={{ ...btn(), display: "block", textAlign: "center",
-                textDecoration: "none", marginTop: 16, padding: "13px 0", fontSize: 15 }}>{T("plans_pay")}</a>
+            {PAY_ENABLED ? (
+              <button onClick={() => (isClinicAcct ? setPicker(true) : setPay("single_year"))}
+                style={{ ...btn(), width: "100%", marginTop: 16, padding: "13px 0", fontSize: 15 }}>
+                <Ph name="lock-simple" size={16} color="#0A2620" /> {isClinicAcct ? T("cp_title") : T("plans_pay")}</button>
             ) : (
               <button disabled style={{ ...btn(), width: "100%", marginTop: 16, padding: "13px 0",
                 fontSize: 14.5, opacity: 0.55, cursor: "default" }}>{T("plans_pay_soon")}</button>
@@ -5229,8 +5635,20 @@ function Plans({ back }) {
               <div style={{ fontSize: 12, color: C.muted, marginTop: 3, lineHeight: 1.65 }}>
                 {isEN() ? `Each extra profile is ₪${PLAN_PRICES.addon} a year, up to 5 profiles in one account. You upload the tests for them; they don't need to touch a thing.`
                   : `כל פרופיל נוסף ${PLAN_PRICES.addon} ש"ח לשנה, עד 5 פרופילים בחשבון אחד. אתה מעלה את הבדיקות בשבילם - הם לא צריכים לתפעל כלום.`}</div>
+              <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8 }}>
+                {T("plans_fam_price")} <b style={{ color: C.hi }}>{money(PLAN_PRICES.family)}</b> {T("per_year")}</div>
+              {PAY_ENABLED && !isClinicAcct && (
+                <button onClick={() => setPay("family_year")} style={{ ...btn(true, true), marginTop: 10, fontSize: 13 }}>
+                  <Ph name="users-three" size={15} /> {T("plans_fam_join")}</button>
+              )}
+              {canBuyAddon() && (
+                <button onClick={() => setPay("addon_year")} style={{ ...btn(true, true), marginTop: 8, fontSize: 13, marginInlineStart: 8 }}>
+                  <Ph name="user-plus" size={15} /> {T("ms_addon_btn")} · {money(PLAN_PRICES.addon)}</button>
+              )}
             </div>
           </div>
+          {pay && <PayForm plan={pay} onClose={() => setPay(null)} />}
+          {picker && <ClinicPlanPicker onClose={() => setPicker(false)} />}
           <div style={{ marginTop: 18, textAlign: "center" }}>
             {!showCode ? (
               <button onClick={() => setShowCode(true)} style={{ background: "none", border: "none",
@@ -5270,10 +5688,26 @@ function Plans({ back }) {
 
 // ─── ניהול מנוי: סטטוס ברור וביטול עצמי בלי מחסומים, עם הצעת הישארות לפני ───
 function ManageSub({ back, goPlans }) {
-  const [view, setView] = useState("status"); // status | offer
+  useLang();
+  const [view, setView] = useState("status"); // status | offer | cancel
   const [arm, setArm] = useState(false);      // דפוס delArm: לחיצה ראשונה חימוש, שנייה מבטלת
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState(null);     // { txt, good }
+  const [pay, setPay] = useState(null);       // טופס תשלום פתוח (חידוש, פרופיל נוסף)
+  const [picker, setPicker] = useState(false);
+  const [q, setQ] = useState(null);           // מצב הביטול מהשרת (grow-cancel quote)
+  const [ext, setExt] = useState(false);      // זכות ביטול מורחבת של 4 חודשים
+  const [, bump] = useState(0);
+  const d = (PROFILE && PROFILE.data) || {};
+  const isGrow = d.plan_source === "grow";
+  const loadQuote = async (extended) => {
+    setQ(null);
+    try {
+      const { data, error } = await sb.functions.invoke("grow-cancel", { body: { action: "quote", extended: !!extended } });
+      setQ(!error && data && !data.error ? data : { error: true });
+    } catch (e) { setQ({ error: true }); }
+  };
+  useEffect(() => { if (view === "cancel" && isGrow) loadQuote(ext); }, [view, ext]);
   if (!LIVE || !sb || !PROFILE) return (
     <div className="fadeIn">
       <button onClick={back} style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /> {T("back")}</button>
@@ -5283,12 +5717,22 @@ function ManageSub({ back, goPlans }) {
   );
   const email = PROFILE.email || "";
   const isFree = FREE_EMAILS.includes(email);
-  const planUntil = PROFILE.data?.plan_until || null;
+  const isClinicAcct = d.account_type === "clinic";
+  const planUntil = d.plan_until || null;
   const planActive = !!planUntil && planUntil >= today();
-  const untilTxt = planUntil ? planUntil.slice(8, 10) + "." + planUntil.slice(5, 7) + "." + planUntil.slice(0, 4) : "";
-  // אותה לוגיקה של שער הכניסה (Root): חינם לפי מייל, שנה במתנה מקוד הזמנה, אישור ידני
+  const untilTxt = fmtPayDay(planUntil);
+  const renews = isGrow && !!d.plan_renews && !d.cancel_at_period_end;
+  const planTitle = isGrow
+    ? (isClinicAcct ? T("pn_tier") + T("pn_" + (d.plan_tier || "clinic")) + " · " + T(d.plan_period === "month" ? "pn_m" : "pn_y")
+      : T(d.plan === "family" ? "pn_family_year" : "pn_single_year"))
+    : null;
+  // אותה לוגיקה של שער הכניסה (Root): חינם לפי מייל, תשלום בגרואו, שנה במתנה מקוד הזמנה, אישור ידני
   const st = isFree
-    ? { icon: "star", t: T("ms_free_t"), d: T("ms_free_d") }
+    ? { icon: "sparkle", t: T("ms_free_t"), d: T("ms_free_d") }
+    : isGrow && planActive
+    ? { icon: "check-circle", t: T("ms_active_t") + " · " + planTitle,
+        d: renews ? (d.plan_period === "month" ? T("ms_grow_month") + untilTxt + "." : T("ms_grow_renews") + untilTxt + ".")
+          : d.cancel_at_period_end ? T("ms_grow_ends") + untilTxt + "." : T("ms_grow_once") + untilTxt + "." }
     : planActive && !PROFILE.approved
     ? { icon: "gift", t: T("ms_gift_t"), d: T("ms_gift_d") + untilTxt + "." }
     : planActive
@@ -5296,9 +5740,13 @@ function ManageSub({ back, goPlans }) {
     : PROFILE.approved
     ? { icon: "check-circle", t: T("ms_active_t"), d: T("ms_active_d2") }
     : FREEVIEW
-    ? { icon: "binoculars", t: T("ms_fv_t"), d: T("ms_fv_d") }
-    : { icon: "hourglass", t: T("ms_wait_t"), d: T("ms_wait_d") };
-  const INCLUDED = [T("inc_1"), T("inc_2"), T("inc_3"), T("inc_4"), T("inc_5")];
+    ? { icon: "binoculars", t: T("ms_fv_t"), d: (isGrow && planUntil ? T("ms_grow_expired") + untilTxt + ". " : "") + T("ms_fv_d") }
+    : { icon: "hourglass-medium", t: T("ms_wait_t"), d: T("ms_wait_d") };
+  const INCLUDED = [T("inc_1"), T("inc_2"), T("inc_3"), T("inc_4"),
+    isGrow && !isClinicAcct && d.plan !== "family" ? T("inc_5b") + money(PLAN_PRICES.addon) + " " + T("per_year") : T("inc_5")];
+  // מתי להציע חידוש: מנוי שנתי בלי חידוש אוטומטי, 60 יום לפני הסוף או אחרי שפג
+  const daysLeft = planUntil ? Math.round((new Date(planUntil + "T12:00:00") - new Date(today() + "T12:00:00")) / 864e5) : -1;
+  const showRenew = PAY_ENABLED && isGrow && !isClinicAcct && !renews && daysLeft <= 60;
   // פנייה דרך מנגנון הפניות הקיים - מגיעה לבעלים בסיכום המייל השעתי
   const sendTix = async (subject, body) => {
     const { data: { user } } = await sb.auth.getUser();
@@ -5323,7 +5771,8 @@ function ManageSub({ back, goPlans }) {
     }
     setBusy(false);
   };
-  const doCancel = async () => {
+  // ביטול בחשבון שלא שולם בגרואו (קוד הזמנה, אישור ידני): כמו קודם, בלי שינוי
+  const doCancelLegacy = async () => {
     if (busy) return;
     if (!arm) { setArm(true); setTimeout(() => setArm(false), 4000); return; }
     setBusy(true);
@@ -5348,10 +5797,86 @@ function ManageSub({ back, goPlans }) {
     // רענון מלא: חוזרים הביתה ושער הכניסה מציג את המצב החדש, כמו מנוי שפג
     location.reload();
   };
+  // ביטול במנוי ששולם בגרואו, לפי מדיניות הביטול: החזר בתוך תקופת הביטול, אחרת כיבוי החידוש
+  const doGrow = async (action) => {
+    if (busy) return;
+    if (arm !== action) { setArm(action); setTimeout(() => setArm(false), 4000); return; }
+    setBusy(true);
+    try {
+      const { data, error } = await sb.functions.invoke("grow-cancel", { body: { action, extended: ext } });
+      if (error || !data || data.error) throw new Error((data && data.error) || "err");
+      try { track(action === "refund_request" ? "sub_refund_request" : "sub_cancel"); } catch (e) {}
+      try { await loadLive(); } catch (e) {}
+      setView("status"); setArm(false);
+      setNote({ txt: action === "refund_request" ? T("mc_ok_refund") : T("mc_ok_stop") + fmtPayDay(PROFILE.data.plan_until) + ".", good: true });
+    } catch (e) {
+      setNote({ txt: T("ms_err"), good: false }); setArm(false);
+    }
+    setBusy(false);
+  };
+  const backBtn = (to) => (
+    <button onClick={() => { setView(to); setArm(false); setNote(null); }}
+      style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /> {T("back")}</button>
+  );
+  if (view === "cancel") {
+    const qt = q && q.quote;
+    const monthly = d.plan_period === "month";
+    return (
+      <div className="fadeIn">
+        {backBtn("status")}
+        <h2 style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, margin: "0 0 14px" }}>{T("mc_h")}</h2>
+        {!q && <Card><div style={{ fontSize: 13.5, color: C.soft }}>{T("mc_loading")}</div></Card>}
+        {q && q.error && <Card><div style={{ fontSize: 13.5, color: C.alert }}>{T("ms_err")}</div>
+          <button onClick={() => loadQuote(ext)} style={{ ...btn(true, true), marginTop: 10 }}>{T("retry")}</button></Card>}
+        {q && !q.error && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {qt && qt.inWindow && !(q.payment && q.payment.refund_requested_at) && (
+              <Card>
+                <div style={{ fontSize: 15, fontWeight: 700 }}>{T("mc_refund_t")}</div>
+                <div style={{ fontSize: 13, color: C.soft, lineHeight: 1.7, marginTop: 6 }}>
+                  {T("mc_refund_d1")}{fmtPayDay(qt.deadline)}.</div>
+                <div style={{ background: `${C.hi}12`, borderRadius: 14, padding: "11px 13px", marginTop: 10 }}>
+                  <div style={{ fontSize: 14, fontWeight: 700 }}>{T("mc_refund_est")}<span style={{ color: C.hi }}>{money(qt.refund)}</span></div>
+                  <div style={{ fontSize: 12, color: C.muted, marginTop: 3 }}>
+                    {T("mc_fee")}{money(qt.fee)}{T("mc_used")}{qt.usedDays}{T("mc_days")}.</div>
+                </div>
+                <div style={{ fontSize: 12, color: C.muted, lineHeight: 1.6, marginTop: 8 }}>{T("mc_refund_note")}</div>
+                <button onClick={() => doGrow("refund_request")} disabled={busy}
+                  style={{ ...btn(true), width: "100%", marginTop: 12, padding: "11px 0",
+                    borderColor: arm === "refund_request" ? C.alert : C.line, color: arm === "refund_request" ? C.alert : C.ink }}>
+                  {busy && arm === "refund_request" ? T("ms_cancelling") : arm === "refund_request" ? T("mc_confirm") : T("mc_refund_btn")}</button>
+              </Card>
+            )}
+            {!monthly && qt && !qt.inWindow && (
+              <label style={{ display: "flex", gap: 9, alignItems: "flex-start", fontSize: 12.5, color: C.soft, lineHeight: 1.6, cursor: "pointer", padding: "0 4px" }}>
+                <input type="checkbox" checked={ext} onChange={(e) => setExt(e.target.checked)} style={{ marginTop: 3, accentColor: C.hi }} />
+                <span>{T("mc_ext")}</span></label>
+            )}
+            {(renews || d.billing_status === "past_due") ? (
+              <Card>
+                <div style={{ fontSize: 15, fontWeight: 700 }}>{monthly ? T("mc_month_t") : T("mc_stop_t")}</div>
+                <div style={{ fontSize: 13, color: C.soft, lineHeight: 1.7, marginTop: 6 }}>
+                  {monthly ? T("mc_month_d") + untilTxt + "." : T("mc_stop_d") + untilTxt + T("mc_stop_d2")}</div>
+                {!monthly && <div style={{ fontSize: 12, color: C.muted, lineHeight: 1.6, marginTop: 6 }}>{T("mc_after")}</div>}
+                <button onClick={() => doGrow("stop_renewal")} disabled={busy}
+                  style={{ ...btn(true), width: "100%", marginTop: 12, padding: "11px 0",
+                    borderColor: arm === "stop_renewal" ? C.alert : C.line, color: arm === "stop_renewal" ? C.alert : C.ink }}>
+                  {busy && arm === "stop_renewal" ? T("ms_cancelling") : arm === "stop_renewal" ? T("mc_confirm") : T("mc_stop_btn")}</button>
+              </Card>
+            ) : !(qt && qt.inWindow) && (
+              <Card><div style={{ fontSize: 13, color: C.soft, lineHeight: 1.7 }}>
+                {d.cancel_at_period_end ? T("ms_grow_ends") + untilTxt + "." : T("mc_none_d") + untilTxt + T("mc_none_d2")}</div></Card>
+            )}
+            {note && !note.good && <div style={{ color: C.alert, fontSize: 12.5 }}>{note.txt}</div>}
+            <a href="/refunds.html" target="_blank" style={{ color: C.muted, fontSize: 12.5, textAlign: "center" }}>{T("mc_policy")}</a>
+          </div>
+        )}
+      </div>
+    );
+  }
   if (view === "offer") return (
     <div className="fadeIn">
-      <button onClick={() => { setView("status"); setArm(false); setNote(null); }}
-        style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /> {T("back")}</button>
+      {backBtn("status")}
       <Card style={{ textAlign: "center", padding: "28px 22px 22px", position: "relative", overflow: "hidden" }}>
         <Aura style={{ top: -70, left: -50 }} o={0.35} size={240} />
         <div style={{ position: "relative" }}>
@@ -5368,11 +5893,11 @@ function ManageSub({ back, goPlans }) {
             style={{ ...btn(), width: "100%", padding: "13px 0", fontSize: 14.5, opacity: busy ? 0.55 : 1 }}>
             {busy ? T("ms_wait_btn") : T("ms_keep")}</button>
           <div>
-            <button onClick={doCancel} disabled={busy}
-              style={{ background: "none", border: arm ? `1px solid ${C.alert}` : "1px solid transparent",
-                borderRadius: 100, cursor: "pointer", color: arm ? C.alert : C.muted, fontSize: 12.5,
+            <button onClick={isGrow ? () => { setArm(false); setNote(null); setView("cancel"); } : doCancelLegacy} disabled={busy}
+              style={{ background: "none", border: arm === true ? `1px solid ${C.alert}` : "1px solid transparent",
+                borderRadius: 100, cursor: "pointer", color: arm === true ? C.alert : C.muted, fontSize: 12.5,
                 fontWeight: 600, fontFamily: "inherit", marginTop: 14, padding: "8px 18px" }}>
-              {busy && arm ? T("ms_cancelling") : arm ? T("ms_cancel_confirm") : T("ms_cancel_no")}</button>
+              {busy && arm === true ? T("ms_cancelling") : arm === true ? T("ms_cancel_confirm") : T("ms_cancel_no")}</button>
           </div>
           {note && !note.good && <div style={{ color: C.alert, fontSize: 12.5, marginTop: 10 }}>{note.txt}</div>}
         </div>
@@ -5386,28 +5911,54 @@ function ManageSub({ back, goPlans }) {
       <h2 style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 700, margin: "6px 0 14px" }}>{T("manage_sub")}</h2>
       {note && note.good && (
         <div className="fadeIn" style={{ display: "flex", alignItems: "center", gap: 9, background: C.goodBg,
-          border: `1px solid ${C.good}55`, borderRadius: 14, padding: "11px 14px", marginBottom: 12,
+          borderRadius: 14, padding: "11px 14px", marginBottom: 12,
           fontSize: 13, fontWeight: 600, color: C.good }}>
           <Ph name="check-circle" size={17} color={C.good} /> {note.txt}</div>
+      )}
+      {isGrow && d.billing_status === "past_due" && (
+        <div style={{ display: "flex", gap: 9, alignItems: "flex-start", background: C.watchBg, borderRadius: 14,
+          padding: "11px 14px", marginBottom: 12, fontSize: 13, color: C.watch, lineHeight: 1.6 }}>
+          <Ph name="warning-circle" size={17} color={C.watch} style={{ flexShrink: 0, marginTop: 2 }} />
+          {T("ms_past_due")}{untilTxt}.</div>
+      )}
+      {isGrow && d.billing_status === "cancel_pending" && (
+        <div style={{ background: C.paper, borderRadius: 14, padding: "11px 14px", marginBottom: 12, fontSize: 13, color: C.soft, lineHeight: 1.6 }}>
+          {T("ms_cancel_pending")}</div>
       )}
       <Card>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 13 }}>
           <div style={{ flexShrink: 0, width: 44, height: 44, borderRadius: 22,
-            border: `1.5px solid ${C.hi}55`, background: "rgba(62,201,184,0.10)",
+            background: "rgba(62,201,184,0.12)",
             display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Ph name={st.icon} size={21} color={C.hi} /></div>
           <div>
             <div style={{ fontSize: 15.5, fontWeight: 700 }}>{st.t}</div>
             <div style={{ fontSize: 13, color: C.soft, lineHeight: 1.7, marginTop: 3 }}>{st.d}</div>
+            {isGrow && !isClinicAcct && d.plan !== "family" && activeAddons() > 0 && (
+              <div style={{ fontSize: 12.5, color: C.soft, marginTop: 4 }}>{T("ms_extra")}{activeAddons()}</div>)}
             <div style={{ fontSize: 12, color: C.muted, marginTop: 6, direction: "ltr", textAlign: isEN() ? "left" : "right" }}>{email}</div>
           </div>
         </div>
+        {(showRenew || canBuyAddon() || (PAY_ENABLED && isClinicAcct)) && (
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
+            {showRenew && (
+              <button onClick={() => setPay(d.plan === "family" ? "family_year" : "single_year")} style={{ ...btn(false, true), fontSize: 13 }}>
+                <Ph name="arrows-clockwise" size={15} color="#0A2620" /> {T("ms_renew_btn")}</button>)}
+            {PAY_ENABLED && canBuyAddon() && (
+              <button onClick={() => setPay("addon_year")} style={{ ...btn(true, true), fontSize: 13 }}>
+                <Ph name="user-plus" size={15} /> {T("ms_addon_btn")} · {money(PLAN_PRICES.addon)}</button>)}
+            {PAY_ENABLED && isClinicAcct && (
+              <button onClick={() => setPicker(true)} style={{ ...btn(!FREEVIEW, true), fontSize: 13 }}>
+                <Ph name="users-three" size={15} color={FREEVIEW ? "#0A2620" : undefined} /> {T("ms_change_plan")}</button>)}
+          </div>
+        )}
       </Card>
-      {FREEVIEW && goPlans && (
+      {FREEVIEW && goPlans && !isClinicAcct && (
         <button onClick={() => { try { track("freeview_upgrade_click", { from: "managesub" }); } catch (e) {} goPlans(); }}
           style={{ ...btn(), width: "100%", marginTop: 12, padding: "13px 0", fontSize: 14.5 }}>
           <Ph name="crown-simple" size={16} color="#0A2620" /> {T("upg_btn")}</button>
       )}
+      {(isGrow || MY_PAYMENTS.length > 0) && <PayHistory />}
       <Card style={{ marginTop: 12 }}>
         <Label>{T("ms_included")}</Label>
         <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
@@ -5422,7 +5973,7 @@ function ManageSub({ back, goPlans }) {
         {T("ms_support")}</div>
       <button onClick={back} style={{ ...btn(true), width: "100%", marginTop: 16, padding: "11px 0", fontSize: 13.5 }}>
         {T("back")}</button>
-      {!FREEVIEW && (
+      {!FREEVIEW && !isFree && (
       <div style={{ textAlign: "center", marginTop: 14 }}>
         <button onClick={() => { setNote(null); setArm(false); setView("offer"); }}
           style={{ background: "none", border: "none", cursor: "pointer", color: C.muted,
@@ -5430,6 +5981,8 @@ function ManageSub({ back, goPlans }) {
           {T("ms_cancel_link")}</button>
       </div>
       )}
+      {pay && <PayForm plan={pay} onClose={() => { setPay(null); bump((n) => n + 1); }} />}
+      {picker && <ClinicPlanPicker onClose={() => setPicker(false)} />}
     </div>
   );
 }
@@ -6056,8 +6609,8 @@ function AdminScreen() {
         </Card>
       )}
 
-      <div style={{ display: "flex", gap: 7, marginBottom: 12 }}>
-        {[["users", "משתמשים"], ["questions", "שאלות לעוזר"], ["refs", "שותפים"], ["coupons", "קופונים"], ["tickets", "פניות"], ["clinics", "קליניקות"]].map(([k, lbl]) => (
+      <div style={{ display: "flex", gap: 7, marginBottom: 12, flexWrap: "wrap" }}>
+        {[["users", "משתמשים"], ["questions", "שאלות לעוזר"], ["refs", "שותפים"], ["coupons", "קופונים"], ["tickets", "פניות"], ["clinics", "קליניקות"], ["payments", "תשלומים"]].map(([k, lbl]) => (
           <button key={k} onClick={() => setView(k)}
             style={{ ...btn(view !== k, true), fontSize: 12.5,
               ...(view === k ? {} : { color: C.muted }) }}>{lbl}</button>
@@ -6068,6 +6621,7 @@ function AdminScreen() {
       </div>
 
       {view === "clinics" && <AdminClinics />}
+      {view === "payments" && <AdminPayments />}
       {view === "users" && (
         <Card>
           {data.users.map((u) => (
@@ -7076,6 +7630,7 @@ function ClinicSettings({ onClose }) {
     setBusy(false); onClose();
   };
   const seats = PROFILE.data.clinic_seats;
+  const [picker, setPicker] = useState(false);
   return (
     <Sheet title={tt("הגדרות הקליניקה", "Clinic settings")} onClose={onClose}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 6 }}>
@@ -7101,11 +7656,18 @@ function ClinicSettings({ onClose }) {
         ))}
       </div>
       <div style={{ marginTop: 16, background: C.paper, borderRadius: 14, padding: "12px 14px", fontSize: 12.5, color: C.soft, lineHeight: 1.65 }}>
-        <div style={{ fontWeight: 700, color: C.ink, marginBottom: 4 }}>{tt("המסלול שלך", "Your plan")}</div>
+        <div style={{ fontWeight: 700, color: C.ink, marginBottom: 4 }}>{tt("המסלול שלך", "Your plan")}
+          {PROFILE.data.plan_source === "grow" && PROFILE.data.plan_tier ? <span style={{ color: C.hi }}> · {T("pn_" + PROFILE.data.plan_tier)}</span> : null}</div>
         {seats ? tt(`עד ${seats} מטופלים פעילים במעקב.`, `Up to ${seats} active patients.`) : null}{" "}
-        {tt("מסלולים חודשיים לפי גודל הקליניקה, עם חודשיים מתנה בחיוב שנתי. לשינוי מסלול או הגדלת מכסה אפשר לפנות דרך עזרה ותמיכה.",
-          "Monthly plans by clinic size, with two months free on yearly billing. To change plan or raise your allowance, reach us through Help and support.")}
+        {PROFILE.data.plan_until ? <>{tt("בתוקף עד ", "Valid until ")}{fmtPayDay(PROFILE.data.plan_until)}. </> : null}
+        {tt("מסלולים חודשיים לפי גודל הקליניקה, עם חודשיים מתנה בחיוב שנתי.",
+          "Monthly plans by clinic size, with two months free on yearly billing.")}
+        {PAY_ENABLED && !DEMO_CLINIC && (
+          <button onClick={() => setPicker(true)} style={{ ...btn(true, true), display: "flex", marginTop: 10, fontSize: 12.5 }}>
+            <Ph name="users-three" size={15} /> {T("ms_change_plan")}</button>
+        )}
       </div>
+      {picker && <ClinicPlanPicker onClose={() => setPicker(false)} />}
       <button onClick={save} disabled={busy || c.name.trim().length < 2} style={{ ...btn(), width: "100%", marginTop: 16, padding: "12px 0",
         opacity: busy || c.name.trim().length < 2 ? 0.55 : 1 }}>{busy ? T("ob_saving") : tt("שמירה", "Save")}</button>
       {err && <div style={{ color: C.alert, fontSize: 12.5, marginTop: 8, textAlign: "center" }}>{err}</div>}
@@ -7294,6 +7856,126 @@ function JoinClinicBox({ onDone }) {
   );
 }
 
+// ─── ניהול: תשלומים בגרואו ───
+const PAY_ST_HE = { paid: "שולם", pending: "ממתין", failed: "נכשל", refunded: "הוחזר", cancelled: "בוטל", review: "לבדיקה" };
+function AdminPayments() {
+  const [data, setData] = useState(null);
+  const [err, setErr] = useState(null);
+  const [flt, setFlt] = useState("all");
+  const [busy, setBusy] = useState(null);
+  const [arm, setArm] = useState(null);
+  const [sums, setSums] = useState({});
+  const [msg, setMsg] = useState(null);
+  const load = async () => {
+    setErr(null);
+    const { data: d, error } = await sb.rpc("admin_payments", { p_limit: 400 });
+    if (error || !d) setErr("טעינת התשלומים נכשלה. האם קובץ ה-SQL של התשלומים הורץ?"); else setData(d);
+  };
+  useEffect(() => { load(); }, []);
+  const act = async (key, body, okMsg) => {
+    if (arm !== key) { setArm(key); setTimeout(() => setArm((a) => (a === key ? null : a)), 4000); return; }
+    setArm(null); setBusy(key); setMsg(null);
+    try {
+      const { data: d, error } = await sb.functions.invoke("grow-admin", { body });
+      if (error || !d || d.error || d.ok === false) setMsg({ bad: true, t: "הפעולה נכשלה" + (d && d.msg ? ": " + d.msg : d && d.error ? ": " + d.error : "") + (d && d.grow === "manual" ? ". צריך לעצור את הוראת הקבע ידנית בממשק של גרואו." : "") });
+      else { setMsg({ bad: false, t: okMsg }); await load(); }
+    } catch (e) { setMsg({ bad: true, t: "הפעולה נכשלה" }); }
+    setBusy(null);
+  };
+  if (err) return <Card><div style={{ color: C.alert, fontSize: 13 }}>{err}</div></Card>;
+  if (!data) return <Card><div style={{ color: C.muted, fontSize: 13 }}>טוען...</div></Card>;
+  const t = data.totals || {};
+  const rows = (data.rows || []).filter((r) => flt === "all" ? true
+    : flt === "refund" ? (r.status === "paid" && r.refund_requested_at) || r.billing_status === "cancel_pending"
+    : r.status === flt);
+  const n = (v) => Number(v || 0).toLocaleString("he-IL", { maximumFractionDigits: 2 });
+  const stat = (lbl, v, tone) => (
+    <div style={{ flex: "1 1 120px", background: tone ? `${tone}18` : C.paper, borderRadius: 14, padding: "11px 13px" }}>
+      <div style={{ fontSize: 11, color: C.muted, fontWeight: 700 }}>{lbl}</div>
+      <div style={{ fontFamily: SERIF, fontSize: 21, fontWeight: 700, marginTop: 3, color: tone || C.ink }}>{v}</div>
+    </div>
+  );
+  const smallBtn = (key, label, body, okMsg, danger) => (
+    <button onClick={() => act(key, body, okMsg)} disabled={!!busy}
+      style={{ ...btn(true, true), fontSize: 11.5, padding: "5px 11px", opacity: busy && busy !== key ? 0.5 : 1,
+        borderColor: arm === key ? C.alert : C.line, color: arm === key ? C.alert : danger ? C.alert : C.soft }}>
+      {busy === key ? "..." : arm === key ? "בטוח? לחיצה נוספת" : label}</button>
+  );
+  return (
+    <div className="fadeIn">
+      <Card style={{ marginBottom: 12 }}>
+        <Label>תשלומים · סביבת ייצור</Label>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+          {stat("החודש", `${n(t.paid_month)} ש"ח`, C.hi)}
+          {stat("סה\"כ נגבה", `${n(t.paid_all)} ש"ח`)}
+          {stat("הוחזר", `${n(t.refunded_all)} ש"ח`)}
+          {stat("תשלומים פעילים", n(t.count_paid))}
+          {stat("בקשות החזר פתוחות", n(t.open_refunds), t.open_refunds ? C.watch : null)}
+          {stat("לבדיקה", n(t.review), t.review ? C.alert : null)}
+        </div>
+        {Number(t.sandbox_paid) > 0 && <div style={{ fontSize: 11.5, color: C.muted, marginTop: 8 }}>
+          בסביבת הבדיקות (sandbox) שולמו {n(t.sandbox_paid)} ש"ח. הם לא נספרים בסיכומים.</div>}
+      </Card>
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
+        {[["all", "הכל"], ["paid", "שולמו"], ["refund", "ביטולים והחזרים"], ["review", "לבדיקה"], ["failed", "נכשלו"], ["refunded", "הוחזרו"]].map(([k, l]) => (
+          <button key={k} onClick={() => setFlt(k)} style={{ ...btn(flt !== k, true), fontSize: 12, ...(flt === k ? {} : { color: C.muted }) }}>{l}</button>
+        ))}
+        <div style={{ flex: 1 }} />
+        <button onClick={load} aria-label="רענון" style={{ ...btn(true, true), padding: "8px 12px" }}><Ph name="arrows-clockwise" size={15} /></button>
+      </div>
+      {msg && <div style={{ fontSize: 12.5, color: msg.bad ? C.alert : C.good, marginBottom: 10 }}>{msg.t}</div>}
+      <Card>
+        {!rows.length && <div style={{ color: C.muted, fontSize: 13 }}>אין תשלומים להצגה</div>}
+        {rows.map((r) => {
+          const tone = r.status === "paid" ? C.good : r.status === "review" || r.status === "failed" ? C.alert : r.status === "pending" ? C.watch : C.muted;
+          const sumVal = sums[r.id] ?? String(r.refund_due ?? r.amount);
+          return (
+            <div key={r.id} style={{ padding: "12px 0", borderBottom: `1px solid ${C.hair}` }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <div style={{ flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", direction: "ltr", textAlign: "right" }}>{r.email}</div>
+                <span style={{ fontSize: 13.5, fontWeight: 700 }}>{n(r.amount)} ש"ח</span>
+                <span style={{ fontSize: 10.5, fontWeight: 700, borderRadius: 12, padding: "2px 9px", color: tone, background: `${tone}22` }}>{PAY_ST_HE[r.status] || r.status}</span>
+              </div>
+              <div style={{ fontSize: 11.5, color: C.muted, marginTop: 4, lineHeight: 1.6 }}>
+                {payPlanName(r.plan)}{r.parent_id ? " · חיוב חוזר" : ""}{r.recurring && !r.parent_id ? " · הוראת קבע" : ""}
+                {" · "}{fmtPayDay((r.paid_at || r.created_at || "").slice(0, 10))}
+                {r.card_suffix ? ` · כרטיס ${r.card_suffix}` : ""}{r.grow_asmachta ? ` · אסמכתא ${r.grow_asmachta}` : ""}
+                {r.period_end ? ` · תקופה ${fmtPayDay(r.period_start)} עד ${fmtPayDay(r.period_end)}` : ""}
+                {r.founders_bonus ? " · כולל 3 חודשי מייסדים" : ""}
+                {r.grow_env === "sandbox" ? " · sandbox" : ""}
+                {r.refunded_at ? ` · הוחזרו ${n(r.refund_amount)} ש"ח ב-${fmtPayDay(r.refunded_at.slice(0, 10))}` : ""}
+                {r.cancel_at_period_end ? " · החידוש כבוי" : ""}{r.billing_status === "past_due" ? " · חיוב אחרון נכשל" : ""}
+                {r.billing_status === "cancel_pending" ? " · צריך לעצור הוראת קבע ידנית" : ""}
+              </div>
+              {r.refund_requested_at && r.status === "paid" && (
+                <div style={{ fontSize: 12, color: C.watch, marginTop: 4 }}>
+                  ביקש ביטול והחזר ב-{fmtPayDay(r.refund_requested_at.slice(0, 10))}{r.refund_extended ? " (זכות מורחבת)" : ""}. החזר מחושב: {n(r.refund_due)} ש"ח. יש לבצע תוך 14 ימים.</div>)}
+              {(r.error || r.note) && <div style={{ fontSize: 11.5, color: r.status === "review" ? C.alert : C.muted, marginTop: 3 }}>{[r.error, r.note].filter(Boolean).join(" · ")}</div>}
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", marginTop: 8 }}>
+                {r.status === "paid" && (<>
+                  <input value={sumVal} onChange={(e) => setSums((x) => ({ ...x, [r.id]: e.target.value.replace(/[^\d.]/g, "") }))}
+                    style={{ ...fieldStyle, width: 90, padding: "5px 8px", fontSize: 12.5, direction: "ltr", textAlign: "center" }} />
+                  {smallBtn("rf-" + r.id, "החזר דרך גרואו", { action: "refund", payment_id: r.id, sum: Number(sumVal) }, "ההחזר נשלח והמנוי עודכן", true)}
+                  {smallBtn("mk-" + r.id, "סימון כהוחזר ידנית", { action: "mark", payment_id: r.id, status: "refunded", sum: Number(sumVal) }, "סומן כהוחזר")}
+                  {r.recurring && !r.parent_id && !r.cancelled_at && smallBtn("st-" + r.id, "עצירת הוראת קבע", { action: "stop_renewal", user_id: r.user_id }, "הוראת הקבע נעצרה")}
+                </>)}
+                {r.status === "review" && (<>
+                  {smallBtn("ap-" + r.id, "אישור כתשלום והפעלה", { action: "approve_review", payment_id: r.id }, "אושר והמנוי הופעל")}
+                  {smallBtn("cn-" + r.id, "ביטול", { action: "mark", payment_id: r.id, status: "cancelled" }, "בוטל", true)}
+                </>)}
+                {(r.status === "pending" || r.status === "failed") && smallBtn("cn-" + r.id, "הסרה מהרשימה", { action: "mark", payment_id: r.id, status: "cancelled" }, "הוסר")}
+              </div>
+            </div>
+          );
+        })}
+      </Card>
+      <div style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.7, marginTop: 10 }}>
+        החזר דרך גרואו שולח את ההחזר לכרטיס, עוצר הוראת קבע אם יש, ומוריד מהמנוי את התקופה שהוחזרה.
+        "סימון כהוחזר ידנית" מיועד להחזר שבוצע בממשק של גרואו עצמו. חשבוניות מס יוצאות מגרואו, אם מודול החשבוניות פעיל אצלכם.</div>
+    </div>
+  );
+}
+
 // ─── ניהול: הפעלת קליניקה ולידים ───
 function AdminClinics() {
   const [email, setEmail] = useState("");
@@ -7401,7 +8083,7 @@ function demoSetSub(s) {
 const CLINIC_ON = () => IS_CLINIC() && (LIVE || DEMO_CLINIC);
 function App({ demoBanner, admin }) {
   useLang();
-  const [tab, setTab] = useState(CLINIC_ON() ? "clinic" : "home");
+  const [tab, setTab] = useState(OPEN_PLANS ? "plans" : CLINIC_ON() ? "clinic" : "home");
   const [selMarker, setSelMarker] = useState(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const desk = useDesk();
