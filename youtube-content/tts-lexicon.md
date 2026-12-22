@@ -32,3 +32,8 @@
 4. בקרת שמע: אחרי כל הפקה משווים תמלול מול תסריט, שורה חריגה מופקת מחדש
 
 - **טועה (על הנורמה, לשון נקבה)** | המודל קורא בלשון זכר (טועֶה), כי בכתב אין הבדל | פתרון: ניסוח עם מילה שאין בה ספק: "תמיד צודקת", "שגויה" | סטטוס: נפתר בניסוח. כלל: להימנע מפעלים בהווה שזכר ונקבה נכתבים בהם אותו דבר (טועה, רואה, קונה) כשהנושא בנקבה.
+
+## ApoB (approved by Adi, 22.12.2026)
+In TTS text write: Eppo B (not ApoB, not Hebrew letters). Gives a dagesh p: "אֵפּוֹ בִּי", not "afo".
+Avoid a Hebrew prefix glued to it (הַ-Eppo B came out wrong). Rephrase instead.
+מִטְעָן: always write with niqqud.
