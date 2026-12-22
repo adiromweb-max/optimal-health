@@ -37,3 +37,4 @@
 In TTS text write: Eppo B (not ApoB, not Hebrew letters). Gives a dagesh p: "אֵפּוֹ בִּי", not "afo".
 Avoid a Hebrew prefix glued to it (הַ-Eppo B came out wrong). Rephrase instead.
 מִטְעָן: always write with niqqud.
+Do NOT write full niqqud on whole lines: it slows the voice and breaks words that were fine (משאיות). Plain text, niqqud only on the problem word.
