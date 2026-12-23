@@ -1677,7 +1677,7 @@ const testList = () => (typeof isEN === "function" && isEN() ? TEST_LIST_EN : TE
 // ─── Data (unchanged from v3) ───────────────────────────────
 // סרטוני הסבר מהערוץ: קוד מדד -> מזהה סרטון יוטיוב. מתמלא כשפרקים עולים לערוץ.
 // סרטוני הערוץ לפי שפה. אנגלית מוצגת רק כשיש פרק באנגלית.
-const MARKER_VIDEOS_BY_LANG = { he: { apob: "jXejzfwYhs0" }, en: {} };
+const MARKER_VIDEOS_BY_LANG = { he: { apob: "jXejzfwYhs0" }, en: { apob: "6iQ7ItV2Vd8" } };
 const MARKER_VIDEOS = new Proxy({}, { get: (_, k) => (MARKER_VIDEOS_BY_LANG[LANG] || {})[k] });
 // קו סקרנות: שורת משיכה אחת לכל מדד ברשימה - מוצגת לכולם, מושכת פנימה להסבר
 const MARKER_HOOKS = {

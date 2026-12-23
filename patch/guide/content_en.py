@@ -179,6 +179,9 @@ dict(
  related=['how-to-read-blood-tests','apob','hba1c'],
 ),
 dict(
+ video=dict(id='6iQ7ItV2Vd8', name='Your Cholesterol Is Hiding Something (ApoB Explained)', date='2026-12-23', dur='PT3M31S',
+   desc='Opti and Mr. Cholesterol explain what ApoB is, why a normal LDL is not always enough, and what to do when the two disagree.',
+   cap='The episode on the Optimal channel: what ApoB is, in three and a half minutes.'),
  slug='apob', group='b2c', icon='heartbeat',
  title='ApoB: The Test That Predicts Heart Risk Better Than LDL | Optimal',
  h1='ApoB: the test that predicts heart risk better than LDL',
