@@ -655,6 +655,19 @@ body { margin:0; background:var(--bg); }
 <script crossorigin src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
 <script src="/a11y.js" defer data-bottom="100"></script>
+<style>
+  /* כפתור הנגישות: קטן יותר באפליקציה, ונעלם כשחלון/גיליון פתוח כדי לא להסתיר כפתורים */
+  #opt-a11y-btn { width: 42px !important; height: 42px !important; opacity: .92; }
+  #opt-a11y-btn svg { width: 20px; height: 20px; }
+  html.opt-modal #opt-a11y-btn { opacity: 0 !important; pointer-events: none !important; }
+</style>
+<script>
+  (function () {
+    var sel = '.helpWrap, [role="dialog"], [data-modal]';
+    var mo = new MutationObserver(function () { document.documentElement.classList.toggle('opt-modal', !!document.querySelector(sel)); });
+    document.addEventListener('DOMContentLoaded', function () { mo.observe(document.body, { childList: true, subtree: true }); });
+  })();
+</script>
 </head>
 <body>
 <div id="root"><div id="loading">טוען את הדמו...</div></div>
@@ -3177,6 +3190,7 @@ function ProfileCompletion() {
 }
 function Home({ goTo }) {
   const [, setFsTick] = useState(0);
+  if ((LIVE || DEMO_CLINIC) && CLINIC_ON() && ACTIVE_SUB && !MARKERS.some((m) => m.hist && m.hist.length)) return <PatientEmpty goTo={goTo} />;
   if (LIVE && !MARKERS.length) return <EmptyHome goTo={goTo} />;
   const score = scoreAt(MARKERS), prev = scoreAt(MARKERS, 1), delta = score - prev;
   const attention = MARKERS.filter((m) => statusOf(m) !== "optimal" && trendOf(m) === "down" && !m.once);
@@ -6751,6 +6765,7 @@ function PatientForm({ sub, onClose, onSaved }) {
     recall: sub?.recall_months ? String(sub.recall_months) : "12", note: sub?.note || "" }));
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
+  const [more, setMore] = useState(!!sub);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const ok = f.name.trim().length >= 2 && f.sex;
   const save = async () => {
@@ -6784,6 +6799,8 @@ function PatientForm({ sub, onClose, onSaved }) {
   };
   return (
     <Sheet title={sub ? tt("פרטי מטופל", "Patient details") : tt("מטופל חדש", "New patient")} onClose={onClose}>
+      {!sub && <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.6, marginBottom: 4 }}>
+        {tt("מספיק שם ומין כדי להתחיל. את שאר הפרטים אפשר להשלים בכל רגע.", "A name and sex are enough to start. You can fill in the rest any time.")}</div>}
       <FieldLbl>{tt("שם מלא", "Full name")}</FieldLbl>
       <input style={fieldStyle} value={f.name} onChange={set("name")} autoFocus={!sub} />
       <FieldLbl>{tt("מין ושנת לידה", "Sex and birth year")}</FieldLbl>
@@ -6797,6 +6814,12 @@ function PatientForm({ sub, onClose, onSaved }) {
         <input style={{ ...fieldStyle, width: 96, direction: "ltr", textAlign: "center" }} inputMode="numeric" maxLength={4}
           placeholder={tt("שנה", "Year")} value={f.year} onChange={(e) => setF({ ...f, year: e.target.value.replace(/\D/g, "") })} />
       </div>
+      {!more && (
+        <button onClick={() => setMore(true)} style={{ display: "flex", alignItems: "center", gap: 6, background: "none", border: "none",
+          color: C.hi, fontFamily: "inherit", fontSize: 13, fontWeight: 700, cursor: "pointer", padding: "14px 0 2px" }}>
+          <Ph name="plus-circle" size={16} /> {tt("פרטים נוספים: טלפון, מייל, מספר תיק, תדירות בדיקה", "More details: phone, email, file no., re-test interval")}</button>
+      )}
+      {more && <>
       <div style={{ display: "flex", gap: 8 }}>
         <div style={{ flex: 1 }}>
           <FieldLbl>{tt("טלפון", "Phone")}</FieldLbl>
@@ -6821,6 +6844,7 @@ function PatientForm({ sub, onClose, onSaved }) {
       </div>
       <FieldLbl>{tt("הערה פנימית (רק הקליניקה רואה)", "Internal note (clinic only)")}</FieldLbl>
       <textarea style={{ ...fieldStyle, minHeight: 64, resize: "vertical" }} value={f.note} onChange={set("note")} />
+      </>}
       <button onClick={save} disabled={!ok || busy} style={{ ...btn(), width: "100%", marginTop: 16, padding: "12px 0",
         opacity: !ok || busy ? 0.55 : 1 }}>{busy ? T("ob_saving") : sub ? tt("שמירה", "Save") : tt("הוספת מטופל", "Add patient")}</button>
       {err && <div style={{ color: C.alert, fontSize: 12.5, marginTop: 8, textAlign: "center" }}>{err}</div>}
@@ -7046,6 +7070,53 @@ function ClinicCareCard({ onEdit }) {
   );
 }
 
+
+// תיק מטופל ריק בצד הקליניקה: מה עושים עכשיו, צעד אחרי צעד
+function PatientEmpty({ goTo }) {
+  useLang();
+  const s = ACTIVE_SUB;
+  const first = (s.name || "").trim().split(/\s+/)[0];
+  const linked = !!s.patient_user, coded = !!s.access_code;
+  const steps = [
+    { done: false, ic: "camera", t: tt("העלאת הבדיקה הראשונה", "Upload the first test"),
+      d: tt("צילום של דף התוצאות או קובץ PDF מהקופה. המערכת מזהה את המדדים לבד, ואתם מאשרים.", "A photo of the results page or the HMO PDF. The system reads the markers, you confirm."),
+      cta: tt("העלאת בדיקה", "Upload test"), fn: () => goTo("upload"), pri: true },
+    { done: linked, ic: "device-mobile-camera", t: tt(`חיבור ${first} לאפליקציה`, `Connect ${first} to the app`),
+      d: linked ? tt("המטופל מחובר ורואה את הנתונים והתוכנית שלו.", "The patient is linked and sees their data and plan.")
+        : tt("לא חובה. שולחים קוד אישי בוואטסאפ, והמטופל רואה את הגרפים והתוכנית אצלו בטלפון.", "Optional. Send a personal code by WhatsApp, and the patient sees the graphs and plan on their phone."),
+      cta: coded ? tt("הקוד והקישור", "Code and link") : tt("יצירת קוד גישה", "Create access code"), sheet: "access" },
+    { done: false, ic: "clipboard-text", t: tt("תוכנית פעולה חתומה", "A signed action plan"),
+      d: tt("אחרי שיש בדיקה: בוחרים המלצות מוכנות, חותמים, והתוכנית מופיעה אצל המטופל.", "Once there's a test: pick ready recommendations, sign, and the plan shows up for the patient."),
+      cta: tt("פתיחת תוכנית", "Open plan"), sheet: "plan" },
+  ];
+  const [sheet, setSheet] = useState(null);
+  const refresh = async () => { setSheet(null); if (!DEMO_CLINIC) await loadLive(); };
+  return (
+    <div className="fadeIn">
+      <div style={{ fontFamily: SERIF, fontSize: 21, fontWeight: 700, margin: "4px 2px 4px", lineHeight: 1.35 }}>
+        {tt(`התיק של ${first} מוכן`, `${first}'s file is ready`)}</div>
+      <div style={{ fontSize: 13, color: C.muted, lineHeight: 1.6, margin: "0 2px 14px" }}>
+        {tt("שלושה צעדים, והמטופל מקבל תמונה מלאה ומעקב לאורך שנים.", "Three steps, and the patient gets a full picture and multi-year tracking.")}</div>
+      {steps.map((st, i) => (
+        <div key={i} style={{ display: "flex", gap: 12, background: st.pri ? "rgba(62,201,184,0.07)" : C.card,
+          border: `1px solid ${st.pri ? C.hi + "55" : C.line}`, borderRadius: 18, padding: "14px 14px", marginBottom: 10, boxShadow: SH }}>
+          <div style={{ width: 34, height: 34, borderRadius: 17, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
+            background: st.done ? C.hi : "rgba(62,201,184,0.14)", color: st.done ? "#101828" : C.hi, fontWeight: 700, fontSize: 14 }}>
+            {st.done ? <Ph name="check" size={17} color="#101828" /> : i + 1}</div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 14.5, fontWeight: 700 }}>{st.t}</div>
+            <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.6, marginTop: 3 }}>{st.d}</div>
+            <button onClick={st.fn || (() => setSheet(st.sheet))} style={{ ...btn(!st.pri, true), marginTop: 10, fontSize: 12.5 }}>
+              <Ph name={st.ic} size={15} color={st.pri ? "#101828" : undefined} /> {st.cta}</button>
+          </div>
+        </div>
+      ))}
+      {sheet === "access" && <AccessSheet sub={s} onClose={refresh} onChanged={() => {}} />}
+      {sheet === "plan" && <PlanEditor sub={s} plan={ACTION_PLANS[0]} onClose={() => setSheet(null)} onSaved={refresh} />}
+    </div>
+  );
+}
+
 // ─── פס המטופל הפעיל בצד הקליניקה ───
 function ClinicPatientBar({ goTo, onChanged }) {
   const [sheet, setSheet] = useState(null);
@@ -7057,27 +7128,35 @@ function ClinicPatientBar({ goTo, onChanged }) {
   const toList = async () => { await setActiveSub(null); goTo("clinic"); onChanged && onChanged(); };
   return (
     <>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", background: C.card,
-        border: `1px solid ${C.hi}44`, borderRadius: 18, padding: "11px 14px", marginBottom: 14 }}>
-        <button onClick={toList} style={{ ...btn(true, true), fontSize: 12.5 }}>
-          <ArrowRight size={14} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /> {tt("כל המטופלים", "All patients")}</button>
-        <div style={{ flex: 1, minWidth: 140 }}>
-          <div style={{ fontSize: 15, fontWeight: 700 }}>{s.name}</div>
-          <div style={{ fontSize: 11.5, color: C.muted }}>
-            {[age ? tt(`בן/בת ${age}`, `Age ${age}`) : null, s.ext_ref ? tt(`תיק ${s.ext_ref}`, `File ${s.ext_ref}`) : null,
-              sm.last ? tt(`בדיקה אחרונה ${fmtDay(sm.last)}`, `Last test ${fmtDay(sm.last)}`) : tt("עוד אין בדיקות", "No tests yet")]
-              .filter(Boolean).join(" · ")}</div>
-        </div>
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <button onClick={() => goTo("upload")} style={{ ...btn(false, true), fontSize: 12.5 }}>
-            <Ph name="camera" size={15} color="#101828" /> {tt("העלאת בדיקה", "Upload test")}</button>
-          <button onClick={() => setSheet("plan")} style={{ ...btn(true, true), fontSize: 12.5 }}>
-            <Ph name="clipboard-text" size={15} /> {tt("תוכנית", "Plan")}</button>
-          <button onClick={() => setSheet("access")} style={{ ...btn(true, true), fontSize: 12.5,
-            color: s.patient_user ? C.hi : C.ink }}>
-            <Ph name={s.patient_user ? "device-mobile-camera" : "key"} size={15} /> {tt("גישה למטופל", "Access")}</button>
+      <div style={{ background: C.card, border: `1px solid ${C.line}`, borderRadius: 20, padding: "10px 12px 12px", marginBottom: 14, boxShadow: SH }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <button onClick={toList} aria-label={tt("כל המטופלים", "All patients")} title={tt("כל המטופלים", "All patients")}
+            style={{ width: 36, height: 36, borderRadius: 12, border: `1px solid ${C.line}`, background: "none", color: C.ink,
+              display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}>
+            <ArrowRight size={17} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /></button>
+          <div style={{ width: 38, height: 38, borderRadius: 19, background: "rgba(62,201,184,0.14)", color: C.hi, fontWeight: 700,
+            display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>{(s.name || "?").trim().charAt(0)}</div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 15.5, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.name}</div>
+            <div style={{ fontSize: 11.5, color: C.muted, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              {[age ? tt(`בן/בת ${age}`, `Age ${age}`) : null, s.ext_ref ? tt(`תיק ${s.ext_ref}`, `File ${s.ext_ref}`) : null,
+                sm.last ? tt(`בדיקה אחרונה ${fmtDay(sm.last)}`, `Last test ${fmtDay(sm.last)}`) : tt("עוד אין בדיקות", "No tests yet")]
+                .filter(Boolean).join(" · ")}</div>
+          </div>
           <button onClick={() => setSheet("edit")} aria-label={tt("פרטי מטופל", "Patient details")}
-            style={{ ...btn(true, true), padding: "8px 10px" }}><Ph name="gear-six" size={15} /></button>
+            style={{ width: 36, height: 36, borderRadius: 12, border: `1px solid ${C.line}`, background: "none", color: C.soft,
+              display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}><Ph name="pencil-simple" size={16} /></button>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 7, marginTop: 10 }}>
+          {[["upload", "camera", tt("בדיקה", "Test"), () => goTo("upload"), true],
+            ["plan", "clipboard-text", tt("תוכנית", "Plan"), () => setSheet("plan")],
+            ["access", s.patient_user ? "device-mobile-camera" : "key", s.patient_user ? tt("מחובר", "Linked") : tt("גישה", "Access"), () => setSheet("access")]]
+            .map(([id, ic, t, fn, pri]) => (
+              <button key={id} onClick={fn} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3, padding: "9px 0",
+                borderRadius: 14, cursor: "pointer", fontFamily: "inherit", fontSize: 12, fontWeight: 700,
+                border: pri ? "none" : `1px solid ${C.line}`, background: pri ? C.hi : "none",
+                color: pri ? "#101828" : id === "access" && s.patient_user ? C.hi : C.ink }}>
+                <Ph name={ic} size={19} color={pri ? "#101828" : undefined} />{t}</button>))}
         </div>
       </div>
       {sheet === "edit" && <PatientForm sub={s} onClose={() => setSheet(null)} onSaved={refresh} />}
