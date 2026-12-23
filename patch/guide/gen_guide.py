@@ -10,8 +10,25 @@ BRAND_SVG = base[base.index('<svg width="34"'):base.index('</svg>', base.index('
 SITE = 'https://optimal.a-webm.com'
 TODAY = '2026-12-22'
 FIRST_PUBLISHED = '2026-12-20'
+# guides Dr. Keret reviewed (corrections applied) - only these get the "reviewed by" line
+REVIEWED = {'normal-vs-optimal-range','fatty-liver-masld-markers','hs-crp','hba1c','vitamin-d',
+            'fruit-vegetable-servings','fermented-foods','eating-window','home-blood-pressure'}
+DAN_BIO = {
+ 'he': 'ד״ר דן קרת הוא רופא עם יותר מ-30 שנות ניסיון קליני: בוגר לימודי רפואה של הטכניון (1987), דוקטור לרפואה בהצטיינות, ובעל תואר דוקטור לרפואה נטורופתית מאוניברסיטת באסטיר שבארה״ב (1991). לאורך השנים עבד במרפאה לרפואה משלימה בבית חולים, הכשיר מטפלים, הרצה בפני רופאים והוביל קבוצות מטופלים בתחומי מחלות לב, סוכרת ויתר לחץ דם. באופטימל הוא השותף הקליני המייסד: הטווחים המיטביים, ההסברים וההמלצות במערכת נקבעים ומאושרים על ידו.',
+ 'en': 'Dr. Dan Keret is a physician with more than 30 years of clinical experience: a graduate of the Technion medical school (1987), MD with honors, and holder of a doctorate in naturopathic medicine from Bastyr University in the US (1991). Over the years he worked in a hospital clinic for integrative medicine, trained practitioners, lectured to physicians and led patient groups in heart disease, diabetes and hypertension. At Optimal he is the founding clinical partner: the optimal ranges, explanations and recommendations in the system are set and approved by him.'}
 
 EXTRA = """<style>
+.dan { display: flex; gap: 14px; align-items: flex-start; background: rgba(62,201,184,.07); border-radius: 18px; padding: 14px 16px; margin: 0 0 22px; }
+.dan img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.dan .dn { font-weight: 700; color: var(--ink); font-size: 15px; }
+.dan .dt { font-size: 13px; color: var(--soft); margin-top: 2px; line-height: 1.6; }
+.dan .dt b { color: var(--hi); font-weight: 700; }
+.dan details { margin-top: 6px; }
+.dan summary { cursor: pointer; font-size: 13px; color: var(--hi); font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: 5px; }
+.dan summary::-webkit-details-marker { display: none; }
+.dan details p { font-size: 13.5px; line-height: 1.8; color: var(--soft); margin: 8px 0 0; }
+.tdan { display: flex; gap: 10px; align-items: center; margin-top: 18px; font-size: 12.5px; color: var(--soft); line-height: 1.5; }
+.tdan img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex: none; }
 .art { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 48px; align-items: start; padding-top: 40px; padding-bottom: 70px; }
 .art main { min-width: 0; }
 .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
@@ -147,6 +164,8 @@ def build(lang, mod):
     arts = {a['slug']: a for a in mod.ARTICLES}
     out_dir = os.path.join(ROOT, gbase.strip('/'))
     os.makedirs(out_dir, exist_ok=True)
+    DAN_PERSON = {l: {"@type": "Person", "name": "ד״ר דן קרת" if l == 'he' else "Dr. Dan Keret", "jobTitle": "רופא, השותף הקליני של אופטימל" if l == 'he' else "Physician, Optimal's clinical partner",
+        "image": SITE + "/dr-dan.jpg", "description": DAN_BIO[l], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Technion - Israel Institute of Technology"}, {"@type": "CollegeOrUniversity", "name": "Bastyr University"}]} for l in ('he', 'en')}
     urls = []
     for a in mod.ARTICLES:
         url = f"{SITE}{gbase}{a['slug']}.html"; urls.append(url)
@@ -154,7 +173,8 @@ def build(lang, mod):
         schema = [
           {"@context": "https://schema.org", "@type": "Article", "headline": a['h1'], "description": a['desc'], "inLanguage": lang,
            "datePublished": a.get('published', FIRST_PUBLISHED), "dateModified": TODAY, "mainEntityOfPage": url,
-           "author": {"@type": "Organization", "name": "Optimal"}, "publisher": {"@type": "Organization", "name": "Optimal by A-WEB"},
+           "author": {"@type": "Organization", "name": "Optimal", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "Optimal by A-WEB", "logo": {"@type": "ImageObject", "url": SITE + "/icons/icon-512.png"}},
+           **({"reviewedBy": DAN_PERSON[lang], "lastReviewed": "2026-12-22"} if a['slug'] in REVIEWED else {}),
            "image": f"{SITE}/img-clinic/dash{'' if he else '-en'}.jpg"},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": 'אופטימל' if he else 'Optimal', "item": SITE + ('/' if he else '/en/')},
@@ -188,13 +208,18 @@ def build(lang, mod):
   <div class="meta"><span><i class="ph-duotone ph-clock"></i>{a['read']} {'דקות קריאה' if he else 'min read'}</span>
     <span><i class="ph-duotone ph-books"></i>{len(a['refs'])} {'מקורות מחקריים' if he else 'research sources'}</span>
     <span><i class="ph-duotone ph-calendar-blank"></i>{'עודכן: דצמבר 2026' if he else 'Updated: December 2026'}</span></div>
+  <div class="dan"><img src="/dr-dan.jpg" alt="{'ד״ר דן קרת' if he else 'Dr. Dan Keret'}" width="56" height="56" loading="lazy"><div>
+    <div class="dn">{'ד״ר דן קרת' if he else 'Dr. Dan Keret'}</div>
+    <div class="dt">{('<b>נבדק קלינית על ידי ד״ר דן קרת</b>, רופא עם יותר מ-30 שנות ניסיון קליני והשותף הקליני של אופטימל.' if he else '<b>Clinically reviewed by Dr. Dan Keret</b>, a physician with more than 30 years of clinical experience and Optimal\'s clinical partner.') if a['slug'] in REVIEWED else ('אופטימל פועלת בליווי קליני של <b>ד״ר דן קרת</b>, רופא עם יותר מ-30 שנות ניסיון קליני. הטווחים המיטביים במערכת נקבעים ומאושרים על ידו.' if he else 'Optimal works under the clinical guidance of <b>Dr. Dan Keret</b>, a physician with more than 30 years of clinical experience. The optimal ranges in the system are set and approved by him.')}</div>
+    <details><summary><i class="ph-duotone ph-info"></i>{'מי זה ד״ר דן קרת?' if he else 'Who is Dr. Dan Keret?'}</summary><p>{DAN_BIO[lang]}</p></details>
+  </div></div>
   <div class="summary">{a['summary']}</div>{vblock}
   <article class="body">{a['body']}</article>
   <section class="faq" style="max-width:none;margin-top:30px;padding:0"><h2 style="font-size:24px;margin-bottom:6px">{'שאלות נפוצות' if he else 'FAQ'}</h2>{faq}</section>
   <section class="refs body"><h2 style="font-size:22px">{'מקורות' if he else 'Sources'}</h2><ol>{refs}</ol></section>
   <section style="padding:30px 0 0"><h2 style="font-size:22px">{'עוד מדריכים' if he else 'More guides'}</h2><div class="related">{rel}</div></section>
 </main>
-<aside class="toc"><b>{'בכתבה' if he else 'IN THIS GUIDE'}</b>{toc}{tcta}</aside>
+<aside class="toc"><b>{'בכתבה' if he else 'IN THIS GUIDE'}</b>{toc}{tcta}<div class="tdan"><img src="/dr-dan.jpg" alt="" width="38" height="38" loading="lazy"><span>{'בליווי קליני של ד״ר דן קרת' if he else 'Clinical guidance: Dr. Dan Keret'}</span></div></aside>
 </div>''' + footer(lang)
         open(os.path.join(out_dir, a['slug'] + '.html'), 'w', encoding='utf-8').write(html)
     # hub
