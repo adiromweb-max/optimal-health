@@ -7409,18 +7409,26 @@ const TRIAL_KINDS = [
 
 function ClinicTrial({ email }) {
   useLang();
-  const [f, setF] = useState({ doctor: PROFILE?.name || "", clinic: "", kind: "", phone: "", consent: false, terms: false });
+  const [f, setF] = useState({ doctor: PROFILE?.name || "", clinic: "", kind: "", phone: "", email: email || "", consent: false, terms: false });
   const [stage, setStage] = useState("form");   // form → code → done
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const [wait, setWait] = useState(0);
   const [done, setDone] = useState(null);
-  useEffect(() => { track("clinic_trial_view"); }, []);
+  useEffect(() => {
+    track("clinic_trial_view");
+    sb.auth.getUser().then(({ data }) => {
+      const md = data?.user?.user_metadata || {};
+      const nm = md.full_name || md.name || "";
+      const ph = data?.user?.phone || md.phone || "";
+      setF((o) => ({ ...o, doctor: o.doctor || nm, phone: o.phone || (ph ? ph.replace(/^\+?972/, "0") : ""), email: o.email || data?.user?.email || "" }));
+    }).catch(() => {});
+  }, []);
   useEffect(() => { if (wait <= 0) return; const t = setTimeout(() => setWait(wait - 1), 1000); return () => clearTimeout(t); }, [wait]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
   const phoneOk = /^0?5\d{8}$/.test(f.phone.replace(/\D/g, "").replace(/^972/, "0"));
-  const ok = f.doctor.trim().length > 1 && f.clinic.trim().length > 1 && f.kind && phoneOk && f.terms;
+  const ok = f.doctor.trim().length > 1 && f.clinic.trim().length > 1 && f.kind && phoneOk && f.terms && (!f.email || /^\S+@\S+\.\S+$/.test(f.email.trim()));
   const ERR = {
     phone: tt("מספר הנייד לא נראה תקין. צריך מספר ישראלי שמתחיל ב-05", "That mobile number doesn't look right. It should be an Israeli number starting with 05"),
     phone_used: tt("כבר נפתח ניסיון עם המספר הזה. לשאלות אפשר לפנות דרך עזרה ותמיכה.", "A trial was already opened with this number. For questions, contact us through Help and support."),
@@ -7434,8 +7442,9 @@ function ClinicTrial({ email }) {
   const src = (() => { try { return localStorage.getItem("opt_clinic_trial_src") || ""; } catch (e) { return ""; } })();
   const start = async (withCode) => {
     setBusy(true); setErr(null);
-    const { data, error } = await sb.rpc("start_clinic_trial", { p_doctor: f.doctor, p_clinic: f.clinic, p_kind: f.kind,
-      p_phone: f.phone, p_code: withCode || null, p_consent: f.consent, p_src: src || null });
+    const args = { p_doctor: f.doctor, p_clinic: f.clinic, p_kind: f.kind, p_phone: f.phone, p_code: withCode || null, p_consent: f.consent, p_src: src || null };
+    let { data, error } = await sb.rpc("start_clinic_trial", { ...args, p_email: f.email || null });
+    if (error && (error.code === "PGRST202" || /function/i.test(error.message || ""))) ({ data, error } = await sb.rpc("start_clinic_trial", args));
     if (error || !data) return fail();
     if (!data.ok) return fail(data.err);
     track("clinic_trial_start", { verified: !!data.verified });
@@ -7451,6 +7460,13 @@ function ClinicTrial({ email }) {
     if (data.configured === false) return start(null);      // אין עדיין ספק SMS: ממשיכים, הטלפון נשמר לא מאומת
     track("clinic_trial_code_sent", { channel: channel || "sms" });
     setStage("code"); setWait(45); setBusy(false);
+    if ("OTPCredential" in window) {
+      try {
+        const ac = new AbortController(); setTimeout(() => ac.abort(), 120000);
+        navigator.credentials.get({ otp: { transport: ["sms"] }, signal: ac.signal })
+          .then((o) => { if (o && o.code) { setCode(o.code); track("clinic_trial_otp_auto"); start(o.code); } }).catch(() => {});
+      } catch (e) {}
+    }
   };
   const cancel = () => { try { localStorage.removeItem("opt_clinic_trial"); } catch (e) {} location.href = "/app/"; };
   const lbl = { fontSize: 12.5, fontWeight: 700, color: "#B9C4D2", margin: "14px 0 6px", display: "block" };
@@ -7485,19 +7501,26 @@ function ClinicTrial({ email }) {
                   ? tt(`הקלידו את 6 הספרות שהגיעו ל-${f.phone}`, `Enter the 6 digits sent to ${f.phone}`)
                   : tt(<>מחובר/ת כ־<bdi>{email}</bdi>. נאמת את הנייד בקוד קצר, כמו באפליקציות הבנקים.</>, <>Signed in as <bdi>{email}</bdi>. We'll verify your mobile with a short code, like banking apps do.</>)}</p>
               {stage === "form" ? (
-                <div>
+                <form autoComplete="on" onSubmit={(e) => { e.preventDefault(); send("sms"); }}>
+                  <div style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 12, fontSize: 12, color: C.muted, lineHeight: 1.5 }}>
+                    <Ph name="magic-wand" size={15} color={C.hi} />
+                    <span>{tt("מילאנו מה שאפשר מחשבון Google. בשדות הריקים, הטלפון יציע למלא בנגיעה אחת.", "We filled what we could from your Google account. For empty fields, your phone will offer one-tap autofill.")}</span>
+                  </div>
                   <label style={lbl}>{tt("שם מלא (כפי שיופיע למטופלים)", "Full name (as patients will see it)")}</label>
-                  <input style={inp} value={f.doctor} onChange={set("doctor")} placeholder={tt("ד\"ר נועה לוי", "Dr. Noa Levi")} />
+                  <input style={inp} name="name" autoComplete="name" value={f.doctor} onChange={set("doctor")} placeholder={tt("ד\"ר נועה לוי", "Dr. Noa Levi")} />
                   <label style={lbl}>{tt("שם הקליניקה", "Clinic name")}</label>
-                  <input style={inp} value={f.clinic} onChange={set("clinic")} placeholder={tt("מרפאת לוי לאריכות ימים", "Levi Longevity Clinic")} />
+                  <input style={inp} name="organization" autoComplete="organization" value={f.clinic} onChange={set("clinic")} placeholder={tt("מרפאת לוי לאריכות ימים", "Levi Longevity Clinic")} />
                   <label style={lbl}>{tt("תחום", "Field")}</label>
                   <select style={inp} value={f.kind} onChange={set("kind")}>
                     <option value="">{tt("בחירה", "Choose")}</option>
                     {TRIAL_KINDS.map(([k, he, en]) => <option key={k} value={k}>{isEN() ? en : he}</option>)}
                   </select>
                   <label style={lbl}>{tt("טלפון נייד", "Mobile phone")}</label>
-                  <input style={{ ...inp, direction: "ltr", textAlign: isEN() ? "left" : "right" }} inputMode="tel" autoComplete="tel"
+                  <input style={{ ...inp, direction: "ltr", textAlign: isEN() ? "left" : "right" }} type="tel" name="tel" inputMode="tel" autoComplete="tel"
                     value={f.phone} onChange={set("phone")} placeholder="050-0000000" />
+                  <label style={lbl}>{tt("מייל לעדכונים", "Email for updates")}</label>
+                  <input style={{ ...inp, direction: "ltr", textAlign: isEN() ? "left" : "right" }} type="email" name="email" autoComplete="email"
+                    inputMode="email" value={f.email} onChange={set("email")} placeholder="name@clinic.co.il" />
                   <label style={{ display: "flex", gap: 9, alignItems: "flex-start", marginTop: 16, fontSize: 13, color: "#C8D2DE", lineHeight: 1.55, cursor: "pointer" }}>
                     <input type="checkbox" checked={f.terms} onChange={set("terms")} style={{ marginTop: 3, accentColor: C.hi }} />
                     <span>{tt("קראתי ואני מסכים/ה ל", "I've read and agree to the ")}<a href={isEN() ? "/en/terms.html" : "/terms.html"} target="_blank" rel="noopener" style={{ color: C.hi }}>{tt("תקנון", "terms")}</a>
@@ -7507,15 +7530,15 @@ function ClinicTrial({ email }) {
                     <input type="checkbox" checked={f.consent} onChange={set("consent")} style={{ marginTop: 3, accentColor: C.hi }} />
                     <span>{tt("מאשר/ת לקבל מאופטימל עדכונים והצעות במייל וב-SMS. אפשר להסיר בכל רגע.", "I agree to receive updates and offers from Optimal by email and SMS. You can unsubscribe at any time.")}</span>
                   </label>
-                  <button onClick={() => send("sms")} disabled={!ok || busy}
+                  <button type="submit" disabled={!ok || busy}
                     style={{ ...btn(), width: "100%", marginTop: 20, padding: "13px 0", fontSize: 15, opacity: !ok || busy ? 0.55 : 1 }}>
                     {busy ? tt("רגע...", "One moment...") : tt("שליחת קוד אימות ב-SMS", "Send a verification code by SMS")}</button>
-                </div>
+                </form>
               ) : (
                 <div>
                   <input style={{ ...inp, marginTop: 18, direction: "ltr", textAlign: "center", fontSize: 24, letterSpacing: "0.4em" }}
                     inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code}
-                    onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} autoFocus />
+                    onChange={(e) => { const v = e.target.value.replace(/\D/g, "").slice(0, 6); setCode(v); if (v.length === 6 && !busy) start(v); }} autoFocus />
                   <button onClick={() => start(code)} disabled={code.length !== 6 || busy}
                     style={{ ...btn(), width: "100%", marginTop: 14, padding: "13px 0", fontSize: 15, opacity: code.length !== 6 || busy ? 0.55 : 1 }}>
                     {busy ? tt("רגע...", "One moment...") : tt("אימות ופתיחת הקליניקה", "Verify and open the clinic")}</button>
@@ -7545,6 +7568,7 @@ function ClinicTrial({ email }) {
 
 // פס סטטוס הניסיון במרכז הקליניקה
 function TrialStatus({ used }) {
+  const [plans, setPlans] = useState(false);
   if (DEMO_CLINIC || PROFILE?.data?.plan_source !== "clinic_trial") return null;
   const until = PROFILE.data.plan_until;
   if (!until) return null;
@@ -7559,9 +7583,65 @@ function TrialStatus({ used }) {
       <span style={{ flex: 1, minWidth: 180 }}>
         <b>{tt(`ניסיון חינם: נשארו ${days} ימים`, `Free trial: ${days} days left`)}</b>
         <span style={{ color: C.muted }}> · {tt(`${used} מתוך ${seats} מטופלים`, `${used} of ${seats} patients`)}</span></span>
-      <a href="/clinics/#pricing" target="_blank" rel="noopener" style={{ color: C.hi, fontWeight: 700, fontSize: 12.5, textDecoration: "none" }}>
-        {tt("המסלולים", "Plans")}</a>
+      <button onClick={() => { setPlans(true); track("clinic_plans_open"); }} style={{ background: "none", border: "none", padding: 0, cursor: "pointer",
+        color: C.hi, fontWeight: 700, fontSize: 12.5, fontFamily: "inherit" }}>{tt("המסלולים", "Plans")}</button>
+      {plans && <ClinicPlansSheet days={days} onClose={() => setPlans(false)} />}
     </div>
+  );
+}
+
+
+// מסלולי קליניקה בתוך האפליקציה (בלי לצאת מהמערכת)
+const CLINIC_TIERS = [
+  { id: "clinic", he: "קליניקה", en: "Clinic", price: "290", pre: "", seats: 50,
+    dhe: "לקליניקה פרטית שמתחילה לעבוד במעקב רב שנתי", den: "For a private practice starting multi-year tracking",
+    fhe: ["דשבורד מטופלים וסדר עדיפויות", "קליטת בדיקות מצילום או PDF", "תוכניות פעולה חתומות", "הלוגו והשם שלכם אצל המטופל"],
+    fen: ["Patient dashboard and priorities", "Tests from a photo or PDF", "Signed action plans", "Your logo and name in the patient's app"] },
+  { id: "pro", he: "מקצועי", en: "Professional", price: "590", pre: "", seats: 200, top: true,
+    dhe: "לקליניקה עם צוות ומטופלים רבים", den: "For a clinic with a team and many patients",
+    fhe: ["כל מה שבמסלול קליניקה", "עד 3 אנשי צוות (בקרוב)", "תזכורת אוטומטית לבדיקה חוזרת (בקרוב)", "דוח רבעוני ממותג למטופל (בקרוב)"],
+    fen: ["Everything in Clinic", "Up to 3 team members (soon)", "Automatic re-test reminders (soon)", "Quarterly branded patient report (soon)"] },
+  { id: "label", he: "מותג פרטי", en: "Private label", price: "1,490", pre: "החל מ־", preEn: "from ", seats: 1000,
+    dhe: "למרכזים ומכונים שרוצים מערכת בשם שלהם", den: "For centers that want the system under their own name",
+    fhe: ["כל מה שבמסלול מקצועי", "המערכת בשם, בלוגו ובצבעים שלכם (בקרוב)", "הקמה, הדרכת צוות ומנהל לקוח צמוד"],
+    fen: ["Everything in Professional", "Your name, logo and colors (soon)", "Setup, team training and an account manager"] },
+];
+function ClinicPlansSheet({ days, onClose }) {
+  useLang();
+  const [sent, setSent] = useState(null);
+  const pick = (t) => {
+    track("clinic_plan_interest", { plan: t.id });
+    if (sb && !DEMO_CLINIC) sb.rpc("clinic_ping", { p_kind: "clinic_settings", p_meta: { plan_interest: t.id } }).then(() => {}, () => {});
+    setSent(t.id);
+  };
+  return (
+    <Sheet title={tt("מסלולי קליניקה", "Clinic plans")} onClose={onClose}>
+      <div style={{ fontSize: 13, color: C.muted, lineHeight: 1.6, marginBottom: 12 }}>
+        {tt(`הניסיון שלך ממשיך עוד ${days} ימים, וכל מה שהזנת נשאר במקום. אפשר לבחור מסלול כבר עכשיו, והחיוב יתחיל רק כשהניסיון יסתיים.`,
+          `Your trial continues for ${days} more days, and everything you entered stays put. You can pick a plan now; billing starts only when the trial ends.`)}</div>
+      {CLINIC_TIERS.map((t) => (
+        <div key={t.id} style={{ background: t.top ? "rgba(62,201,184,0.08)" : C.paper, border: `1.5px solid ${t.top ? C.hi + "66" : C.line}`,
+          borderRadius: 18, padding: "14px 15px", marginBottom: 10 }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+            <b style={{ fontSize: 16 }}>{isEN() ? t.en : t.he}</b>
+            {t.top && <span style={{ fontSize: 11, fontWeight: 700, color: C.hi }}>{tt("הכי משתלם", "Best value")}</span>}
+            <span style={{ marginInlineStart: "auto", fontSize: 13, color: C.soft }}>
+              {isEN() ? (t.preEn || "") : t.pre}<b style={{ fontSize: 19, color: C.ink }}>{isEN() ? "₪" : ""}{t.price}</b> {tt("ש״ח לחודש", "a month")}</span>
+          </div>
+          <div style={{ fontSize: 12.5, color: C.muted, margin: "3px 0 8px" }}>
+            {isEN() ? t.den : t.dhe} · {tt(`עד ${t.seats.toLocaleString()} מטופלים`, `up to ${t.seats.toLocaleString()} patients`)}</div>
+          {(isEN() ? t.fen : t.fhe).map((x) => (
+            <div key={x} style={{ display: "flex", gap: 7, fontSize: 12.5, color: C.soft, lineHeight: 1.7 }}>
+              <Ph name="check" size={14} color={C.hi} style={{ marginTop: 3 }} />{x}</div>))}
+          <button onClick={() => pick(t)} disabled={!!sent} style={{ ...btn(!t.top), width: "100%", marginTop: 10, padding: "10px 0", opacity: sent && sent !== t.id ? 0.5 : 1 }}>
+            {sent === t.id ? tt("קיבלנו. נחזור אליך לגבי המעבר.", "Got it. We'll get back to you about switching.") : tt("אני רוצה את המסלול הזה", "I want this plan")}</button>
+        </div>
+      ))}
+      <div style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.6, marginTop: 4 }}>
+        {tt("בחיוב שנתי מקבלים חודשיים מתנה. מעבר למכסת המטופלים: 4 ש״ח למטופל בחודש. המחירים לפני מע״מ.",
+          "Yearly billing gives you two months free. Beyond the patient quota: ₪4 per patient a month. Prices exclude VAT.")}</div>
+      <button onClick={onClose} style={{ ...btn(true), width: "100%", marginTop: 14, padding: "11px 0" }}>{tt("חזרה לקליניקה", "Back to the clinic")}</button>
+    </Sheet>
   );
 }
 
@@ -7620,7 +7700,7 @@ function AdminClinicAnalytics() {
   };
   const upd = async (r, args) => { await sb.rpc("admin_clinic_update", { p_user: r.user_id, ...args }); load(); };
   const ACT = { clinic_patient_add: "מטופלים נוספו", clinic_code_issue: "קודים הונפקו", clinic_plan_sign: "תוכניות נחתמו",
-    clinic_plan_draft: "טיוטות תוכנית", clinic_patient_open: "פתיחות תיק", upload: "העלאות בדיקות", trial_start: "התחלת ניסיון" };
+    clinic_plan_draft: "טיוטות תוכנית", clinic_patient_open: "פתיחות תיק", upload: "העלאות בדיקות", trial_start: "התחלת ניסיון", clinic_settings: "התעניין/ה במסלול" };
   const chip = (id, t) => (
     <button key={id} onClick={() => setFlt(id)} style={{ border: `1.5px solid ${flt === id ? C.hi : C.line}`, background: flt === id ? "rgba(62,201,184,0.12)" : "none",
       color: flt === id ? C.hi : C.soft, fontSize: 12, fontWeight: 700, borderRadius: 20, padding: "5px 12px", cursor: "pointer", fontFamily: "inherit" }}>{t}</button>
