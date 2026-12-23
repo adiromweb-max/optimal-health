@@ -1,5 +1,5 @@
 # Builds /guide/ and /en/guide/ from content_he.py / content_en.py
-import os, re, json, sys
+import os, re, json, sys, html as _html
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.dirname(__file__))
 import content_he, content_en
@@ -8,7 +8,7 @@ CSS = base[base.index('<style>'):base.index('</style>') + len('</style>')]
 FAVICON = re.search(r'<link rel="icon"[^>]*>', base).group(0)
 BRAND_SVG = base[base.index('<svg width="34"'):base.index('</svg>', base.index('<svg width="34"')) + 6]
 SITE = 'https://optimal.a-webm.com'
-TODAY = '2026-12-22'
+TODAY = '2026-12-23'
 FIRST_PUBLISHED = '2026-12-20'
 # guides Dr. Keret reviewed (corrections applied) - only these get the "reviewed by" line
 REVIEWED = {'normal-vs-optimal-range','fatty-liver-masld-markers','hs-crp','hba1c','vitamin-d',
@@ -87,7 +87,21 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 .hubgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
 .hubgrid .rcard { padding: 24px 22px; }
 .hubgrid .rcard p { font-size: 13.5px; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+.lsw { font-size: 12px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px; margin-inline-end: 10px; }
+.lsw:hover { color: var(--hi); border-color: var(--hi); }
+.mnav .lsw { display: inline-block; margin: 6px 0 0; }
+.next { margin-top: 34px; }
+.next h2 { font-size: 22px; margin-bottom: 6px; }
+.next .nl { color: var(--soft); font-size: 15px; line-height: 1.8; margin-bottom: 14px; }
+.next .nl a { color: var(--hi); text-decoration: underline; text-underline-offset: 3px; }
+.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.chip { display: flex; align-items: center; gap: 10px; background: rgba(62,201,184,.07); border-radius: 14px; padding: 12px 14px; color: var(--ink); font-size: 14.5px; font-weight: 600; line-height: 1.45; transition: background .2s var(--ease); }
+.chip:hover { background: rgba(62,201,184,.14); }
+.chip i { color: var(--hi); font-size: 21px; flex: none; }
+.chip img { width: 36px; height: 36px; object-fit: contain; flex: none; }
+.chip small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
 @media (max-width: 1020px) {
+  .chips { grid-template-columns: 1fr; }
   .art { grid-template-columns: 1fr; gap: 0; padding-top: 26px; }
   .body .tbl table { font-size: 13.5px; }
   .toc { display: none; }
@@ -97,6 +111,7 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
 </style>"""
 
 def head(lang, title, desc, url, schema, alt_he, alt_en):
+    title = _html.escape(title, quote=False).replace('"', '&quot;'); desc = _html.escape(desc, quote=False).replace('"', '&quot;')
     return f'''<!doctype html>
 <html lang="{lang}" dir="{'rtl' if lang=='he' else 'ltr'}">
 <head>
@@ -114,6 +129,7 @@ def head(lang, title, desc, url, schema, alt_he, alt_en):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/img-clinic/dash{'' if lang=='he' else '-en'}.jpg">
+<meta property="og:locale" content="{'he_IL' if lang=='he' else 'en_US'}">
 {FAVICON}
 <script src="/consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X2NYQF1KZH"></script>
@@ -129,19 +145,20 @@ def head(lang, title, desc, url, schema, alt_he, alt_en):
 </head>
 <body>'''
 
-def header(lang):
+def header(lang, alt=''):
     he = lang == 'he'
     g = '/guide/' if he else '/en/guide/'
     links = [(g, 'מדריכים' if he else 'Guides'), ('/clinics/' if he else '/en/clinics/', 'לקליניקות' if he else 'For clinics'),
-             ('/calc/' if he else '/en/calc/diabetes-risk.html', 'מחשבונים' if he else 'Calculators'), ('/' if he else '/en/', 'אופטימל' if he else 'Optimal')]
+             ('/calc/' if he else '/en/calc/', 'מחשבונים' if he else 'Calculators'), ('/' if he else '/en/', 'אופטימל' if he else 'Optimal')]
+    sw = (f'<a class="lsw" href="{alt}" lang="en" hreflang="en">EN</a>' if he else f'<a class="lsw" href="{alt}" lang="he" hreflang="he">עברית</a>') if alt else ''
     nav = ''.join(f'<a href="{h}">{t}</a>' for h, t in links)
     return f'''<header><div class="wrap nav">
   <a class="brand" href="{'/' if he else '/en/'}" aria-label="Optimal">{BRAND_SVG}<span><b>{'אופטימל' if he else 'Optimal'}</b><small>{'מדריכים' if he else 'GUIDES'}</small></span></a>
   <nav class="links">{nav}</nav>
-  <div class="cta"><a class="btn btn-hi btn-sm" href="/app/">{'כניסה לאפליקציה' if he else 'Open the app'}</a></div>
+  <div class="cta">{sw}<a class="btn btn-hi btn-sm" href="/app/">{'כניסה לאפליקציה' if he else 'Open the app'}</a></div>
   <button class="burger" id="burger" aria-label="menu"><i class="ph-duotone ph-list" style="font-size:21px"></i></button>
 </div></header>
-<nav class="mnav" id="mnav">{nav}</nav>'''
+<nav class="mnav" id="mnav">{nav}{sw}</nav>'''
 
 def footer(lang):
     he = lang == 'he'
@@ -149,14 +166,47 @@ def footer(lang):
   <div class="brand"><span><b style="font-family:var(--serif);font-size:16px">{'אופטימל' if he else 'Optimal'}</b></span></div>
   <div class="fine">{'המידע באתר כללי, נועד להכוונה בתחום הרפואה המונעת ואינו מהווה ייעוץ רפואי, אבחנה או טיפול. בכל שאלה רפואית יש להתייעץ עם רופא.' if he else 'Information on this site is general, intended for preventive-health guidance, and is not medical advice, diagnosis or treatment. Consult a doctor with any medical question.'}<br>
   <a href="{'/guide/' if he else '/en/guide/'}" style="color:var(--muted)">{'מדריכים' if he else 'Guides'}</a> ·
+  <a href="{'/calc/' if he else '/en/calc/'}" style="color:var(--muted)">{'מחשבונים' if he else 'Calculators'}</a> ·
   <a href="{'/clinics/' if he else '/en/clinics/'}" style="color:var(--muted)">{'לקליניקות' if he else 'For clinics'}</a> ·
-  <a href="/privacy.html" style="color:var(--muted)">{'פרטיות' if he else 'Privacy'}</a> ·
-  <a href="/accessibility.html" style="color:var(--muted)">{'נגישות' if he else 'Accessibility'}</a><br>
+  <a href="{'' if he else '/en'}/terms.html" style="color:var(--muted)">{'תקנון' if he else 'Terms'}</a> ·
+  <a href="{'' if he else '/en'}/privacy.html" style="color:var(--muted)">{'פרטיות' if he else 'Privacy'}</a> ·
+  <a href="{'' if he else '/en'}/accessibility.html" style="color:var(--muted)">{'נגישות' if he else 'Accessibility'}</a><br>
   {'© אופטימל מבית A-WEB 2026 · כל הזכויות שמורות' if he else '© Optimal by A-WEB 2026 · All rights reserved'}</div>
 </div></footer>
 <script>(function(){{var b=document.getElementById('burger'),m=document.getElementById('mnav');b.addEventListener('click',function(){{m.classList.toggle('open')}});
 document.querySelectorAll('.rv').forEach(function(e){{e.classList.add('in')}});}})();</script>
 </body></html>'''
+
+PILLARS = ['how-to-read-blood-tests', 'normal-vs-optimal-range', 'blood-test-tracking-clinic']
+CALCS = {'he': {'diabetes-risk': ('מחשבון סיכון לסוכרת סוג 2', 'drop'), 'homa-ir': ('מחשבון HOMA-IR לתנגודת אינסולין', 'gauge'), 'trig-hdl': ('מחשבון יחס טריגליצרידים ל-HDL', 'chart-line-up'),
+                'ldl': ('מחשבון LDL ו-Non-HDL', 'heartbeat'), 'waist-height': ('מחשבון יחס מותניים לגובה', 'ruler')},
+         'en': {'diabetes-risk': ('Type 2 diabetes risk calculator', 'drop'), 'homa-ir': ('HOMA-IR insulin resistance calculator', 'gauge'), 'trig-hdl': ('Triglyceride-to-HDL ratio calculator', 'chart-line-up'),
+                'ldl': ('LDL and non-HDL calculator', 'heartbeat'), 'waist-height': ('Waist-to-height ratio calculator', 'ruler')}}
+CALC_FOR = {'insulin-resistance-markers': ['homa-ir', 'trig-hdl', 'diabetes-risk'], 'hba1c': ['diabetes-risk', 'homa-ir'], 'ldl-cholesterol': ['ldl', 'trig-hdl'],
+            'apob': ['ldl'], 'lpa': ['ldl'], 'triglycerides': ['trig-hdl', 'ldl'], 'fatty-liver-masld-markers': ['waist-height', 'trig-hdl'], 'hs-crp': ['waist-height', 'ldl'],
+            'eating-window': ['homa-ir', 'waist-height'], 'home-blood-pressure': ['waist-height'], 'fruit-vegetable-servings': ['waist-height'], 'fermented-foods': ['waist-height'],
+            'vitamin-d': ['diabetes-risk'], 'ferritin': ['trig-hdl'], 'tsh': ['ldl'], 'creatinine-egfr': ['diabetes-risk']}
+
+def next_block(lang, a, arts):
+    he = lang == 'he'; gbase = '/guide/' if he else '/en/guide/'; cbase = '/calc/' if he else '/en/calc/'
+    slug = a['slug']
+    calcs = list(CALCS[lang]) if slug in PILLARS else CALC_FOR.get(slug, [])
+    gchip = lambda r: f'<a class="chip" href="{gbase}{r}.html"><img src="/img-opti/g/{r}.webp" alt="" width="36" height="36" loading="lazy"><span>{arts[r]["h1"]}</span></a>'
+    cchip = lambda c: f'<a class="chip" href="{cbase}{c}.html"><i class="ph-duotone ph-{CALCS[lang][c][1]}"></i><span>{CALCS[lang][c][0]}<small>{"חינם, בלי הרשמה" if he else "Free, no signup"}</small></span></a>'
+    if slug in PILLARS:
+        guides = [x['slug'] for x in arts.values() if x['slug'] != slug and x['group'] == 'b2c' and x['slug'] not in a['related']]
+        gl = f'<h2>{"כל המדריכים בסדרה" if he else "Every guide in the series"}</h2><div class="chips">' + ''.join(gchip(r) for r in guides) + '</div>'
+    else:
+        ps = [p for p in PILLARS[:2] if p != slug]
+        gl = f'<h2>{"להתחיל מהבסיס" if he else "Start with the basics"}</h2><div class="chips">' + ''.join(gchip(p) for p in ps) + '</div>'
+    cl = (f'<h2>{"מחשבונים חינמיים" if he else "Free calculators"}</h2><div class="chips">' + ''.join(cchip(c) for c in calcs) + '</div>') if calcs else ''
+    if a['group'] == 'b2b':
+        land = (f'<p class="nl">רוצים לראות את זה עובד אצלכם? <a href="/clinics/">אופטימל לקליניקות: מעקב בדיקות הדם של כל המטופלים במסך אחד</a>.</p>' if he else
+                f'<p class="nl">Want to see it working in your practice? <a href="/en/clinics/">Optimal for clinics: every patient\'s blood tests on one screen</a>.</p>')
+    else:
+        land = (f'<p class="nl">אופטימל קוראת את דף התוצאות מהקופה מצילום, ועוקבת אחרי כל המדדים האלה לאורך שנים מול טווחים מיטביים. <a href="/">איך אופטימל עוקבת אחרי בדיקות הדם שלך</a>.</p>' if he else
+                f'<p class="nl">Optimal reads your kupa results page from a photo and tracks all these markers across years against optimal ranges. <a href="/en/">See how Optimal tracks your blood tests</a>.</p>')
+    return f'<section class="next">{gl}{cl}{land}<p class="nl"><a href="{cbase}">{"לכל המחשבונים" if he else "All health calculators"}</a> · <a href="{gbase}">{"לכל המדריכים" if he else "All guides"}</a></p></section>'
 
 def build(lang, mod):
     he = lang == 'he'
@@ -199,7 +249,7 @@ def build(lang, mod):
         rel = ''.join(f'<a class="rcard" href="{gbase}{r}.html"><img class="ch" src="/img-opti/g/{r}.webp" alt="" loading="lazy" width="84" height="84"><b>{arts[r]["h1"]}</b><span>{arts[r]["read"]} {"דקות קריאה" if he else "min read"}</span></a>' for r in a['related'])
         tcta = (f'<a class="btn btn-hi btn-sm tcta" href="{"/clinics/" if he else "/en/clinics/"}">{"אופטימל לקליניקות" if he else "Optimal for clinics"}</a>' if a['group'] == 'b2b'
                 else f'<a class="btn btn-hi btn-sm tcta" href="/app/?demo=1">{"להציץ בהדגמה" if he else "Peek at the demo"}</a>')
-        html = head(lang, a['title'], a['desc'], url, schema, alt_he, alt_en) + header(lang) + f'''
+        html = head(lang, a['title'], a['desc'], url, schema, alt_he, alt_en) + header(lang, alt_en if he else alt_he) + f'''
 <div class="wrap art">
 <main>
   <div class="crumbs"><a href="{'/' if he else '/en/'}">{'אופטימל' if he else 'Optimal'}</a> / <a href="{gbase}">{'מדריכים' if he else 'Guides'}</a></div>
@@ -218,6 +268,7 @@ def build(lang, mod):
   <section class="faq" style="max-width:none;margin-top:30px;padding:0"><h2 style="font-size:24px;margin-bottom:6px">{'שאלות נפוצות' if he else 'FAQ'}</h2>{faq}</section>
   <section class="refs body"><h2 style="font-size:22px">{'מקורות' if he else 'Sources'}</h2><ol>{refs}</ol></section>
   <section style="padding:30px 0 0"><h2 style="font-size:22px">{'עוד מדריכים' if he else 'More guides'}</h2><div class="related">{rel}</div></section>
+  {next_block(lang, a, arts)}
 </main>
 <aside class="toc"><b>{'בכתבה' if he else 'IN THIS GUIDE'}</b>{toc}{tcta}<div class="tdan"><img src="/dr-dan.jpg" alt="" width="38" height="38" loading="lazy"><span>{'בליווי קליני של ד״ר דן קרת' if he else 'Clinical guidance: Dr. Dan Keret'}</span></div></aside>
 </div>''' + footer(lang)
@@ -230,13 +281,18 @@ def build(lang, mod):
     b2c = ''.join(card(a) for a in mod.ARTICLES if a['group'] == 'b2c')
     schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": H['h1'], "description": H['desc'], "url": hurl, "inLanguage": lang,
                "hasPart": [{"@type": "Article", "headline": a['h1'], "url": f"{SITE}{gbase}{a['slug']}.html"} for a in mod.ARTICLES]}]
-    html = head(lang, H['title'], H['desc'], hurl, schema, SITE + '/guide/', SITE + '/en/guide/') + header(lang) + f'''
+    cb = '/calc/' if he else '/en/calc/'
+    calc_cards = ''.join(f'<a class="chip" href="{cb}{c}.html"><i class="ph-duotone ph-{v[1]}"></i><span>{v[0]}<small>{"חינם, בלי הרשמה" if he else "Free, no signup"}</small></span></a>' for c, v in CALCS[lang].items())
+    html = head(lang, H['title'], H['desc'], hurl, schema, SITE + '/guide/', SITE + '/en/guide/') + header(lang, '/en/guide/' if he else '/guide/') + f'''
 <section class="hero" style="padding:56px 0 20px"><div class="aura" style="width:420px;height:420px;top:-160px;inset-inline-start:-120px;opacity:.45"></div>
 <div class="wrap" style="display:block"><div class="kicker"><i class="ph-duotone ph-books"></i>{'מרכז הידע' if he else 'Knowledge center'}</div>
 <h1>{H['h1']}</h1><p class="sub" style="max-width:640px">{H['lead']}</p></div></section>
 <section style="padding:20px 0 30px"><div class="wrap"><div class="sec-label">{H['sec_b2b']}</div><div class="hubgrid">{b2b}
 <a class="rcard" href="{'/clinics/' if he else '/en/clinics/'}" style="border-color:rgba(62,201,184,.4)"><img class="ch" src="/img-opti/g/clinics.webp" alt="" loading="lazy" width="110" height="84"><b>{'אופטימל לקליניקות' if he else 'Optimal for clinics'}</b><p>{'כל המטופלים, כל המגמות, במסך אחד. הדגמה חיה בלי הרשמה.' if he else 'Every patient, every trend, on one screen. Live demo, no sign-up.'}</p></a></div></div></section>
-<section style="padding:20px 0 70px"><div class="wrap"><div class="sec-label">{H['sec_b2c']}</div><div class="hubgrid">{b2c}</div></div></section>''' + footer(lang)
+<section style="padding:20px 0 30px"><div class="wrap"><div class="sec-label">{H['sec_b2c']}</div><div class="hubgrid">{b2c}</div></div></section>
+<section style="padding:10px 0 70px"><div class="wrap"><div class="sec-label">{'מחשבונים חינמיים' if he else 'Free calculators'}</div>
+<p style="color:var(--soft);max-width:640px;margin:6px 0 16px;line-height:1.8">{'בדקו מדד אחד בדקה, מתוך בדיקת הדם שכבר יש לכם.' if he else 'Check one marker in a minute, from the blood test you already have.'} <a href="{cb}" style="color:var(--hi);text-decoration:underline">{'למרכז המחשבונים' if he else 'Go to the calculator center'}</a></p>
+<div class="chips">{calc_cards}</div></div></section>''' + footer(lang)
     open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8').write(html)
     return [hurl] + urls
 

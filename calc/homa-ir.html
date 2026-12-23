@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מחשבון HOMA-IR - בדיקת תנגודת אינסולין אונליין | אופטימל</title>
-<meta name="description" content="מחשבון HOMA-IR חינמי: הזינו גלוקוז ואינסולין בצום וקבלו את מדד תנגודת האינסולין שלכם, המדד שמקדים סוכרת סוג 2 בשנים. כולל טווחים מיטביים והסבר פשוט בעברית.">
+<meta name="description" content="מחשבון HOMA-IR חינמי: הזינו גלוקוז ואינסולין בצום וקבלו את מדד תנגודת האינסולין שלכם, שמקדים סוכרת סוג 2 בשנים. כולל טווחים מיטביים והסבר בעברית.">
 <link rel="canonical" href="https://optimal.a-webm.com/calc/homa-ir.html">
+<link rel="alternate" hreflang="he" href="https://optimal.a-webm.com/calc/homa-ir.html">
+<link rel="alternate" hreflang="en" href="https://optimal.a-webm.com/en/calc/homa-ir.html">
+<link rel="alternate" hreflang="x-default" href="https://optimal.a-webm.com/calc/homa-ir.html">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0A111E">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -13,6 +16,9 @@
 <meta property="og:title" content="מחשבון HOMA-IR - המדד שתופס סוכרת עשור לפני שהיא מגיעה">
 <meta property="og:description" content="גלוקוז ואינסולין בצום, חישוב אחד, ותשובה על תנגודת אינסולין. חינם, בלי הרשמה.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://optimal.a-webm.com/calc/homa-ir.html">
+<meta property="og:image" content="https://optimal.a-webm.com/img-clinic/dash.jpg">
+<meta property="og:locale" content="he_IL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap">
@@ -23,6 +29,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"מחשבון HOMA-IR לתנגודת אינסולין","applicationCategory":"HealthApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"inLanguage":"he","url":"https://optimal.a-webm.com/calc/homa-ir.html"}
 </script>
+<script type="application/ld+json" id="bc">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "אופטימל", "item": "https://optimal.a-webm.com/"}, {"@type": "ListItem", "position": 2, "name": "מחשבונים", "item": "https://optimal.a-webm.com/calc/"}, {"@type": "ListItem", "position": 3, "name": "מחשבון HOMA-IR לתנגודת אינסולין", "item": "https://optimal.a-webm.com/calc/homa-ir.html"}]}</script>
 <style>
 :root { --bg:#0A111E; --paper:#0D1524; --card:#101B2E; --hi:#3EC9B8; --hi2:#5BD6E0; --ink:#F2F5FA;
   --soft:#BAC5D5; --muted:#7E8BA0; --faint:#55617A; --line:#222F48; --hair:rgba(255,255,255,.07);
@@ -119,6 +126,20 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
   background:rgba(62,201,184,.07); border:1px solid rgba(62,201,184,.22); border-radius:999px; padding:7px 14px; }
 .bdg i { color:var(--hi); font-size:15px; }
 </style>
+
+<style id="relcss">
+.rel { margin:46px 0 10px; }
+.rel h2 { font-family:var(--serif); font-size:clamp(20px,2.6vw,24px); margin-bottom:6px; }
+.rel .rl { color:var(--muted); font-size:13.5px; margin-bottom:14px; }
+.rel-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:26px; }
+.rel-c { display:flex; align-items:center; gap:12px; background:rgba(62,201,184,.06); border-radius:16px; padding:14px 16px; color:var(--ink); transition:background .2s, transform .2s; text-decoration:none !important; }
+.rel-c:hover { background:rgba(62,201,184,.13); transform:translateY(-2px); }
+.rel-c i { font-size:24px; color:var(--hi); flex:none; }
+.rel-c img { width:44px; height:44px; object-fit:contain; flex:none; }
+.rel-c b { font-size:14.5px; font-weight:600; line-height:1.45; display:block; }
+.rel-c span { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+@media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+</style>
 <noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
 <script src="/a11y.js" defer data-bottom="18"></script>
 </head>
@@ -137,7 +158,10 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
       </svg>
       <span><b>אופטימל</b><small>OPTIMAL</small></span>
     </a>
-    <a class="btn" href="/">להכיר את אופטימל</a>
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="/en/calc/homa-ir.html" lang="en" hreflang="en" style="font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:5px 10px">EN</a>
+      <a class="btn" href="/">להכיר את אופטימל</a>
+    </div>
   </div>
 </header>
 
@@ -216,6 +240,8 @@ footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px
       </div>
       <div style="text-align:center"><a class="btn" href="/">להכיר את אופטימל, שתי דקות ←</a></div>
     </div>
+    
+    <!--rel--><div class="rel rv"><h2>מחשבונים נוספים</h2><p class="rl">עוד מדדים שאפשר לבדוק בדקה מתוך בדיקת הדם שלך. <a href="/calc/">לכל המחשבונים</a></p><div class="rel-grid"><a class="rel-c" href="/calc/diabetes-risk.html"><i class="ph-duotone ph-drop"></i><div><b>סיכון לסוכרת סוג 2 (FINDRISC)</b><span>מחשבון חינמי</span></div></a><a class="rel-c" href="/calc/trig-hdl.html"><i class="ph-duotone ph-chart-line-up"></i><div><b>יחס טריגליצרידים ל-HDL</b><span>מחשבון חינמי</span></div></a><a class="rel-c" href="/calc/ldl.html"><i class="ph-duotone ph-heartbeat"></i><div><b>כולסטרול LDL ו-Non-HDL</b><span>מחשבון חינמי</span></div></a><a class="rel-c" href="/calc/waist-height.html"><i class="ph-duotone ph-ruler"></i><div><b>יחס מותניים לגובה (WHtR)</b><span>מחשבון חינמי</span></div></a></div><h2>מדריכים קשורים</h2><p class="rl">הסברים מעמיקים עם מקורות מחקריים, בליווי קליני של ד״ר דן קרת. <a href="/guide/">לכל המדריכים</a></p><div class="rel-grid"><a class="rel-c" href="/guide/insulin-resistance-markers.html"><img src="/img-opti/g/insulin-resistance-markers.webp" alt="" width="44" height="44" loading="lazy"><div><b>איך מזהים תנגודת לאינסולין בבדיקות דם</b><span>מדריך</span></div></a><a class="rel-c" href="/guide/hba1c.html"><img src="/img-opti/g/hba1c.webp" alt="" width="44" height="44" loading="lazy"><div><b>HbA1c: מה המוגלובין מסוכרר אומר, ומה הוא לא מראה</b><span>מדריך</span></div></a><a class="rel-c" href="/guide/eating-window.html"><img src="/img-opti/g/eating-window.webp" alt="" width="44" height="44" loading="lazy"><div><b>חלון אכילה של 8 עד 12 שעות: מה הניסויים באמת מראים</b><span>מדריך</span></div></a><a class="rel-c" href="/guide/normal-vs-optimal-range.html"><img src="/img-opti/g/normal-vs-optimal-range.webp" alt="" width="44" height="44" loading="lazy"><div><b>טווח תקין מול טווח מיטבי בבדיקות דם: מה ההבדל?</b><span>מדריך</span></div></a></div></div><!--/rel-->
     <div class="refs rv">
       למי שרוצה להעמיק, המחקרים המקוריים:
       <br><a href="https://doi.org/10.1007/BF00280883" target="_blank" rel="noopener">Matthews DR et al. Homeostasis model assessment: insulin resistance and beta-cell function. Diabetologia 1985;28:412-419</a>

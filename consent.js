@@ -18,7 +18,7 @@
       ? "We use necessary cookies to keep you signed in, and with your permission anonymous statistics to improve the service. Your health data is never shared with advertising platforms."
       : "We use necessary cookies, and with your permission statistics and advertising cookies (Google, Meta) to measure and improve our campaigns. Your health data is never shared with advertising platforms.",
     all: "Accept all", necessary: "Necessary only", custom: "Choose", save: "Save choice",
-    a: "Statistics (Google Analytics)", m: "Advertising (Google Ads, Meta)", policy: "Privacy policy", policyUrl: "/privacy.html#cookies"
+    a: "Statistics (Google Analytics)", m: "Advertising (Google Ads, Meta)", policy: "Privacy policy", policyUrl: "/en/privacy.html#cookies"
   } : {
     title: "עוגיות באתר",
     body: SCOPE === "app"

@@ -1,9 +1,9 @@
 from content_he import ARTICLES as HE
 REFS = {a['slug']: a['refs'] for a in HE}
 HUB = dict(
-  title='Preventive Health and Blood Test Guides | Optimal',
+  title='Blood Test Guides for Preventive Health in Israel | Optimal',
   h1='Guides: blood tests, trends and preventive medicine',
-  desc='In-depth guides on the blood tests that predict risk years ahead: how to read your results, LDL, ApoB, triglycerides, Lp(a), HbA1c, hs-CRP, ferritin, TSH, creatinine and eGFR, vitamin D, fatty liver and insulin resistance, normal vs optimal ranges, the daily habits that move them, and multi-year tracking in a clinic. With research sources.',
+  desc='In-depth guides to the blood tests that predict risk years ahead, for English speakers in Israel: how to read results, LDL, ApoB, HbA1c, vitamin D and more.',
   lead='In-depth, sourced articles for practitioners and for anyone who wants to understand their own tests. Every guide ends with what to actually do.',
   sec_b2b='For practitioners and clinics', sec_b2c='Understanding your tests',
 )
@@ -33,7 +33,7 @@ dict(
 <tr><td>Kidneys</td><td>Creatinine and eGFR</td><td>Conservative follow-up and dose adjustment</td></tr>
 <tr><td>Deficiencies</td><td><a href="/en/guide/vitamin-d.html">Vitamin D</a>, ferritin, B12</td><td>Common and easy to correct</td></tr>
 </table></div>
-<p>Two calculated markers add a lot at no extra cost: HOMA-IR from fasting glucose and insulin, and the <a href="/en/calc/trig-hdl.html">triglyceride to HDL ratio</a>. Both are covered in <a href="/en/guide/insulin-resistance-markers.html">how to spot insulin resistance in blood tests</a>.</p>
+<p>Two calculated markers add a lot at no extra cost: <a href="/en/calc/homa-ir.html">HOMA-IR</a> from fasting glucose and insulin, and the <a href="/en/calc/trig-hdl.html">triglyceride to HDL ratio</a>. Both are covered in <a href="/en/guide/insulin-resistance-markers.html">how to spot insulin resistance in blood tests</a>.</p>
 <h2 id="targets">Targets from the literature</h2>
 <div class="tbl"><table>
 <tr><th>Marker</th><th>Common reference point</th><th>Source</th></tr>
@@ -228,7 +228,7 @@ dict(
 ),
 dict(
  slug='insulin-resistance-markers', group='b2c', icon='lightning',
- title='How to Spot Insulin Resistance in Blood Tests: HOMA-IR, Fasting Insulin, TG/HDL | Optimal',
+ title='Insulin Resistance in Blood Tests: HOMA-IR, Insulin, TG/HDL | Optimal',
  h1='How to spot insulin resistance in blood tests',
  desc='Insulin resistance appears years before glucose rises. How to spot it with ordinary blood tests: fasting insulin, HOMA-IR, triglyceride to HDL ratio and HbA1c, with reference points and sources.',
  kicker='Metabolic',
@@ -241,7 +241,7 @@ dict(
 <h2 id="insulin">Fasting insulin</h2>
 <p>The most direct measure of compensation. There is no single cutoff across labs, so it matters most to look at <b>your own trend</b> over time, from the same lab. Insulin that rises gradually between tests deserves attention even when it is within range.</p>
 <h2 id="homa">HOMA-IR</h2>
-<p>A calculated index combining fasting glucose and insulin: glucose (mg/dL) times insulin, divided by 405.</p>
+<p>A calculated index combining fasting glucose and insulin: glucose (mg/dL) times insulin, divided by 405. <a href="/en/calc/homa-ir.html">You can calculate it here</a>.</p>
 <p>Optimal's target: <b>optimal up to 1, normal up to 2.5, and above 2.5 means insulin resistance</b>. That is also the cutoff the US NHANES study used <sup><a href="#r1">1</a></sup>. Cutoffs are lower in Asian populations.</p>
 <h2 id="tghdl">Triglyceride to HDL ratio</h2>
 <p>Calculated from any routine lipid panel. In a study in the Annals of Internal Medicine, a ratio of 3.0 or more (mg/dL units) identified overweight people with insulin resistance <sup><a href="#r2">2</a></sup>. <a href="/en/calc/trig-hdl.html">Ratio calculator</a>.</p>
@@ -349,7 +349,7 @@ dict(
 
 <h2 id="insulin">HbA1c vs insulin: why HbA1c arrives late</h2>
 <p>When insulin resistance starts, the pancreas compensates by releasing more insulin, and glucose stays normal. HbA1c only starts to rise when that compensation is no longer enough. So an HbA1c of 5.4% doesn't mean your metabolism is fine if fasting insulin is climbing year after year.</p>
-<p>The way to see the early stage: fasting insulin, HOMA-IR and the <a href="/en/calc/trig-hdl.html">triglyceride to HDL ratio</a>. All covered in <a href="/en/guide/insulin-resistance-markers.html">how to spot insulin resistance in blood tests</a>.</p>
+<p>The way to see the early stage: fasting insulin, <a href="/en/calc/homa-ir.html">HOMA-IR</a> and the <a href="/en/calc/trig-hdl.html">triglyceride to HDL ratio</a>. All covered in <a href="/en/guide/insulin-resistance-markers.html">how to spot insulin resistance in blood tests</a>.</p>
 <p>A daily habit tested in trials on insulin and HbA1c: <a href="/en/guide/eating-window.html">an 8 to 12 hour eating window</a>.</p>
 
 <h2 id="cgm">HbA1c vs continuous glucose monitors (CGM)</h2>
@@ -583,7 +583,7 @@ dict(
 ),
 dict(
  slug='vitamin-d', group='b2c', icon='sun', published='2026-12-21',
- title='Vitamin D Blood Test: What Level Is Normal, and Why Guidelines Disagree | Optimal',
+ title='Vitamin D Blood Test: Normal Levels and Why Guidelines Disagree | Optimal',
  h1='Vitamin D blood test: what level is normal, and why guidelines disagree',
  desc='What the 25(OH)D test measures, what counts as normal (20 or 30 ng/mL), how to convert to nmol/L, how often to test, when levels are too high, and what changed in the 2024 Endocrine Society guideline.',
  kicker='Deficiencies and nutrition',
@@ -655,9 +655,9 @@ dict(
 ),
 dict(
  slug='fruit-vegetable-servings', group='b2c', icon='leaf', published='2026-12-21',
- title='How Many Servings of Fruit and Vegetables a Day? The Evidence, Plant Diversity and What Counts | Optimal',
+ title='Fruit and Vegetable Servings a Day: What the Evidence Says | Optimal',
  h1='How many servings of fruit and vegetables do you really need a day?',
- desc='What the largest studies show on daily fruit and vegetable servings (5 vs 10), what counts as a serving (80 g), why plant diversity matters for the gut, and how it links to hs-CRP and blood lipids. Plus how to track the habit.',
+ desc='What the largest studies show on daily fruit and vegetable servings (5 vs 10), what counts as a serving (80 g), and why plant diversity matters for the gut.',
  kicker='Daily habits',
  summary='<b>About 5 servings of fruit and vegetables a day, 2 of fruit and 3 of vegetables, are linked to the lowest mortality</b> in a study of more than two million people. A serving is about 80 g. Another meta-analysis found added benefit up to about 800 g a day, or 10 servings. Variety matters too: people eating more than 30 plant types a week had a more diverse gut microbiome.',
  read=8,
@@ -730,9 +730,9 @@ dict(
 ),
 dict(
  slug='fermented-foods', group='b2c', icon='bowl-food', published='2026-12-21',
- title='Fermented Foods and Your Gut: What the Stanford Trial Found on Inflammation | Optimal',
+ title='Fermented Foods and Inflammation: The Stanford Trial | Optimal',
  h1='Fermented foods and your gut: what the research really shows',
- desc='What the 2021 Stanford trial found on fermented foods, microbiome diversity and 19 inflammatory proteins, what counts as a fermented food (and why sourdough doesn\'t carry live microbes), yogurt and diabetes, who should be careful, and how to track the habit.',
+ desc='What the 2021 Stanford trial found on fermented foods, microbiome diversity and 19 inflammatory proteins, what counts as fermented, and who should be careful.',
  kicker='Daily habits',
  summary='<b>In a Stanford controlled trial, 10 weeks of a diet rich in fermented foods increased gut microbiome diversity and lowered 19 inflammatory proteins in the blood, including IL-6.</b> Participants reached about 6 servings a day on average of yogurt, kefir, kimchi, fermented vegetables and kombucha. A group on a high-fiber diet did not show the same change.',
  read=7,
@@ -803,7 +803,7 @@ dict(
 ),
 dict(
  slug='eating-window', group='b2c', icon='clock', published='2026-12-21',
- title='Eating Window (Time-Restricted Eating): What Trials Show on Glucose, HbA1c and the Liver | Optimal',
+ title='Eating Window (Time-Restricted Eating): What Trials Show | Optimal',
  h1='An 8 to 12 hour eating window: what the trials really show',
  desc='Time-restricted eating (16:8, 10 or 12 hour windows): what controlled trials found on weight, insulin, HbA1c, blood pressure and liver enzymes, why results are mixed, and who it isn\'t suitable for.',
  kicker='Daily habits',
@@ -871,9 +871,9 @@ dict(
 ),
 dict(
  slug='home-blood-pressure', group='b2c', icon='heartbeat', published='2026-12-21',
- title='Home Blood Pressure Monitoring Done Right: the 7-Day Protocol, Thresholds and Common Errors | Optimal',
+ title='Home Blood Pressure Monitoring: The 7-Day Protocol | Optimal',
  h1='Home blood pressure monitoring: how to do it right',
- desc='How to measure blood pressure at home: 7 days, 3 readings morning and/or evening 2 minutes apart, average, thresholds (135/85 in Europe, 130/80 in the US), cuff and posture, and which mistakes raise a reading by up to 20 mmHg.',
+ desc='How to measure blood pressure at home: 7 days, 3 readings 2 minutes apart, thresholds (135/85 in Europe, 130/80 in the US), and the mistakes that raise a reading.',
  kicker='Daily habits',
  summary='<b>Proper home blood pressure monitoring means 7 days of readings, 3 readings in the morning and/or evening, 2 minutes apart, averaged together.</b> Per the European Society of Hypertension, a home average of 135/85 or more indicates hypertension. Home readings are more reliable than a single office reading, but only when done right: the right cuff size, seated with your back supported and arm at heart level, and no talking.',
  read=8,
@@ -1339,7 +1339,7 @@ dict(
 <li><b>Triglycerides above 400:</b> the equation is not validated in this range and should not be relied on.</li>
 <li><b>Low LDL with high triglycerides:</b> the equation tends to underestimate LDL. Newer equations such as Martin/Hopkins are more accurate here.</li>
 </ul>
-<p>If your triglycerides are high, ask your doctor about direct LDL or <a href="/en/guide/apob.html">ApoB</a>, which does not depend on an equation.</p>
+<p>If your triglycerides are high, ask your doctor about direct LDL or <a href="/en/guide/apob.html">ApoB</a>, which does not depend on an equation. You can also work out LDL and non-HDL yourself with the <a href="/en/calc/ldl.html">LDL calculator</a>.</p>
 <div class="callout"><i class="ph-duotone ph-info"></i><div><b>You do not need to fast for LDL:</b> under US guidelines a non-fasting lipid profile is fine for risk assessment and a baseline LDL in untreated adults <sup><a href="#r3">3</a></sup>. If non-fasting triglycerides are 400 or more, the test is repeated. More in the <a href="/en/guide/triglycerides.html">triglycerides guide</a>.</div></div>
 
 <h2 id="high">LDL of 190 or more</h2>
@@ -1371,7 +1371,7 @@ dict(
  slug='how-to-read-blood-tests', group='b2c', icon='magnifying-glass', published='2026-12-22',
  title='How to Read Blood Test Results: A Step-by-Step Guide | Optimal',
  h1='How to read your blood test results, step by step',
- desc='A practical guide to reading blood test results: what the range and flags mean, why an out-of-range value is not always a problem, when a change between tests is real, what distorts results, and what to ask your doctor.',
+ desc='How to read your blood test results step by step: what the range and flags mean, when a change between tests is real, what distorts results, and what to ask your doctor.',
  kicker='Understanding your tests',
  summary='<b>To read a blood test correctly, look at four things: the value, the unit, the lab\'s range, and the change since your last test.</b> The reference range is built so that about 95% of healthy people fall inside it, so even a healthy person will sometimes get a flagged value. On the other hand, a "normal" value that moved a lot since the last test can matter more than a flagged one. The report is a starting point for a conversation with your doctor, not a diagnosis.',
  read=9,
@@ -1443,7 +1443,7 @@ dict(
 <tr><td>Kidneys</td><td>Creatinine, eGFR</td><td>Filtration. See <a href="/en/guide/creatinine-egfr.html">creatinine and eGFR</a></td></tr>
 <tr><td>Deficiencies and hormones</td><td>Ferritin, B12, vitamin D, TSH</td><td>Fatigue, energy, stores. See <a href="/en/guide/ferritin.html">ferritin</a>, <a href="/en/guide/vitamin-d.html">vitamin D</a>, <a href="/en/guide/tsh.html">TSH</a></td></tr>
 </table></div>
-<p>A ratio that is not on most reports but you can work out yourself: the <a href="/en/calc/trig-hdl.html">triglyceride-to-HDL ratio</a>. HOMA-IR, from fasting glucose and insulin, is explained in the <a href="/en/guide/insulin-resistance-markers.html">insulin resistance guide</a>.</p>
+<p>A ratio that is not on most reports but you can work out yourself: the <a href="/en/calc/trig-hdl.html">triglyceride-to-HDL ratio</a>. <a href="/en/calc/homa-ir.html">HOMA-IR</a>, from fasting glucose and insulin, is explained in the <a href="/en/guide/insulin-resistance-markers.html">insulin resistance guide</a>.</p>
 
 <h2 id="doctor">Questions for your doctor</h2>
 <p>The US National Library of Medicine advises talking with your doctor about what your results mean, even when they are normal <sup><a href="#r1">1</a></sup>. Questions worth bringing:</p>
