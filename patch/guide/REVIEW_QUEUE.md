@@ -3,11 +3,11 @@
 Guide articles waiting for clinical review. Each article exists in Hebrew and English with the same facts and sources.
 Content source: patch/guide/content_he.py and content_en.py. Rebuild with: python3 patch/guide/gen_guide.py
 
-Status legend: PENDING = not yet reviewed.
+Status legend: PENDING = not yet reviewed. REVIEWED = Dr. Keret reviewed and his corrections were applied.
 
 ## Added 2026-12-21
 
-### 1. Normal range vs optimal range (pillar). PENDING
+### 1. Normal range vs optimal range (pillar). REVIEWED 22.12.2026 (Dr. Keret email replies, corrections applied)
 - https://optimal.a-webm.com/guide/normal-vs-optimal-range.html
 - https://optimal.a-webm.com/en/guide/normal-vs-optimal-range.html
 - Claims to check:
@@ -16,7 +16,7 @@ Status legend: PENDING = not yet reviewed.
   - "A change of more than a few percent at the same lab deserves attention" is a general heuristic, not from a guideline. OK to keep, or should it be per-marker?
   - The page says Optimal's optimal ranges are set with your clinical guidance (same wording as the existing clinic pillar).
 
-### 2. Fatty liver (MASLD) markers: ALT, AST, GGT, FIB-4. PENDING
+### 2. Fatty liver (MASLD) markers: ALT, AST, GGT, FIB-4. REVIEWED 22.12.2026 (Dr. Keret email replies, corrections applied)
 - https://optimal.a-webm.com/guide/fatty-liver-masld-markers.html
 - https://optimal.a-webm.com/en/guide/fatty-liver-masld-markers.html
 - Claims to check:
@@ -28,7 +28,7 @@ Status legend: PENDING = not yet reviewed.
   - Weight loss outcomes are from one study (Vilar-Gomez 2015, NASH patients on biopsy), not from a guideline.
   - FAQ: "during lifestyle change, liver enzymes every 3 to 6 months" is a practical suggestion, not from a guideline.
 
-### 3. hs-CRP. PENDING
+### 3. hs-CRP. REVIEWED 22.12.2026 (Dr. Keret email replies, corrections applied)
 - https://optimal.a-webm.com/guide/hs-crp.html
 - https://optimal.a-webm.com/en/guide/hs-crp.html
 - Claims to check:
@@ -39,7 +39,7 @@ Status legend: PENDING = not yet reviewed.
   - JUPITER: "statins lowered hs-CRP by about 37%" and HR 0.56 come from the NEJM abstract.
   - Units section: says some labs report CRP in mg/dL. Please confirm which Israeli labs (Clalit / Maccabi / Meuhedet / Leumit) do this, if any; we could name them.
 
-### 4. HbA1c. PENDING
+### 4. HbA1c. REVIEWED 22.12.2026 (Dr. Keret email replies, corrections applied)
 - https://optimal.a-webm.com/guide/hba1c.html
 - https://optimal.a-webm.com/en/guide/hba1c.html
 - Claims to check:
@@ -48,7 +48,7 @@ Status legend: PENDING = not yet reviewed.
   - Screening interval and age 35 are from ADA 2026. Israeli health-fund practice may differ.
   - The list of conditions where HbA1c misleads is condensed from ADA 2026 (Rec 2.4 and Table 2.3).
 
-### 5. Vitamin D. PENDING
+### 5. Vitamin D. REVIEWED 22.12.2026 (Dr. Keret email replies, corrections applied)
 - https://optimal.a-webm.com/guide/vitamin-d.html
 - https://optimal.a-webm.com/en/guide/vitamin-d.html
 - Claims to check:
@@ -63,7 +63,7 @@ Status legend: PENDING = not yet reviewed.
 
 ## Added 2026-12-21 (second batch): daily habit guides
 
-### 6. Fruit and vegetable servings and plant diversity. PENDING
+### 6. Fruit and vegetable servings and plant diversity. REVIEWED 22.12.2026 (Dr. Keret email replies, corrections applied)
 - https://optimal.a-webm.com/guide/fruit-vegetable-servings.html
 - https://optimal.a-webm.com/en/guide/fruit-vegetable-servings.html
 - Claims to check:
@@ -72,7 +72,7 @@ Status legend: PENDING = not yet reviewed.
   - "30 plants a week" (American Gut) is observational; the article says so.
   - ApoB link is stated as weak on purpose (pulses lower LDL about 5%; only one trial on ApoB, no effect). Please confirm this framing fits the app showing the habit next to ApoB.
 
-### 7. Fermented foods and the gut. PENDING
+### 7. Fermented foods and the gut. REVIEWED 22.12.2026 (Dr. Keret email replies, corrections applied)
 - https://optimal.a-webm.com/guide/fermented-foods.html
 - https://optimal.a-webm.com/en/guide/fermented-foods.html
 - Claims to check:
@@ -80,7 +80,7 @@ Status legend: PENDING = not yet reviewed.
   - Caution list (salt in pickles, unpasteurized products with weakened immunity, bloating when starting fast) is general knowledge, not cited.
   - "How to start" amounts (one serving a day, two tablespoons of sauerkraut) are practical suggestions, not from a guideline.
 
-### 8. Eating window (time-restricted eating). PENDING
+### 8. Eating window (time-restricted eating). REVIEWED 22.12.2026 (Dr. Keret email replies, corrections applied)
 - https://optimal.a-webm.com/guide/eating-window.html
 - https://optimal.a-webm.com/en/guide/eating-window.html
 - Claims to check:
@@ -89,7 +89,7 @@ Status legend: PENDING = not yet reviewed.
   - The 2024 AHA abstract (91%) is described as preliminary and not peer reviewed at the time; please check whether it has since been published.
   - The app's own target text says 8 to 12 hours and "the bigger the metabolic problem, the shorter the window". The article is a bit more cautious (start at 12, 8 only with supervision).
 
-### 9. Home blood pressure monitoring. PENDING
+### 9. Home blood pressure monitoring. REVIEWED 22.12.2026 (Dr. Keret email replies, corrections applied)
 - https://optimal.a-webm.com/guide/home-blood-pressure.html
 - https://optimal.a-webm.com/en/guide/home-blood-pressure.html
 - Claims to check:

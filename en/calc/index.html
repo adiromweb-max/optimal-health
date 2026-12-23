@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Health Calculators: Diabetes, Insulin, LDL | Optimal</title>
+<meta name="description" content="Free research-based health calculators for your kupa blood test: diabetes risk (FINDRISC), HOMA-IR, triglyceride-to-HDL, LDL and waist-to-height. No signup.">
+<link rel="canonical" href="https://optimal.a-webm.com/en/calc/">
+<link rel="alternate" hreflang="he" href="https://optimal.a-webm.com/calc/">
+<link rel="alternate" hreflang="en" href="https://optimal.a-webm.com/en/calc/">
+<link rel="alternate" hreflang="x-default" href="https://optimal.a-webm.com/calc/">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0A111E">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/icon-192.png">
+<meta property="og:title" content="Free research-based health calculators">
+<meta property="og:description" content="Check yourself in a minute: diabetes, insulin resistance, cholesterol, belly fat. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://optimal.a-webm.com/en/calc/">
+<meta property="og:image" content="https://optimal.a-webm.com/img-clinic/dash-en.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<script src="/consent.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X2NYQF1KZH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-X2NYQF1KZH');</script>
+<script type="application/ld+json" id="bc">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Optimal", "item": "https://optimal.a-webm.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://optimal.a-webm.com/en/calc/"}]}</script>
+<script type="application/ld+json" id="bc">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free health calculators", "url": "https://optimal.a-webm.com/en/calc/", "inLanguage": "en", "hasPart": [{"@type": "WebApplication", "name": "Type 2 diabetes risk (FINDRISC)", "url": "https://optimal.a-webm.com/en/calc/diabetes-risk.html"}, {"@type": "WebApplication", "name": "Insulin resistance (HOMA-IR)", "url": "https://optimal.a-webm.com/en/calc/homa-ir.html"}, {"@type": "WebApplication", "name": "Triglyceride-to-HDL ratio", "url": "https://optimal.a-webm.com/en/calc/trig-hdl.html"}, {"@type": "WebApplication", "name": "LDL and non-HDL cholesterol", "url": "https://optimal.a-webm.com/en/calc/ldl.html"}, {"@type": "WebApplication", "name": "Waist-to-height ratio (WHtR)", "url": "https://optimal.a-webm.com/en/calc/waist-height.html"}]}</script>
+<style>
+:root { --bg:#0A111E; --paper:#0D1524; --hi:#3EC9B8; --hi2:#5BD6E0; --ink:#F2F5FA; --soft:#BAC5D5;
+  --muted:#7E8BA0; --faint:#55617A; --line:#222F48; --hair:rgba(255,255,255,.07);
+  --serif:'Frank Ruhl Libre',serif; --sans:'Heebo',sans-serif; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.6; }
+.wrap { max-width:920px; margin:0 auto; padding:0 20px; }
+a { color:var(--hi); text-decoration:none; }
+header { border-bottom:1px solid var(--hair); padding:14px 0; }
+header .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.hright { display:flex; align-items:center; gap:10px; }
+.lang { font-size:12px; font-weight:700; color:var(--muted); border:1px solid var(--line);
+  border-radius:10px; padding:5px 10px; transition:color .2s, border-color .2s; }
+.lang:hover { color:var(--hi); border-color:var(--hi); }
+.brand { display:flex; align-items:center; gap:9px; color:var(--ink); }
+.brand b { font-family:var(--serif); font-size:17px; }
+.brand small { display:block; font-size:7px; letter-spacing:.3em; color:var(--muted); font-weight:600; }
+.btn { display:inline-block; background:linear-gradient(135deg,#2EC49A,#3EC9B8); color:#06251F; font-weight:700;
+  border-radius:14px; padding:10px 20px; font-size:13.5px; }
+.hero { padding:54px 0 20px; text-align:center; }
+.sec-label { font-size:11px; font-weight:700; letter-spacing:.14em; color:var(--hi); margin-bottom:10px; text-transform:uppercase; }
+h1 { font-family:var(--serif); font-weight:700; font-size:clamp(27px,4.6vw,40px); line-height:1.25; max-width:700px; margin:0 auto; }
+.hero p { color:var(--soft); font-size:15.5px; max-width:600px; margin:16px auto 0; line-height:1.8; }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:40px 0 20px; }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:24px 22px;
+  color:var(--ink); transition:all .22s ease; display:block; }
+.card:hover { border-color:rgba(62,201,184,.55); transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,.35); }
+.card i { font-size:27px; color:var(--hi); }
+.card b { display:block; font-family:var(--serif); font-size:18px; margin:10px 0 6px; }
+.card span { font-size:13px; color:var(--muted); line-height:1.7; display:block; }
+.card em { font-style:normal; color:var(--hi); font-size:13px; font-weight:700; display:inline-block; margin-top:12px; }
+.soon { opacity:.55; pointer-events:none; }
+.cta-band { margin:40px 0 60px; background:linear-gradient(168deg,#16294A 0%,#0E1B33 60%,#0B1526 100%);
+  border:1px solid var(--line); border-radius:26px; padding:38px 28px; text-align:center; }
+.cta-band h2 { font-family:var(--serif); font-size:clamp(22px,3.2vw,30px); margin-bottom:10px; }
+.cta-band p { color:var(--soft); font-size:14.5px; max-width:540px; margin:0 auto 20px; line-height:1.8; }
+footer a, .hint a, p a { text-decoration: underline; text-underline-offset: 2px; }
+footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px; color:var(--muted); line-height:1.8; }
+@media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+
+.hero-ico { width:58px; height:58px; margin:0 auto 16px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 30%, rgba(62,201,184,.22), rgba(62,201,184,.05)); border:1px solid rgba(62,201,184,.3);
+  animation:icofloat 4.5s ease-in-out infinite; }
+.hero-ico i { font-size:28px; color:var(--hi); }
+@keyframes icofloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+.badges { display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+.bdg { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--soft);
+  background:rgba(62,201,184,.07); border:1px solid rgba(62,201,184,.22); border-radius:999px; padding:7px 14px; }
+.bdg i { color:var(--hi); font-size:15px; }
+
+.rv { opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+.rv.in { opacity:1; transform:none; }
+.d1 { transition-delay:.1s } .d2 { transition-delay:.2s } .d3 { transition-delay:.3s }
+</style>
+
+<style id="relcss">
+.rel { margin:46px 0 10px; }
+.rel h2 { font-family:var(--serif); font-size:clamp(20px,2.6vw,24px); margin-bottom:6px; }
+.rel .rl { color:var(--muted); font-size:13.5px; margin-bottom:14px; }
+.rel-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:26px; }
+.rel-c { display:flex; align-items:center; gap:12px; background:rgba(62,201,184,.06); border-radius:16px; padding:14px 16px; color:var(--ink); transition:background .2s, transform .2s; text-decoration:none !important; }
+.rel-c:hover { background:rgba(62,201,184,.13); transform:translateY(-2px); }
+.rel-c i { font-size:24px; color:var(--hi); flex:none; }
+.rel-c img { width:44px; height:44px; object-fit:contain; flex:none; }
+.rel-c b { font-size:14.5px; font-weight:600; line-height:1.45; display:block; }
+.rel-c span { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+@media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+</style>
+<noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
+<script src="/a11y.js" defer data-bottom="18"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/">
+      <svg width="30" height="30" viewBox="0 0 36 36" style="overflow:visible">
+        <defs><linearGradient id="g1" x1="1" y1="0.6" x2="0" y2="0">
+          <stop offset="0" stop-color="#1E8F76"/><stop offset=".5" stop-color="#2EC49A"/><stop offset="1" stop-color="#5BD6E0"/>
+        </linearGradient></defs>
+        <path d="M 26.03 6.53 A 14 14 0 1 1 9.97 6.53" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 6.53 26.03 A 14 14 0 0 1 9.97 6.53" fill="none" stroke="#49CFD0" stroke-width="3.9" stroke-linecap="round" opacity="0.85"/>
+        <circle cx="9.97" cy="6.53" r="4.6" fill="#3FC9DC"/><circle cx="9.97" cy="6.53" r="2.1" fill="#BFF4EE"/>
+      </svg>
+      <span><b>Optimal</b><small>OPTIMAL</small></span>
+    </a>
+    <div class="hright">
+      <a class="lang" href="/calc/" lang="he" hreflang="he">עברית</a>
+      <a class="btn" href="/en/">Discover Optimal</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-ico"><i class="ph-duotone ph-calculator"></i></div>
+    <div class="sec-label">Calculator center</div>
+    <h1>Check yourself in a minute. Free, no signup.</h1>
+    <p>All the calculators are based on validated research models, with links to the original studies for those who want to dig deeper. They give you a snapshot; the trend across years is what Optimal gives you.</p>
+    <div class="badges"><span class="bdg"><i class="ph-duotone ph-flask"></i>Based on cited research</span><span class="bdg"><i class="ph-duotone ph-shield-check"></i>No signup, no personal details</span><span class="bdg"><i class="ph-duotone ph-timer"></i>Instant result</span></div>
+
+    <div class="grid" style="text-align:left">
+      <a class="card rv" href="/en/calc/diabetes-risk.html">
+        <i class="ph-duotone ph-drop"></i>
+        <b>Type 2 diabetes risk (FINDRISC)</b>
+        <span>8 questions and a risk estimate for the next ten years, based on the Finnish model validated on tens of thousands of people.</span>
+        <em>Check now &rarr;</em>
+      </a>
+      <a class="card rv" href="/en/calc/homa-ir.html">
+        <i class="ph-duotone ph-gauge"></i>
+        <b>Insulin resistance (HOMA-IR)</b>
+        <span>Fasting glucose and insulin reveal the marker that comes years before diabetes, even when blood sugar is "normal".</span>
+        <em>Calculate &rarr;</em>
+      </a>
+      <a class="card rv" href="/en/calc/trig-hdl.html">
+        <i class="ph-duotone ph-chart-line-up"></i>
+        <b>Triglyceride-to-HDL ratio</b>
+        <span>Two numbers from your lipid panel reveal what total cholesterol hides: metabolic health.</span>
+        <em>Calculate &rarr;</em>
+      </a>
+      <a class="card rv" href="/en/calc/ldl.html">
+        <i class="ph-duotone ph-heartbeat"></i>
+        <b>LDL and non-HDL cholesterol</b>
+        <span>The standard Friedewald equation, and next to it the marker most people miss, with the ranges and explanations.</span>
+        <em>Calculate &rarr;</em>
+      </a>
+      <a class="card rv" href="/en/calc/waist-height.html">
+        <i class="ph-duotone ph-ruler"></i>
+        <b>Waist-to-height ratio (WHtR)</b>
+        <span>One tape measure, and the measure research found predicts heart and metabolic risk better than BMI.</span>
+        <em>Measure &rarr;</em>
+      </a>
+      <div class="card soon rv">
+        <i class="ph-duotone ph-plus-circle"></i>
+        <b>More calculators on the way</b>
+        <span>Heart age, kidney function (eGFR), and more research models in the works.</span>
+      </div>
+    </div>
+
+    
+    <!--rel--><div class="rel rv"><h2>Related guides</h2><p class="rl">In-depth explanations with research sources, under the clinical guidance of Dr. Dan Keret. <a href="/en/guide/">Browse all blood test guides</a></p><div class="rel-grid"><a class="rel-c" href="/en/guide/how-to-read-blood-tests.html"><img src="/img-opti/g/how-to-read-blood-tests.webp" alt="" width="44" height="44" loading="lazy"><div><b>How to read your blood test results, step by step</b><span>Guide</span></div></a><a class="rel-c" href="/en/guide/normal-vs-optimal-range.html"><img src="/img-opti/g/normal-vs-optimal-range.webp" alt="" width="44" height="44" loading="lazy"><div><b>Normal vs optimal range in blood tests: what's the difference?</b><span>Guide</span></div></a><a class="rel-c" href="/en/guide/insulin-resistance-markers.html"><img src="/img-opti/g/insulin-resistance-markers.webp" alt="" width="44" height="44" loading="lazy"><div><b>How to spot insulin resistance in blood tests</b><span>Guide</span></div></a><a class="rel-c" href="/en/guide/ldl-cholesterol.html"><img src="/img-opti/g/ldl-cholesterol.webp" alt="" width="44" height="44" loading="lazy"><div><b>LDL cholesterol: what is normal, and why the target depends on your risk</b><span>Guide</span></div></a></div></div><!--/rel-->
+    <div class="cta-band rv">
+      <h2>A calculator gives you a moment. Optimal gives you the whole movie.</h2>
+      <p>All these markers are calculated in Optimal automatically from your blood tests, tracked across years against optimal ranges, and come with explanations and recommendations clinically approved by a doctor.</p>
+      <a class="btn" style="font-size:15px;padding:13px 30px" href="/en/">Discover Optimal &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Optimal by A-WEB · All rights reserved · <a href="/en/terms.html" style="color:var(--soft);text-decoration:underline">Terms</a> · <a href="/en/privacy.html" style="color:var(--soft);text-decoration:underline">Privacy</a> · <a href="/calc/" style="color:var(--soft);text-decoration:underline" lang="he" hreflang="he">עברית</a>
+    <br>The calculators are for estimation and awareness only and are not medical advice. For any medical question, talk to your physician.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }); }, { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@
     size: "Text size", contrast: "High contrast", gray: "Grayscale", links: "Highlight links",
     font: "Readable font", spacing: "Line spacing", motion: "Stop animations", cursor: "Large cursor",
     focus: "Focus outline", reset: "Reset all", statement: "Accessibility statement", cookies: "Cookie settings",
-    on: "On", off: "Off", statementUrl: "/accessibility.html"
+    on: "On", off: "Off", statementUrl: "/en/accessibility.html"
   } : {
     open: "תפריט נגישות", title: "נגישות", close: "סגירה",
     size: "גודל טקסט", contrast: "ניגודיות גבוהה", gray: "גווני אפור", links: "הדגשת קישורים",
@@ -117,7 +117,7 @@
     });
     root.querySelector(".oa-reset").addEventListener("click", function () { st = {}; save(); apply(); sync(); });
     root.querySelector(".oa-cookies").addEventListener("click", function () {
-      open(false); if (window.OptConsent) window.OptConsent.open(); else location.href = "/privacy.html#cookies";
+      open(false); if (window.OptConsent) window.OptConsent.open(); else location.href = (EN ? "/en" : "") + "/privacy.html#cookies";
     });
     sync();
   }

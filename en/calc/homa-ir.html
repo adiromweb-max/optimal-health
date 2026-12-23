@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMA-IR Calculator: Free Insulin Resistance Test | Optimal</title>
+<meta name="description" content="Free HOMA-IR calculator: enter fasting glucose and insulin from your kupa blood test and get your insulin resistance score, with optimal ranges explained.">
+<link rel="canonical" href="https://optimal.a-webm.com/en/calc/homa-ir.html">
+<link rel="alternate" hreflang="he" href="https://optimal.a-webm.com/calc/homa-ir.html">
+<link rel="alternate" hreflang="en" href="https://optimal.a-webm.com/en/calc/homa-ir.html">
+<link rel="alternate" hreflang="x-default" href="https://optimal.a-webm.com/calc/homa-ir.html">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0A111E">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/icon-192.png">
+<meta property="og:title" content="HOMA-IR calculator: the marker that catches diabetes a decade before it arrives">
+<meta property="og:description" content="Fasting glucose and insulin, one calculation, and an answer on insulin resistance. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://optimal.a-webm.com/en/calc/homa-ir.html">
+<meta property="og:image" content="https://optimal.a-webm.com/img-clinic/dash-en.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<script src="/consent.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X2NYQF1KZH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-X2NYQF1KZH');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"HOMA-IR Insulin Resistance Calculator","applicationCategory":"HealthApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"inLanguage":"en","url":"https://optimal.a-webm.com/en/calc/homa-ir.html"}
+</script>
+<script type="application/ld+json" id="bc">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Optimal", "item": "https://optimal.a-webm.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://optimal.a-webm.com/en/calc/"}, {"@type": "ListItem", "position": 3, "name": "HOMA-IR Insulin Resistance Calculator", "item": "https://optimal.a-webm.com/en/calc/homa-ir.html"}]}</script>
+<style>
+:root { --bg:#0A111E; --paper:#0D1524; --card:#101B2E; --hi:#3EC9B8; --hi2:#5BD6E0; --ink:#F2F5FA;
+  --soft:#BAC5D5; --muted:#7E8BA0; --faint:#55617A; --line:#222F48; --hair:rgba(255,255,255,.07);
+  --good:#2EC49A; --watch:#E8C35B; --alert:#FF6B6B;
+  --serif:'Frank Ruhl Libre',serif; --sans:'Heebo',sans-serif; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.6; overflow-x:hidden; }
+.wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+a { color:var(--hi); text-decoration:none; }
+header { border-bottom:1px solid var(--hair); padding:14px 0; position:sticky; top:0; background:rgba(10,17,30,.92); backdrop-filter:blur(10px); z-index:10; }
+header .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.hright { display:flex; align-items:center; gap:10px; }
+.lang { font-size:12px; font-weight:700; color:var(--muted); border:1px solid var(--line);
+  border-radius:10px; padding:5px 10px; transition:color .2s, border-color .2s; }
+.lang:hover { color:var(--hi); border-color:var(--hi); }
+.brand { display:flex; align-items:center; gap:9px; color:var(--ink); }
+.brand b { font-family:var(--serif); font-size:17px; }
+.brand small { display:block; font-size:7px; letter-spacing:.3em; color:var(--muted); font-weight:600; }
+.btn { display:inline-block; background:linear-gradient(135deg,#2EC49A,#3EC9B8); color:#06251F; font-weight:700;
+  border-radius:14px; padding:10px 20px; font-size:13.5px; }
+.hero { padding:52px 0 10px; text-align:center; }
+.sec-label { font-size:11px; font-weight:700; letter-spacing:.14em; color:var(--hi); margin-bottom:10px; text-transform:uppercase; }
+h1 { font-family:var(--serif); font-weight:700; font-size:clamp(27px,4.6vw,40px); line-height:1.25; max-width:720px; margin:0 auto; }
+.hero p { color:var(--soft); font-size:15.5px; max-width:620px; margin:16px auto 0; line-height:1.8; }
+.calc { margin:36px auto 0; background:var(--card); border:1px solid var(--line); border-radius:24px;
+  padding:28px 24px; max-width:560px; text-align:left; box-shadow:0 24px 60px rgba(0,0,0,.4); }
+.nums { display:flex; gap:12px; flex-wrap:wrap; }
+.nums .f { flex:1; min-width:150px; }
+.nums label { display:block; font-size:12.5px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+.nums input { width:100%; background:var(--paper); border:1.5px solid var(--line); border-radius:12px;
+  padding:12px 14px; font-size:18px; color:var(--ink); font-family:inherit; outline:none; }
+.nums input:focus { border-color:var(--hi); }
+.hint { font-size:11.5px; color:var(--muted); margin-top:8px; }
+.result { margin-top:18px; border-radius:18px; padding:20px; display:none; }
+.result.show { display:block; }
+.result .score { font-family:var(--serif); font-size:46px; font-weight:700; line-height:1; }
+.result .band { font-size:16px; font-weight:700; margin-top:4px; }
+.result .odds { font-size:13.5px; color:var(--soft); margin-top:8px; line-height:1.7; }
+.result .cta-line { margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.12); font-size:13.5px; line-height:1.7; }
+.r-low { background:rgba(46,196,154,.1); border:1px solid rgba(46,196,154,.4); }
+.r-low .score, .r-low .band { color:var(--good); }
+.r-mid { background:rgba(232,195,91,.09); border:1px solid rgba(232,195,91,.4); }
+.r-mid .score, .r-mid .band { color:var(--watch); }
+.r-high { background:rgba(255,107,107,.09); border:1px solid rgba(255,107,107,.45); }
+.r-high .score, .r-high .band { color:var(--alert); }
+.live-cta { margin-top:16px; background:linear-gradient(150deg,#122441,#0D1830); border:1px solid rgba(91,214,224,.35);
+  border-radius:16px; padding:16px; position:relative; overflow:hidden; text-align:left; }
+.live-cta::after { content:""; position:absolute; inset:-40%; background:radial-gradient(circle at 20% 0%, rgba(62,201,184,.14), transparent 55%); pointer-events:none; }
+.lc-spark { display:block; width:100%; height:54px; }
+.lc-line { stroke-dasharray:420; stroke-dashoffset:420; animation:lcdraw 1.6s ease-out forwards .25s; }
+@keyframes lcdraw { to { stroke-dashoffset:0 } }
+.lc-dot { opacity:0; animation:lcpop .4s ease-out forwards 1.75s; }
+@keyframes lcpop { from { opacity:0 } to { opacity:1 } }
+.lc-txt b { display:block; font-family:var(--serif); font-size:17px; margin:8px 0 5px; color:var(--ink); }
+.lc-txt span { font-size:12.5px; color:var(--soft); line-height:1.7; display:block; }
+.lc-btn { display:block; text-align:center; margin-top:13px; font-size:14.5px; padding:12px 0; position:relative;
+  animation:lcglow 2.4s ease-in-out infinite; }
+@keyframes lcglow { 0%,100% { box-shadow:0 8px 26px rgba(46,196,154,.3) } 50% { box-shadow:0 8px 36px rgba(46,196,154,.55) } }
+.scale { display:flex; margin-top:16px; border-radius:10px; overflow:hidden; font-size:10.5px; font-weight:700; text-align:center; color:#071219; }
+.scale div { padding:6px 4px; flex:1; }
+.content { padding:60px 0 20px; }
+.content h2 { font-family:var(--serif); font-size:clamp(22px,3vw,28px); margin:38px 0 12px; }
+.content p, .content li { color:var(--soft); font-size:15px; line-height:1.9; }
+.content p { margin-bottom:12px; }
+.content ul { padding-inline-start:22px; margin-bottom:12px; }
+.content b { color:var(--ink); }
+.refs { font-size:12px; color:var(--faint); line-height:1.8; margin-top:30px; border-top:1px solid var(--hair); padding-top:16px; }
+.cta-band { margin:50px 0; background:linear-gradient(168deg,#16294A 0%,#0E1B33 60%,#0B1526 100%);
+  border:1px solid var(--line); border-radius:26px; padding:38px 28px; text-align:center; }
+.cta-band h2 { font-family:var(--serif); font-size:clamp(22px,3.2vw,30px); margin-bottom:10px; }
+.cta-band p { color:var(--soft); font-size:14.5px; max-width:540px; margin:0 auto 20px; line-height:1.8; }
+
+.opt-strip { margin:44px 0 10px; background:linear-gradient(155deg,#122441,#0D1830); border:1px solid rgba(91,214,224,.3);
+  border-radius:22px; padding:26px 24px; position:relative; overflow:hidden; }
+.opt-strip::before { content:""; position:absolute; inset:-30%; background:radial-gradient(circle at 15% 0%, rgba(62,201,184,.13), transparent 50%); pointer-events:none; }
+.os-head { display:flex; gap:14px; align-items:flex-start; margin-bottom:20px; }
+.os-head b { display:block; font-family:var(--serif); font-size:19px; margin-bottom:4px; color:var(--ink); }
+.os-head span { font-size:13px; color:var(--soft); line-height:1.7; }
+.os-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:20px; }
+.os-f { background:rgba(10,17,30,.55); border:1px solid var(--line); border-radius:15px; padding:14px 15px; }
+.os-f i { font-size:21px; color:var(--hi); }
+.os-f b { display:block; font-size:13.5px; margin:7px 0 3px; color:var(--ink); }
+.os-f span { font-size:12px; color:var(--muted); line-height:1.65; display:block; }
+.rv { opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+.rv.in { opacity:1; transform:none; }
+.d1 { transition-delay:.1s } .d2 { transition-delay:.2s } .d3 { transition-delay:.3s }
+@media (max-width:560px) { .os-grid { grid-template-columns:1fr; } }
+footer a, .hint a, p a { text-decoration: underline; text-underline-offset: 2px; }
+footer { border-top:1px solid var(--hair); padding:26px 0 36px; font-size:11.5px; color:var(--muted); line-height:1.8; }
+
+.hero-ico { width:58px; height:58px; margin:0 auto 16px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 30%, rgba(62,201,184,.22), rgba(62,201,184,.05)); border:1px solid rgba(62,201,184,.3);
+  animation:icofloat 4.5s ease-in-out infinite; }
+.hero-ico i { font-size:28px; color:var(--hi); }
+@keyframes icofloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+.badges { display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+.bdg { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--soft);
+  background:rgba(62,201,184,.07); border:1px solid rgba(62,201,184,.22); border-radius:999px; padding:7px 14px; }
+.bdg i { color:var(--hi); font-size:15px; }
+</style>
+
+<style id="relcss">
+.rel { margin:46px 0 10px; }
+.rel h2 { font-family:var(--serif); font-size:clamp(20px,2.6vw,24px); margin-bottom:6px; }
+.rel .rl { color:var(--muted); font-size:13.5px; margin-bottom:14px; }
+.rel-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:26px; }
+.rel-c { display:flex; align-items:center; gap:12px; background:rgba(62,201,184,.06); border-radius:16px; padding:14px 16px; color:var(--ink); transition:background .2s, transform .2s; text-decoration:none !important; }
+.rel-c:hover { background:rgba(62,201,184,.13); transform:translateY(-2px); }
+.rel-c i { font-size:24px; color:var(--hi); flex:none; }
+.rel-c img { width:44px; height:44px; object-fit:contain; flex:none; }
+.rel-c b { font-size:14.5px; font-weight:600; line-height:1.45; display:block; }
+.rel-c span { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+@media (max-width:640px) { .rel-grid { grid-template-columns:1fr; } }
+</style>
+<noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
+<script src="/a11y.js" defer data-bottom="18"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/en/">
+      <svg width="30" height="30" viewBox="0 0 36 36" style="overflow:visible">
+        <defs><linearGradient id="g1" x1="1" y1="0.6" x2="0" y2="0">
+          <stop offset="0" stop-color="#1E8F76"/><stop offset=".5" stop-color="#2EC49A"/><stop offset="1" stop-color="#5BD6E0"/>
+        </linearGradient></defs>
+        <path d="M 26.03 6.53 A 14 14 0 1 1 9.97 6.53" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 6.53 26.03 A 14 14 0 0 1 9.97 6.53" fill="none" stroke="#49CFD0" stroke-width="3.9" stroke-linecap="round" opacity="0.85"/>
+        <circle cx="9.97" cy="6.53" r="4.6" fill="#3FC9DC"/><circle cx="9.97" cy="6.53" r="2.1" fill="#BFF4EE"/>
+      </svg>
+      <span><b>Optimal</b><small>OPTIMAL</small></span>
+    </a>
+    <div class="hright">
+      <a class="lang" href="/calc/homa-ir.html" lang="he" hreflang="he">עברית</a>
+      <a class="btn" href="/en/">Discover Optimal</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-ico"><i class="ph-duotone ph-gauge"></i></div>
+    <div class="sec-label">Free calculator · 10 seconds</div>
+    <h1>The marker that catches the road to diabetes, a decade before it arrives</h1>
+    <p>HOMA-IR has been the accepted research measure of insulin resistance since 1985. It is calculated from just two values, fasting glucose and fasting insulin, and it rises years before blood sugar itself crosses the normal range. It is where preventive medicine starts.</p>
+    <div class="badges"><span class="bdg"><i class="ph-duotone ph-flask"></i>Based on cited research</span><span class="bdg"><i class="ph-duotone ph-shield-check"></i>No signup, no personal details</span><span class="bdg"><i class="ph-duotone ph-timer"></i>Instant result</span></div>
+
+    <div class="calc">
+      <div class="nums">
+        <div class="f"><label>Fasting glucose (mg/dL)</label><input type="number" id="glu" min="40" max="500" placeholder="e.g. 92"></div>
+        <div class="f"><label>Fasting insulin (mIU/L)</label><input type="number" id="ins" min="0.5" max="300" step="0.1" placeholder="e.g. 8"></div>
+      </div>
+      <div class="hint">Fasting insulin is usually not part of routine tests, so you need to ask your doctor for it. The units used by the kupot: mIU/L (the same as µU/mL).</div>
+      <div class="result" id="res">
+        <div class="score" id="score"></div>
+        <div class="band" id="band"></div>
+        <div class="odds" id="odds"></div>
+        <div class="scale">
+          <div style="background:#2EC49A">Optimal · under 1</div>
+          <div style="background:#E8C35B">Middle · 1 to 2.5</div>
+          <div style="background:#FF6B6B;color:#fff">High · over 2.5</div>
+        </div>
+        <div class="live-cta">
+          <svg class="lc-spark" viewBox="0 0 300 70" preserveAspectRatio="none">
+            <defs><linearGradient id="lcg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2EC49A"/><stop offset="1" stop-color="#5BD6E0"/></linearGradient></defs>
+            <line x1="4" y1="22" x2="296" y2="22" stroke="#FF6B6B" stroke-opacity=".35" stroke-dasharray="4 5"/>
+            <path class="lc-line" d="M6,58 C50,55 90,50 130,44 C180,36 230,30 294,14" fill="none" stroke="url(#lcg)" stroke-width="2.6" stroke-linecap="round"/>
+            <circle class="lc-dot" cx="294" cy="14" r="4" fill="#5BD6E0"/>
+          </svg>
+          <div class="lc-txt">
+            <b>One test is a point. Insulin resistance is a trend.</b>
+            <span>Optimal calculates your HOMA-IR automatically from every test that has glucose and insulin, shows its trend across years against the optimal range, and alerts you the moment the direction changes. With a doctor's clinical oversight.</span>
+          </div>
+          <a class="btn lc-btn" href="/en/">See how Optimal tracks it for you &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content">
+  <div class="wrap">
+    <h2 class="rv">What is insulin resistance, really?</h2>
+    <p>Insulin is the hormone that moves sugar from the blood into the cells. When the cells start to "ignore" it, the pancreas compensates by producing more and more insulin, and blood sugar still looks normal. This is the silent stage: routine tests look fine, but the system is already working overtime. Only years later, when the pancreas can no longer keep up, does glucose climb and a diagnosis of prediabetes or diabetes arrive.</p>
+    <p><b>HOMA-IR catches this silent stage.</b> The formula, glucose times insulin divided by 405, weighs how much insulin is needed to hold blood sugar in place. A high value means the body pays a high price for every meal, even when blood sugar is "normal".</p>
+    <h2 class="rv">How do I read the result?</h2>
+    <ul>
+      <li><b>Under 1: optimal.</b> Good insulin sensitivity. This is where you want to be, at any age.</li>
+      <li><b>Between 1 and 2.5: middle zone.</b> Within the accepted norm, but worth following: a consistent upward trend is the earliest signal there is of the diabetic process.</li>
+      <li><b>Over 2.5: suspected insulin resistance.</b> Accepted in research as the line of suspicion. A conversation with your family doctor, cutting processed carbs, breaks between meals and daily movement are the steps the research supports.</li>
+    </ul>
+    <p>Worth knowing: the test is sensitive to conditions (a real fast of 8-12 hours, not after a sleepless night or an illness), and it is a screening tool, not a diagnosis. One unusual value means less than a consistent trend across years.</p>
+    <div class="opt-strip">
+      <div class="os-head">
+        <svg width="34" height="34" viewBox="0 0 36 36" style="overflow:visible;flex-shrink:0">
+          <defs><linearGradient id="g2" x1="1" y1="0.6" x2="0" y2="0">
+            <stop offset="0" stop-color="#1E8F76"/><stop offset=".5" stop-color="#2EC49A"/><stop offset="1" stop-color="#5BD6E0"/>
+          </linearGradient></defs>
+          <path d="M 26.03 6.53 A 14 14 0 1 1 9.97 6.53" fill="none" stroke="url(#g2)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 6.53 26.03 A 14 14 0 0 1 9.97 6.53" fill="none" stroke="#49CFD0" stroke-width="3.9" stroke-linecap="round" opacity="0.85"/>
+          <circle cx="9.97" cy="6.53" r="4.6" fill="#3FC9DC"/><circle cx="9.97" cy="6.53" r="2.1" fill="#BFF4EE"/>
+        </svg>
+        <div><b>This calculator is a glimpse. Optimal is the system.</b>
+        <span>The Israeli preventive-health system that reads your kupa results and tracks all your blood markers across years, in plain English, with a doctor's clinical oversight.</span></div>
+      </div>
+      <div class="os-grid">
+        <div class="os-f rv"><i class="ph-duotone ph-camera"></i><b>Snap, don't type</b><span>Your results page is captured from one photo, every marker included</span></div>
+        <div class="os-f rv d1"><i class="ph-duotone ph-chart-line-up"></i><b>Trends across years</b><span>Every marker against its optimal range, with its direction over time</span></div>
+        <div class="os-f rv d2"><i class="ph-duotone ph-stethoscope"></i><b>Clinically approved</b><span>Every explanation and recommendation is written and approved by a doctor</span></div>
+        <div class="os-f rv d3"><i class="ph-duotone ph-bell-ringing"></i><b>Alerts in time</b><span>When a marker starts moving the wrong way, you're the first to know</span></div>
+      </div>
+      <div style="text-align:center"><a class="btn" href="/en/">Discover Optimal, two minutes &rarr;</a></div>
+    </div>
+    
+    <!--rel--><div class="rel rv"><h2>More free calculators</h2><p class="rl">More markers you can check in a minute from your blood test. <a href="/en/calc/">See all health calculators</a></p><div class="rel-grid"><a class="rel-c" href="/en/calc/diabetes-risk.html"><i class="ph-duotone ph-drop"></i><div><b>Type 2 diabetes risk (FINDRISC)</b><span>Free calculator</span></div></a><a class="rel-c" href="/en/calc/trig-hdl.html"><i class="ph-duotone ph-chart-line-up"></i><div><b>Triglyceride-to-HDL ratio</b><span>Free calculator</span></div></a><a class="rel-c" href="/en/calc/ldl.html"><i class="ph-duotone ph-heartbeat"></i><div><b>LDL and non-HDL cholesterol</b><span>Free calculator</span></div></a><a class="rel-c" href="/en/calc/waist-height.html"><i class="ph-duotone ph-ruler"></i><div><b>Waist-to-height ratio (WHtR)</b><span>Free calculator</span></div></a></div><h2>Related guides</h2><p class="rl">In-depth explanations with research sources, under the clinical guidance of Dr. Dan Keret. <a href="/en/guide/">Browse all blood test guides</a></p><div class="rel-grid"><a class="rel-c" href="/en/guide/insulin-resistance-markers.html"><img src="/img-opti/g/insulin-resistance-markers.webp" alt="" width="44" height="44" loading="lazy"><div><b>How to spot insulin resistance in blood tests</b><span>Guide</span></div></a><a class="rel-c" href="/en/guide/hba1c.html"><img src="/img-opti/g/hba1c.webp" alt="" width="44" height="44" loading="lazy"><div><b>HbA1c: what it tells you, and what it doesn't show</b><span>Guide</span></div></a><a class="rel-c" href="/en/guide/eating-window.html"><img src="/img-opti/g/eating-window.webp" alt="" width="44" height="44" loading="lazy"><div><b>An 8 to 12 hour eating window: what the trials really show</b><span>Guide</span></div></a><a class="rel-c" href="/en/guide/normal-vs-optimal-range.html"><img src="/img-opti/g/normal-vs-optimal-range.webp" alt="" width="44" height="44" loading="lazy"><div><b>Normal vs optimal range in blood tests: what's the difference?</b><span>Guide</span></div></a></div></div><!--/rel-->
+    <div class="refs rv">
+      For those who want to dig deeper, the original studies:
+      <br><a href="https://doi.org/10.1007/BF00280883" target="_blank" rel="noopener">Matthews DR et al. Homeostasis model assessment: insulin resistance and beta-cell function. Diabetologia 1985;28:412-419</a>
+      <br><a href="https://doi.org/10.2337/diacare.27.6.1487" target="_blank" rel="noopener">Wallace TM, Levy JC, Matthews DR. Use and abuse of HOMA modeling. Diabetes Care 2004;27:1487-1495</a>
+      <br><br>This calculator is for awareness and estimation only, is not a diagnosis or medical advice, and is not a substitute for seeing a doctor.
+    </div>
+    <div class="cta-band rv">
+      <h2 class="rv">In Optimal, HOMA-IR is calculated for you automatically. From every test.</h2>
+      <p>Snap your results page, and Optimal calculates the marker from every test with glucose and insulin, shows the trend across years, and alerts you when the direction changes. With clinical oversight and research references.</p>
+      <a class="btn" style="font-size:15px;padding:13px 30px" href="/en/">Discover Optimal &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Optimal by A-WEB · All rights reserved · <a href="/en/terms.html" style="color:var(--soft);text-decoration:underline">Terms</a> · <a href="/en/privacy.html" style="color:var(--soft);text-decoration:underline">Privacy</a> · <a href="/calc/homa-ir.html" style="color:var(--soft);text-decoration:underline" lang="he" hreflang="he">עברית</a>
+    <br>The information on this page is not medical advice. For any medical question, talk to your physician.
+  </div>
+</footer>
+
+<script>
+(function(){
+  const g = document.getElementById('glu'), i = document.getElementById('ins');
+  [g, i].forEach(el => el.addEventListener('input', compute));
+  function compute(){
+    const gv = +g.value, iv = +i.value;
+    if (!gv || !iv) return;
+    const r = (gv * iv) / 405;
+    const res = document.getElementById('res');
+    let band, odds, cls;
+    if (r < 1) { band = 'Excellent insulin sensitivity'; odds = 'A value under 1 goes with good metabolic health. Keep up your habits and check once a year.'; cls = 'r-low'; }
+    else if (r <= 2.5) { band = 'Middle zone'; odds = 'Your value is in the accepted range, but above optimal. If the trend rises year after year, that is the earliest signal there is of the process that leads to type 2 diabetes, long before glucose itself goes out of range.'; cls = 'r-mid'; }
+    else { band = 'Suspected insulin resistance'; odds = 'A value over 2.5 is accepted in research as a marker of insulin resistance. Talk to your family doctor. The good news: this is one of the conditions that responds best to changes in diet and activity.'; cls = 'r-high'; }
+    res.className = 'result show ' + cls;
+    document.getElementById('score').textContent = (Math.round(r * 100) / 100).toLocaleString('en-US');
+    document.getElementById('band').textContent = band;
+    document.getElementById('odds').textContent = odds;
+    if (window.gtag) gtag('event', 'calc_result', { calc: 'homa_ir_en', value: Math.round(r * 100) / 100 });
+  }
+})();
+
+(function(){
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
