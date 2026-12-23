@@ -8,7 +8,7 @@ CSS = base[base.index('<style>'):base.index('</style>') + len('</style>')]
 FAVICON = re.search(r'<link rel="icon"[^>]*>', base).group(0)
 BRAND_SVG = base[base.index('<svg width="34"'):base.index('</svg>', base.index('<svg width="34"')) + 6]
 SITE = 'https://optimal.a-webm.com'
-TODAY = '2026-12-21'
+TODAY = '2026-12-22'
 FIRST_PUBLISHED = '2026-12-20'
 
 EXTRA = """<style>
@@ -162,6 +162,17 @@ def build(lang, mod):
             {"@type": "ListItem", "position": 3, "name": a['h1'], "item": url}]},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in a['faq']]}]
+        vid = a.get('video'); vblock = ''
+        if vid:
+            v = vid
+            schema.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v['name'], "description": v['desc'],
+              "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "uploadDate": v['date'], "duration": v['dur'],
+              "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}", "contentUrl": f"https://www.youtube.com/watch?v={v['id']}", "inLanguage": lang})
+            vblock = (f'<figure class="vid" style="margin:22px 0 0"><div style="position:relative;padding-bottom:56.25%;height:0;border-radius:16px;overflow:hidden">'
+                      f'<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0" title="{v["name"]}" '
+                      f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen '
+                      f'style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>'
+                      f'<figcaption style="font-size:14px;opacity:.75;margin-top:8px">{v["cap"]}</figcaption></figure>')
         toc = ''.join(f'<a href="#{i}">{t}</a>' for i, t in a['toc'])
         refs = ''.join(f'<li id="r{k+1}"><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for k, (t, u) in enumerate(a['refs']))
         faq = ''.join(f'<details><summary>{q}<i class="ph-duotone ph-caret-down"></i></summary><div class="a">{x}</div></details>' for q, x in a['faq'])
@@ -177,7 +188,7 @@ def build(lang, mod):
   <div class="meta"><span><i class="ph-duotone ph-clock"></i>{a['read']} {'דקות קריאה' if he else 'min read'}</span>
     <span><i class="ph-duotone ph-books"></i>{len(a['refs'])} {'מקורות מחקריים' if he else 'research sources'}</span>
     <span><i class="ph-duotone ph-calendar-blank"></i>{'עודכן: דצמבר 2026' if he else 'Updated: December 2026'}</span></div>
-  <div class="summary">{a['summary']}</div>
+  <div class="summary">{a['summary']}</div>{vblock}
   <article class="body">{a['body']}</article>
   <section class="faq" style="max-width:none;margin-top:30px;padding:0"><h2 style="font-size:24px;margin-bottom:6px">{'שאלות נפוצות' if he else 'FAQ'}</h2>{faq}</section>
   <section class="refs body"><h2 style="font-size:22px">{'מקורות' if he else 'Sources'}</h2><ol>{refs}</ol></section>

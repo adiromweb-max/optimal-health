@@ -1015,5 +1015,10 @@ document.querySelectorAll('.watch .vid[data-yt]').forEach(function(el){
 })();
 </script>
 <!--LM-END-->
+<script>/* ref capture: keep ?ref= and pass it into app links */
+(function(){try{var r=(new URLSearchParams(location.search).get("ref")||"").trim().toLowerCase();
+if(!/^[a-z0-9_-]{2,40}$/.test(r))return;localStorage.setItem("opt_ref",r);
+var f=function(){document.querySelectorAll('a[href*="/app"]').forEach(function(a){try{var u=new URL(a.href,location.href);if(u.pathname.indexOf("/app")===0||u.pathname.indexOf("/en/app")===0){u.searchParams.set("ref",r);a.href=u.toString();}}catch(e){}});};
+if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);}catch(e){}})();</script>
 </body>
 </html>
