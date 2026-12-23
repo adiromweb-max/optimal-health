@@ -782,7 +782,11 @@ const STR = {
     habits_improve: "הרגלים שמשפרים את המדד:",
     refs_title: "העוגן המדעי",
     refs_note: "הטווחים, התוכן והאסמכתאות במדד זה נקבעים ונחתמים בידי הסמכות הקלינית של אופטימל",
-    pending_title: "עוד לא נמדדו - יתווספו עם ההעלאות הבאות",
+    pending_title: "עוד לא נמדדו - אפשר להיכנס ולקרוא כבר עכשיו",
+    pend_chart_t: "עוד אין לך תוצאה במדד הזה",
+    pend_chart_s: "ברגע שתעלה בדיקה שכוללת אותו, הגרף האישי שלך ייבנה כאן. בינתיים כל ההסבר, הטווחים וההמלצות פתוחים לפניך.",
+    pend_chart_btn: "העלאת בדיקה",
+    pend_gap: "הטווח המיטבי מבוסס מחקר, והטווח התקין הוא סף המעבדה. אם המדד לא נבדק אצלך, אפשר לבקש אותו מהרופא בבדיקה הבאה.",
     measures_title: "המדידות שלך",
     measures_note_ph: "הערה אישית - למשל: אחרי מחלה, מעבדה אחרת, לא בצום",
     measures_err_num: "הערך צריך להיות מספר",
@@ -1098,7 +1102,11 @@ const STR = {
     habits_improve: "Habits that improve this marker:",
     refs_title: "The science behind it",
     refs_note: "The ranges, content and references for this marker are set and signed off by Optimal's clinical authority",
-    pending_title: "Not measured yet. They'll appear with your next uploads",
+    pending_title: "Not measured yet. You can open and read them now",
+    pend_chart_t: "No result for this marker yet",
+    pend_chart_s: "Once you upload a test that includes it, your personal chart will be built here. Meanwhile, the explanation, ranges and recommendations are all open to you.",
+    pend_chart_btn: "Upload a test",
+    pend_gap: "The optimal range is research-based; the normal range is the lab cutoff. If it wasn't tested, you can ask your doctor to include it next time.",
     measures_title: "Your measurements",
     measures_note_ph: "Personal note, e.g. after an illness, different lab, not fasting",
     measures_err_num: "The value needs to be a number",
@@ -2586,6 +2594,19 @@ function LockedChart({ goTo }) {
     </div>
   );
 }
+// מדד שעוד לא נמדד אצל מנוי: מקום הגרף מזמין להעלות בדיקה
+function PendingChart({ goTo }) {
+  return (
+    <div style={{ borderRadius: 14, border: `1px dashed ${C.hi}55`, background: "rgba(62,201,184,0.06)",
+      padding: "22px 16px", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}>
+      <div style={{ width: 40, height: 40, borderRadius: 20, background: "rgba(62,201,184,0.14)",
+        display: "flex", alignItems: "center", justifyContent: "center" }}><Ph name="camera" size={19} color={C.hi} /></div>
+      <div style={{ fontSize: 14, fontWeight: 700, color: C.ink }}>{T("pend_chart_t")}</div>
+      <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.6, maxWidth: 320 }}>{T("pend_chart_s")}</div>
+      <button onClick={() => goTo("upload")} style={{ ...btn(false, true), marginTop: 4 }}>{T("pend_chart_btn")}</button>
+    </div>
+  );
+}
 // ─── בית בצפייה חופשית: שלום קצר, רשת המדדים כתוכן המרכזי, באנר שדרוג שקט ───
 function FreeHome({ goTo }) {
   const all = [...MARKERS, ...PENDING_MARKERS];
@@ -4053,6 +4074,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
   const m = (LIVE && MARKERS.find((x) => x.code === m0.code)) || m0;
   const s = m.hist.length ? statusOf(m) : null;
   const fv = FREEVIEW;
+  const noData = !m.hist.length;
   const [open, setOpen] = useState("what");
   const sections = [
     { k: "what", t: T("sec_what") },
@@ -4087,9 +4109,9 @@ function MarkerDetail({ m: m0, back, goTo }) {
       </div>
       {friendOf(m.cat) ? <FriendCard m={m} s={!fv && m.hist.length ? statusOf(m) : null} />
         : mHook(m.code) && <OptiSays pose="magnify" size={70} text={mHook(m.code)} style={{ margin: "14px 0 4px" }} />}
-      {fv ? (
+      {fv || noData ? (
       <Card style={{ marginTop: 16, padding: "16px 16px 16px" }}>
-        <LockedChart goTo={goTo} />
+        {fv ? <LockedChart goTo={goTo} /> : <PendingChart goTo={goTo} />}
         <div style={{ display: "flex", gap: 10, marginTop: 14 }}>
           <div style={{ flex: 1, borderRadius: 14, border: `1px solid ${C.good}44`, background: C.goodBg, padding: "10px 13px" }}>
             <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "0.05em", color: C.good }}>{T("opt_range")}</div>
@@ -4105,7 +4127,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
           </div>
         </div>
         <div style={{ fontSize: 12, color: C.muted, lineHeight: 1.65, marginTop: 10, padding: "0 2px" }}>
-          {T("fv_gap")}</div>
+          {fv ? T("fv_gap") : T("pend_gap")}</div>
       </Card>
       ) : (
       <Card style={{ marginTop: 16, padding: "18px 16px 12px" }}>
@@ -4232,6 +4254,7 @@ const scrollTopAll = () => { window.scrollTo(0, 0); document.querySelectorAll("m
 function Markers({ selected, setSelected, goTo }) {
   // בצפייה חופשית כל הקטלוג פתוח לעיון - גם מדדים שעוד אין להם תוצאה
   const list = FREEVIEW ? [...MARKERS, ...PENDING_MARKERS] : MARKERS;
+  const findAny = (c) => list.find((x) => x.code === c) || MARKERS.find((x) => x.code === c) || PENDING_MARKERS.find((x) => x.code === c);
   const [flash, setFlash] = useState(null);
   const [cmp, setCmp] = useState(false);
   // פתיחת מדד: תמיד מראש הדף. חזרה לרשימה: גלילה בחזרה למדד שהיית בו + הדגשה קצרה שלו
@@ -4247,7 +4270,7 @@ function Markers({ selected, setSelected, goTo }) {
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [selected]);
   if (selected) {
-    const sel = list.find((x) => x.code === selected) || MARKERS.find((x) => x.code === selected);
+    const sel = findAny(selected);
     if (sel) return <MarkerDetail m={sel} back={() => setSelected(null)} goTo={goTo} />;
   }
   if (cmp && !selected) return <CompareTests back={() => setCmp(false)} open={(c) => { setCmp(false); setSelected(c); }} />;
@@ -4318,10 +4341,14 @@ function Markers({ selected, setSelected, goTo }) {
             <Ph name="camera" size={15} color={C.muted} /><Label>{T("pending_title")}</Label></div>
           <Card style={{ padding: "2px 18px" }}>
             {PENDING_MARKERS.map((m, i, arr) => (
-              <div key={m.code} style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
-                padding: "12px 0", borderBottom: i < arr.length - 1 ? `1px solid ${C.hair}` : "none" }}>
-                <span style={{ fontSize: 14, color: C.soft }}>{mName(m)}</span>
-                {m.avail ? <AvailTag m={m} /> : <span style={{ fontSize: 11.5, color: C.faint }}>{catName(m.cat)}</span>}
+              <div key={m.code} data-mk={m.code} onClick={() => setSelected(m.code)} style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
+                padding: "12px 10px", margin: "0 -10px", cursor: "pointer", borderRadius: 12,
+                background: flash === m.code ? "rgba(62,201,184,0.16)" : "transparent", transition: "background .5s",
+                borderBottom: i < arr.length - 1 ? `1px solid ${C.hair}` : "none" }}>
+                <span style={{ fontSize: 14, color: C.soft }}>{mName(m)}{MARKER_VIDEOS[m.code] && <PlayBadge style={{ marginInlineStart: 6 }} />}</span>
+                <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                  {m.avail ? <AvailTag m={m} /> : <span style={{ fontSize: 11.5, color: C.faint }}>{catName(m.cat)}</span>}
+                  <ChevronLeft size={15} color={C.muted} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /></span>
               </div>
             ))}
           </Card>
