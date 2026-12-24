@@ -4230,7 +4230,12 @@ function LiverUS() {
 function MarkerDetail({ m: m0, back, goTo }) {
   const [range, setRange] = useState("all");
   const [ver, setVer] = useState(0);
-  const m = (LIVE && MARKERS.find((x) => x.code === m0.code)) || m0;
+  const m = (LIVE && (MARKERS.find((x) => x.code === m0.code) || PENDING_MARKERS.find((x) => x.code === m0.code))) || (LIVE ? { ...m0, hist: [] } : m0);
+  // בני המשפחה על אותו מדד: הערך האחרון של כל אחד, ומעבר ביניהם בלי לצאת מהמדד
+  const fam = LIVE && !IS_CLINIC() && !m.computed ? [null, ...SUBS.filter((x) => !x.archived && !isLinkedSub(x))] : [];
+  const famLast = (p) => { const rows = RAW_RESULTS.filter((r) => r.marker_code === m.code && (p ? r.sub_id === p.id : !r.sub_id)).sort((a, b) => a.test_date.localeCompare(b.test_date)); return rows.length ? rows[rows.length - 1] : null; };
+  const [famBusy, setFamBusy] = useState(false);
+  const famGo = async (p) => { if (famBusy || (p ? ACTIVE_SUB && ACTIVE_SUB.id === p.id : !ACTIVE_SUB)) return; setFamBusy(true); try { await setActiveSub(p); } catch (e) {} setFamBusy(false); setVer((v) => v + 1); };
   const s = m.hist.length ? statusOf(m) : null;
   const fv = FREEVIEW;
   const noData = !m.hist.length;
@@ -4266,6 +4271,23 @@ function MarkerDetail({ m: m0, back, goTo }) {
         </div>
         )}
       </div>
+      {fam.length > 1 && (
+        <div style={{ marginTop: 14 }}>
+          <div style={{ fontSize: 11.5, fontWeight: 700, color: C.muted, marginBottom: 6 }}>{tt("המדד הזה אצל בני המשפחה", "This marker across the family")}</div>
+          <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 }}>
+            {fam.map((p) => { const r = famLast(p), on = p ? ACTIVE_SUB && ACTIVE_SUB.id === p.id : !ACTIVE_SUB;
+              const st = r ? statusVal(m, +r.value) : null; const col = st === "optimal" ? C.good : st === "watch" ? C.watch : st ? C.alert : C.faint;
+              return (
+              <button key={p ? p.id : "me"} onClick={() => famGo(p)} aria-pressed={on}
+                style={{ flex: "0 0 auto", minWidth: 92, textAlign: "start", cursor: "pointer", fontFamily: "inherit", borderRadius: 14, padding: "8px 12px",
+                  border: on ? `1.5px solid ${C.hi}` : `1.5px solid ${C.line}`, background: on ? `${C.hi}1f` : C.paper, opacity: famBusy ? 0.6 : 1 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: on ? C.hi : C.soft }}>{p ? p.name : (PROFILE?.name || tt("אני", "Me"))}</div>
+                <div style={{ fontFamily: SERIF, fontSize: 18, fontWeight: 700, color: r ? col : C.faint, marginTop: 2 }}>{r ? fmtV(+r.value) : "-"}</div>
+                <div style={{ fontSize: 10.5, color: C.muted }}>{r ? r.test_date.slice(0, 4) : tt("אין בדיקה", "No test")}</div>
+              </button>); })}
+          </div>
+        </div>
+      )}
       {friendOf(m.cat) ? <FriendCard m={m} s={!fv && m.hist.length ? statusOf(m) : null} />
         : mHook(m.code) && <OptiSays pose="magnify" size={70} text={mHook(m.code)} style={{ margin: "14px 0 4px" }} />}
       {fv || noData ? (
