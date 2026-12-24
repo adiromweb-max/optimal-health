@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.awebm.health",
+    "sha256_cert_fingerprints": ["2E:2E:B8:6E:98:79:E4:1E:FC:C7:81:C3:41:A8:DB:04:EF:ED:D5:6C:B0:10:72:E1:E7:A2:29:4F:43:79:13:8B"]
+  }
+}]
