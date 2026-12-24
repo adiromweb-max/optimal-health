@@ -992,7 +992,7 @@ const STR = {
     lg_line: "הקו הקטן: כל הבדיקות שלך לאורך זמן, מהישנה (שמאל) לחדשה (ימין). הצבע שלו הוא המצב היום.",
     lg_chip: "התווית: מה קרה מאז הבדיקה הקודמת. השתפר או החמיר לפי מה שטוב לגוף, לא לפי אם המספר עלה או ירד.",
     lg_ok: "הבנתי", lg_help: "מה אומרים הצבעים?",
-    tr_up: "השתפר", tr_down: "החמיר", tr_flat: "ללא שינוי",
+    tr_up: "השתפר", tr_down: "החמיר", tr_flat: "יציב",
     hb_aff1: "משפיע על: דלקת CRP · ApoB ←",
     hb_ferment_t: "מזון מותסס היום", hb_ferment_sub: "מנה קטנה מספיקה כדי להזין את חיידקי המעי",
     hb_aff2: "משפיע על: דלקת CRP · אנזימי כבד ←",
@@ -1312,7 +1312,7 @@ const STR = {
     lg_line: "The small line: all your tests over time, oldest (left) to newest (right). Its color is your status today.",
     lg_chip: "The label: what changed since your previous test. Improved or worsened by what is good for your body, not by whether the number went up or down.",
     lg_ok: "Got it", lg_help: "What do the colors mean?",
-    tr_up: "Improved", tr_down: "Worsened", tr_flat: "No change",
+    tr_up: "Improved", tr_down: "Worsened", tr_flat: "Stable",
     hb_aff1: "Affects: CRP inflammation · ApoB →",
     hb_ferment_t: "Fermented food today", hb_ferment_sub: "A small portion is enough to feed your gut bacteria",
     hb_aff2: "Affects: CRP inflammation · liver enzymes →",
@@ -1934,11 +1934,18 @@ const scoreAt = (list, off = 0) => {
   if (!arr.length) return 0;
   return Math.round((arr.reduce((s, m) => s + w[statusVal(m, m.hist[m.hist.length - 1 - off].v)], 0) / arr.length) * 100);
 };
+// השתפר/החמיר רק כשהשינוי אמיתי (גדול מהתנודה הרגילה של הבדיקה) ולא נשאר כולו בטווח המיטבי; אחרת "יציב"
 const trendOf = (m) => {
   if (m.hist.length < 2) return "flat";
   const a = m.hist[m.hist.length - 2].v, b = m.hist[m.hist.length - 1].v;
-  return b === a ? "flat" : (m.higherBetter ? b > a : b < a) ? "up" : "down";
+  const rc = REAL_CHANGE[m.code] || [0.2], thr = rc[1] != null ? rc[1] : Math.abs(a) * rc[0];
+  if (Math.abs(b - a) < thr) return "flat";
+  if (statusVal(m, a) === "optimal" && statusVal(m, b) === "optimal") return "flat";
+  const d = betterDir(m, a, b);
+  return d > 0 ? "up" : d < 0 ? "down" : "flat";
 };
+// ילד/ה: לפי שנת לידה, או סימון "ילד" בהערה כשאין שנת לידה
+const isChildSub = (sub) => !!sub && ((sub.birth_year && new Date().getFullYear() - sub.birth_year < 18) || (!sub.birth_year && /ילד/.test(sub.note || "")));
 const ST = {
   optimal: { c: C.good, bg: C.goodBg, t: "בטווח המיטבי" },
   watch: { c: C.watch, bg: C.watchBg, t: "לתשומת לב" },
@@ -3433,8 +3440,8 @@ function Home({ goTo }) {
                     <span style={{ color: st.c, fontWeight: 700 }}>{T("st_" + statusOf(m))}</span>
                     {m.hist.length >= 2 && chg !== 0 && (
                       <span style={{ color: tr === "up" ? C.good : tr === "down" ? C.watch : C.muted,
-                        fontWeight: 700, marginInlineStart: "auto", direction: "ltr" }}>
-                        {chg > 0 ? "▲" : "▼"} {Math.abs(chg)}%</span>
+                        fontWeight: 700, marginInlineStart: "auto" }}>
+                        {T("tr_" + tr)}</span>
                     )}
                   </div>
                 </Card>
@@ -4288,6 +4295,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
           </div>
         </div>
       )}
+      <ChildNote />
       {friendOf(m.cat) ? <FriendCard m={m} s={!fv && m.hist.length ? statusOf(m) : null} />
         : mHook(m.code) && <OptiSays pose="magnify" size={70} text={mHook(m.code)} style={{ margin: "14px 0 4px" }} />}
       {fv || noData ? (
@@ -4447,12 +4455,56 @@ function MarkerDetail({ m: m0, back, goTo }) {
 
 let LAST_OPENED_MARKER = null; // המדד האחרון שנפתח - כדי לחזור אליו ברשימה
 const scrollTopAll = () => { window.scrollTo(0, 0); document.querySelectorAll("main").forEach((el) => el.scrollTo(0, 0)); };
+const ChildNote = () => (ACTIVE_SUB && isChildSub(ACTIVE_SUB) ? (
+  <div style={{ background: C.watchBg, borderRadius: 14, padding: "11px 14px", margin: "10px 0 14px", fontSize: 13, lineHeight: 1.65, color: C.ink }}>
+    <b style={{ color: C.watch }}>{tt("שימו לב: הטווחים כאן הם של מבוגרים.", "Note: the ranges here are for adults.")}</b>{" "}
+    {tt(`אצל ילדים חלק מהטווחים שונים, למשל אנזימי כבד, כולסטרול וגלוקוז, ולכן הצבעים של ${ACTIVE_SUB.name} לא מדויקים. את הפירוש עושים עם רופא הילדים.`,
+      `Some ranges are different for children, for example liver enzymes, cholesterol and glucose, so ${ACTIVE_SUB.name}'s colors are not accurate. Read them with the pediatrician.`)}
+  </div>) : null);
+// השוואה משפחתית: כל המדדים מול כל בני המשפחה, הערך האחרון של כל אחד
+function FamilyCompare({ back, open }) {
+  const [busy, setBusy] = useState(false);
+  const ppl = [null, ...SUBS.filter((x) => !x.archived && !isLinkedSub(x))];
+  const meta = {}; [...MARKERS, ...PENDING_MARKERS].forEach((m) => { meta[m.code] = m; });
+  const codes = Object.keys(meta).filter((c) => !meta[c].computed && RAW_RESULTS.some((r) => r.marker_code === c && (r.sub_id == null || ppl.some((p) => p && p.id === r.sub_id))));
+  const last = (p, c) => { const rows = RAW_RESULTS.filter((r) => r.marker_code === c && (p ? r.sub_id === p.id : !r.sub_id)).sort((a, b) => a.test_date.localeCompare(b.test_date)); return rows.length ? rows[rows.length - 1] : null; };
+  const go = async (p, c) => { if (busy) return; setBusy(true); try { await setActiveSub(p); } catch (e) {} setBusy(false); open(c); };
+  const cell = { padding: "9px 8px", textAlign: "center", whiteSpace: "nowrap" };
+  return (
+    <div className="fadeIn">
+      <button onClick={back} style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /> {T("back")}</button>
+      <h2 style={{ fontFamily: SERIF, fontSize: 25, margin: "0 0 4px" }}>{tt("השוואה משפחתית", "Family comparison")}</h2>
+      <div style={{ fontSize: 13, color: C.soft, marginBottom: 12, lineHeight: 1.6 }}>{tt("הערך האחרון של כל אחד בכל מדד. לחיצה על ערך פותחת את המדד של אותו בן משפחה.", "Each person's latest value in every marker. Tap a value to open that marker for that person.")}</div>
+      {ppl.some((p) => isChildSub(p)) && <div style={{ fontSize: 12.5, color: C.muted, marginBottom: 10 }}>{tt("אצל הילדים הערכים מוצגים בלי צבע, כי הטווחים במערכת הם של מבוגרים.", "Children's values are shown without color, because the ranges here are for adults.")}</div>}
+      <Card style={{ padding: 0, overflowX: "auto", opacity: busy ? 0.6 : 1 }}>
+        <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13.5 }}>
+          <thead><tr style={{ background: C.paper }}>
+            <th style={{ ...cell, textAlign: "start", position: "sticky", insetInlineStart: 0, background: C.paper, color: C.muted, fontSize: 12 }}>{tt("מדד", "Marker")}</th>
+            {ppl.map((p) => <th key={p ? p.id : "me"} style={{ ...cell, color: C.soft, fontSize: 12.5 }}>{p ? p.name : (PROFILE?.name || tt("אני", "Me"))}</th>)}
+          </tr></thead>
+          <tbody>{codes.map((c, i) => { const m = meta[c]; return (
+            <tr key={c} style={{ background: i % 2 ? "transparent" : `${C.paper}66` }}>
+              <td style={{ ...cell, textAlign: "start", position: "sticky", insetInlineStart: 0, background: C.card, fontWeight: 600 }}>{mName(m)}
+                <div style={{ fontSize: 10.5, color: C.muted, fontWeight: 400 }}>{m.unit}</div></td>
+              {ppl.map((p) => { const r = last(p, c); const st = r && !isChildSub(p) ? statusVal(m, +r.value) : null;
+                const col = st === "optimal" ? C.good : st === "watch" ? C.watch : st ? C.alert : C.ink;
+                return (<td key={p ? p.id : "me"} style={cell}>{r ? (
+                  <button onClick={() => go(p, c)} style={{ background: "none", border: "none", cursor: "pointer", fontFamily: SERIF, fontSize: 16, fontWeight: 700, color: col, padding: 0 }}>
+                    {fmtV(+r.value)}<div style={{ fontFamily: "inherit", fontSize: 10, color: C.muted, fontWeight: 400 }}>{r.test_date.slice(0, 4)}</div></button>
+                ) : <span style={{ color: C.faint }}>-</span>}</td>); })}
+            </tr>); })}</tbody>
+        </table>
+      </Card>
+    </div>);
+}
 function Markers({ selected, setSelected, goTo }) {
   // בצפייה חופשית כל הקטלוג פתוח לעיון - גם מדדים שעוד אין להם תוצאה
   const list = FREEVIEW ? [...MARKERS, ...PENDING_MARKERS] : MARKERS;
   const findAny = (c) => list.find((x) => x.code === c) || MARKERS.find((x) => x.code === c) || PENDING_MARKERS.find((x) => x.code === c);
   const [flash, setFlash] = useState(null);
   const [cmp, setCmp] = useState(false);
+  const [famCmp, setFamCmp] = useState(false);
+  const hasFam = LIVE && !IS_CLINIC() && SUBS.some((x) => !x.archived && !isLinkedSub(x));
   // פתיחת מדד: תמיד מראש הדף. חזרה לרשימה: גלילה בחזרה למדד שהיית בו + הדגשה קצרה שלו
   useEffect(() => {
     if (selected) { LAST_OPENED_MARKER = selected; setTimeout(scrollTopAll, 0); return; }
@@ -4469,6 +4521,7 @@ function Markers({ selected, setSelected, goTo }) {
     const sel = findAny(selected);
     if (sel) return <MarkerDetail m={sel} back={() => setSelected(null)} goTo={goTo} />;
   }
+  if (famCmp && !selected) return <FamilyCompare back={() => setFamCmp(false)} open={(c) => { setFamCmp(false); setSelected(c); }} />;
   if (cmp && !selected) return <CompareTests back={() => setCmp(false)} open={(c) => { setCmp(false); setSelected(c); }} />;
   const cats = [...new Set(list.map((m) => m.cat))];
   return (
@@ -4479,12 +4532,16 @@ function Markers({ selected, setSelected, goTo }) {
         : (isEN()
           ? `${MARKERS.length} markers tracked` + (() => { const n = MARKERS.filter((m) => m.computed).length; return n === 1 ? " · one calculated automatically" : n > 1 ? ` · ${n} calculated automatically` : ""; })()
           : `${MARKERS.length} מדדים במעקב` + (() => { const n = MARKERS.filter((m) => m.computed).length; return n === 1 ? " · אחד מחושב אוטומטית" : n > 1 ? ` · ${n} מחושבים אוטומטית` : ""; })())}</Label>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, margin: "6px 0 16px" }}>
-        <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: 0 }}>{T("markers_title")}</h2>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, margin: "6px 0 16px", flexWrap: "wrap" }}>
+        <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: 0, flex: "1 1 auto" }}>{T("markers_title")}</h2>
         {!FREEVIEW && MARKERS.some((m) => m.hist.length > 1) && (
           <button onClick={() => { setCmp(true); setTimeout(scrollTopAll, 0); }} style={{ ...btn(true, true), fontSize: 13, padding: "8px 14px", whiteSpace: "nowrap" }}>
             <Ph name="arrows-clockwise" size={15} color={C.hi} /> {T("cmp_btn")}</button>)}
+        {hasFam && (
+          <button onClick={() => { setFamCmp(true); setTimeout(scrollTopAll, 0); }} style={{ ...btn(true, true), fontSize: 13, padding: "8px 14px", whiteSpace: "nowrap" }}>
+            <Ph name="users-three" size={15} color={C.hi} /> {tt("השוואה משפחתית", "Family view")}</button>)}
       </div>
+      <ChildNote />
       {MARKERS.length > 0 && <MarkersLegend />}
       <div className="catGrid">
       {cats.map((cat) => {
