@@ -2263,7 +2263,7 @@ async function loadLive() {
   PENDING_MARKERS = all.filter((m) => !m.hist.length);
   MARKERS.forEach((m) => { m.insight = autoInsight(m); });
   const liveTips = (tp.data || []).map((t) => ({
-    id: t.id, tag: t.tag || "בריאות", icon: TIP_ICONS[t.tag] || Sparkles,
+    id: t.id, tag: t.tag || "בריאות", icon: TIP_ICONS[t.tag] || Sparkles, codes: t.marker_codes || [],
     reason: t.marker_codes?.length ? "מבוסס על הבדיקות שלך" : null,
     title: t.title, body: t.body, deep: t.deep || [], action: t.action, signedBy: t.signed_by,
     en: t.title_en ? { title: t.title_en, body: t.body_en || t.body, deep: t.deep_en || t.deep || [],
@@ -4964,6 +4964,118 @@ const Chip = ({ children, accent }) => (
     color: accent ? C.watch : C.muted, fontWeight: 700 }}>{children}</span>
 );
 
+
+// ─── מרכז הידע: מדריכים, טיפים וסרטונים, עם סינון לפי מדד וחיפוש ───
+const GUIDES = [
+  ["how-to-read-blood-tests", "פענוח בדיקות דם: איך לקרוא את הדוח מהקופה", "How to Read Blood Test Results", []],
+  ["normal-vs-optimal-range", "טווח תקין מול טווח מיטבי: מה ההבדל", "Normal vs Optimal Range in Blood Tests", []],
+  ["ldl-cholesterol", "כולסטרול LDL: מה הערך התקין, ולמה היעד תלוי בך", "LDL Cholesterol: Why Your Target Depends on You", ["ldl"]],
+  ["apob", "ApoB: הבדיקה שמנבאת סיכון לב טוב יותר מ-LDL", "ApoB: Predicts Heart Risk Better Than LDL", ["apob", "ldl"]],
+  ["lpa", "Lp(a): הבדיקה שכדאי לעשות פעם אחת בחיים", "Lp(a): Worth Doing Once in Your Life", ["lpa"]],
+  ["triglycerides", "טריגליצרידים גבוהים: מה התקין ואיך מורידים", "High Triglycerides: How to Lower Them", ["trig", "trig_hdl"]],
+  ["insulin-resistance-markers", "תנגודת לאינסולין בבדיקות דם: HOMA-IR, אינסולין ו-TG/HDL", "Insulin Resistance in Blood Tests", ["insulin", "homa", "trig_hdl", "glucose"]],
+  ["hba1c", "HbA1c: ערכים, טרום סוכרת, ומה הוא לא מראה", "HbA1c: Normal Range and Prediabetes", ["hba1c", "glucose"]],
+  ["eating-window", "חלון אכילה: מה הניסויים מראים", "Eating Window: What Trials Show", ["insulin", "homa", "glucose"]],
+  ["hs-crp", "hs-CRP: בדיקת הדלקת השקטה", "hs-CRP: The Silent Inflammation Marker", ["hscrp"]],
+  ["fermented-foods", "מזון מותסס והמעי: מה סטנפורד מצאו על דלקת", "Fermented Foods and Inflammation", ["hscrp"]],
+  ["fruit-vegetable-servings", "כמה מנות ירקות ופירות ביום צריך", "Fruit and Vegetable Servings a Day", ["hscrp", "ldl"]],
+  ["fatty-liver-masld-markers", "כבד שומני בבדיקות דם: ALT, AST, GGT ו-FIB-4", "Fatty Liver Blood Tests: ALT, AST, GGT", ["alt", "ast", "ggt"]],
+  ["creatinine-egfr", "קריאטינין ו-eGFR: איך לקרוא את תפקודי הכליות", "Creatinine and eGFR: Kidney Function", ["egfr"]],
+  ["ferritin", "פריטין נמוך או גבוה: מה הבדיקה אומרת", "Low or High Ferritin", ["ferritin"]],
+  ["tsh", "TSH גבוה או נמוך: איך לקרוא את בלוטת התריס", "High or Low TSH: Your Thyroid Test", ["tsh"]],
+  ["vitamin-d", "ויטמין D: מה הרמה התקינה, ולמה ההנחיות לא מסכימות", "Vitamin D: Normal Levels and Why Guidelines Disagree", ["vitd"]],
+  ["home-blood-pressure", "מדידת לחץ דם בבית נכון: פרוטוקול 7 הימים", "Home Blood Pressure: The 7-Day Protocol", ["bp"]],
+];
+// סרטונים חיצוניים נבחרים מרופאים וחוקרים בעולם (באנגלית). לאישור ד"ר דן לפני שהרשימה מתרחבת
+const EXT_VIDEOS = [
+  { id: "O7Csi8XPSlg", by: "Dr. Peter Attia", t: "Why everyone is talking about ApoB", codes: ["apob", "ldl"] },
+  { id: "JxLRNHeQdqo", by: "Dr. Peter Attia with Dr. Andrew Huberman", t: "What is the optimal level for ApoB?", codes: ["apob"] },
+  { id: "VSCtsOjQEkk", by: "Dr. Ann Marie Navar, preventive cardiology", t: "Explaining Lipoprotein (a)", codes: ["lpa"] },
+  { id: "H3DgzqDCWOg", by: "Dr. Keith Ferdinand and Dr. Roger Blumenthal", t: "What is lipoprotein(a)?", codes: ["lpa"] },
+  { id: "_oGf2mnXkws", by: "Stanford Medicine cardiologists", t: "Advances in Lipoprotein (a)", codes: ["lpa"] },
+  { id: "UtXWAZkKAt8", by: "Dr. Jason Fung", t: "What is insulin resistance?", codes: ["insulin", "homa", "glucose"] },
+];
+const TAG_CODES = { "כבד": ["alt", "ast", "ggt"], "דלקת": ["hscrp"], "מטבולי": ["glucose", "insulin", "homa", "hba1c"], "צום": ["insulin", "homa", "glucose"],
+  "לחץ דם": ["bp"], "תזונה": ["ldl", "trig", "hscrp"], "מיקרוביום": ["hscrp"] };
+const libItems = () => {
+  const en = isEN(), out = [];
+  TIPS.forEach((t0) => { const t = tipView(t0); out.push({ k: "tip", id: t0.id, title: t.title, sub: t.body, by: t0.signedBy ? (en ? "Dr. Dan Keret" : `ד"ר ${t0.signedBy.replace(/^ד"ר\s*/, "")}`) : (en ? "Optimal" : "אופטימל"), codes: [...new Set([...(t0.codes || []), ...(TAG_CODES[t0.tag] || [])])], tag: t0.tag }); });
+  GUIDES.forEach(([slug, he, enT, codes]) => out.push({ k: "guide", id: slug, title: en ? enT : he, sub: en ? "In-depth guide" : "מדריך מעמיק", by: en ? "Optimal" : "אופטימל", codes }));
+  Object.entries(DAN_BY_MARKER).forEach(([code, ids]) => ids.forEach((v) => out.push({ k: "video", id: v, title: DAN_VIDEOS[v], by: en ? "Dr. Dan Keret (Hebrew)" : 'ד"ר דן קרת', codes: [code] })));
+  [...MARKERS, ...PENDING_MARKERS].forEach((m) => { const v = MARKER_VIDEOS[m.code]; if (v && !out.some((x) => x.id === v)) out.push({ k: "video", id: v, title: (en ? "Opti explains: " : "אופטי מסביר: ") + mName(m), by: en ? "Optimal" : "אופטימל", codes: [m.code] }); });
+  EXT_VIDEOS.forEach((v) => out.push({ k: "video", id: v.id, title: v.t, by: v.by, ext: true, codes: v.codes }));
+  return out;
+};
+function KnowledgeHub({ openTip }) {
+  const [q, setQ] = useState("");
+  const [code, setCode] = useState(null);
+  const [kind, setKind] = useState("all");
+  const [view, setView] = useState(null);
+  const all = libItems();
+  const mk = [...MARKERS, ...PENDING_MARKERS];
+  const nameOf = (c) => { const m = mk.find((x) => x.code === c); return m ? mName(m) : c; };
+  const usedCodes = [...new Set(all.flatMap((x) => x.codes))].filter((c) => mk.some((m) => m.code === c));
+  usedCodes.sort((a, b) => (MARKERS.some((m) => m.code === b) ? 1 : 0) - (MARKERS.some((m) => m.code === a) ? 1 : 0));
+  const attn = MARKERS.filter((m) => statusOf(m) !== "optimal").map((m) => m.code);
+  const ql = q.trim().toLowerCase();
+  const res = all.filter((x) => (kind === "all" || x.k === kind)
+    && (!code || (code === "_attn" ? x.codes.some((c) => attn.includes(c)) : x.codes.includes(code)))
+    && (!ql || (x.title + " " + (x.sub || "") + " " + x.by + " " + x.codes.map(nameOf).join(" ")).toLowerCase().includes(ql)));
+  const active = !!(ql || code || kind !== "all");
+  if (view) return (
+    <div className="fadeIn">
+      <button onClick={() => setView(null)} style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /> {T("back")}</button>
+      {view.k === "guide" ? (
+        <iframe src={`${isEN() ? "../en/guide/" : "../guide/"}${view.id}.html?inapp=1`} title={view.title}
+          onLoad={(e) => { try { const d = e.currentTarget.contentDocument; const st = d.createElement("style");
+            st.textContent = "header,footer,#mnav,.tcta,.cta,.cta-card,#opt-a11y-btn,#opt-cc{display:none!important}body{padding-top:0!important}"; d.head.appendChild(st);
+            d.querySelectorAll("a[href]").forEach((a) => { const h = a.getAttribute("href") || ""; if (/^(https?:)?\/\//.test(h) && !h.includes(location.host)) a.target = "_blank"; }); } catch (err) {} }}
+          style={{ width: "100%", height: "calc(100vh - 170px)", border: 0, borderRadius: 16, background: "#fff" }} />
+      ) : (
+        <Card style={{ padding: 14 }}>
+          <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 4 }}>{view.title}</div>
+          <div style={{ fontSize: 12.5, color: C.muted, marginBottom: 10 }}>{view.by}{view.ext ? tt(" · מקור חיצוני, באנגלית", " · external source") : ""}</div>
+          <DanPlayer id={view.id} />
+        </Card>)}
+    </div>);
+  const kchip = (on) => ({ border: on ? `1.5px solid ${C.hi}` : `1.5px solid ${C.line}`, background: on ? `${C.hi}1f` : "none", color: on ? C.hi : C.soft,
+    borderRadius: 20, padding: "6px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" });
+  const ICON = { tip: "lightbulb", guide: "book-open", video: "play-circle" };
+  return (
+    <div style={{ marginBottom: 18 }}>
+      <Label style={{ display: "block", margin: "0 2px 8px" }}>{tt("מרכז הידע", "Knowledge center")}</Label>
+      <div style={{ position: "relative" }}>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tt("חיפוש: מדד, נושא, שם רופא...", "Search: marker, topic, doctor...")}
+          style={{ width: "100%", boxSizing: "border-box", background: C.paper, border: `1.5px solid ${C.line}`, borderRadius: 14, padding: "11px 40px 11px 14px",
+            fontSize: 16, color: C.ink, fontFamily: "inherit", outline: "none" }} />
+        <Ph name="magnifying-glass" size={18} color={C.muted} style={{ position: "absolute", insetInlineStart: 13, top: 12 }} />
+      </div>
+      <div style={{ display: "flex", gap: 7, overflowX: "auto", margin: "10px 0 6px", paddingBottom: 2 }}>
+        {[["all", tt("הכל", "All")], ["guide", tt("מדריכים", "Guides")], ["video", tt("סרטונים", "Videos")], ["tip", tt("טיפים", "Tips")]].map(([k, l]) => (
+          <button key={k} onClick={() => setKind(k)} style={kchip(kind === k)}>{l}</button>))}
+      </div>
+      <div style={{ display: "flex", gap: 7, overflowX: "auto", paddingBottom: 4 }}>
+        <button onClick={() => setCode(null)} style={kchip(!code)}>{tt("כל המדדים", "All markers")}</button>
+        {attn.length > 0 && <button onClick={() => setCode("_attn")} style={kchip(code === "_attn")}>{tt("מה שאצלי לתשומת לב", "My markers to watch")}</button>}
+        {usedCodes.map((c) => <button key={c} onClick={() => setCode(c)} style={kchip(code === c)}>{nameOf(c)}</button>)}
+      </div>
+      {active && (
+        <Card style={{ padding: "4px 14px", marginTop: 8 }}>
+          {res.length === 0 && <div style={{ padding: 16, color: C.muted, fontSize: 13.5 }}>{tt("לא נמצא תוכן מתאים. נסו מילה אחרת.", "Nothing found. Try another word.")}</div>}
+          {res.map((x) => (
+            <div key={x.k + x.id} onClick={() => (x.k === "tip" ? openTip(x.id) : setView(x))}
+              style={{ display: "flex", gap: 12, alignItems: "center", padding: "11px 0", cursor: "pointer" }}>
+              {x.k === "video" ? <img src={`https://i.ytimg.com/vi/${x.id}/mqdefault.jpg`} alt="" loading="lazy" style={{ width: 74, height: 42, borderRadius: 8, objectFit: "cover", flexShrink: 0 }} />
+                : <div style={{ width: 38, height: 38, borderRadius: 19, background: `${C.hi}14`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Ph name={ICON[x.k]} size={18} color={C.hi} /></div>}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.35 }}>{x.title}</div>
+                <div style={{ fontSize: 11.5, color: C.muted, marginTop: 2 }}>{x.by}{x.ext ? tt(" · באנגלית", "") : ""}{x.codes.length ? " · " + x.codes.slice(0, 3).map(nameOf).join(", ") : ""}</div>
+              </div>
+              <ChevronLeft size={16} color={C.muted} style={{ flexShrink: 0, transform: isEN() ? "scaleX(-1)" : "none" }} />
+            </div>))}
+        </Card>)}
+    </div>);
+}
 function Tips() {
   const [open, setOpen] = useState(null);
   if (open) {
@@ -5020,6 +5132,7 @@ function Tips() {
       <Label style={{ marginTop: 4 }}>{T("tips_label")}</Label>
       <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 14px" }}>{T("tips_title")}</h2>
       <OptiSays pose="meditate" text={T("op_tips")} style={{ marginBottom: 14 }} />
+      <KnowledgeHub openTip={(id) => setOpen(id)} />
 
       {hero && (
         <Card onClick={() => setOpen(hero.id)} style={{ position: "relative", overflow: "hidden", padding: "18px 20px" }}>
