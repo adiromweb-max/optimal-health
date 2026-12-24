@@ -1559,7 +1559,13 @@ function FriendCard({ m, s }) {
 }
 const histDate = (e) => e.d || `${e.y}-06-30`;
 const histKey = (e) => e.d || e.y;
-const betterDir = (m, a, b) => (Math.abs(b - a) < 1e-9 ? 0 : (m.higherBetter ? b > a : b < a) ? 1 : -1);
+const rangeDist = (m, v) => (v < m.optMin ? m.optMin - v : v > m.optMax ? v - m.optMax : 0);
+// למדדים עם טווח (כמו TSH, פריטין): תזוזה בתוך הטווח היא לא שיפור ולא החמרה
+const betterDir = (m, a, b) => {
+  if (Math.abs(b - a) < 1e-9) return 0;
+  if (m.optMin != null && !m.higherBetter) { const da = rangeDist(m, a), db = rangeDist(m, b); return Math.abs(da - db) < 1e-9 ? 0 : db < da ? 1 : -1; }
+  return (m.higherBetter ? b > a : b < a) ? 1 : -1;
+};
 function CompareTests({ back, open }) {
   const dates = [...new Set(MARKERS.flatMap((m) => m.hist.map(histKey)))].sort((a, b) => histDate({ d: a.length > 4 ? a : null, y: a }).localeCompare(histDate({ d: b.length > 4 ? b : null, y: b })));
   const lbl = (k) => (k.length > 4 ? dLabel(k) : k);
@@ -2085,22 +2091,110 @@ const autoInsight = (m) => {
   const v = m.hist[m.hist.length - 1].v, s = statusVal(m, v);
   let txt;
   if (isEN()) {
-    txt = s === "optimal" ? "This marker is in the optimal range - keep doing what you're doing."
+    txt = s === "optimal" ? "This marker is in the optimal range - nothing to fix here."
       : s === "watch" ? "Inside the lab range but outside the optimal one - this is where habits make the difference."
       : "Outside the lab range - worth discussing this test with your doctor.";
   } else {
-    txt = s === "optimal" ? "המדד בטווח המיטבי - להמשיך באותו קו."
+    txt = s === "optimal" ? "המדד בטווח המיטבי, אין כאן מה לתקן."
       : s === "watch" ? "בתוך טווח המעבדה אך מחוץ לטווח המיטבי - כאן ההרגלים עושים את ההבדל."
       : "מחוץ לטווח המעבדה - מומלץ לשוחח עם הרופא על הבדיקה הזו.";
   }
-  if (m.hist.length > 1) {
-    const f = m.hist[0].v, ch = Math.round(((v - f) / f) * 100);
-    if (Math.abs(ch) >= 3) {
-      if (isEN()) txt = (ch < 0 ? `Down ${Math.abs(ch)}% ` : `Up ${ch}% `) + "since your first test. " + txt;
-      else txt = (ch < 0 ? `ירידה של ${Math.abs(ch)}% ` : `עלייה של ${ch}% `) + "מאז הבדיקה הראשונה שלך. " + txt;
-    }
-  }
   return txt;
+};
+// ─── "מה השינוי אומר": הסבר פשוט לשינוי בין בדיקות ───
+// כמה שינוי נחשב אמיתי ולא תנודה רגילה של הבדיקה (הערכה גסה; לאישור ד"ר דן)
+const REAL_CHANGE = { glucose: [0.1], hba1c: [0, 0.3], ldl: [0.2], hdl: [0.15], trig: [0.4], trig_hdl: [0.4], apob: [0.15],
+  alt: [0.35], ast: [0.25], ggt: [0.3], tsh: [0.4], vitd: [0.25], b12: [0.25], ferritin: [0.3], insulin: [0.5],
+  homa: [0.5], hscrp: [0.6], egfr: [0.15], psa: [0.3], lpa: [0.2] };
+const fmtV = (v) => (Math.abs(v) >= 10 ? Math.round(v) : Math.abs(v) >= 1 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100);
+const spanTxt = (days, en) => {
+  const mo = Math.round(days / 30.4);
+  if (mo < 2) return en ? "a few weeks" : "כמה שבועות";
+  if (mo < 12) return en ? `${mo} months` : `${mo} חודשים`;
+  const y = Math.floor(mo / 12), r = mo % 12;
+  const yt = en ? (y === 1 ? "a year" : `${y} years`) : (y === 1 ? "שנה" : y === 2 ? "שנתיים" : `${y} שנים`);
+  if (r < 2) return (en ? "about " : "כ") + yt;
+  return en ? `${yt} and ${r} months` : `${yt} ו-${r} חודשים`;
+};
+const changeStory = (m) => {
+  if (!m.hist || m.hist.length < 2) return null;
+  // בעברית בלי יחידות באנגלית באמצע המשפט (שובר את כיוון השורה)
+  const en = isEN(), u = !en ? (m.unit === "%" ? "%" : "") : m.unit && m.unit !== "%" ? " " + m.unit : (m.unit || "");
+  const last = m.hist[m.hist.length - 1], prev = m.hist[m.hist.length - 2];
+  const a = prev.v, b = last.v, d = b - a;
+  const days = (new Date(histDate(last)) - new Date(histDate(prev))) / 864e5;
+  const rc = REAL_CHANGE[m.code] || [0.2];
+  const thr = rc[1] != null ? rc[1] : Math.abs(a) * rc[0];
+  const real = Math.abs(d) >= thr && Math.abs(d) > 1e-9;
+  const dir = betterDir(m, a, b);
+  const range = m.optMin != null && !m.higherBetter;
+  // 1. מה קרה
+  const what = Math.abs(d) < 1e-9
+    ? (en ? `Same value as the previous test (${fmtV(b)}${u}), ${spanTxt(days, en)} apart.` : `אותו ערך כמו בבדיקה הקודמת (${fmtV(b)}${u}), בהפרש של ${spanTxt(days, en)}.`)
+    : (en ? `${d > 0 ? "Up" : "Down"} from ${fmtV(a)} to ${fmtV(b)}${u} (${d > 0 ? "+" : "-"}${fmtV(Math.abs(d))}) over ${spanTxt(days, en)}.`
+          : `${d > 0 ? "עלה" : "ירד"} מ-${fmtV(a)} ל-${fmtV(b)}${u}, ${d > 0 ? "עלייה" : "ירידה"} של ${fmtV(Math.abs(d))}${u}, בתוך ${spanTxt(days, en)}.`);
+  // 2. האם זה שינוי אמיתי
+  const realTxt = Math.abs(d) < 1e-9 ? null : real
+    ? (en ? `This is a real change: bigger than the normal day-to-day swing of this test (about ${fmtV(thr)}${u}).`
+          : `זה שינוי אמיתי: הוא גדול מהתנודה הרגילה של הבדיקה הזו מיום ליום (בערך ${fmtV(thr)}${u}).`)
+    : (en ? `A small change: this test naturally moves up to about ${fmtV(thr)}${u} between draws, so don't read much into it.`
+          : `שינוי קטן: הבדיקה הזו זזה באופן טבעי עד בערך ${fmtV(thr)}${u} בין בדיקה לבדיקה, אז לא כדאי להסיק ממנו הרבה.`);
+  const f0 = m.hist[0].v, fdl = b - f0;
+  const thr0 = rc[1] != null ? rc[1] : Math.abs(f0) * rc[0];
+  const longReal = m.hist.length > 2 && Math.abs(fdl) >= thr0;
+  const longDir = longReal ? betterDir(m, f0, b) : 0;
+  const realTxt2 = realTxt && !real && longReal
+    ? realTxt + (en ? ` But across all your tests there is a clear trend, ${longDir > 0 ? "in the right direction" : "in the wrong direction"}.`
+      : ` אבל לאורך כל הבדיקות שלך יש מגמה ברורה, ${longDir > 0 ? "בכיוון הנכון" : "בכיוון הלא נכון"}.`) : realTxt;
+  // 3. איפה אתה עומד מול המטרה
+  let where;
+  const s = statusVal(m, b);
+  if (m.higherBetter) {
+    const gap = (m.optMin ?? 0) - b;
+    where = gap <= 0 ? (en ? `You're in the optimal range (from ${m.optMin}).` : `אתה בטווח המיטבי (מ-${m.optMin} ומעלה).`)
+      : (en ? `The optimal range starts at ${m.optMin}, so you're ${fmtV(gap)}${u} below it.` : `הטווח המיטבי מתחיל ב-${m.optMin}, כלומר חסרים לך ${fmtV(gap)}${u}.`);
+  } else if (range) {
+    where = b < m.optMin ? (en ? `Below the optimal range (${m.optMin}-${m.optMax}) by ${fmtV(m.optMin - b)}${u}.` : `מתחת לטווח המיטבי (${m.optMin}-${m.optMax}) ב-${fmtV(m.optMin - b)}${u}.`)
+      : b > m.optMax ? (en ? `Above the optimal range (${m.optMin}-${m.optMax}) by ${fmtV(b - m.optMax)}${u}.` : `מעל הטווח המיטבי (${m.optMin}-${m.optMax}) ב-${fmtV(b - m.optMax)}${u}.`)
+      : (en ? `Inside the optimal range (${m.optMin}-${m.optMax}).` : `בתוך הטווח המיטבי (${m.optMin}-${m.optMax}).`);
+  } else {
+    const gap = b - m.optMax;
+    where = gap <= 0 ? (en ? `You're under the optimal target (${m.optMax}), with ${fmtV(-gap)}${u} to spare.` : `אתה מתחת ליעד המיטבי (${m.optMax}), עם מרווח של ${fmtV(-gap)}${u}.`)
+      : (en ? `The optimal target is under ${m.optMax}, so you're ${fmtV(gap)}${u} above it${b > m.stdMax ? `, and also above the lab range (${m.stdMax})` : ""}.`
+            : `היעד המיטבי הוא מתחת ל-${m.optMax}, כלומר אתה ${fmtV(gap)}${u} מעליו${b > m.stdMax ? `, וגם מעל טווח המעבדה (${m.stdMax})` : ""}.`);
+  }
+  // 4. מה זה אומר ומה עושים
+  let todo;
+  const bothInRange = range && rangeDist(m, a) === 0 && rangeDist(m, b) === 0;
+  if (bothInRange && Math.abs(d) > 1e-9) {
+    todo = en ? `Both results are inside the optimal range. For this test, moving around inside the range doesn't mean better or worse, so the percentage isn't a concern. Check it at your next routine test.`
+      : `שתי התוצאות בתוך הטווח המיטבי. בבדיקה הזו תזוזה בתוך הטווח היא לא שיפור ולא החמרה, ולכן האחוז לא צריך להדאיג. בודקים שוב בבדיקה התקופתית הבאה.`;
+  } else if ((!real || Math.abs(d) < 1e-9) && longDir > 0 && s !== "optimal") {
+    todo = en ? "Over the years it is moving in the right direction, just slowly. Keep going; the habits linked to this marker are what will bring it to target."
+      : "לאורך השנים הוא זז בכיוון הנכון, רק לאט. להמשיך, וההרגלים שקשורים למדד הזה הם מה שיביא אותו ליעד.";
+  } else if ((!real || Math.abs(d) < 1e-9) && longDir < 0) {
+    todo = en ? "Each step is small, but over the years it has been creeping the wrong way. Worth thinking about what changed, and raising it at your next doctor visit."
+      : "כל צעד קטן, אבל לאורך השנים הוא זוחל בכיוון הלא נכון. שווה לחשוב מה השתנה, ולהעלות את זה בביקור הבא אצל הרופא.";
+  } else if (!real || Math.abs(d) < 1e-9) {
+    todo = s === "optimal" ? (en ? "Stable and in a good place. Nothing to change; check again at your next routine test." : "יציב ובמקום טוב. אין מה לשנות, בודקים שוב בבדיקה התקופתית הבאה.")
+      : (en ? "Stable, but not where it should be yet. The habits linked to this marker are where you can move it." : "יציב, אבל עוד לא איפה שהוא צריך להיות. ההרגלים שקשורים למדד הזה הם המקום להזיז אותו.");
+  } else if (dir > 0) {
+    todo = s === "optimal" ? (en ? "Improved and now in a good place. Whatever you changed is working - keep it." : "השתפר ועכשיו במקום טוב. מה שעשית שונה עובד, כדאי לשמור עליו.")
+      : (en ? "Moving in the right direction, still not at target. Keep going and re-test in 3-6 months to see if the trend holds." : "זז בכיוון הנכון, אבל עוד לא ביעד. להמשיך, ולבדוק שוב בעוד 3-6 חודשים כדי לראות שהמגמה נמשכת.");
+  } else {
+    todo = s === "alert" ? (en ? "Got worse and is outside the lab range. Worth showing to your doctor, and checking what changed in this period (food, weight, sleep, activity, medication)." : "החמיר ויצא מטווח המעבדה. כדאי להראות לרופא, ולבדוק מה השתנה בתקופה הזו: תזונה, משקל, שינה, פעילות או תרופות.")
+      : s === "watch" ? (en ? "Got worse. Not dangerous, but it's a signal: think about what changed in this period, and re-test in 3-6 months." : "החמיר. לא מסוכן, אבל זה סימן: לחשוב מה השתנה בתקופה הזו, ולבדוק שוב בעוד 3-6 חודשים.")
+      : (en ? "Got worse, but you're still in the optimal range. Worth keeping an eye on at the next test." : "החמיר, אבל אתה עדיין בטווח המיטבי. שווה לשים עין בבדיקה הבאה.");
+  }
+  let first = null;
+  if (m.hist.length > 2) {
+    const f = m.hist[0], fd = b - f.v;
+    const bd = longReal && !(statusVal(m, f.v) === "optimal" && statusVal(m, b) === "optimal") ? betterDir(m, f.v, b) : 0;
+    const flat = en ? ", basically the same picture over the years" : ", כלומר בגדול אותה תמונה לאורך השנים";
+    if (Math.abs(fd) > 1e-9) first = en ? `Since your first test (${f.y}) it went ${fd > 0 ? "up" : "down"} by ${fmtV(Math.abs(fd))}${u}${bd > 0 ? ", an improvement overall" : bd < 0 ? ", worse overall" : flat}.`
+      : `מאז הבדיקה הראשונה (${f.y}) ${fd > 0 ? "עלה" : "ירד"} ב-${fmtV(Math.abs(fd))}${u}${bd > 0 ? ", שיפור בסך הכול" : bd < 0 ? ", החמרה בסך הכול" : flat}.`;
+  }
+  return { what, realTxt: bothInRange ? null : realTxt2, where, todo, first, tone: bothInRange || !real || Math.abs(d) < 1e-9 ? 0 : dir };
 };
 // insight in the current language: live insights are recomputed, demo insights come from MARKERS_EN
 const mInsight = (m) => {
@@ -4214,8 +4308,12 @@ function MarkerDetail({ m: m0, back, goTo }) {
           <div style={{ marginTop: 12 }}>
             <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: ".06em", color: C.muted, margin: "0 2px 4px" }}>{T("pts_title")}</div>
             {[...m.hist].reverse().map((e, i, arr) => {
-              const prev = arr[i + 1]; const ch = prev && prev.v ? Math.round(((e.v - prev.v) / prev.v) * 100) : null;
-              const dir = prev ? (ch === 0 ? 0 : betterDir(m, prev.v, e.v)) : 0;
+              const prev = arr[i + 1]; const dv = prev ? e.v - prev.v : null;
+              // מציגים את השינוי במספרים (לא באחוזים), וצובעים רק שינוי אמיתי שלא נשאר כולו בתוך הטווח המיטבי
+              const ch = dv == null ? null : fmtV(dv);
+              const rcv = REAL_CHANGE[m.code] || [0.2], thr = prev ? (rcv[1] != null ? rcv[1] : Math.abs(prev.v) * rcv[0]) : 0;
+              const bothOpt = prev && statusVal(m, prev.v) === "optimal" && statusVal(m, e.v) === "optimal";
+              const dir = prev && Math.abs(dv) >= thr && !bothOpt ? betterDir(m, prev.v, e.v) : 0;
               return (
                 <div key={histKey(e) + i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 2px",
                   borderTop: i ? `1px solid ${C.hair}` : "none", fontSize: 13.5 }}>
@@ -4223,13 +4321,24 @@ function MarkerDetail({ m: m0, back, goTo }) {
                   <b style={{ fontFamily: SERIF, fontSize: 16 }}>{e.v}</b>
                   <span style={{ minWidth: 62, textAlign: "center", fontSize: 11.5, fontWeight: 700, direction: "ltr",
                     color: ch == null ? C.faint : dir > 0 ? C.good : dir < 0 ? C.watch : C.muted }}>
-                    {ch == null ? "" : `${ch > 0 ? "+" : ""}${ch}%`}</span>
+                    {ch == null ? "" : `${ch > 0 ? "+" : ""}${ch}`}</span>
                 </div>);
             })}
           </div>
         )}
       </Card>
       )}
+      {!fv && changeStory(m) && (() => { const cs = changeStory(m); return (
+      <Card style={{ padding: "15px 16px", margin: "16px 0 0" }}>
+        <Label style={{ marginBottom: 8 }}>{isEN() ? "What the change means" : "מה השינוי אומר"}</Label>
+        {[[isEN() ? "What happened" : "מה קרה", cs.what], [isEN() ? "Real or noise?" : "שינוי אמיתי?", cs.realTxt],
+          [isEN() ? "Where you stand" : "איפה אתה עומד", cs.where], [isEN() ? "What to do" : "מה עושים", cs.todo], [isEN() ? "The long view" : "במבט ארוך", cs.first]]
+          .filter(([, t]) => t).map(([h, t], i) => (
+          <div key={h} style={{ padding: "7px 0" }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: h === (isEN() ? "What to do" : "מה עושים") ? (cs.tone < 0 ? C.watch : C.hi) : C.muted, marginBottom: 2 }}>{h}</div>
+            <div style={{ fontSize: 14, lineHeight: 1.65, color: C.ink }}>{t}</div>
+          </div>))}
+      </Card>); })()}
       {!fv && mInsight(m) && (
       <div style={{ background: "rgba(62,201,184,0.07)", border: `1px solid ${C.hi}26`, borderRadius: 16, padding: "12px 15px", margin: "16px 0" }}>
         <Label style={{ marginBottom: 5 }}>{T("your_insight")}</Label>
