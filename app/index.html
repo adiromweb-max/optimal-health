@@ -1677,14 +1677,37 @@ const TEST_LIST = {
     "תפקודי כבד (ALT, AST, GGT)", "קריאטינין ותפקודי כליה", "ספירת דם מלאה",
     "TSH (בלוטת התריס)", "ויטמין D", "B12", "פריטין", "חומצה אורית", "CRP (דלקת)"],
   ask: ["אינסולין בצום - הנימוק לרופא: בדיקת תנגודת אינסולין"],
-  priv: ["ApoB - מנבא סיכון לבבי מדויק יותר מ-LDL", "Lp(a) - מספיק פעם אחת בחיים"],
+  priv: ["Lp(a) - פעם אחת בחיים. קודם לבקש בקופה, בפרטי בערך 430 ₪",
+    "ApoB - מנבא סיכון לבבי מדויק יותר מ-LDL. בפרטי בערך 580 ₪",
+    "אינסולין בצום - אם הקופה סירבה. בפרטי בערך 340 ₪",
+    "הומוציסטאין - רק אם יש סיפור משפחתי של מחלות לב. בפרטי בערך 400 ₪"],
 };
+// בדיקות שלא בסל: לפי סדר עדיפות, עם מחיר לדוגמה במעבדה פרטית (נבדק בדצמבר 2026, משתנה בין מעבדות)
+const PRIV_TESTS = [
+  { he: "ליפופרוטאין (a)", en: "Lipoprotein (a)", price: 430,
+    whyHe: "גנטי, נבדק פעם אחת בחיים. גבוה פי כמה מסכן את הלב גם כשכל השאר תקין.",
+    whyEn: "Genetic, tested once in a lifetime. A high level raises heart risk even when everything else looks fine.",
+    kupaHe: "קודם לבקש מהרופא: חלק מהקופות נותנות פעם בחיים בהפניה.", kupaEn: "Ask your doctor first: some kupot cover it once in a lifetime with a referral." },
+  { he: "ApoB", en: "ApoB", price: 580,
+    whyHe: "סופר את חלקיקי השומן שסותמים עורקים. מדויק יותר מ-LDL, במיוחד כשהטריגליצרידים גבוהים.",
+    whyEn: "Counts the particles that clog arteries. More precise than LDL, especially with high triglycerides.",
+    kupaHe: "בדרך כלל לא בסל.", kupaEn: "Usually not covered." },
+  { he: "אינסולין בצום", en: "Fasting insulin", price: 340,
+    whyHe: "מגלה תנגודת לאינסולין שנים לפני שהסוכר עולה.", whyEn: "Reveals insulin resistance years before glucose rises.",
+    kupaHe: "בדרך כלל מאשרים בקופה אם מבקשים עם נימוק. פרטי רק אם סירבו.", kupaEn: "Usually approved if you ask with a reason. Private only if refused." },
+  { he: "הומוציסטאין", en: "Homocysteine", price: 400,
+    whyHe: "רלוונטי בעיקר כשיש סיפור משפחתי של מחלות לב או B12 נמוך.", whyEn: "Mainly relevant with a family history of heart disease or low B12.",
+    kupaHe: "לא חובה בבדיקה ראשונה.", kupaEn: "Not a must in a first round." },
+];
 const TEST_LIST_EN = {
   easy: ["Fasting glucose", "HbA1c", "Full lipid panel",
     "Liver enzymes (ALT, AST, GGT)", "Creatinine and kidney function", "Complete blood count",
     "TSH (thyroid)", "Vitamin D", "B12", "Ferritin", "Uric acid", "CRP (inflammation)"],
   ask: ["Fasting insulin - the reason to give your doctor: checking insulin resistance"],
-  priv: ["ApoB - a more precise heart-risk predictor than LDL", "Lp(a) - once in a lifetime is enough"],
+  priv: ["Lp(a) - once in a lifetime. Ask your kupa first, private about 430 NIS",
+    "ApoB - a more precise heart-risk predictor than LDL. Private about 580 NIS",
+    "Fasting insulin - if your kupa refused. Private about 340 NIS",
+    "Homocysteine - only with a family history of heart disease. Private about 400 NIS"],
 };
 const testList = () => (typeof isEN === "function" && isEN() ? TEST_LIST_EN : TEST_LIST);
 
@@ -2837,8 +2860,24 @@ function EmptyHome({ goTo }) {
                 ))}
                 <div style={{ fontSize: 12.5, fontWeight: 700, color: C.muted, margin: "11px 0 5px" }}>
                   {T("eh_priv")}</div>
-                {testList().priv.map((t) => (
-                  <div key={t} style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.7 }}>· {t}</div>
+                <div style={{ fontSize: 11.5, color: C.muted, marginBottom: 7 }}>
+                  {isEN() ? "In order of priority. Sample private-lab prices, Dec 2026 - prices vary between labs."
+                    : "לפי סדר עדיפות. מחירים לדוגמה במעבדה פרטית, דצמבר 2026 - משתנים בין מעבדות."}</div>
+                {PRIV_TESTS.map((t, i) => (
+                  <div key={t.en} style={{ background: C.paper, borderRadius: 12, padding: "10px 12px", marginBottom: 7,
+                    display: "flex", gap: 10, alignItems: "flex-start" }}>
+                    <div style={{ minWidth: 22, height: 22, borderRadius: 11, background: C.line, color: C.ink,
+                      fontSize: 11.5, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "baseline" }}>
+                        <b style={{ fontSize: 13, color: C.ink }}>{isEN() ? t.en : t.he}</b>
+                        <span style={{ fontSize: 12, color: C.hi, fontWeight: 700, whiteSpace: "nowrap" }}>
+                          {isEN() ? "~" + t.price + " NIS" : "כ-" + t.price + " ₪"}</span>
+                      </div>
+                      <div style={{ fontSize: 12, color: C.soft, lineHeight: 1.6, marginTop: 2 }}>{isEN() ? t.whyEn : t.whyHe}</div>
+                      <div style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.5, marginTop: 2 }}>{isEN() ? t.kupaEn : t.kupaHe}</div>
+                    </div>
+                  </div>
                 ))}
                 <div style={{ fontSize: 12, color: C.soft, marginTop: 10, lineHeight: 1.6 }}>
                   {T("eh_base_ok")}</div>
