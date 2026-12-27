@@ -471,7 +471,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <img src="dr-dan.jpg" alt="ד״ר דן קרת" onerror="this.style.display='none'">
         <div><b>בליווי קליני של ד״ר דן קרת</b>
         <span>הטווחים, ההסברים וההמלצות באפליקציה נקבעים ומאושרים על ידו</span>
-        <button type="button" class="dan-play" data-dan-intro aria-label="צפו בסרטון היכרות קצר עם ד״ר דן קרת"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .7.8 1.1 1.4.7l8.2-5.4c.5-.3.5-1.1 0-1.4L5.4 1.9C4.8 1.5 4 1.9 4 2.6z" fill="currentColor"/></svg>צפו בד״ר דן (35 שניות)</button></div>
+        <button type="button" class="dan-play" data-dan-intro aria-label="צפו בסרטון היכרות קצר עם ד״ר דן קרת"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .7.8 1.1 1.4.7l8.2-5.4c.5-.3.5-1.1 0-1.4L5.4 1.9C4.8 1.5 4 1.9 4 2.6z" fill="currentColor"/></svg>צפו בד״ר דן (38 שניות)</button></div>
       </div>
       <details class="dan-more">
         <summary>מי זה ד״ר דן קרת? <i class="ph-duotone ph-caret-down"></i></summary>
@@ -1056,7 +1056,7 @@ if(document.readyState!=="loading")f();else document.addEventListener("DOMConten
   if(!d||!v) return;
   function open(){
     var vert=window.matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
-    var src=vert?'/img-video/dr-dan-intro-vertical.mp4':'/img-video/dr-dan-intro.mp4';
+    var src='/img-video/dr-dan-intro.mp4';
     if(v.getAttribute('src')!==src){ v.setAttribute('src',src); }
     if(typeof d.showModal==='function') d.showModal(); else d.setAttribute('open','');
     var p=v.play(); if(p&&p.catch) p.catch(function(){});
