@@ -4110,7 +4110,7 @@ function DanPlayer({ id, compact }) {
   return (
     <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, borderRadius: compact ? 12 : 14, overflow: "hidden", background: "#000" }}>
       {play ? (
-        <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`} title={DAN_VIDEOS[id] || "video"}
+        <iframe src={`https://www.youtube-nocookie.com/embed/${id}?cc_load_policy=0&iv_load_policy=3&autoplay=1&rel=0&modestbranding=1`} title={DAN_VIDEOS[id] || "video"}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen
           style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />
       ) : (
@@ -4402,7 +4402,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
             <span style={{ fontSize: 13, fontWeight: 700 }}>{T("video_strip")}</span>
           </div>
           <div style={{ position: "relative", paddingBottom: "56.25%", height: 0 }}>
-            <iframe loading="lazy" src={`https://www.youtube-nocookie.com/embed/${MARKER_VIDEOS[m.code]}?rel=0`}
+            <iframe loading="lazy" src={`https://www.youtube-nocookie.com/embed/${MARKER_VIDEOS[m.code]}?cc_load_policy=0&iv_load_policy=3&rel=0`}
               title={T("video_title")} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />
           </div>
