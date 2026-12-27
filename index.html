@@ -399,6 +399,22 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   .phone.tilt { transform: none; }
 }
 
+
+/* shorts rail */
+.shorts { padding-block: 10px 64px; }
+.shorts .rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 22px 4px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.shorts .rail::-webkit-scrollbar { display: none; }
+.shorts .sh { flex: 0 0 auto; width: min(220px, 56vw); aspect-ratio: 9/16; border-radius: 20px; overflow: hidden; position: relative; scroll-snap-align: center; cursor: pointer; background: #0b1220; box-shadow: 0 14px 34px -18px rgba(8,20,40,.55); transition: transform .4s var(--ease); }
+.shorts .sh:hover { transform: translateY(-4px); }
+.shorts .sh img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shorts .sh .t { position: absolute; inset-inline: 0; bottom: 0; padding: 40px 14px 14px; color: #fff; font-weight: 700; font-size: 14.5px; line-height: 1.35; background: linear-gradient(transparent, rgba(4,10,22,.88)); }
+.shorts .sh .play { position: absolute; top: 12px; inset-inline-end: 12px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.92); color: #0b1220; }
+.shorts .sh .play svg { width: 16px; height: 16px; margin-inline-start: 2px; }
+.shorts .sh iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.shorts .nav { display: flex; justify-content: center; gap: 10px; margin-top: 6px; }
+.shorts .nav button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--hair); background: #fff; cursor: pointer; font-size: 22px; line-height: 1; color: #0b1220; }
+.shorts .more { text-align: center; margin-top: 14px; font-size: 14.5px; }
+
 /* video */
 .watch { padding-block: 64px; }
 .watch .vid { position: relative; max-width: 860px; margin: 26px auto 0; aspect-ratio: 16/9; border-radius: 22px; overflow: hidden;
@@ -523,6 +539,26 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span>
     </div>
     <div class="vcap">בליווי קליני של ד"ר דן קרת. המידע כללי ואינו תחליף לייעוץ רפואי.</div>
+  </div>
+</section>
+
+<section id="shorts" class="shorts">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <div class="sec-label">בקצרה</div>
+      <h2>דקה עם אופטי</h2>
+      <p style="color:var(--soft);max-width:560px;margin:0 auto">סרטונים קצרים על מה שהבדיקות שלך לא מספרות לך.</p>
+    </div>
+    <div class="rail" dir="rtl">
+      <div class="sh" data-yt="Xiv6ebeGrrw" role="button" tabindex="0" aria-label="צפייה בסרטון קצר: מי בכלל קבע מה זה &quot;תקין&quot;?"><img src="img-video/shorts/s1.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></div>
+      <div class="sh" data-yt="yPoo4l8aBL4" role="button" tabindex="0" aria-label="צפייה בסרטון קצר: &quot;תקין&quot;... עד שזה כבר כרוני"><img src="img-video/shorts/s2.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></div>
+      <div class="sh" data-yt="HG2XufhfLsA" role="button" tabindex="0" aria-label="צפייה בסרטון קצר: תקין זה עוד לא מיטבי"><img src="img-video/shorts/s3.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></div>
+      <div class="sh" data-yt="jsji1eLrfEU" role="button" tabindex="0" aria-label="צפייה בסרטון קצר: 50 שנה האשימו את הביצים"><img src="img-video/shorts/s4.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></div>
+      <div class="sh" data-yt="7XqAdTj5Ksg" role="button" tabindex="0" aria-label="צפייה בסרטון קצר: לכולסטרול יש משאיות"><img src="img-video/shorts/s5.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></div>
+      <div class="sh" data-yt="W5k9e_ky-bo" role="button" tabindex="0" aria-label="צפייה בסרטון קצר: התקף לב עם כולסטרול תקין?"><img src="img-video/shorts/s6.jpg" alt="" loading="lazy" width="360" height="640"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></span></div>
+    </div>
+    <div class="nav"><button type="button" data-dir="1" aria-label="הקודם">›</button><button type="button" data-dir="-1" aria-label="הבא">‹</button></div>
+    <div class="more"><a href="https://www.youtube.com/@optimal_il/shorts" target="_blank" rel="noopener">לכל הסרטונים בערוץ</a></div>
   </div>
 </section>
 
@@ -1067,6 +1103,20 @@ if(document.readyState!=="loading")f();else document.addEventListener("DOMConten
   d.querySelector('.x').addEventListener('click',close);
   d.addEventListener('click',function(e){ if(e.target===d) close(); });
   d.addEventListener('close',function(){ v.pause(); });
+})();
+</script>
+
+<script>
+(function(){var sec=document.getElementById('shorts'); if(!sec) return; var rail=sec.querySelector('.rail');
+sec.querySelectorAll('.sh[data-yt]').forEach(function(el){
+  function go(){ if(el.dataset.on) return; sec.querySelectorAll('.sh[data-on]').forEach(function(o){ o.removeAttribute('data-on'); var f=o.querySelector('iframe'); if(f) f.remove(); });
+    el.dataset.on=1; var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?cc_load_policy=0&iv_load_policy=3&autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title=el.getAttribute('aria-label'); el.appendChild(f);
+    try{ gtag('event','short_play',{video_id:el.dataset.yt}); }catch(e){} }
+  el.addEventListener('click',go); el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} });
+});
+sec.querySelectorAll('.nav button').forEach(function(b){ b.addEventListener('click',function(){ var c=rail.querySelector('.sh'); var w=c?c.offsetWidth+16:240; rail.scrollBy({left:w*Number(b.dataset.dir),behavior:'smooth'}); }); });
 })();
 </script>
 </body>
