@@ -129,6 +129,28 @@ h1 .hi { color: var(--hi); }
 .doc-badge img { width: 44px; height: 44px; border-radius: 22px; object-fit: cover; border: 1.5px solid rgba(62,201,184,.5); }
 .doc-badge b { font-size: 13.5px; display: block; }
 .doc-badge span { font-size: 12px; color: var(--muted); }
+/* Dr. Dan intro video */
+.dan-play { display: inline-flex; align-items: center; gap: 7px; margin-top: 7px; padding: 5px 11px 5px 9px;
+  border-radius: 20px; border: 1px solid rgba(62,201,184,.4); background: rgba(62,201,184,.08);
+  color: var(--hi); font: 700 12px/1 var(--sans); cursor: pointer; transition: background .2s, border-color .2s; }
+.dan-play:hover, .dan-play:focus-visible { background: rgba(62,201,184,.16); border-color: rgba(62,201,184,.7); outline: none; }
+.dan-play svg { width: 14px; height: 14px; flex-shrink: 0; }
+.doc-photo-btn { position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; line-height: 0; }
+.doc-photo-btn .pl { position: absolute; inset-inline-end: 4px; bottom: 6px; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--hi); color: #06231E; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.45);
+  transition: transform .2s; }
+.doc-photo-btn:hover .pl, .doc-photo-btn:focus-visible .pl { transform: scale(1.08); }
+.doc-photo-btn .pl svg { width: 16px; height: 16px; margin-inline-start: 2px; }
+#danModal { border: 0; padding: 0; background: transparent; max-width: min(960px, 94vw); width: 100%; }
+#danModal::backdrop { background: rgba(4,8,16,.82); backdrop-filter: blur(4px); }
+#danModal .box { position: relative; background: #0A111E; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+#danModal video { display: block; width: 100%; height: auto; max-height: 80vh; background: #000; }
+#danModal .cap { padding: 12px 16px; font-size: 12.5px; color: var(--muted); }
+#danModal .x { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%;
+  border: 0; background: rgba(10,17,30,.75); color: var(--ink); font-size: 20px; cursor: pointer; line-height: 1; }
+#danModal[open] { margin: auto; }
+@media (max-width: 640px) { #danModal { max-width: 92vw; } #danModal video { max-height: 70vh; } }
+
 
 /* phone mock */
 .phone { position: relative; width: min(330px, 80vw); margin: 0 auto;
@@ -448,7 +470,8 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <div class="doc-badge">
         <img src="dr-dan.jpg" alt="ד״ר דן קרת" onerror="this.style.display='none'">
         <div><b>בליווי קליני של ד״ר דן קרת</b>
-        <span>הטווחים, ההסברים וההמלצות באפליקציה נקבעים ומאושרים על ידו</span></div>
+        <span>הטווחים, ההסברים וההמלצות באפליקציה נקבעים ומאושרים על ידו</span>
+        <button type="button" class="dan-play" data-dan-intro aria-label="צפו בסרטון היכרות קצר עם ד״ר דן קרת"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .7.8 1.1 1.4.7l8.2-5.4c.5-.3.5-1.1 0-1.4L5.4 1.9C4.8 1.5 4 1.9 4 2.6z" fill="currentColor"/></svg>צפו בד״ר דן (35 שניות)</button></div>
       </div>
       <details class="dan-more">
         <summary>מי זה ד״ר דן קרת? <i class="ph-duotone ph-caret-down"></i></summary>
@@ -613,7 +636,10 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 <section id="doctor" class="doc-sec">
   <div class="wrap">
     <div class="doc-inner rv">
-      <img src="dr-dan.jpg" alt="ד״ר דן קרת" onerror="this.style.display='none'">
+      <button type="button" class="doc-photo-btn" data-dan-intro aria-label="צפו בסרטון היכרות קצר עם ד״ר דן קרת">
+        <img src="dr-dan.jpg" alt="ד״ר דן קרת" onerror="this.style.display='none'">
+        <span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .7.8 1.1 1.4.7l8.2-5.4c.5-.3.5-1.1 0-1.4L5.4 1.9C4.8 1.5 4 1.9 4 2.6z" fill="currentColor"/></svg></span>
+      </button>
       <div>
         <div class="sec-label">הליווי הקליני</div>
         <blockquote>כל טווח מיטבי, כל הסבר וכל המלצה באופטימל נכתבים ומאושרים על ידי ד״ר דן קרת, השותף הקליני של המערכת - ולצד ההמלצות תמצאו גם את האסמכתאות המחקריות שעליהן הן נשענות.</blockquote>
@@ -1016,5 +1042,32 @@ document.querySelectorAll('.watch .vid[data-yt]').forEach(function(el){
 if(!/^[a-z0-9_-]{2,40}$/.test(r))return;localStorage.setItem("opt_ref",r);
 var f=function(){document.querySelectorAll('a[href*="/app"]').forEach(function(a){try{var u=new URL(a.href,location.href);if(u.pathname.indexOf("/app")===0||u.pathname.indexOf("/en/app")===0){u.searchParams.set("ref",r);a.href=u.toString();}}catch(e){}});};
 if(document.readyState!=="loading")f();else document.addEventListener("DOMContentLoaded",f);}catch(e){}})();</script>
+
+<dialog id="danModal" aria-label="סרטון היכרות עם ד״ר דן קרת">
+  <div class="box">
+    <button type="button" class="x" aria-label="סגירה">&times;</button>
+    <video id="danVideo" controls playsinline preload="none" poster="/img-video/dr-dan-intro.jpg"></video>
+    <div class="cap">ד״ר דן קרת, השותף הקליני של אופטימל, בהיכרות קצרה.</div>
+  </div>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('danModal'), v=document.getElementById('danVideo');
+  if(!d||!v) return;
+  function open(){
+    var vert=window.matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
+    var src=vert?'/img-video/dr-dan-intro-vertical.mp4':'/img-video/dr-dan-intro.mp4';
+    if(v.getAttribute('src')!==src){ v.setAttribute('src',src); }
+    if(typeof d.showModal==='function') d.showModal(); else d.setAttribute('open','');
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    try{ if(window.gtag) gtag('event','dan_intro_open'); }catch(e){}
+  }
+  function close(){ v.pause(); if(d.open) d.close(); }
+  document.querySelectorAll('[data-dan-intro]').forEach(function(b){ b.addEventListener('click',open); });
+  d.querySelector('.x').addEventListener('click',close);
+  d.addEventListener('click',function(e){ if(e.target===d) close(); });
+  d.addEventListener('close',function(){ v.pause(); });
+})();
+</script>
 </body>
 </html>
