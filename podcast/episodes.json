@@ -1,0 +1,4 @@
+{
+  "_doc": "Opti's podcast shelf on /kids/ and /en/kids/. Add one object per episode to episodes. Audio goes in /podcast/audio/<slug>.mp3. Fields: slug (a-z 0-9 -), title, description, duration (seconds), cover (/podcast/covers/<file> or full URL), spotify_url, youtube_id, lang ('he' or 'en'; leave out to show on both pages).",
+  "episodes": []
+}
