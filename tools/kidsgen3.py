@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Optimal Kids v3: Body Land page. Writes /kids/index.html (HE) and /en/kids/index.html (EN).
+Shared assets: /kids/kids.css, /kids/kids.js, /kids/game.js, /kids/assets/*, /img-opti/hd/*."""
+import json, html, sys, os
+ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/op-kids"
+WA_LINK = "#TODO-whatsapp-group-link"   # TODO(Adi): WhatsApp group link once the group exists
+e = html.escape
+K, I = "/kids/", "/img-opti/hd/"
+
+# x,y = where the friend stands on the map (percent of the map); stage = game stage index
+PLACES = [
+  dict(x=81, y=80, img="opti-wave", icon="play", stage=None),
+  dict(x=14.5, y=37, img="friend-heart", stage=0, riddle=True),
+  dict(x=23, y=75, img="friend-sugar", stage=None),
+  dict(x=40.5, y=26, img="friend-liver", stage=1),
+  dict(x=66, y=38, img="friend-kidneys", stage=2),
+  dict(x=29, y=53, img="friend-sun", stage=3),
+  dict(x=54.5, y=51, img="friend-flame", stage=None),
+  dict(x=47.5, y=81, img="opti-meditate", stage=None),
+]
+STICKERS = ["opti-wave", "friend-heart", "friend-sugar", "friend-liver", "friend-kidneys", "friend-sun", "friend-flame", "opti-meditate"]
+
+T = {
+"he": dict(lang="he", dir="rtl", title="ארץ הגוף של אופטי | משחק, חידות ופרקים לילדים",
+  desc="מפה צבעונית של ארץ הגוף: הלב ברכבת הרים, הכבד במפעל בועות והכליות בפארק מים. משחק חיתוך, חידות, אלבום מדבקות ופרקים קצרים. חינם, מגיל 6 ומעלה.",
+  canon="https://optimal.a-webm.com/kids/", alt="/en/kids/", alt_label="English", home="/",
+  nav=[("#map","המפה"),("#game","משחק"),("#album","אלבום"),("#parents","להורים")],
+  h1a="ברוכים הבאים ל", h1b="ארץ הגוף!", sub="פה הלב רוכב ברכבת הרים, הכבד מנקה עם בועות והכליות מחזיקות פארק מים. לחצו על מקום במפה ותצאו לדרך.",
+  chip_stars="הכוכבים שלי", chip_game="למשחק", maphint="גוררים את המפה לצדדים",
+  greet=dict(morning="בוקר טוב! שתיתם כבר מים? הכליות אומרות תודה.", noon="צהריים טובים! הלב שלי מוכן לסיבוב.", evening="ערב טוב! עוד סיבוב אחד במשחק?", night="ששש... המוח הולך לישון. עוד חידה קטנה ולמיטה?"),
+  places=[
+    ("תחנת הכדור הפורח","פרק 0: יוצאים לדרך","כאן הכל מתחיל. אופטי מנפח את הבלון וממריא פנימה, לתוך הגוף.","מוכנים? ממריאים!"),
+    ("לונה פארק הלב","פרק 1: הלב","הלב הכי אוהב לקפוץ, לרוץ ולצעוק יששש בירידה.","לבבי שומר לנו מקום ברכבת!"),
+    ("בית השעון של הלבלב","פרק 2: הלבלב והסוכר","פה אוכלים בזמן, ולכן אף אחד לא נהיה רעב כמו דוב.","מריחים? ארוחת צהריים!"),
+    ("מפעל הבועות של הכבד","פרק 3: הכבד","הכבד מנקה הכל עם בועות. מים עוזרים לו לעבוד מהר.","בועות! הרבה בועות!"),
+    ("פארק המים של הכליות","פרק 4: הכליות","שתי כליות, שתי בריכות ומגלשה אחת ענקית.","מי קופץ ראשון למגלשה?"),
+    ("גבעת השמש","פרק 5: השמש וויטמין D","קצת אור בחוץ, והעצמות אומרות תודה.","איזה יום שמשי!"),
+    ("תחנת מכבי האש","פרק 6: מכבי האש של הגוף","קיבלת מכה קטנה? הצוות פה כבר רץ לתקן.","ווי-וו! הצוות בדרך!"),
+    ("מגדל החלומות","פרק 7: המוח והשינה","המוח נטען בלילה כמו טלפון. בלי שינה, אין סוללה.","פיהוק... לילה טוב, מוח."),
+  ],
+  t=dict(toRiddle="לחידה של הלב", toGame="למשחק", soon="הפרק עולה בקרוב", ridOk="נכון! הלב פועם מהר יותר כדי לשלוח לגוף עוד כוח. כוכב בשבילך!",
+    ridNo="כמעט! רמז: שימו יד על החזה אחרי ריצה.", newSticker="מדבקה חדשה!", allStickers="כל המדבקות! סוכן גוף אמיתי!"),
+  stickers=["אופטי","לבבי","הלבלב","כבדי","כליותי","שמשי","להבי הכבאי","אופטי החולם"],
+  rid_label="חידה של הלב", rid_h="חידה! (עם כוכב בסוף)", rid_q="כשרצים מהר, מה הלב עושה?",
+  rid_opts=[("פועם לאט יותר",False),("פועם מהר יותר",True),("הולך לישון",False)],
+  game_h="אופטי תופס", game_lead="מחליקים את האצבע וחותכים אוכל טוב. ממתקים? לא נוגעים! יש 3 לבבות. כמה תצליחו?",
+  board_h="השבוע", board_sub="הדמויות של אופטי משחקות גם. תעקפו אותן! מתאפס כל יום ראשון.", how_h="איך משחקים?",
+  how=[("apple","חותכים פירות וירקות"),("soda","ממתקים ושתייה מתוקה: לא חותכים"),("goldcarrot","גזר זהב = פי 2 נקודות"),("stetho","סטטוסקופ = הזמן מאט")],
+  album_h="האלבום שלי", album_lead="כל כוכב פותח מדבקה. 8 מדבקות = תעודת סוכן גוף!", locked="נעול", reveal_btn="איזה יופי!",
+  sheet_h="דף צביעה לכל פרק", sheet_lead="לצבוע, לפתור מבוך ולבצע משימה אחת קטנה. מדפיסים, צובעים, תולים על המקרר.",
+  sheet_rows=[("friend-heart","צביעה","לצבוע את לבבי"),("opti-magnify","מבוך","לעזור לאופטי להגיע ללב"),("friend-sun","משימת היום","20 קפיצות ויד על החזה")], sheet_btn="הדף הראשון יעלה עם פרק 0",
+  par_kicker="להורים", par_h="שקט, ברור, ובלי הפתעות", par_lead="הסדרה חינמית ומתאימה מגיל 6 ומעלה, לכל המשפחה. כאן כל מה שחשוב לדעת: איך מקבלים פרקים, מה נשמר ומי עומד מאחורי התוכן.",
+  wa_h="קבוצת ווטסאפ להורים", wa_items=["הודעה אחת לכל פרק חדש, עם קישור לצפייה ולחידה","לא יותר משתי הודעות בשבוע","המספר שלכם לא גלוי להורים האחרים"], wa_btn="מצטרפים לקבוצה", wa_todo="הקבוצה עוד לא נפתחה. הקישור יתווסף כאן בקרוב.",
+  su_h="עדכונים במייל", su_lead="פעם בשבוע: פרק חדש ודף פעילות. אפשר להפסיק בלחיצה.", su_email="המייל של ההורה", su_name="שם פרטי של ההורה (לא חובה)",
+  su_nick="כינוי לילד בטבלה (לא חובה)", su_nick_hint="רק כינוי בדוי, לא שם אמיתי. רעיונות:", su_sugg=["כוכב הכליות","סופר לב","גל המים","אלוף הכבד","קפטן שמש"],
+  su_consent="אני ההורה, בן או בת 18 ומעלה, ומסכים/ה לקבל מאופטימל מיילים על הסדרה. אפשר להסיר את עצמי בכל עת.",
+  su_child="אנחנו לא אוספים מידע על הילד: לא שם אמיתי, לא גיל, לא תמונה ולא עיר.", su_priv="למדיניות הפרטיות", su_btn="נרשמים לעדכונים",
+  su=dict(sending="שולחים...", ok="נרשמתם! תודה.", okNick="נרשמתם! הכינוי {n} יופיע בטבלה אחרי הסיבוב הבא במכשיר הזה.", email="נראה שכתובת המייל לא תקינה.",
+    consent="כדי להירשם צריך לסמן את תיבת ההסכמה.", nick="הכינוי לא מתאים. בחרו כינוי בדוי, 2 עד 16 אותיות או מספרים.", taken="הכינוי הזה כבר תפוס. נסו אחר.",
+    many="אפשר עד 5 כינויים לכל מייל.", busy="יש עומס כרגע. נסו שוב בעוד כמה דקות.", net="משהו לא עבד. נסו שוב בעוד רגע."),
+  dan_h="התוכן נבנה בליווי קליני של ד\"ר דן קרת", dan_p="כל פרק, חידה ודף פעילות עוברים את ד\"ר דן קרת לפני שהם עולים. אופטי הוא הדמות של אופטימל, אפליקציה שעוזרת למבוגרים לעקוב אחרי בדיקות הדם לאורך שנים.",
+  dan_cap="ד\"ר דן קרת · ליווי קליני של אופטימל", dan_link="להכיר את אופטימל",
+  raf_h="הגרלה בסוף העונה", raf_p="ילד שאסף את כל 8 המדבקות? ההורה שולח צילום של התעודה ונכנס להגרלה. ההרשמה של ההורה בלבד.", raf_tbd="הפרסים ייקבעו ויפורסמו כאן בקרוב", raf_link="לתקנון ההגרלה", terms="/kids/raffle-terms.html",
+  faq=[("לאיזה גיל זה מתאים?","מגיל 6 ומעלה, וזה נבנה כדי שכל המשפחה תצפה ותשחק יחד."),("כמה זה עולה?","כלום. הפרקים, החידות, המשחק ודפי הפעילות חינמיים."),
+       ("האם יש בזה מידע רפואי?","הפרקים מלמדים מה הגוף עושה ומה עוזר לו, בשפה של ילדים. אין בהם מחלות, תרופות או אבחנות, וכל תוכן בנושא בריאות עובר את ד\"ר דן קרת."),
+       ("איך עובדת הטבלה במשחק?","אחרי סיבוב הילד בוחר כינוי מצחיק מתוך מחולל (למשל \"גזר מהיר\"), בלי לכתוב שם. מוצגים רק כינוי וניקוד. לצד השחקנים מופיעות דמויות של אופטי, מסומנות כ\"דמות\"."),
+       ("כמה זמן מסך?","עד 8 סיבובים ביום, ואז אופטי אומר \"נתראה מחר\". בלי פרסומות ובלי קניות."),
+       ("איזה מידע אתם שומרים?","כינוי בדוי וניקוד שבועי. הורה שנרשם מוסר מייל, ואפשר לבקש מחיקה בכל עת. אין שם אמיתי, גיל, תמונה או עיר, ואין צ'אט בין ילדים.")],
+  privacy_h="פרטיות", privacy="החידות והמשחק עובדים בלי הרשמה, והכוכבים נשמרים בדפדפן. בטבלה מוצגים רק כינויים מהמחולל וניקוד. כינוי חופשי אפשר לבחור רק דרך ההורה, עם מייל והסכמה.", privacy_link="למדיניות הפרטיות המלאה", privacy_href="/privacy.html#kids",
+  foot="© אופטימל מבית A-WEB 2026 · המידע כללי ולימודי ואינו ייעוץ רפואי.", foot_links=[("/terms.html","תקנון"),("/privacy.html","פרטיות"),("/accessibility.html","נגישות")],
+  sound="צליל", skip="דלג לתוכן"),
+"en": dict(lang="en", dir="ltr", title="Opti's Body Land | Game, riddles and episodes for kids",
+  desc="A colorful map of Body Land: the heart rides a roller coaster, the liver runs a bubble factory and the kidneys have a water park. Slicing game, riddles, sticker album and short episodes. Free, ages 6 and up.",
+  canon="https://optimal.a-webm.com/en/kids/", alt="/kids/", alt_label="עברית", home="/en/",
+  nav=[("#map","Map"),("#game","Game"),("#album","Album"),("#parents","Parents")],
+  h1a="Welcome to ", h1b="Body Land!", sub="Here the heart rides a roller coaster, the liver cleans with bubbles and the kidneys run a water park. Tap a place on the map and off you go.",
+  chip_stars="My stars", chip_game="Play", maphint="Drag the map sideways",
+  greet=dict(morning="Good morning! Had some water yet? Your kidneys say thanks.", noon="Hi there! My heart is ready for a ride.", evening="Good evening! One more round of the game?", night="Shhh... the brain is going to sleep. One tiny riddle, then bed?"),
+  places=[
+    ("Balloon Station","Episode 0: Let's go","This is where it all starts. Opti fills the balloon and floats inside the body.","Ready? Up we go!"),
+    ("Heart Fun Park","Episode 1: The Heart","The heart loves jumping, running and yelling wheee on the way down.","Hearty saved us a seat!"),
+    ("Pancreas Clock House","Episode 2: Pancreas and Sugar","Here we eat on time, so nobody gets hungry like a bear.","Smell that? Lunchtime!"),
+    ("Liver Bubble Factory","Episode 3: The Liver","The liver cleans everything with bubbles. Water helps it work fast.","Bubbles! So many bubbles!"),
+    ("Kidney Water Park","Episode 4: The Kidneys","Two kidneys, two pools and one giant slide.","Who's first on the slide?"),
+    ("Sunny Hill","Episode 5: Sun and Vitamin D","A little light outside, and your bones say thanks.","What a sunny day!"),
+    ("Fire Station","Episode 6: The Body's Firefighters","Got a small bump? The crew here is already on the way to fix it.","Nee-naw! Crew on the way!"),
+    ("Dream Tower","Episode 7: Brain and Sleep","The brain recharges at night like a phone. No sleep, no battery.","Yawn... good night, brain."),
+  ],
+  t=dict(toRiddle="Heart riddle", toGame="Play", soon="Episode coming soon", ridOk="Right! Your heart beats faster to send more power to your body. A star for you!",
+    ridNo="Almost! Hint: put your hand on your chest after a run.", newSticker="New sticker!", allStickers="Every sticker! A real Body Agent!"),
+  stickers=["Opti","Hearty","Pancreas Pal","Livey","Kidney Twins","Sunny","Blaze the firefighter","Dreamy Opti"],
+  rid_label="Heart riddle", rid_h="Riddle! (with a star at the end)", rid_q="When you run fast, what does your heart do?",
+  rid_opts=[("Beats slower",False),("Beats faster",True),("Goes to sleep",False)],
+  game_h="Opti Catch", game_lead="Swipe to slice good food. Sweets? Don't touch! You have 3 hearts. How far can you go?",
+  board_h="This week", board_sub="Opti's characters play too. Pass them! Resets every Sunday.", how_h="How to play",
+  how=[("apple","Slice fruit and veggies"),("soda","Sweets and sugary drinks: don't slice"),("goldcarrot","Golden carrot = double points"),("stetho","Stethoscope = slow motion")],
+  album_h="My sticker album", album_lead="Every star unlocks a sticker. 8 stickers = a Body Agent certificate!", locked="Locked", reveal_btn="Awesome!",
+  sheet_h="A coloring page for every episode", sheet_lead="Color, solve a maze and do one small mission. Print, color, hang it on the fridge.",
+  sheet_rows=[("friend-heart","Coloring","Color Hearty"),("opti-magnify","Maze","Help Opti reach the heart"),("friend-sun","Today's mission","20 jumps, then feel your heartbeat")], sheet_btn="The first page arrives with Episode 0",
+  par_kicker="For parents", par_h="Calm, clear, no surprises", par_lead="The series is free and made for ages 6 and up, for the whole family. Here is what matters: how episodes arrive, what we keep and who is behind the content.",
+  wa_h="WhatsApp group for parents", wa_items=["One message per new episode, with watch and riddle links","No more than two messages a week","Other parents can't see your number"], wa_btn="Join the group", wa_todo="The group isn't open yet. The link will be added here soon.",
+  su_h="Email updates", su_lead="Once a week: the new episode and activity sheet. Unsubscribe anytime.", su_email="Parent's email", su_name="Parent's first name (optional)",
+  su_nick="Your child's nickname for the board (optional)", su_nick_hint="A made-up nickname only, not a real name. Ideas:", su_sugg=["KidneyStar","SuperHeart","WaterWave","LiverChamp","CaptainSun"],
+  su_consent="I am the parent, 18 or older, and I agree to receive emails from Optimal about the series. I can unsubscribe anytime.",
+  su_child="We collect nothing about your child: no real name, no age, no photo and no city.", su_priv="Privacy policy", su_btn="Sign up for updates",
+  su=dict(sending="Sending...", ok="You're signed up! Thank you.", okNick="You're signed up! The nickname {n} will show on the board after the next round on this device.", email="That email address doesn't look right.",
+    consent="Please tick the consent box to sign up.", nick="That nickname doesn't work. Pick a made-up one, 2 to 16 letters or numbers.", taken="That nickname is taken. Try another.",
+    many="Up to 5 nicknames per email.", busy="It's busy right now. Please try again in a few minutes.", net="Something went wrong. Please try again in a moment."),
+  dan_h="Made with clinical guidance from Dr. Dan Keret", dan_p="Every episode, riddle and activity sheet is reviewed by Dr. Dan Keret before it goes out. Opti is the character behind Optimal, an app that helps adults track their blood tests over the years.",
+  dan_cap="Dr. Dan Keret · Optimal's clinical guidance", dan_link="Meet Optimal",
+  raf_h="End-of-season raffle", raf_p="Collected all 8 stickers? A parent sends a photo of the certificate and enters the raffle. Only the parent signs up.", raf_tbd="Prizes will be announced here soon", raf_link="Raffle terms", terms="/en/kids/raffle-terms.html",
+  faq=[("What age is it for?","Ages 6 and up, and it's made for the whole family to watch and play together."),("How much does it cost?","Nothing. Episodes, riddles, the game and activity sheets are free."),
+       ("Is there medical information in it?","The episodes teach what the body does and what helps it, in kids' language. No diseases, medicines or diagnoses, and all health content is reviewed by Dr. Dan Keret."),
+       ("How does the game board work?","After a round, kids pick a funny nickname from a generator (like \"Speedy Kiwi\"), without typing a name. Only nicknames and scores show. Opti's characters appear on the board too, marked as \"character\"."),
+       ("How much screen time?","Up to 8 rounds a day, then Opti says \"see you tomorrow\". No ads and no purchases."),
+       ("What do you keep?","A made-up nickname and a weekly score. A parent who signs up gives an email and can ask for deletion anytime. No real name, age, photo or city, and no chat between kids.")],
+  privacy_h="Privacy", privacy="Riddles and the game work without signing up, and stars are saved in your browser. The board shows only generator nicknames and scores. A free-text nickname is possible only through a parent, with email and consent.", privacy_link="Full privacy policy", privacy_href="/en/privacy.html#kids",
+  foot="© Optimal by A-WEB 2026 · General and educational, not medical advice.", foot_links=[("/terms.html","Terms"),("/privacy.html","Privacy"),("/accessibility.html","Accessibility")],
+  sound="Sound", skip="Skip to content"),
+}
+
+def page(L):
+    t = T[L]; he = L == "he"
+    data = dict(greet=t["greet"], t=t["t"], su=t["su"],
+                places=[dict(x=p["x"], y=p["y"], img=p["img"], stage=p.get("stage"), riddle=p.get("riddle", False), name=n, ep=ep, line=line, hi=hi)
+                        for p, (n, ep, line, hi) in zip(PLACES, t["places"])],
+                stickers=[dict(img=i, name=n) for i, n in zip(STICKERS, t["stickers"])])
+    nav = "".join(f'<a href="{h}">{e(x)}</a>' for h, x in t["nav"])
+    places = ""
+    for i, (p, (n, ep, line, hi)) in enumerate(zip(PLACES, t["places"])):
+        src = f'{K}assets/icons/{p["icon"]}.webp' if p.get("icon") else f'{I}{p["img"]}.webp'
+        places += (f'<button type="button" class="place" data-i="{i}" style="left:{p["x"]}%;top:{p["y"]}%" aria-label="{e(n)}: {e(ep)}">'
+                   f'<span class="ring" aria-hidden="true"></span><img class="fr" src="{src}" alt="" draggable="false"><span class="tag">{e(n)}</span></button>')
+    opts = "".join(f'<button type="button" class="opt" data-ok="{1 if ok else 0}">{e(o)}</button>' for o, ok in t["rid_opts"])
+    how = "".join(f'<li><img src="{K}assets/food/{im}.webp" alt="">{e(x)}</li>' for im, x in t["how"])
+    slots = "".join(f'<div class="slot"><div class="st"><img class="s" src="{I}{im}.webp" alt="" loading="lazy"><img class="lk" src="{K}assets/icons/lock.webp" alt=""></div><b>{e(n)}</b></div>' for im, n in zip(STICKERS, t["stickers"]))
+    rows = "".join(f'<div class="row"><img src="{I}{im}.webp" alt="" loading="lazy"><div><b>{e(b)}</b><span>{e(s)}</span></div></div>' for im, b, s in t["sheet_rows"])
+    wa_items = "".join(f'<li>{e(x)}</li>' for x in t["wa_items"])
+    sugg = "".join(f'<button type="button" class="sugg">{e(x)}</button>' for x in t["su_sugg"])
+    faq = "".join(f'<details><summary>{e(q)}</summary><div class="a">{e(a)}</div></details>' for q, a in t["faq"])
+    faq_ld = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in t["faq"]]}, ensure_ascii=False)
+    foot = " · ".join(f'<a href="{h}">{e(x)}</a>' for h, x in t["foot_links"])
+    snd = f'<button type="button" class="iconbtn" data-snd aria-pressed="false" aria-label="{e(t["sound"])}"><img src="{K}assets/icons/snd-off.webp" alt=""></button>'
+    return f"""<!doctype html>
+<html lang="{t['lang']}" dir="{t['dir']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>{e(t['title'])}</title>
+<meta name="description" content="{e(t['desc'])}">
+<link rel="canonical" href="{t['canon']}">
+<link rel="alternate" hreflang="he" href="https://optimal.a-webm.com/kids/">
+<link rel="alternate" hreflang="en" href="https://optimal.a-webm.com/en/kids/">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}">
+<meta property="og:url" content="{t['canon']}"><meta property="og:image" content="https://optimal.a-webm.com/kids/assets/map/map-1200.webp">
+<meta name="theme-color" content="#BDEBFF">
+<link rel="icon" href="/icons/apple-touch-icon.png">
+<script src="/consent.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X2NYQF1KZH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-X2NYQF1KZH');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap">
+<link rel="preload" as="image" href="{K}assets/map/map-2400.webp" imagesrcset="{K}assets/map/map-1200.webp 1200w, {K}assets/map/map-2400.webp 2400w, {K}assets/map/map-3840.webp 3840w" imagesizes="(max-width:640px) 160vh, 100vw">
+<link rel="stylesheet" href="{K}kids.css">
+<script type="application/ld+json">{faq_ld}</script>
+</head>
+<body>
+<a class="skip" href="#main">{e(t['skip'])}</a>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="#map"><img src="{I}opti-cheer.webp" alt="">{'אופטימל' if he else 'Optimal'}</a>
+  <nav aria-label="{'ניווט' if he else 'Navigation'}">{nav}</nav>
+  <div class="end"><a class="parents-link" href="#parents">{e(t['nav'][3][1])}</a>{snd}<a class="langbtn" href="{t['alt']}" hreflang="{'en' if he else 'he'}">{t['alt_label']}</a></div>
+</div></header>
+<main id="main">
+<section class="world" id="map">
+  <div class="welcome">
+    <h1>{e(t['h1a'])}<span class="pop">{e(t['h1b'])}</span></h1>
+    <p>{e(t['sub'])}</p>
+    <div class="chips"><a class="chip" href="#album"><img src="{K}assets/icons/star.webp" alt="">{e(t['chip_stars'])}: <b data-stars>0 / 8</b></a>
+      <a class="chip" href="#game"><img src="{K}assets/icons/play.webp" alt="">{e(t['chip_game'])}</a></div>
+  </div>
+  <div class="mapwrap">
+    <div class="map">
+      <div class="layer" data-depth="8"><img class="base" src="{K}assets/map/map-2400.webp" srcset="{K}assets/map/map-1200.webp 1200w, {K}assets/map/map-2400.webp 2400w, {K}assets/map/map-3840.webp 3840w" sizes="(max-width:640px) 160vh, 100vw" alt="" draggable="false" fetchpriority="high"></div>
+      <div class="layer" data-depth="18">{places}
+        <div class="opti" id="optiOnMap" style="left:74%;top:73%"><div class="bubble" id="optiBubble" role="status"></div><img src="{I}opti-wave.webp" alt=""></div></div>
+    </div>
+    <div class="maphint">{e(t['maphint'])}</div>
+  </div>
+</section>
+<div class="card-ov" id="placeOv" hidden><div class="pcard" id="placeCard" role="dialog" aria-modal="true" aria-labelledby="pcH">
+  <button type="button" class="x" aria-label="{'סגירה' if he else 'Close'}">×</button><img class="big" src="" alt=""><div class="ep"></div><h3 id="pcH"></h3><p></p><div class="acts"></div></div></div>
+
+<section class="sec gamesec" id="game">
+  <div class="wrap">
+    <div class="center"><h2>{e(t['game_h'])}</h2><p class="lead">{e(t['game_lead'])}</p></div>
+    <div class="game">
+      <div class="gbox" id="gameBox"><canvas aria-label="{e(t['game_h'])}" role="img"></canvas><div class="gov" id="gameOv"></div></div>
+      <div>
+        <div class="board"><h3><img src="{K}assets/icons/trophy.webp" alt="">{e(t['board_h'])}</h3><p class="sub">{e(t['board_sub'])}</p>
+          <ol class="lb" data-lb></ol><p class="lbme" data-lbme role="status" aria-live="polite"></p></div>
+        <div class="howcard"><b>{e(t['how_h'])}</b><ul>{how}</ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec riddle" id="riddle">
+  <div class="wrap center">
+    <h2>{e(t['rid_h'])}</h2>
+    <div class="rbox" style="text-align:start"><img class="heart" src="{I}friend-heart.webp" alt="" loading="lazy">
+      <div><p class="rq" id="ridq">{e(t['rid_q'])}</p><div class="opts" role="group" aria-labelledby="ridq">{opts}</div><p class="fb" id="fb" role="status" aria-live="polite"></p></div></div>
+  </div>
+</section>
+
+<section class="sec album" id="album">
+  <div class="wrap center">
+    <h2>{e(t['album_h'])}</h2><p class="lead">{e(t['album_lead'])}</p>
+    <div class="book">{slots}</div>
+    <div class="progress"><img src="{K}assets/icons/star.webp" alt=""><span data-stars>0 / 8</span><span class="barx"><i></i></span><img src="{K}assets/icons/gift.webp" alt=""></div>
+  </div>
+</section>
+
+<section class="sec sheetsec" id="sheet">
+  <div class="wrap sheet">
+    <div><h2>{e(t['sheet_h'])}</h2><p class="lead">{e(t['sheet_lead'])}</p><span class="pill"><img class="gi" src="{K}assets/icons/play.webp" alt="">{e(t['sheet_btn'])}</span></div>
+    <div class="paper" aria-hidden="true">{rows}</div>
+  </div>
+</section>
+
+<section class="parents" id="parents">
+  <div class="wrap">
+    <div class="kicker">{e(t['par_kicker'])}</div><h2>{e(t['par_h'])}</h2><p class="lead">{e(t['par_lead'])}</p>
+    <div class="pgrid">
+      <div class="pbox"><h3>{e(t['wa_h'])}</h3><ul>{wa_items}</ul><a class="kbtn wa" href="{WA_LINK}" data-wa>{e(t['wa_btn'])}</a><p class="todo">{e(t['wa_todo'])}</p></div>
+      <div class="pbox"><h3><img src="{K}assets/icons/mail.webp" alt="">{e(t['su_h'])}</h3><p>{e(t['su_lead'])}</p>
+        <form class="suf" id="suForm" novalidate>
+          <label>{e(t['su_email'])}<input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="120" dir="ltr"></label>
+          <label>{e(t['su_name'])}<input type="text" name="first" autocomplete="given-name" maxlength="40"></label>
+          <label>{e(t['su_nick'])}<input type="text" name="nick" maxlength="16" autocomplete="off" spellcheck="false"></label>
+          <div class="hintline">{e(t['su_nick_hint'])} {sugg}</div>
+          <label class="chk"><input type="checkbox" name="consent" required><span>{e(t['su_consent'])}</span></label>
+          <p class="childnote"><img src="{K}assets/icons/shield.webp" alt=""><span>{e(t['su_child'])} <a href="{t['privacy_href']}">{e(t['su_priv'])}</a></span></p>
+          <button class="kbtn teal" type="submit" id="suBtn">{e(t['su_btn'])}</button><p class="sumsg" id="suMsg" role="status" aria-live="polite"></p>
+        </form></div>
+    </div>
+    <div class="dan"><img src="{I}dr-dan.jpg" alt="{e(t['dan_cap'])}" width="92" height="92" loading="lazy"><div><b>{e(t['dan_h'])}</b><p>{e(t['dan_p'])}</p><small>{e(t['dan_cap'])}</small></div><a href="{t['home']}">{e(t['dan_link'])}</a></div>
+    <div class="raffle"><img src="{K}assets/icons/gift.webp" alt=""><div><h3>{e(t['raf_h'])}</h3><p>{e(t['raf_p'])}</p><span class="tbd">{e(t['raf_tbd'])}</span><p><a href="{t['terms']}">{e(t['raf_link'])}</a></p></div></div>
+    <div class="faq">{faq}</div>
+    <div class="priv"><img src="{K}assets/icons/shield.webp" alt=""><div><b>{e(t['privacy_h'])}</b>{e(t['privacy'])} <a href="{t['privacy_href']}">{e(t['privacy_link'])}</a></div></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap row"><span>{e(t['foot'])}</span><span>{foot}</span></div></footer>
+<div class="reveal" id="reveal" hidden><div class="in" role="dialog" aria-modal="true" aria-labelledby="rvH"><div class="stk"><img src="" alt=""></div><div class="lbl"></div><h3 id="rvH"></h3><button type="button" class="kbtn hi">{e(t['reveal_btn'])}</button></div></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script type="application/json" id="kidsData">{json.dumps(data, ensure_ascii=False)}</script>
+<script src="{K}game.js" defer></script>
+<script src="{K}kids.js" defer></script>
+</body>
+</html>
+"""
+
+for L, path in (("he", "kids/index.html"), ("en", "en/kids/index.html")):
+    out = page(L)
+    assert "\u2014" not in out and "\u2013" not in out, "dash found"
+    p = os.path.join(ROOT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w", encoding="utf-8").write(out); print("wrote", p, len(out))
