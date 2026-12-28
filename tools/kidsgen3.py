@@ -18,7 +18,12 @@ PLACES = [
   dict(x=54.5, y=51, img="friend-flame", stage=None),
   dict(x=47.5, y=81, img="opti-meditate", stage=None),
 ]
-SHORTS = ["Xiv6ebeGrrw", "yPoo4l8aBL4", "HG2XufhfLsA", "jsji1eLrfEU", "7XqAdTj5Ksg", "W5k9e_ky-bo"]  # Hebrew Opti shorts (EN uses the same for now)
+# cinema video ids per language (keep in sync with kids/game.js, which runs the player and the game gate)
+HE_SHORTS = ["Xiv6ebeGrrw", "yPoo4l8aBL4", "HG2XufhfLsA", "jsji1eLrfEU", "7XqAdTj5Ksg", "W5k9e_ky-bo"]  # Hebrew Opti shorts
+EN_SHORTS = []  # TODO(Adi): English Opti shorts (id, title) once uploaded to @optimal_health_il
+EN_LONG = [("6iQ7ItV2Vd8", "Your Cholesterol Is Hiding Something: ApoB Explained"),
+           ("BjJgIv3ooI4", "The Most Dangerous Word in Your Medical File")]  # long videos on @optimal_health_il (checked 2026-12-28)
+VIDEOS = {"he": [(v, None) for v in HE_SHORTS], "en": EN_SHORTS + EN_LONG}
 STICKERS = ["opti-wave", "friend-heart", "friend-sugar", "friend-liver", "friend-kidneys", "friend-sun", "friend-flame", "opti-meditate"]
 
 T = {
@@ -121,8 +126,8 @@ T = {
        ("What do you keep?","A first name or nickname and a weekly score. A parent who signs up gives an email and can ask for deletion anytime. No full last name, age, photo or city, and no chat between kids.")],
   privacy_h="Privacy", privacy="Riddles and the game work without signing up, and stars are saved in your browser. The board shows a first name (with at most a last-name initial) or a nickname, and a score. It resets every week.", privacy_link="Full privacy policy", privacy_href="/en/privacy.html#kids",
   foot="© Optimal by A-WEB 2026 · General and educational, not medical advice.", foot_links=[("/terms.html","Terms"),("/privacy.html","Privacy"),("/accessibility.html","Accessibility")],
-  cin_k="Stop 1", cin_h="Opti's Cinema", cin_p="Short clips from inside the body. Pick a ticket, tap watch, enjoy.", cin_perk="Every clip you watch to the end = a bonus heart in the game",
-  cin_full="Full episodes: coming soon, right here on this screen", cin_watch="Clip", cin_seen="Watched",
+  cin_k="Stop 1", cin_h="Opti's Cinema", cin_p="Full episodes from Optimal. Pick a ticket, tap watch, enjoy.", cin_perk="Watch an episode to the end = a bonus heart in the game and a star",
+  cin_full="Short clips: coming soon, right here", cin_watch="Episode", cin_seen="Watched",
   arc_k="Stop 2", shop_k="Stop 4", say_cinema="Welcome to the cinema! What are we watching?", say_game="The game booth! Who can pass Hearty?", say_riddle="A heart riddle. I know the answer, shhh...",
   say_album="The sticker shop! Every star unlocks a sticker.", say_parents="A quiet corner for parents. I'll wait over here.",
   sound="Sound", skip="Skip to content"),
@@ -142,7 +147,7 @@ def page(L):
                    f'<span class="ring" aria-hidden="true"></span><img class="fr" src="{src}" alt="" draggable="false"><span class="tag">{e(n)}</span></button>')
     opts = "".join(f'<button type="button" class="opt" data-ok="{1 if ok else 0}">{e(o)}</button>' for o, ok in t["rid_opts"])
     how = "".join(f'<li><img src="{K}assets/food/{im}.webp" alt="">{e(x)}</li>' for im, x in t["how"])
-    tickets = "".join(f'<button type="button" class="ticket" role="listitem" data-v="{v}" aria-label="{e(t["cin_watch"])} {i+1}"><img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="" loading="lazy"><span class="tk-n">{i+1}</span><span class="tk-seen">{e(t["cin_seen"])}</span></button>' for i, v in enumerate(SHORTS))
+    tickets = "".join(f'<button type="button" class="ticket" role="listitem" data-v="{v}" aria-label="{e(t["cin_watch"])} {i+1}' + (f': {e(vt)}" title="{e(vt)}' if vt else '') + f'"><img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="" loading="lazy"><span class="tk-n">{i+1}</span><span class="tk-seen">{e(t["cin_seen"])}</span></button>' for i, (v, vt) in enumerate(VIDEOS[L]))
     slot = lambda im, n: f'<div class="slot"><div class="st"><img class="s" src="{I}{im}.webp" alt="" loading="lazy"><img class="lk" src="{K}assets/icons/lock.webp" alt=""></div><b>{e(n)}</b></div>'
     pairs = list(zip(STICKERS, t["stickers"])); slots_a = "".join(slot(a, b) for a, b in pairs[:4]); slots_b = "".join(slot(a, b) for a, b in pairs[4:])
     slots = "".join(f'<div class="slot"><div class="st"><img class="s" src="{I}{im}.webp" alt="" loading="lazy"><img class="lk" src="{K}assets/icons/lock.webp" alt=""></div><b>{e(n)}</b></div>' for im, n in zip(STICKERS, t["stickers"]))

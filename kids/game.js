@@ -71,7 +71,7 @@
     copied: 'Link copied', shareTxt: 'I challenge you to Opti Catch! My score: ', char: 'character',
     lbEmpty: 'No players yet this week. Be the first!', wow: 'Wow!', yes: 'Yes!', nameAsk: "What's your name? That's how you'll show on the board", namePh: 'First name', initPh: 'A.', initLabel: 'Last name initial (optional)',
     nameNote: 'First name and one letter at most, no last name. The board resets every week.', nameBad: 'Just a first name in letters, 2 to 12, plus one optional initial.', orNick: 'Or pick a funny nickname',
-    gateHi: "Before we play! A short clip of mine, and at the end you get an extra heart.", perk: '+1 heart for this round', playNow: 'Play', watchNow: 'Watch', fullEp: 'Watch a full episode, get a star', fullEpSoon: 'Full episode: soon',
+    gateHi: "Before we play! Watch a video of mine, and at the end you get an extra heart.", perk: '+1 heart for this round', playNow: 'Play', watchNow: 'Watch', fullEp: 'Watch a full episode, get a star', fullEpSoon: 'Full episode: soon',
     gateFail: "The clip didn't load this time. You can play!", goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start'
   };
 
@@ -536,8 +536,14 @@
   }
 
   /* ---------- "watch and play": a short Opti clip before every 2nd run (first run of the day is free) ---------- */
-  var SHORTS = window.KIDS_SHORTS || ['Xiv6ebeGrrw', 'yPoo4l8aBL4', 'HG2XufhfLsA', 'jsji1eLrfEU', '7XqAdTj5Ksg', 'W5k9e_ky-bo'];
-  var EP_FULL = window.KIDS_EP_FULL || null; // TODO(Adi): full-episode video ids; button shows "soon" until then
+  // video ids per language (keep in sync with tools/kidsgen3.py, which renders the cinema tickets)
+  var HE_SHORTS = ['Xiv6ebeGrrw', 'yPoo4l8aBL4', 'HG2XufhfLsA', 'jsji1eLrfEU', '7XqAdTj5Ksg', 'W5k9e_ky-bo'];
+  var EN_SHORTS = []; // TODO(Adi): English Opti shorts go here once uploaded to @optimal_health_il
+  var EN_LONG = ['6iQ7ItV2Vd8', 'BjJgIv3ooI4']; // long videos on @optimal_health_il; finishing one = the full-episode star
+  var LONG = HE ? [] : EN_LONG;
+  var SHORTS = window.KIDS_SHORTS || (HE ? HE_SHORTS : EN_SHORTS.concat(EN_LONG));
+  var EP_FULL = window.KIDS_EP_FULL || (HE ? null : EN_LONG[0]); // TODO(Adi): Hebrew full-episode ids; HE button shows "soon" until then
+  function isLong(id) { return LONG.indexOf(id) >= 0; }
   function needsGate() { return !window.KIDS_NO_GATE && G.rounds >= 1 && G.rounds % 2 === 1; }
   function pickShort() {
     var seen = lsGet('optimal_kids_watched', {}), lastId = lsGet('optimal_kids_lastvid', ''), pool = SHORTS.filter(function (v) { return v !== lastId; });
@@ -565,7 +571,8 @@
       if (!ok) { onFail && onFail(); return; }
       try {
         pl = new YT.Player(slot, { videoId: id, width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com',
-          playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, iv_load_policy: 3, autoplay: 0 },
+          playerVars: HE ? { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, iv_load_policy: 3, autoplay: 0 }
+            : { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, iv_load_policy: 3, autoplay: 0, hl: 'en', cc_lang_pref: 'en' },
           events: { onStateChange: function (e) {
             if (e.data === YT.PlayerState.PLAYING) cover.classList.add('gone');
             if (e.data === YT.PlayerState.PAUSED) cover.classList.remove('gone');
@@ -576,23 +583,24 @@
     cover.addEventListener('click', function () { sfx('pop', .5); if (pl && pl.playVideo) { pl.playVideo(); cover.classList.add('gone'); } });
     return { stop: function () { try { pl && pl.stopVideo && pl.stopVideo(); } catch (e) {} } };
   }
-  window.kidsVideo = { play: playClip, pick: pickShort, shorts: SHORTS, markWatched: markWatched };
+  window.kidsVideo = { play: playClip, pick: pickShort, shorts: SHORTS, markWatched: markWatched, isLong: isLong };
   function markWatched(id) { var w = lsGet('optimal_kids_watched', {}); w[id] = 1; lsSet('optimal_kids_watched', w); lsSet('optimal_kids_lastvid', id); }
   function gate(cb) {
     music(null); ov.innerHTML = ''; ov.hidden = false;
     var id = pickShort(), c = el('div', 'g-gate');
     var head = el('div', 'g-gate-head'), op = el('img', 'g-gate-opti'); op.src = SPRB + 'opti-wave.webp'; op.alt = ''; head.appendChild(op);
     head.appendChild(el('div', 'g-gate-bubble', TX.gateHi)); c.appendChild(head);
-    var host = el('div', 'g-gate-video'); c.appendChild(host);
+    var host = el('div', 'g-gate-video' + (isLong(id) ? ' wide' : '')); c.appendChild(host);
     var perk = el('div', 'g-perk'); var hi = el('img'); hi.src = SPRB + 'friend-heart.webp'; hi.alt = ''; perk.appendChild(hi); perk.appendChild(document.createTextNode(TX.perk)); c.appendChild(perk);
     var row = el('div', 'g-row'), playB = btn(TX.playNow, 'hi', function () { if (playB.disabled) return; ctl.stop(); cb(); }, 'play');
     playB.disabled = true; playB.setAttribute('aria-disabled', 'true'); row.appendChild(playB);
-    if (EP_FULL) { var full = el('a', 'kbtn soft sm'); full.href = 'https://www.youtube.com/watch?v=' + EP_FULL; full.target = '_blank'; full.rel = 'noopener'; full.textContent = TX.fullEp;
-      full.addEventListener('click', function () { lsSet('optimal_kids_fullep_pending', EP_FULL); }); row.appendChild(full); }
+    var epId = EP_FULL; if (LONG.length > 1 && epId === id) epId = LONG.filter(function (v) { return v !== id; })[0];
+    if (epId) { var full = el('a', 'kbtn soft sm'); full.href = 'https://www.youtube.com/watch?v=' + epId; full.target = '_blank'; full.rel = 'noopener'; full.textContent = TX.fullEp;
+      full.addEventListener('click', function () { lsSet('optimal_kids_fullep_pending', epId); }); row.appendChild(full); }
     else row.appendChild(el('span', 'soon', TX.fullEpSoon));
     c.appendChild(row); ov.appendChild(c);
     function unlock(perkOk) { playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); if (perkOk) { lsSet('optimal_kids_bonus', 1); perk.classList.add('got'); sfx('power'); } else perk.textContent = TX.gateFail; }
-    var ctl = playClip(host, id, function () { markWatched(id); unlock(true); try { gtag('event', 'kids_video_watched', { id: id, where: 'gate' }); } catch (e) {} }, function () { unlock(false); });
+    var ctl = playClip(host, id, function () { markWatched(id); unlock(true); if (isLong(id) && window.kidsFullEpStar) window.kidsFullEpStar(id); try { gtag('event', 'kids_video_watched', { id: id, where: 'gate' }); } catch (e) {} }, function () { unlock(false); });
   }
   function factBonus() {
     S.paused = true; var st = stage(), qa = st.q, okFirst = S.R() < .5;

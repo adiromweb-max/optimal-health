@@ -105,8 +105,10 @@
   function showClip(id, autoplayCover) {
     if (!window.kidsVideo || !cinema) return;
     tickets.forEach(function (t) { t.classList.toggle('on', t.dataset.v === id); });
+    var wide = !!(window.kidsVideo.isLong && window.kidsVideo.isLong(id)); cinema.classList.toggle('wide', wide); cinema.parentNode.classList.toggle('wide', wide);
     window.kidsVideo.play(cinema, id, function () {
       window.kidsVideo.markWatched(id); lsSet('optimal_kids_bonus', 1); paintSeen(); snd('power');
+      if (window.kidsVideo.isLong && window.kidsVideo.isLong(id)) fullEpStar(id);
       try { gtag('event', 'kids_video_watched', { id: id, where: 'cinema' }); } catch (e) {}
     }, function () {});
   }
@@ -116,8 +118,11 @@
   // full episode watched on YouTube: when the child comes back, a star (only if the button was used)
   document.addEventListener('visibilitychange', function () {
     var ep = lsGet('optimal_kids_fullep_pending', ''); if (document.visibilityState !== 'visible' || !ep) return;
-    lsSet('optimal_kids_fullep_pending', ''); var st = lsGet(KEY, {}); if (!st['ep' + ep]) { st['ep' + ep] = 1; lsSet(KEY, st); paint(); }
+    lsSet('optimal_kids_fullep_pending', ''); fullEpStar(ep);
   });
+  // a long episode watched to the end (cinema or game gate) counts as the full-episode star
+  function fullEpStar(ep) { var st = lsGet(KEY, {}); if (!st['ep' + ep]) { st['ep' + ep] = 1; lsSet(KEY, st); paint(); } }
+  window.kidsFullEpStar = fullEpStar;
 
   /* ---------- travel buddy: Opti follows the journey and talks at each stop ---------- */
   var buddy = $('#buddy'), bb = buddy && buddy.querySelector('.buddy-b'), lastStop = null, hideT = 0;
