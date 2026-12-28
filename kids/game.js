@@ -50,12 +50,18 @@
     copied: 'הקישור הועתק', shareTxt: 'אתגר אותך באופטי תופס! הניקוד שלי: ', char: 'דמות',
     lbEmpty: 'עוד אין שחקנים השבוע. היו הראשונים!', wow: 'וואו!', yes: 'יש!', nameAsk: 'איך קוראים לך? ככה תופיעו בטבלה', namePh: 'שם פרטי', initPh: 'א.', initLabel: 'האות הראשונה של שם המשפחה (לא חובה)',
     nameNote: 'רק שם פרטי ואות אחת לכל היותר, בלי שם משפחה. הטבלה מתאפסת כל שבוע.', nameBad: 'כותבים רק שם פרטי באותיות, 2 עד 12, ואפשר אות אחת לשם המשפחה.', orNick: 'או בוחרים כינוי מצחיק',
-    gateHi: 'רגע לפני שמשחקים! סרטון קצר שלי, ובסופו מקבלים לב נוסף.', perk: '+1 לב לסיבוב הזה', playNow: 'שחקו', watchNow: 'צפו', fullEp: 'צפו בפרק מלא וקבלו כוכב', fullEpSoon: 'פרק מלא: בקרוב',
+    gateHi: 'רגע לפני שמשחקים! סרטון קצר שלי, ובסופו מקבלים לב נוסף.', perk: 'לב בונוס לסיבוב הזה', playNow: 'שחקו', watchNow: 'צפו', fullEp: 'צפו בפרק מלא וקבלו כוכב', fullEpSoon: 'פרק מלא: בקרוב',
     myCode: 'הקוד שלי', codeIs: 'הקוד שלך:', codeNote: 'שמרו את הקוד כדי להמשיך מכל מכשיר', copy: 'העתקה', copiedCode: 'הועתק!', haveCode: 'יש לי קוד',
     restoreH: 'ממשיכים מאיפה שעצרנו', restoreP: 'כתבו את הקוד שלכם, למשל גזר-7421', codePh: 'גזר-7421', restoreBtn: 'ממשיכים',
     codeBad: 'הקוד לא נמצא. בדקו אותו ונסו שוב.', codeLocked: 'יותר מדי ניסיונות. נסו שוב בעוד שעה.', codeNet: 'משהו לא עבד. נסו שוב בעוד רגע.',
     restored: function (n) { return 'ברוכים השבים, ' + n + '!'; }, parentEmail: 'שחזור דרך מייל ההורה: בקרוב', epDone: function (n) { return 'סיימת את הפרק! +' + n; },
-    gateFail: 'הסרטון לא נטען הפעם. אפשר לשחק!', goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל'
+    gateFail: 'הסרטון לא נטען הפעם. אפשר לשחק!', goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל',
+    chipJoin: 'בוא נתחיל! איך קוראים לך?', chipJoinShort: 'איך קוראים לך?', heroJoinSub: 'ככה נכנסים לטבלה ושומרים כוכבים', hi: function (n) { return 'היי ' + n + '!'; },
+    heroMeSub: 'הכוכבים, המדבקות והקוד שלי', myProfile: 'הפרופיל שלי', joinH: 'איך קוראים לך?', joinP: 'שם פרטי, ואפשר אות אחת של שם המשפחה. ככה תופיעו בטבלה של השבוע.',
+    preJoin: 'כדי להיכנס לטבלה, כתבו את השם שלכם', skip: 'דלג, משחקים בלי שם', haveCodeQ: 'כבר שיחקתם במכשיר אחר?',
+    myStars: 'כוכבים', myStickers: 'מדבקות', saveCode: 'שמרו את הקוד! איתו ממשיכים מכל מכשיר', codeWait: 'הקוד בדרך...', otherDevice: 'נכנסתי ממכשיר אחר? הקלד קוד',
+    welcomeIn: function (n) { return 'ברוכים הבאים, ' + n + '!'; }, letsPlay: 'יאללה, משחקים!', pickGame: 'בוחרים משחק', goal: function (n) { return 'מגיעים ל־' + n + ' נקודות = כוכב'; },
+    saveCodeH: 'שמרו את הקוד שלכם, כדי להמשיך מכל מכשיר אחר', way1: 'צלמו מסך או העתיקו את הקוד', way2: 'בקשו מאמא או אבא להכניס מייל, ונשלח לכם את הקוד', parentHere: 'אמא או אבא לידי', forParent: 'להורה: כתבו את המייל שלכם ונשלח אליו את הקוד. ככה ההתקדמות נשמרת וממשיכים מכל מכשיר.', parentEmailPh: 'המייל של ההורה', parentConsent: 'אני ההורה, ומסכים/ה לקבל מאופטימל מייל עם הקוד ועדכונים על הסדרה. אפשר להסיר את עצמי בכל עת.', sendCode: 'שלחו לי את הקוד', mailSoon: 'נשלח אליכם מייל עם הקוד בקרוב', mailBad: 'המייל לא נראה תקין. בדקו ונסו שוב.', consentNeed: 'ההורה צריך לסמן את התיבה כדי שנשלח מייל.', forgotCode: 'שכחתם את הקוד? הורה מקבל אותו במייל', mailIfKnown: 'אם המייל רשום אצלנו, הקוד בדרך אליו', toParentMail: 'לשלוח את הקוד למייל של אמא או אבא', savedIt: 'שמרתי, אפשר להמשיך', codeLater: 'הקוד תמיד מחכה בפרופיל שלכם, בכפתור עם השם למעלה', goalGot: 'הגעת ליעד! כוכב!', introGo: 'נוגעים כדי להתחיל', stickersAll: 'כל המדבקות! התעודה מחכה לך', cert: 'לתעודה שלי'
   } : {
     title: 'Opti Catch', play: "Let's play!", weekly: "This week's challenge", friend: 'Challenge from ', again: 'Play again', share: 'Challenge a friend',
     score: 'points', best: 'My best', cap: 'Great job! You played 8 rounds today. See you tomorrow!',
@@ -80,7 +86,13 @@
     restoreH: 'Pick up where you left off', restoreP: 'Type your code, like carrot-7421', codePh: 'carrot-7421', restoreBtn: 'Continue',
     codeBad: "We couldn't find that code. Check it and try again.", codeLocked: 'Too many tries. Try again in an hour.', codeNet: 'Something went wrong. Try again in a moment.',
     restored: function (n) { return 'Welcome back, ' + n + '!'; }, parentEmail: "Restore with a parent's email: soon", epDone: function (n) { return 'You finished the episode! +' + n; },
-    gateFail: "The clip didn't load this time. You can play!", goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start'
+    gateFail: "The clip didn't load this time. You can play!", goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start',
+    chipJoin: "Let's start! What's your name?", chipJoinShort: "What's your name?", heroJoinSub: 'Get on the board and keep your stars', hi: function (n) { return 'Hi ' + n + '!'; },
+    heroMeSub: 'My stars, stickers and code', myProfile: 'My profile', joinH: "What's your name?", joinP: "First name, plus one letter of your last name if you like. That's how you show on this week's board.",
+    preJoin: 'To get on the board, type your name', skip: 'Skip, play without a name', haveCodeQ: 'Played on another device?',
+    myStars: 'stars', myStickers: 'stickers', saveCode: 'Save your code! It lets you keep playing on any device', codeWait: 'Your code is on its way...', otherDevice: 'On another device? Type your code',
+    welcomeIn: function (n) { return 'Welcome, ' + n + '!'; }, letsPlay: "Let's play!", pickGame: 'Pick a game', goal: function (n) { return 'Reach ' + n + ' points = a star'; },
+    saveCodeH: 'Save your code to keep playing on any other device', way1: 'Take a screenshot or copy the code', way2: 'Ask Mom or Dad to type an email, and we will send you the code', parentHere: 'Mom or Dad is here', forParent: 'For the parent: type your email and we will send the code to it. Progress is kept and works on any device.', parentEmailPh: "Parent's email", parentConsent: 'I am the parent and I agree to receive an email from Optimal with the code and updates about the series. I can unsubscribe anytime.', sendCode: 'Send me the code', mailSoon: 'We will send you an email with the code soon', mailBad: "That email doesn't look right. Check it and try again.", consentNeed: 'A parent needs to tick the box so we can send the email.', forgotCode: 'Forgot the code? A parent gets it by email', mailIfKnown: 'If that email is registered with us, the code is on its way', toParentMail: "Send the code to Mom or Dad's email", savedIt: 'Saved it, continue', codeLater: 'Your code is always in your profile, on the name button at the top', goalGot: 'Goal reached! A star!', introGo: 'Tap to start', stickersAll: 'Every sticker! Your certificate is ready', cert: 'My certificate'
   };
 
   /* ---------- stages ---------- */
@@ -104,6 +116,13 @@
     { id: 'dodge', n: 6, he: 'תנו ל־6 ממתקים ליפול בלי לחתוך', en: 'Let 6 sweets fall without slicing' },
     { id: 'score', n: 500, he: 'הגיעו ל־500 נקודות', en: 'Reach 500 points' }
   ];
+
+  /* ---------- games in the arcade: the slicer is built in, the others come from minigames.js ---------- */
+  var CATCH = { id: 'catch', friend: 'opti-cheer', builtin: true, tint: '#FFD3DA',
+    name: { he: 'אופטי תופס', en: 'Opti Catch' }, short: { he: 'אופטי תופס', en: 'Opti Catch' }, rule: { he: 'מחליקים וחותכים אוכל טוב. ממתקים? לא נוגעים!', en: 'Swipe to slice good food. Leave the sweets!' } };
+  var GAMES = [CATCH].concat(window.KIDS_GAMES || []);
+  function gameById(id) { if (id === 'runner') id = 'bus'; for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i]; return CATCH; }
+  function curGame() { return gameById(window.__kidsGame || lsGet('optimal_kids_lastgame', 'catch')); }
 
   /* ---------- storage ---------- */
   function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -323,7 +342,7 @@
     swipeHits = 0;
   }
   function mission(id, v) {
-    S.missions.forEach(function (o) {
+    (S.missions || []).forEach(function (o) {
       if (o.done || o.m.id !== id) return;
       if (id === 'greens') { o.p = v === 'reset' ? 0 : o.p + 1; }
       else if (id === 'combo' || id === 'score') o.p = Math.max(o.p, v); else o.p += v;
@@ -336,6 +355,7 @@
 
   /* ---------- update ---------- */
   function update(dt) {
+    if (S.game) { miniUpdate(dt); return; }
     var sdt = dt * (S.slowmo > 0 ? .35 : S.slow > 0 ? .55 : 1);
     S.slowmo = Math.max(0, S.slowmo - dt); S.slow = Math.max(0, S.slow - dt); S.gold = Math.max(0, S.gold - dt);
     S.flash = Math.max(0, S.flash - dt); S.shake *= .86; S.bannerT = Math.max(0, S.bannerT - dt);
@@ -364,9 +384,24 @@
       }
     }
     for (i = 0; i < HALVES.length; i++) { var h = HALVES[i]; if (!h.on) continue; h.vy += h.g * dt; h.x += h.vx * dt; h.y += h.vy * dt; h.spin += h.vs * dt; if (h.y > H + 80) h.on = false; }
-    for (i = 0; i < PARTS.length; i++) { var p = PARTS[i]; if (!p.on) continue; p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; if (p.life <= 0) p.on = false; }
-    for (i = 0; i < POPS.length; i++) { var o = POPS[i]; if (!o.on) continue; o.y -= 46 * dt; o.life -= dt * .9; if (o.life <= 0) o.on = false; }
+    fxStep(dt);
     for (i = 0; i < SPLATS.length; i++) { var s = SPLATS[i]; if (!s.on) continue; s.life -= dt * .35; if (s.life <= 0) s.on = false; }
+  }
+
+  function fxStep(dt) {   // particles and score pops (slicer and mini-games)
+    for (var i = 0; i < PARTS.length; i++) { var p = PARTS[i]; if (!p.on) continue; p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; if (p.life <= 0) p.on = false; }
+    for (i = 0; i < POPS.length; i++) { var o = POPS[i]; if (!o.on) continue; o.y -= 46 * dt; o.life -= dt * .9; if (o.life <= 0) o.on = false; }
+  }
+  function drawParts() {
+    for (var i = 0; i < PARTS.length; i++) { var p = PARTS[i]; if (!p.on) continue; ctx.globalAlpha = Math.min(1, p.life / p.max * 1.4); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  function drawPops() {
+    ctx.textAlign = 'center';
+    for (var i = 0; i < POPS.length; i++) { var o = POPS[i]; if (!o.on) continue; ctx.globalAlpha = Math.max(0, Math.min(1, o.life * 1.6));
+      ctx.direction = /^[+\-\d]/.test(o.txt) ? 'ltr' : 'inherit';   // numbers read left to right on the Hebrew page too
+      ctx.font = '700 ' + (o.big ? 30 : 22) + 'px ' + FONT; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(o.txt, o.x, o.y); ctx.fillStyle = o.col; ctx.fillText(o.txt, o.x, o.y); }
+    ctx.globalAlpha = 1; ctx.direction = 'inherit';
   }
 
   /* ---------- drawing ---------- */
@@ -375,6 +410,7 @@
     ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); }
   var FONT = "'Fredoka', 'Rubik', sans-serif";
   function draw() {
+    if (S && S.game) { miniDraw(); return; }
     var st = S ? stage() : STAGES[0];
     ctx.save();
     if (S && S.shake > .4) ctx.translate((Math.random() - .5) * S.shake, (Math.random() - .5) * S.shake);
@@ -403,8 +439,7 @@
         if (h.side < 0) ctx.rect(-h.r * 1.5, -h.r * 1.5, h.r * 3, h.r * 1.5); else ctx.rect(-h.r * 1.5, 0, h.r * 3, h.r * 1.5);
         ctx.clip(); ctx.rotate(h.rot0 - h.a); ctx.drawImage(im, -w / 2, -hh / 2, w, hh); ctx.restore();
       }
-      for (i = 0; i < PARTS.length; i++) { var p = PARTS[i]; if (!p.on) continue; ctx.globalAlpha = Math.min(1, p.life / p.max * 1.4); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
-      ctx.globalAlpha = 1;
+      drawParts();
       // trail
       var now = performance.now();
       while (trail.length && now - trail[0].t > 140) trail.shift();
@@ -414,11 +449,7 @@
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
       if (trail.length > 1) { var tl = trail[trail.length - 1]; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(tl.x, tl.y, 6, 0, 6.283); ctx.fill(); }
-      // pops
-      ctx.textAlign = 'center';
-      for (i = 0; i < POPS.length; i++) { var o = POPS[i]; if (!o.on) continue; ctx.globalAlpha = Math.max(0, Math.min(1, o.life * 1.6));
-        ctx.font = '700 ' + (o.big ? 30 : 22) + 'px ' + FONT; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(o.txt, o.x, o.y); ctx.fillStyle = o.col; ctx.fillText(o.txt, o.x, o.y); }
-      ctx.globalAlpha = 1;
+      drawPops();
       hud();
       if (S.flash > 0) { ctx.fillStyle = 'rgba(229,72,77,' + (S.flash * 1.1) + ')'; ctx.fillRect(0, 0, W, H); }
     }
@@ -434,7 +465,7 @@
     ctx.globalAlpha = 1;
     // stage + powers
     ctx.textAlign = 'center'; ctx.font = '600 13px ' + FONT; ctx.fillStyle = '#4A5680';
-    ctx.fillText(TX.stage + ' ' + (S.si + 1) + ' · ' + stage()[L], W / 2, 22);
+    ctx.fillText(S.game ? (S.hudTitle || S.game.name[L]) : TX.stage + ' ' + (S.si + 1) + ' · ' + stage()[L], W / 2, 22);
     var chips = []; if (S.gold > 0) chips.push(TX.goldC + ' · ' + Math.ceil(S.gold)); if (S.slow > 0) chips.push(TX.slowC + ' · ' + Math.ceil(S.slow));
     if (chips.length) { ctx.font = '700 15px ' + FONT; ctx.fillStyle = '#B07A00'; ctx.fillText(chips.join('  '), W / 2, 42); }
     if (S.bannerT > 0) {
@@ -444,8 +475,9 @@
     }
     // missions (bottom)
     ctx.font = '600 12px ' + FONT; ctx.textAlign = HE ? 'right' : 'left';
-    S.missions.forEach(function (o, i) { var y = H - 14 - i * 18; ctx.fillStyle = o.done ? '#19A974' : 'rgba(35,48,90,.72)';
+    (S.missions || []).forEach(function (o, i) { var y = H - 14 - i * 18; ctx.fillStyle = o.done ? '#19A974' : 'rgba(35,48,90,.72)';
       ctx.fillText((o.done ? '✓ ' : '') + o.m[L] + (o.done ? '' : ' (' + Math.min(o.p, o.m.n) + '/' + o.m.n + ')'), HE ? W - 14 : 14, y); });
+    if (S.game) return;   // mini-games have their own friend on stage
     // Opti reacting in the corner
     var ox = HE ? 56 : W - 56, oy = H - 52 - S.opti.bounce * 16;
     img(S.opti.mood < 0 && S.opti.t > 0 ? 'opti-wave' : 'opti-cheer', ox, oy, 84);
@@ -464,83 +496,171 @@
     draw(); if (S.running) raf = requestAnimationFrame(frame);
   }
 
+  /* ---------- mini-game host: games from minigames.js share lives, score, sound, stars and the board ---------- */
+  var A = {
+    W: function () { return W; }, H: function () { return H; }, portrait: function () { return portrait; }, R: function () { return (initS || S).R(); },
+    img: img, rr: rr, FONT: FONT, L: L, HE: HE, sfx: sfx, banner: banner, pop: pop, burst: burst,
+    hurt: function (n, txt, x, y) { hurt(n, txt, x, y); }, add: function (p) { return addScore(p); },
+    gold: function (s) { S.gold = s; banner(TX.gold); sfx('power'); }, slow: function (s) { S.slow = s; banner(TX.slow); sfx('power'); },
+    count: function (k) { S.counts[k] = (S.counts[k] || 0) + 1; }
+  };
+  var initS = null;   // the state being set up (A.R() needs it before S is swapped)
+  function newMini(seed, mode, def, preview) {
+    var bonus = preview ? 0 : lsGet('optimal_kids_bonus', 0); if (bonus) lsSet('optimal_kids_bonus', 0);
+    var st = { game: def, seed: seed, mode: mode, R: rng(seed), t: 0, tick: 0, score: 0, lives: 3 + (bonus ? 1 : 0), gold: 0, slow: 0, flash: 0, shake: 0,
+      opti: { say: '', t: 0, mood: 0, bounce: 0 }, running: !preview, preview: !!preview, paused: false, banner: '', bannerT: 0, prevBest: G.best, bonus: !!bonus, missions: [], counts: {} };
+    initS = st; try { def.init(st, A); } finally { initS = null; } return st;
+  }
+  function miniUpdate(dt) {
+    var sdt = dt * (S.slow > 0 ? .55 : 1);
+    S.slow = Math.max(0, S.slow - dt); S.gold = Math.max(0, S.gold - dt); S.flash = Math.max(0, S.flash - dt); S.shake *= .86; S.bannerT = Math.max(0, S.bannerT - dt); S.tick++;
+    fxStep(dt);
+    if (S.endT != null) { S.endT -= dt; if (S.endT <= 0) end(); return; }
+    S.t += sdt; S.game.update(S, sdt, A);
+  }
+  function miniDraw() {
+    ctx.save();
+    if (S.shake > .4) ctx.translate((Math.random() - .5) * S.shake, (Math.random() - .5) * S.shake);
+    S.game.draw(ctx, S, A);
+    if (S.gold > 0 || S.slow > 0) { ctx.fillStyle = S.gold > 0 ? 'rgba(255,200,40,.12)' : 'rgba(62,201,184,.14)'; ctx.fillRect(0, 0, W, H); }
+    drawParts(); drawPops();
+    if (!S.preview) hud();
+    if (S.flash > 0) { ctx.fillStyle = 'rgba(229,72,77,' + (S.flash * 1.1) + ')'; ctx.fillRect(0, 0, W, H); }
+    ctx.restore();
+  }
+  // the arcade hub on the page: best score per game and which one is picked
+  function paintHub() {
+    var stg = lsGet('optimal_kids_stages', {}), cur = curGame().id;
+    GAMES.forEach(function (g) {
+      var b = 0;
+      if (g.builtin) STAGES.forEach(function (s) { b = Math.max(b, stg[s.id] || 0); }); else b = stg[g.id] || 0;
+      document.querySelectorAll('[data-best="' + g.id + '"]').forEach(function (e) { e.textContent = String(b); });
+    });
+    document.querySelectorAll('.gcard[data-game]').forEach(function (c) { var on = c.dataset.game === cur; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function selectGame(id) {
+    var g = gameById(id); window.__kidsGame = g.id; lsSet('optimal_kids_lastgame', g.id); paintHub();
+    if (S && S.running) return;
+    S = g.builtin ? null : newMini(1, 'preview', g, true); clearPools(); draw();
+    if (!ov.hidden) menu();
+  }
+
   /* ---------- input ---------- */
   function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H, t: performance.now() }; }
-  cv.addEventListener('pointerdown', function (e) { if (!S || !S.running) return; e.preventDefault(); swiping = true; swipeId++; swipeHits = 0; lastPt = pt(e); trail = [lastPt]; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+  cv.addEventListener('pointerdown', function (e) {
+    if (!S || !S.running) return; e.preventDefault();
+    if (S.game) { try { cv.setPointerCapture(e.pointerId); } catch (x) {} if (!S.paused && S.endT == null && S.game.down) S.game.down(S, pt(e), A); return; }
+    swiping = true; swipeId++; swipeHits = 0; lastPt = pt(e); trail = [lastPt]; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
   cv.addEventListener('pointermove', function (e) {
+    if (S && S.running && S.game) { e.preventDefault(); if (S.endT == null && S.game.move) S.game.move(S, pt(e), A); return; }
     if (!swiping || !S || !S.running) return; e.preventDefault();
     var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     for (var i = 0; i < evs.length; i++) { var p = pt(evs[i]); if (lastPt) slice(lastPt.x, lastPt.y, p.x, p.y); lastPt = p; trail.push(p); if (trail.length > 24) trail.shift(); }
   });
-  function up() { if (swiping) endSwipe(); swiping = false; }
+  function up(e) {
+    if (S && S.game) { if (S.running && S.endT == null && S.game.up && e && e.clientX != null) S.game.up(S, pt(e), A); return; }
+    if (swiping) endSwipe(); swiping = false;
+  }
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') up(); });
+  document.addEventListener('keydown', function (e) {
+    if (!S || !S.running || !S.game || !S.game.key || S.endT != null || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return;
+    if (/^Arrow/.test(e.key)) e.preventDefault(); S.game.key(S, e.key, A);
+  });
   cv.addEventListener('touchmove', function (e) { if (S && S.running) e.preventDefault(); }, { passive: false });
 
   /* ---------- overlay screens ---------- */
   var q = new URLSearchParams(location.search), CH = null;
-  if (q.get('ch')) CH = { seed: parseInt(q.get('ch'), 10) >>> 0, s: Math.max(0, Math.min(MAXSCORE, parseInt(q.get('s'), 10) || 0)), n: (q.get('n') || '').replace(/[^\u0590-\u05FFa-zA-Z0-9 _-]/g, '').slice(0, 20) || (HE ? 'חבר' : 'a friend') };
+  if (q.get('ch')) CH = { seed: parseInt(q.get('ch'), 10) >>> 0, s: Math.max(0, Math.min(MAXSCORE, parseInt(q.get('s'), 10) || 0)), n: (q.get('n') || '').replace(/[^\u0590-\u05FFa-zA-Z0-9 _-]/g, '').slice(0, 20) || (HE ? 'חבר' : 'a friend'), g: (q.get('g') || '').replace(/[^a-z]/g, '').slice(0, 12) };
   function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
   function icon(n, cls) { var i = el('img', cls || 'gi'); i.src = BASE + 'assets/icons/' + n + '.webp'; i.alt = ''; return i; }
   function btn(txt, cls, fn, ic) { var b = el('button', 'kbtn ' + cls); b.type = 'button'; if (ic) b.appendChild(icon(ic)); b.appendChild(document.createTextNode(txt)); b.addEventListener('click', function () { sfx('pop', .5); fn(); }); return b; }
-  function fsOn() { if (!matchMedia('(max-width: 820px)').matches) return; box.classList.add('fs'); document.documentElement.classList.add('noscroll'); layout(); }
-  function fsOff() { box.classList.remove('fs'); document.documentElement.classList.remove('noscroll'); layout(); }
+  function fsOn() { if (!matchMedia('(max-width: 820px)').matches) return; box.classList.add('fs'); var hs = box.closest('.stop'); if (hs) hs.classList.add('fs-host'); document.documentElement.classList.add('noscroll'); layout(); }
+  function fsOff() { box.classList.remove('fs'); var hs = box.closest('.stop'); if (hs) hs.classList.remove('fs-host'); document.documentElement.classList.remove('noscroll'); layout(); }
   function menu(extra) {
     ov.innerHTML = ''; ov.hidden = false; music('music-menu'); window.KIDS_PLAYING = false;
-    var top = el('div', 'g-top');
+    var gm = curGame(), top = el('div', 'g-top');
     var sb = el('button', 'g-snd'); sb.type = 'button'; sb.setAttribute('data-snd', ''); sb.appendChild(icon(AU.on ? 'snd-on' : 'snd-off'));
     sb.setAttribute('aria-pressed', AU.on ? 'true' : 'false'); sb.setAttribute('aria-label', AU.on ? TX.sndOn : TX.sndOff); top.appendChild(sb);
     if (box.classList.contains('fs')) top.appendChild(btn(TX.close, 'g-x', function () { fsOff(); menu(); }));
     ov.appendChild(top);
     if (extra) { ov.appendChild(extra); }
     else {
-      var hero = el('div', 'g-hero'); hero.appendChild(icon('play', 'g-hero-ic'));
-      hero.appendChild(el('b', 'g-name', TX.title)); hero.appendChild(el('p', 'g-hint', TX.how1)); ov.appendChild(hero);
-      var leg = el('div', 'g-legend');
-      [['apple', TX.how2, 'ok'], ['soda', TX.how3, 'no']].forEach(function (r) { var d = el('span', 'g-leg ' + r[2]); var im = el('img'); im.src = BASE + 'assets/food/' + r[0] + '.webp'; im.alt = ''; d.appendChild(im); d.appendChild(document.createTextNode(r[1])); leg.appendChild(d); });
-      ov.appendChild(leg);
+      var hero = el('div', 'g-hero'), fr = el('img', 'g-hero-fr'); fr.src = SPRB + gm.friend + '.webp'; fr.alt = ''; hero.appendChild(fr);
+      hero.appendChild(el('b', 'g-name', gm.name[L])); hero.appendChild(el('p', 'g-hint', gm.rule[L]));
+      if (gm.goal) { var gl = el('span', 'g-goal'); gl.appendChild(icon('star', 'gi sm')); gl.appendChild(document.createTextNode(TX.goal(gm.goal))); hero.appendChild(gl); }
+      ov.appendChild(hero);
     }
     if (G.rounds >= DAILY) { var cap = el('div', 'g-cap'); cap.appendChild(el('b', null, TX.cap)); ov.appendChild(cap); return; }
-    // stage picker (stars unlock friends' stages)
-    var sts = el('div', 'g-stages'), stars = starCount();
-    STAGES.forEach(function (s, i) {
-      var open = stars >= s.need, b = el('button', 'g-stage' + (open ? '' : ' lock') + (i === (window.__kidsStage || 0) ? ' on' : '')); b.type = 'button';
-      var im = el('img'); im.src = SPRB + s.friend + '.webp'; im.alt = ''; b.appendChild(im); b.appendChild(el('span', null, s[L]));
-      if (!open) { b.disabled = true; var lk = el('small'); lk.appendChild(icon('lock', 'gi sm')); lk.appendChild(document.createTextNode(TX.locked + s.need)); lk.appendChild(icon('star', 'gi sm')); b.appendChild(lk); }
-      else b.addEventListener('click', function () { window.__kidsStage = i; sts.querySelectorAll('.g-stage').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); sfx('pop', .5); });
-      sts.appendChild(b);
+    // game picker: four different games, one board
+    var gp = el('div', 'g-games'); gp.setAttribute('role', 'group'); gp.setAttribute('aria-label', TX.pickGame);
+    GAMES.forEach(function (g) {
+      var b = el('button', 'g-game' + (g === gm ? ' on' : '')); b.type = 'button'; b.style.setProperty('--tint', g.tint); b.setAttribute('aria-pressed', g === gm ? 'true' : 'false');
+      var im = el('img'); im.src = SPRB + g.friend + '.webp'; im.alt = ''; b.appendChild(im); b.appendChild(el('span', null, (g.short || g.name)[L])); b.title = g.name[L];
+      b.addEventListener('click', function () { sfx('pop', .5); selectGame(g.id); });
+      gp.appendChild(b);
     });
-    ov.appendChild(sts);
+    ov.appendChild(gp);
+    // slicer stages (stars unlock friends' stages)
+    if (gm.builtin && !extra) {
+      var sts = el('div', 'g-stages'), stars = starCount();
+      STAGES.forEach(function (s, i) {
+        var open = stars >= s.need, b = el('button', 'g-stage' + (open ? '' : ' lock') + (i === (window.__kidsStage || 0) ? ' on' : '')); b.type = 'button';
+        var im = el('img'); im.src = SPRB + s.friend + '.webp'; im.alt = ''; b.appendChild(im); b.appendChild(el('span', null, s[L]));
+        if (!open) { b.disabled = true; var lk = el('small'); lk.appendChild(icon('lock', 'gi sm')); lk.appendChild(document.createTextNode(TX.locked + s.need)); lk.appendChild(icon('star', 'gi sm')); b.appendChild(lk); }
+        else b.addEventListener('click', function () { window.__kidsStage = i; sts.querySelectorAll('.g-stage').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); sfx('pop', .5); });
+        sts.appendChild(b);
+      });
+      ov.appendChild(sts);
+    }
     var row = el('div', 'g-row');
-    if (CH) row.appendChild(btn(TX.friend + CH.n, 'hi', function () { start(CH.seed, 'friend'); }));
+    if (CH) row.appendChild(btn(TX.friend + CH.n, 'hi', function () { if (CH.g) { window.__kidsGame = gameById(CH.g).id; } start(CH.seed, 'friend'); }));
     row.appendChild(btn(extra ? TX.again : TX.play, CH ? 'soft' : 'hi', function () { start((Math.random() * 4294967295) >>> 0, 'free'); }, extra ? null : 'play'));
-    row.appendChild(btn(TX.weekly, 'soft', function () { start(hash('week:' + weekKey()), 'weekly'); }));
+    row.appendChild(btn(TX.weekly, 'soft', function () { start(hash('week:' + weekKey() + ':' + curGame().id), 'weekly'); }));
     ov.appendChild(row);
     var meta = el('p', 'g-meta', TX.best + ': ' + G.best + ' · ' + TX.left(DAILY - G.rounds)); ov.appendChild(meta);
     if (lsGet('optimal_kids_bonus', 0)) ov.appendChild(el('p', 'g-bonus', TX.bonusReady));
-    ov.appendChild(el('p', 'g-teaser', TX.teaser));
-    if (!(player() || {}).token) ov.appendChild(btn(TX.haveCode, 'ghost sm g-have', function () { restoreDialog(); }));
   }
-  function howto(cb) {
-    if (lsGet('optimal_kids_howto', 0)) { cb(); return; }
-    lsSet('optimal_kids_howto', 1);
-    ov.innerHTML = ''; ov.hidden = false; var c = el('div', 'g-how'); c.appendChild(el('b', 'g-name', TX.howT));
-    [['apple', TX.how2, 'ok'], ['soda', TX.how3, 'no'], ['broccoli', TX.how4, 'warn']].forEach(function (r) { var d = el('div', 'g-leg big ' + r[2]); var im = el('img'); im.src = BASE + 'assets/food/' + r[0] + '.webp'; im.alt = ''; d.appendChild(im); d.appendChild(el('b', null, r[1])); c.appendChild(d); });
-    c.appendChild(el('p', 'g-hint', TX.how1)); ov.appendChild(c);
-    var t = setTimeout(go, 3200); function go() { clearTimeout(t); ov.removeEventListener('pointerdown', go); cb(); }
-    ov.addEventListener('pointerdown', go);
+  // intro card: names the game and its one-line rule (once per game; the menu always shows the rule too)
+  function intro(gm, cb) {
+    var key = gm.builtin ? 'optimal_kids_howto' : 'optimal_kids_intro_' + gm.id;
+    if (lsGet(key, 0)) { cb(); return; }
+    lsSet(key, 1);
+    ov.innerHTML = ''; ov.hidden = false; var c = el('div', 'g-how');
+    var fr = el('img', 'g-how-fr'); fr.src = SPRB + gm.friend + '.webp'; fr.alt = ''; c.appendChild(fr);
+    c.appendChild(el('b', 'g-name', gm.name[L])); c.appendChild(el('p', 'g-rule', gm.rule[L]));
+    var leg = gm.legend || [['apple', TX.how2, 'ok'], ['soda', TX.how3, 'no'], ['broccoli', TX.how4, 'warn']];
+    var lw = el('div', 'g-legend');
+    leg.forEach(function (r) { var d = el('div', 'g-leg ' + r[2]); var im = el('img'); im.src = BASE + 'assets/food/' + r[0] + '.webp'; im.alt = ''; d.appendChild(im); d.appendChild(el('b', null, r[1][L] || r[1])); lw.appendChild(d); });
+    c.appendChild(lw);
+    c.appendChild(el('p', 'g-tap', TX.introGo)); ov.appendChild(c);
+    var t = setTimeout(go, 7000); function go() { clearTimeout(t); ov.removeEventListener('pointerdown', go); cb(); }
+    setTimeout(function () { ov.addEventListener('pointerdown', go); }, 350);
+  }
+  // before the very first run: invite the kid to type a name (can skip)
+  function askName(cb) {
+    if ((player() || {}).token || lsGet('optimal_kids_askname', 0)) { cb(); return; }
+    lsSet('optimal_kids_askname', 1);
+    ov.innerHTML = ''; ov.hidden = false;
+    var c = el('div', 'g-ask'), op = el('img', 'g-ask-opti'); op.src = SPRB + 'opti-wave.webp'; op.alt = ''; c.appendChild(op);
+    c.appendChild(el('b', 'g-ask-h', TX.preJoin));
+    c.appendChild(joinForm({ where: 'pregame', joined: function () { setTimeout(cb, 300); } }));
+    var skip = btn(TX.skip, 'ghost sm g-skip', cb); c.appendChild(skip);
+    ov.appendChild(c);
   }
   function start(seed, mode) {
     if (G.rounds >= DAILY) { menu(); return; }
     if (AU.on) auInit();
+    var gm = curGame();
     fsOn();
-    var go = function () { howto(run); };
-    if (needsGate()) gate(go); else go();
+    var go = function () { intro(gm, run); };
+    askName(function () { if (needsGate()) gate(go); else go(); });
     function run() {
-      ov.hidden = true; clearPools(); var list = unlockedStages();
-      S = newState(seed, mode, STAGES[window.__kidsStage || 0]); S.queue = []; trail = []; acc = 0; last = 0;
+      ov.hidden = true; clearPools(); trail = []; acc = 0; last = 0;
+      if (gm.builtin) { S = newState(seed, mode, STAGES[window.__kidsStage || 0]); S.queue = []; }
+      else S = newMini(seed, mode, gm);
       if (S.bonus) banner(TX.life);
       window.KIDS_PLAYING = true; music('music-play'); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
-      try { gtag('event', 'kids_game_start', { mode: mode }); } catch (e) {}
+      try { gtag('event', 'kids_game_start', { mode: mode, game: gm.id }); } catch (e) {}
     }
   }
 
@@ -553,6 +673,7 @@
   var SHORTS = window.KIDS_SHORTS || (HE ? HE_SHORTS : EN_SHORTS.concat(EN_LONG));
   var EP_FULL = window.KIDS_EP_FULL || (HE ? null : EN_LONG[0]); // TODO(Adi): Hebrew full-episode ids; HE button shows "soon" until then
   function isLong(id) { return LONG.indexOf(id) >= 0 || !!document.querySelector('.ticket[data-long][data-v="' + String(id).replace(/[^A-Za-z0-9_-]/g, '') + '"]'); }
+  function watchedToday() { return lsGet('optimal_kids_watch_day', '') === today(); }
   function needsGate() { return !window.KIDS_NO_GATE && G.rounds >= 1 && G.rounds % 2 === 1; }
   function pickShort() {
     var seen = lsGet('optimal_kids_watched', {}), lastId = lsGet('optimal_kids_lastvid', ''), pool = SHORTS.filter(function (v) { return v !== lastId; });
@@ -602,7 +723,7 @@
     return { stop: function () { clearInterval(tick); try { pl && pl.stopVideo && pl.stopVideo(); } catch (e) {} } };
   }
   window.kidsVideo = { play: playClip, pick: pickShort, shorts: SHORTS, markWatched: markWatched, isLong: isLong };
-  function markWatched(id) { var w = lsGet('optimal_kids_watched', {}); w[id] = 1; lsSet('optimal_kids_watched', w); lsSet('optimal_kids_lastvid', id); }
+  function markWatched(id) { var w = lsGet('optimal_kids_watched', {}); w[id] = 1; lsSet('optimal_kids_watched', w); lsSet('optimal_kids_lastvid', id); lsSet('optimal_kids_watch_day', today()); }
   function gate(cb) {
     music(null); ov.innerHTML = ''; ov.hidden = false;
     var id = pickShort(), c = el('div', 'g-gate');
@@ -618,6 +739,8 @@
     else row.appendChild(el('span', 'soon', TX.fullEpSoon));
     c.appendChild(row); ov.appendChild(c);
     function unlock(perkOk) { playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); if (perkOk) { lsSet('optimal_kids_bonus', 1); perk.classList.add('got'); sfx('power'); } else perk.textContent = TX.gateFail; }
+    // already watched a clip to the end today: the clip is still offered (it gives the bonus heart), but Play is open right away
+    if (watchedToday()) { playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); }
     var ctl = playClip(host, id, function (info) { markWatched(id); unlock(true); episodeDone(id, info); try { gtag('event', 'kids_video_watched', { id: id, where: 'gate' }); } catch (e) {} }, function () { unlock(false); });
   }
   function factBonus() {
@@ -658,27 +781,30 @@
     }
     // nickname for the board
     var pl = player();
-    var stg = lsGet('optimal_kids_stages', {}), sid = stage().id; stg[sid] = Math.max(stg[sid] || 0, sc); lsSet('optimal_kids_stages', stg);
-    if (pl && pl.token) { submit(sc, card); sync(); } else card.appendChild(nickPicker(sc));
-    var st = stage(), fr = RIVALS.filter(function (r) { return r.img === st.friend; })[0];
-    var watch = el('a', 'kbtn soft sm', null); watch.href = EP_LINK; watch.appendChild(icon('play')); watch.appendChild(document.createTextNode(TX.watch(fr ? fr[L] : st[L])));
+    var stg = lsGet('optimal_kids_stages', {}), sid = S.game ? S.game.id : stage().id; stg[sid] = Math.max(stg[sid] || 0, sc); lsSet('optimal_kids_stages', stg);
+    if (S.game && S.game.goal && sc >= S.game.goal && addStar('g:' + S.game.id)) { card.appendChild(el('div', 'g-star', TX.goalGot)); sfx('star'); }
+    if (pl && pl.token) { submit(sc, card); sync(); } else card.appendChild(joinForm({ where: 'end', now: function () { submit(sc, null); } }));
+    var frImg = S.game ? S.game.friend : stage().friend, fr = RIVALS.filter(function (r) { return r.img === frImg; })[0];
+    var watch = el('a', 'kbtn soft sm', null); watch.href = EP_LINK; watch.appendChild(icon('play')); watch.appendChild(document.createTextNode(TX.watch(fr ? fr[L] : (S.game ? S.game.name[L] : stage()[L]))));
     watch.addEventListener('click', function () { lsSet('optimal_kids_bonus', 1); if (box.classList.contains('fs')) fsOff(); });
     card.appendChild(watch);
     var seed = S.seed; card.appendChild(btn(TX.share, 'ghost sm', function () { shareLink(seed, sc); }));
-    menu(card); loadLb();
-    try { gtag('event', 'kids_game_end', { mode: S.mode, score: sc }); } catch (e) {}
+    menu(card); loadLb(); paintHub();
+    try { gtag('event', 'kids_game_end', { mode: S.mode, score: sc, game: S.game ? S.game.id : 'catch' }); } catch (e) {}
   }
   var NAME_RE = /^[A-Za-z\u05D0-\u05EA]{2,12}$/, INIT_RE = /^[A-Za-z\u05D0-\u05EA]$/;
   var BLOCK = ['fuck','shit','bitch','dick','cock','pussy','cunt','slut','whore','porn','sex','nazi','hitler','kill','rape','penis','poop','stupid','idiot','dumb','loser','ugly','hate',
     'זונה','שרמוט','מניאק','זין','כוס','תחת','חרא','טמבל','מפגר','אידיוט','דביל','מטומטם','סתום','מכוער','נאצי','היטלר','למות','סקס','הומו','אפס','לוזר'];
   function nameOk(n) { var l = n.toLowerCase(); return NAME_RE.test(n) && !BLOCK.some(function (b) { return l.indexOf(b) >= 0; }); }
-  function nickPicker(sc) {
-    var w = el('div', 'g-nick'); w.appendChild(el('b', null, TX.nameAsk));
+  // one join form for every place a kid can join (after a game, before the first game, the header sheet)
+  function joinForm(opts) {
+    opts = opts || {};
+    var w = el('div', 'g-nick'); if (!opts.noTitle) w.appendChild(el('b', null, TX.nameAsk));
     var f = el('form', 'g-name-form'); f.noValidate = true;
-    var first = el('input', 'g-in'); first.type = 'text'; first.maxLength = 12; first.autocomplete = 'given-name'; first.placeholder = TX.namePh; first.setAttribute('aria-label', TX.namePh);
+    var first = el('input', 'g-in'); first.type = 'text'; first.maxLength = 12; first.autocomplete = 'given-name'; first.placeholder = TX.namePh; first.setAttribute('aria-label', TX.namePh); first.enterKeyHint = 'go';
     var init = el('input', 'g-in g-init'); init.type = 'text'; init.maxLength = 1; init.autocomplete = 'off'; init.placeholder = TX.initPh; init.setAttribute('aria-label', TX.initLabel);
     f.appendChild(first); f.appendChild(init); var go = el('button', 'kbtn hi sm', TX.join); go.type = 'submit'; f.appendChild(go); w.appendChild(f);
-    var msg = el('p', 'g-meta'); w.appendChild(msg);
+    var msg = el('p', 'g-meta'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite'); w.appendChild(msg);
     w.appendChild(el('small', null, TX.nameNote));
     var alt = el('div', 'g-alt'); var a = Math.floor(Math.random() * 16), n = Math.floor(Math.random() * 16), nick = el('b', 'g-nickname', nickOf(a, n)); alt.hidden = true;
     var arow = el('div', 'g-row');
@@ -693,20 +819,26 @@
       join(fn + (ini ? ' ' + ini.toUpperCase() + '.' : ''));
     });
     function join(name) {
-      msg.textContent = ''; 
+      msg.textContent = ''; go.disabled = true;
       rpc('kids_quick_join', { p_name: name, p_lang: L }).then(function (d) {
+        go.disabled = false;
         if (d && d.ok && d.token) {
-          lsSet('optimal_kids_player', { token: d.token, nick: d.nickname, quick: 1, code: d.code || '' }); w.innerHTML = ''; w.appendChild(el('b', 'g-ok', TX.joined(d.nickname)));
-          if (d.code) { var cl = el('p', 'g-code'); cl.appendChild(document.createTextNode(TX.codeIs + ' ')); cl.appendChild(el('b', null, d.code)); w.appendChild(cl); w.appendChild(el('small', null, TX.codeNote)); }
-          submit(sc, null); sfx('star'); ensureCode(); paintCode(); sync();
+          lsSet('optimal_kids_player', { token: d.token, nick: d.nickname, quick: 1, code: d.code || '' }); w.innerHTML = ''; w.classList.add('done');
+          w.appendChild(el('b', 'g-ok', TX.joined(d.nickname)));
+          if (d.code) { var cl = el('p', 'g-code'); cl.appendChild(document.createTextNode(TX.codeIs + ' ')); var cb = el('b', null, d.code); cb.dir = 'auto'; cl.appendChild(cb); w.appendChild(cl); w.appendChild(el('small', null, TX.saveCode)); }
+          sfx('star'); ensureCode(); paintCode(); paintPlayer(); sync(); loadLb();
+          try { gtag('event', 'kids_join', { where: opts.where || 'game' }); } catch (e) {}
+          if (opts.now) opts.now(d);
+          showCodeSoon(opts.joined ? function () { opts.joined(d, w); } : null);
         }
         else { msg.textContent = d && d.err === 'name' ? TX.nameBad : TX.joinOff; msg.className = 'g-meta'; }
-      }, function () { msg.textContent = TX.joinOff; msg.className = 'g-meta'; });
+      }, function () { go.disabled = false; msg.textContent = TX.joinOff; msg.className = 'g-meta'; });
     }
+    if (opts.focus) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) {} }, 60);
     return w;
   }
   function shareLink(seed, sc) {
-    var pl = player(), u = new URL(location.href.split('#')[0]); u.search = ''; u.searchParams.set('ch', seed); u.searchParams.set('s', sc); if (pl && pl.nick) u.searchParams.set('n', pl.nick); u.hash = 'game';
+    var pl = player(), u = new URL(location.href.split('#')[0]); u.search = ''; u.searchParams.set('ch', seed); u.searchParams.set('s', sc); u.searchParams.set('g', curGame().id); if (pl && pl.nick) u.searchParams.set('n', pl.nick); u.hash = 'game';
     var txt = TX.shareTxt + sc;
     if (navigator.share) { navigator.share({ title: TX.title, text: txt, url: u.toString() }).catch(function () {}); return; }
     try { navigator.clipboard.writeText(txt + ' ' + u.toString()).then(function () { var c = ov.querySelector('.g-card'); if (c) c.appendChild(el('p', 'g-meta', TX.copied)); }); } catch (e) {}
@@ -792,7 +924,7 @@
   }
   function ensureCode() {
     var pl = player(); if (!pl || !pl.token || pl.code) return;
-    rpc('kids_my_code', { p_token: pl.token, p_lang: L }).then(function (d) { var p2 = player(); if (d && d.ok && d.code && p2) { p2.code = d.code; lsSet('optimal_kids_player', p2); paintCode(); } }, function () {});
+    rpc('kids_my_code', { p_token: pl.token, p_lang: L }).then(function (d) { var p2 = player(); if (d && d.ok && d.code && p2) { p2.code = d.code; lsSet('optimal_kids_player', p2); paintCode(); refreshProfile(); if (codeWaiting) { var f = codeWaiting; codeWaiting = null; codeCard(f); } } }, function () {});
   }
   // episode/short/podcast watched to the end on this page: 1 star for a short, 3 for a full episode, once per video
   function episodeDone(id, info) {
@@ -819,23 +951,75 @@
     document.querySelectorAll('[data-havecode]').forEach(function (b) { b.hidden = has; });
   }
   function openCard(build) {
-    if (!codeOv) return; var card = codeOv.querySelector('.pcard'); card.innerHTML = '';
+    if (!codeOv) return; var card = codeOv.querySelector('.pcard'); card.innerHTML = ''; card.className = 'pcard codecard';
     var x = el('button', 'x', '\u00d7'); x.type = 'button'; x.setAttribute('aria-label', TX.close); x.addEventListener('click', closeCard); card.appendChild(x);
     build(card); codeOv.hidden = false; var f = card.querySelector('input,button.kbtn'); if (f) f.focus();
   }
-  function closeCard() { if (codeOv) codeOv.hidden = true; }
+  var cardAfter = null;   // runs once when the open card closes (x, backdrop, Escape or a button)
+  function closeCard() { if (codeOv) codeOv.hidden = true; var f = cardAfter; cardAfter = null; if (f) f(); }
   if (codeOv) { codeOv.addEventListener('click', function (e) { if (e.target === codeOv) closeCard(); }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCard(); }); }
-  function codeCard() {
-    var pl = player(); if (!pl || !pl.code) return;
+  // right after a kid joins: one big, clear "save your code" card (once per player; the code stays in the profile sheet)
+  function codeSeenKey(pl) { return 'optimal_kids_codeseen_' + String(pl.code || '').toLowerCase(); }
+  function codeCard(after, force) {
+    var pl = player();
+    if (!pl || !pl.code || (!force && lsGet(codeSeenKey(pl), 0))) { if (after) after(); return false; }
     openCard(function (c) {
-      c.appendChild(icon('star', 'cc-ic')); c.appendChild(el('h3', null, TX.myCode));
-      var code = el('div', 'cc-code', pl.code); code.dir = 'auto'; c.appendChild(code); c.appendChild(el('p', null, TX.codeNote));
-      var acts = el('div', 'acts'), cp = btn(TX.copy, 'teal', function () {
-        var done = function () { cp.lastChild.textContent = TX.copiedCode; };
-        try { navigator.clipboard.writeText(pl.code).then(done, done); } catch (e) { done(); }
-      });
-      acts.appendChild(cp); c.appendChild(acts);
+      c.classList.add('savecode');
+      var op = el('img', 'sc-opti'); op.src = SPRB + 'opti-magnify.webp'; op.alt = ''; c.appendChild(op);
+      c.appendChild(el('h3', null, TX.saveCodeH));
+      var code = el('div', 'cc-code sc-code', pl.code); code.dir = 'auto'; c.appendChild(code);
+      var ways = el('div', 'sc-ways');
+      // way 1: screenshot or copy
+      var w1 = el('div', 'sc-way w1'), n1 = el('span', 'sc-n', '1'); w1.appendChild(n1);
+      var b1 = el('div', 'sc-body'); var t1 = el('b', null); var ci = el('i', 'ph-fill ph-camera'); ci.setAttribute('aria-hidden', 'true'); t1.appendChild(ci); t1.appendChild(document.createTextNode(TX.way1)); b1.appendChild(t1);
+      var cp = btn(TX.copy, 'teal sm', function () { var done = function () { cp.lastChild.textContent = TX.copiedCode; }; try { navigator.clipboard.writeText(pl.code).then(done, done); } catch (e) { done(); } });
+      b1.appendChild(cp); w1.appendChild(b1); ways.appendChild(w1);
+      // way 2: a parent types an email and we send the code (parent signup, source kids_code, linked to this player)
+      var w2 = el('div', 'sc-way w2'), n2 = el('span', 'sc-n', '2'); w2.appendChild(n2);
+      var b2 = el('div', 'sc-body'); var t2 = el('b', null); var pi = el('i', 'ph-fill ph-envelope-simple'); pi.setAttribute('aria-hidden', 'true'); t2.appendChild(pi); t2.appendChild(document.createTextNode(TX.way2)); b2.appendChild(t2);
+      if (lsGet('optimal_kids_parentmail', 0)) b2.appendChild(el('p', 'sc-sent', TX.mailSoon));
+      else {
+        var open = btn(TX.parentHere, 'soft sm', function () { open.remove(); b2.appendChild(parentMailForm(pl, function () { var s2 = c.querySelector('.sc-done'); if (s2) s2.focus(); })); }, null);
+        b2.appendChild(open);
+      }
+      w2.appendChild(b2); ways.appendChild(w2); c.appendChild(ways);
+      var acts = el('div', 'acts'); var done = btn(TX.savedIt, 'hi sc-done', closeCard); acts.appendChild(done); c.appendChild(acts);
+      c.appendChild(el('small', 'sc-later', TX.codeLater));
     });
+    lsSet(codeSeenKey(pl), 1); cardAfter = after || null;
+    try { gtag('event', 'kids_code_shown'); } catch (e) {}
+    return true;
+  }
+  // the parent's part of way 2. Only the parent fills this: email + consent. Uses the same signup as the parents corner.
+  function parentMailForm(pl, onDone) {
+    var f = el('form', 'sc-pform'); f.noValidate = true;
+    f.appendChild(el('p', 'sc-forparent', TX.forParent));
+    var em = el('input', 'g-in sc-email'); em.type = 'email'; em.inputMode = 'email'; em.autocomplete = 'email'; em.maxLength = 120; em.dir = 'ltr'; em.placeholder = TX.parentEmailPh; em.setAttribute('aria-label', TX.parentEmailPh); f.appendChild(em);
+    var lb = el('label', 'sc-consent'), ck = el('input'); ck.type = 'checkbox'; lb.appendChild(ck); lb.appendChild(el('span', null, TX.parentConsent)); f.appendChild(lb);
+    var go = el('button', 'kbtn hi sm', TX.sendCode); go.type = 'submit'; f.appendChild(go);
+    var msg = el('p', 'sc-msg'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite'); f.appendChild(msg);
+    setTimeout(function () { try { em.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); msg.className = 'sc-msg';
+      var v = em.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { msg.textContent = TX.mailBad; msg.classList.add('bad'); em.focus(); return; }
+      if (!ck.checked) { msg.textContent = TX.consentNeed; msg.classList.add('bad'); return; }
+      if (!window.kidsSignup) { msg.textContent = TX.codeNet; msg.classList.add('bad'); return; }
+      go.disabled = true;
+      window.kidsSignup({ p_email: v, p_first_name: '', p_nickname: '', p_consent: true, p_lang: L, p_src: 'kids_code', p_token: pl.token }).then(function (d) {
+        go.disabled = false;
+        if (d && d.ok) { lsSet('optimal_kids_parentmail', 1); var ok = el('p', 'sc-sent', TX.mailSoon); f.replaceWith(ok); sfx('star'); try { gtag('event', 'kids_parent_signup', { src: 'kids_code' }); } catch (e) {} if (onDone) onDone(); return; }
+        msg.textContent = d && d.err === 'email' ? TX.mailBad : TX.codeNet; msg.classList.add('bad');
+      }, function () { go.disabled = false; msg.textContent = TX.codeNet; msg.classList.add('bad'); });
+    });
+    return f;
+  }
+  // show the code card as soon as the code is known (quick_join usually returns it; otherwise kids_my_code fills it in)
+  var codeWaiting = null;
+  function showCodeSoon(after) {
+    if ((player() || {}).code) { codeCard(after); return; }
+    codeWaiting = after || function () {}; ensureCode();
+    setTimeout(function () { if (codeWaiting) { var f = codeWaiting; codeWaiting = null; f(); } }, 4000);   // no code yet: never block the kid
   }
   function restoreDialog() {
     openCard(function (c) {
@@ -844,15 +1028,26 @@
       var inp = el('input', 'g-in cc-in'); inp.type = 'text'; inp.maxLength = 20; inp.autocomplete = 'off'; inp.spellcheck = false; inp.dir = 'auto'; inp.placeholder = TX.codePh; inp.setAttribute('aria-label', TX.myCode);
       var go = el('button', 'kbtn hi', TX.restoreBtn); go.type = 'submit'; f.appendChild(inp); f.appendChild(go); c.appendChild(f);
       var msg = el('p', 'cc-msg'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite'); c.appendChild(msg);
-      c.appendChild(el('small', 'cc-soon', TX.parentEmail));   // TODO(Adi): kids_restore_by_parent_email once it does more than say "soon"
+      // forgot the code: the parent gets every code by email (kids_restore_by_parent_email; says "soon" until sql/2026-12-28-kids-signup-source.sql runs)
+      var fp = el('details', 'cc-forgot'); var sm = el('summary', null, TX.forgotCode); fp.appendChild(sm);
+      var pf = el('form', 'cc-form'); pf.noValidate = true;
+      var pe = el('input', 'g-in cc-in'); pe.type = 'email'; pe.inputMode = 'email'; pe.autocomplete = 'email'; pe.dir = 'ltr'; pe.maxLength = 120; pe.placeholder = TX.parentEmailPh; pe.setAttribute('aria-label', TX.parentEmailPh);
+      var pg = el('button', 'kbtn soft sm', TX.sendCode); pg.type = 'submit'; pf.appendChild(pe); pf.appendChild(pg); fp.appendChild(pf);
+      var pm = el('p', 'cc-msg'); pm.setAttribute('role', 'status'); pm.setAttribute('aria-live', 'polite'); fp.appendChild(pm); c.appendChild(fp);
+      pf.addEventListener('submit', function (e) {
+        e.preventDefault(); var v = pe.value.trim(); pm.className = 'cc-msg';
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { pm.textContent = TX.mailBad; pm.classList.add('bad'); pe.focus(); return; }
+        pg.disabled = true;
+        rpc('kids_restore_by_parent_email', { p_email: v }).then(function (d) { pg.disabled = false; pm.textContent = d && d.ok ? TX.mailIfKnown : TX.parentEmail; }, function () { pg.disabled = false; pm.textContent = TX.parentEmail; });
+      });
       f.addEventListener('submit', function (e) {
         e.preventDefault(); var v = inp.value.trim(); if (!v) { inp.focus(); return; }
         go.disabled = true; msg.textContent = '';
         rpc('kids_restore', { p_code: v }).then(function (d) {
           go.disabled = false;
           if (d && d.ok && d.token) {
-            lsSet('optimal_kids_player', { token: d.token, nick: d.nickname, code: d.code || '' });
-            applyServer(d); loadLb(); SY.last = 0; sync(); sfx('star');
+            lsSet('optimal_kids_player', { token: d.token, nick: d.nickname, code: d.code || '' }); if (d.code) lsSet('optimal_kids_codeseen_' + String(d.code).toLowerCase(), 1);
+            applyServer(d); loadLb(); SY.last = 0; sync(); sfx('star'); paintPlayer();
             c.innerHTML = ''; c.appendChild(icon('star', 'cc-ic')); c.appendChild(el('h3', null, TX.restored(d.nickname)));
             var ok = btn(TX.close, 'hi', closeCard); var a = el('div', 'acts'); a.appendChild(ok); c.appendChild(a); ok.focus();
             if (!ov.hidden && !(S && S.running)) menu();
@@ -865,15 +1060,74 @@
     });
   }
   document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-code]')) codeCard();
+    if (e.target.closest('[data-code]')) codeCard(null, true);
     else if (e.target.closest('[data-havecode]')) restoreDialog();
   });
   window.kidsProgress = { sync: sync, episodeDone: episodeDone, restore: restoreDialog, local: localProgress };
   paintCode(); ensureCode(); if ((player() || {}).token) sync();
 
+  /* ---------- who am I: header chip + hero card, join sheet, profile sheet ---------- */
+  function paintPlayer() {
+    var pl = player(), has = !!(pl && pl.token), n = starCount();
+    document.querySelectorAll('[data-player]').forEach(function (b) {
+      var hero = b.hasAttribute('data-hero'); b.classList.toggle('joined', has);
+      var nm = b.querySelector('[data-pl-name]'), sh = b.querySelector('[data-pl-short]'), sub = b.querySelector('[data-pl-sub]'), st = b.querySelector('[data-pl-stars]'), ini = b.querySelector('[data-pl-ini]');
+      if (nm) nm.textContent = has ? (hero ? TX.hi(pl.nick) : pl.nick) : TX.chipJoin;
+      if (sh) sh.textContent = has ? pl.nick : TX.chipJoinShort;
+      if (sub) sub.textContent = has ? TX.heroMeSub : TX.heroJoinSub;
+      if (st) st.textContent = String(n);
+      if (ini) ini.textContent = has ? (pl.nick || '?').slice(0, 1) : '';
+      b.setAttribute('aria-label', has ? TX.myProfile + ': ' + pl.nick + ', ' + n + ' ' + TX.myStars : TX.chipJoin);
+    });
+  }
+  window.kidsPaintPlayer = paintPlayer;
+  function joinSheet() {
+    openCard(function (c) {
+      c.classList.add('joincard');
+      var op = el('img', 'jc-opti'); op.src = SPRB + 'opti-wave.webp'; op.alt = ''; c.appendChild(op);
+      c.appendChild(el('h3', null, TX.joinH)); c.appendChild(el('p', 'jc-p', TX.joinP));
+      c.appendChild(joinForm({ noTitle: true, focus: true, where: 'sheet', joined: function () {
+        function toGame() { var g = document.getElementById('game'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        if (codeOv.hidden || !c.isConnected || !c.querySelector('.g-nick')) { toGame(); return; }   // the code card already took the sheet's place
+        var a = el('div', 'acts'); a.appendChild(btn(TX.letsPlay, 'hi', function () { closeCard(); var g = document.getElementById('game'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 'play')); c.appendChild(a);
+      } }));
+      var hc = el('p', 'jc-have'); hc.appendChild(document.createTextNode(TX.haveCodeQ + ' '));
+      var lk = el('button', 'linkbtn', TX.haveCode); lk.type = 'button'; lk.addEventListener('click', restoreDialog); hc.appendChild(lk); c.appendChild(hc);
+    });
+  }
+  function profileSheet() {
+    var pl = player(); if (!pl || !pl.token) { joinSheet(); return; }
+    ensureCode();
+    var n = starCount();
+    openCard(function (c) {
+      c.classList.add('profcard');
+      var av = el('div', 'pf-av', (pl.nick || '?').slice(0, 1)); c.appendChild(av);
+      c.appendChild(el('h3', null, pl.nick));
+      var stats = el('div', 'pf-stats');
+      [['star', String(n), TX.myStars], ['gift', Math.min(n, 8) + '/8', TX.myStickers], ['trophy', String(G.best || 0), TX.best]].forEach(function (r) {
+        var d = el('div', 'pf-stat'); d.appendChild(icon(r[0], 'gi')); d.appendChild(el('b', null, r[1])); d.appendChild(el('span', null, r[2])); stats.appendChild(d);
+      });
+      c.appendChild(stats);
+      var strip = el('div', 'pf-stk');
+      STICKER_IDS.forEach(function (id, i) { var d = el('span', 'pf-s' + (i < n ? ' got' : '')), im = el('img'); im.src = SPRB + id + '.webp'; im.alt = ''; d.appendChild(im); if (i >= n) d.appendChild(icon('lock', 'lk')); strip.appendChild(d); });
+      c.appendChild(strip);
+      if (n >= 8 && window.kidsCert) { var ca = el('div', 'acts'); ca.appendChild(btn(TX.cert, 'hi sm', function () { closeCard(); window.kidsCert(); }, 'trophy')); c.appendChild(ca); }
+      var box2 = el('div', 'pf-code'); box2.appendChild(el('span', 'pf-code-k', TX.myCode));
+      var code = el('b', 'cc-code', pl.code || TX.codeWait); code.dir = 'auto'; if (!pl.code) code.classList.add('wait'); box2.appendChild(code);
+      if (pl.code) { var cp = btn(TX.copy, 'teal sm', function () { var done = function () { cp.lastChild.textContent = TX.copiedCode; }; try { navigator.clipboard.writeText(pl.code).then(done, done); } catch (e) { done(); } }); box2.appendChild(cp); }
+      box2.appendChild(el('p', 'pf-save', TX.saveCode)); c.appendChild(box2);
+      if (pl.code && !lsGet('optimal_kids_parentmail', 0)) { var pm2 = el('button', 'linkbtn pf-mail', TX.toParentMail); pm2.type = 'button'; pm2.addEventListener('click', function () { codeCard(null, true); }); c.appendChild(pm2); }
+      var other = el('button', 'linkbtn', TX.otherDevice); other.type = 'button'; other.addEventListener('click', restoreDialog); c.appendChild(other);
+    });
+  }
+  function refreshProfile() { if (codeOv && !codeOv.hidden && codeOv.querySelector('.profcard')) profileSheet(); }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-player]'); if (!b) return; e.preventDefault(); sfx('pop', .5); if ((player() || {}).token) profileSheet(); else joinSheet(); });
+  window.kidsArcade = { select: selectGame, games: GAMES.map(function (g) { return { id: g.id, name: g.name[L], rule: g.rule[L], friend: g.friend }; }), join: joinSheet, profile: profileSheet };
+  paintPlayer();
+
   /* ---------- QA hooks ---------- */
   window.OptiGame = {
-    start: function (seed, mode) { lsSet('optimal_kids_howto', 1); start(seed >>> 0, mode || 'free'); },
+    start: function (seed, mode, game) { lsSet('optimal_kids_howto', 1); lsSet('optimal_kids_askname', 1); GAMES.forEach(function (g) { lsSet('optimal_kids_intro_' + g.id, 1); }); if (game) window.__kidsGame = game; start(seed >>> 0, mode || 'free'); },
     state: function () { return S; }, items: function () { return ITEMS.filter(function (i) { return i.on; }); },
     step: function (n, d) { for (var i = 0; i < n && S && S.running; i++) { if (S.paused) nextStage(); update(STEP); } if (d !== false) draw(); },
     swipe: function (pts) { swipeId++; swipeHits = 0; var now = performance.now(); trail = pts.map(function (q, i) { return { x: q[0], y: q[1], t: now - (pts.length - i) * 12 }; }); for (var i = 1; i < pts.length; i++) slice(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]); lastPt = { x: pts[pts.length - 1][0], y: pts[pts.length - 1][1] }; endSwipe(); },
@@ -881,7 +1135,7 @@
   };
 
   window.addEventListener('resize', layout);
-  layout(); menu(); draw(); loadLb(); paintSnd();
+  layout(); if (!curGame().builtin) selectGame(curGame().id); menu(); draw(); loadLb(); paintSnd(); paintHub();
   // browsers allow audio only after a tap: start the remembered sound on the first one
   document.addEventListener('pointerdown', function first() { document.removeEventListener('pointerdown', first, true); if (AU.on) { auInit(); if (AU.ctx && AU.ctx.state === 'suspended') AU.ctx.resume(); music(AU.want || 'music-menu'); } }, true);
   if (CH) setTimeout(function () { box.scrollIntoView({ block: 'center' }); }, 300);

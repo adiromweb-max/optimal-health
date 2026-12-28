@@ -28,7 +28,9 @@
       card.querySelector('.ep').textContent = p.ep; card.querySelector('h3').textContent = p.name; card.querySelector('p').textContent = p.line;
       var acts = card.querySelector('.acts'); acts.innerHTML = '';
       if (p.riddle) { var a = document.createElement('a'); a.className = 'kbtn hi'; a.href = '#riddle'; a.textContent = D.t.toRiddle; a.addEventListener('click', close); acts.appendChild(a); }
-      var gm = document.createElement('a'); gm.className = 'kbtn teal'; gm.href = '#game'; gm.textContent = D.t.toGame; gm.addEventListener('click', function () { close(); if (p.stage != null) window.__kidsStage = p.stage; });
+      // each place opens its own game in the arcade (heart = Opti's Bus Race, liver = Sorting Line, kidneys = Filter, the rest = Opti Catch)
+      var gm = document.createElement('a'); gm.className = 'kbtn teal'; gm.href = '#game'; gm.textContent = D.t.toGame + ': ' + (D.games[p.game] || '');
+      gm.addEventListener('click', function () { close(); if (p.stage != null) window.__kidsStage = p.stage; if (window.kidsArcade) window.kidsArcade.select(p.game); });
       acts.appendChild(gm);
       var s = document.createElement('span'); s.className = 'soon'; s.textContent = D.t.soon; acts.appendChild(s);
       ov.hidden = false; card.querySelector('.x').focus();
@@ -66,6 +68,8 @@
     document.querySelectorAll('.slot').forEach(function (s, i) { s.classList.toggle('got', i < n); });
     var b = $('.progress .barx i'); if (b) b.style.width = Math.min(100, n / 8 * 100) + '%';
     var got = lsGet(KEY, {}); document.querySelectorAll('.place').forEach(function (p) { p.classList.toggle('done', p.dataset.i === '1' && !!got['1']); });
+    document.querySelectorAll('[data-cert]').forEach(function (b) { b.hidden = n < 8; });
+    if (window.kidsPaintPlayer) window.kidsPaintPlayer();
     if (n > shown) { if (window.KIDS_PLAYING) { pending = true; } else reveal(n); }
   }
   window.kidsPaintStars = paint;
@@ -76,6 +80,8 @@
     if (!s) return;
     rv.querySelector('.stk img').src = SPRB + s.img + '.webp'; rv.querySelector('h3').textContent = s.name;
     rv.querySelector('.lbl').textContent = n >= 8 ? D.t.allStickers : D.t.newSticker;
+    var cb = rv.querySelector('.rv-cert'); if (cb) cb.remove();
+    if (n >= 8) { cb = document.createElement('button'); cb.type = 'button'; cb.className = 'kbtn teal rv-cert'; cb.textContent = D.cert.open; cb.addEventListener('click', function () { hideReveal(); openCert(); }); rv.querySelector('.in').appendChild(cb); }
     rv.hidden = false; confetti(); snd('star'); rv.querySelector('.kbtn').focus();
     if (window.kidsProgress) window.kidsProgress.sync();   // every sticker unlock goes to the server
   }
@@ -141,6 +147,8 @@
     var mapIo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { buddy.classList.remove('on'); lastStop = null; } }, { threshold: .5 });
     mapIo.observe($('#map'));
   }
+  document.querySelectorAll('[data-game]').forEach(function (b) { b.addEventListener('click', function () { if (window.kidsArcade) window.kidsArcade.select(b.dataset.game); snd('pop'); var g = $('#gameBox'); if (g) g.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); });
+
   /* ---------- riddle ---------- */
   var fb = $('#fb');
   document.querySelectorAll('.opt').forEach(function (b) {
@@ -164,10 +172,8 @@
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = M.email; msg.classList.add('err'); f.email.focus(); return; }
       if (nick && !/^[a-zA-Z0-9\u05D0-\u05EA _-]{2,16}$/.test(nick)) { msg.textContent = M.nick; msg.classList.add('err'); f.nick.focus(); return; }
       if (!f.consent.checked) { msg.textContent = M.consent; msg.classList.add('err'); return; }
-      var K = 'sb_publishable_kzXi2Qrr3WZY2_f1b-KkQg_F8z-3WPE', lbl = sb.textContent; sb.disabled = true; sb.textContent = M.sending;
-      fetch('https://uxgdffvovqtntwjywlsk.supabase.co/rest/v1/rpc/kids_signup', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: K, Authorization: 'Bearer ' + K },
-        body: JSON.stringify({ p_email: em, p_first_name: f.first.value.trim(), p_nickname: nick, p_consent: true, p_lang: HE ? 'he' : 'en', p_src: 'kids-page' }) })
-        .then(function (r) { return r.json(); })
+      var lbl = sb.textContent; sb.disabled = true; sb.textContent = M.sending;
+      signup({ p_email: em, p_first_name: f.first.value.trim(), p_nickname: nick, p_consent: true, p_lang: HE ? 'he' : 'en', p_src: 'kids_updates' })
         .then(function (d) {
           sb.disabled = false; sb.textContent = lbl;
           if (d && d.ok) {
@@ -181,5 +187,114 @@
         .catch(function () { sb.disabled = false; sb.textContent = lbl; msg.textContent = M.net; msg.classList.add('err'); });
     });
   }
+  /* ---------- parent signup RPC. Every signup carries its source (kids_updates / kids_raffle) in p_src.
+     p_child / p_token exist only after sql/2026-12-28-kids-signup-source.sql; before that we retry without them. ---------- */
+  var SBK = 'sb_publishable_kzXi2Qrr3WZY2_f1b-KkQg_F8z-3WPE', SBU = 'https://uxgdffvovqtntwjywlsk.supabase.co/rest/v1/rpc/kids_signup';
+  function signup(body) {
+    function call(b) { return fetch(SBU, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SBK, Authorization: 'Bearer ' + SBK }, body: JSON.stringify(b) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }); }
+    return call(body).then(function (r) {
+      if (r.ok) return r.j;
+      if ('p_child' in body || 'p_token' in body) { var b2 = {}; for (var k in body) if (k !== 'p_child' && k !== 'p_token') b2[k] = body[k]; return call(b2).then(function (r2) { if (r2.ok) return r2.j; throw new Error('rpc'); }); }
+      throw new Error('rpc');
+    });
+  }
+  window.kidsSignup = signup;   // the save-your-code card in game.js (source kids_code)
+
+  /* ---------- raffle: a parent must sign up first ---------- */
+  var rOv = $('#raffleOv'), rf = $('#rfForm');
+  function openRaffle() { if (!rOv) return; rOv.hidden = false; snd('pop'); setTimeout(function () { try { rf.first.focus(); } catch (e) {} }, 80); try { gtag('event', 'kids_raffle_open'); } catch (e) {} }
+  function closeRaffle() { if (rOv) rOv.hidden = true; }
+  window.kidsRaffle = openRaffle;
+  document.querySelectorAll('[data-raffle]').forEach(function (c) { c.addEventListener('click', function (e) { if (e.target.closest('a')) return; openRaffle(); }); });
+  if (rOv) {
+    rOv.addEventListener('click', function (e) { if (e.target === rOv) closeRaffle(); });
+    rOv.querySelector('.x').addEventListener('click', closeRaffle);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeRaffle(); });
+    var rmsg = rf.querySelector('.sumsg'), rbtn = rf.querySelector('button[type=submit]');
+    rf.addEventListener('submit', function (ev) {
+      ev.preventDefault(); rmsg.className = 'sumsg';
+      var first = rf.first.value.trim(), em = rf.email.value.trim(), child = rf.child.value.trim();
+      function bad(t, el) { rmsg.textContent = t; rmsg.classList.add('err'); if (el) el.focus(); }
+      if (first.length < 2) return bad(D.raf.first, rf.first);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return bad(M.email, rf.email);
+      if (child && !/^[A-Za-z\u05D0-\u05EA]{2,12}$/.test(child)) return bad(D.raf.child, rf.child);
+      if (!rf.consent.checked) return bad(M.consent);
+      var lbl = rbtn.textContent; rbtn.disabled = true; rbtn.textContent = M.sending;
+      signup({ p_email: em, p_first_name: first, p_nickname: '', p_consent: true, p_lang: HE ? 'he' : 'en', p_src: 'kids_raffle', p_child: child })
+        .then(function (d) {
+          rbtn.disabled = false; rbtn.textContent = lbl;
+          if (d && d.ok) { rmsg.textContent = D.raf.ok; rmsg.classList.add('ok'); lsSet('optimal_kids_raffle', { at: Date.now(), child: child }); rf.reset(); try { gtag('event', 'kids_raffle_signup'); } catch (e) {} return; }
+          bad((d && M[d.err]) || M.net);
+        })
+        .catch(function () { rbtn.disabled = false; rbtn.textContent = lbl; bad(M.net); });
+    });
+  }
+
+  /* ---------- certificate: opens when all 8 stickers are collected ---------- */
+  var cOv = $('#certOv'), C = D.cert;
+  function certName() { var r = lsGet('optimal_kids_raffle', null), p = lsGet('optimal_kids_player', null); return lsGet('optimal_kids_certname', '') || (p && p.nick) || (r && r.child) || ''; }
+  function loadImg(src) { return new Promise(function (res) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; }); }
+  function drawCert(name) {
+    var cw = 1600, chh = 1130, c = document.createElement('canvas'); c.width = cw; c.height = chh; var x = c.getContext('2d');
+    var srcs = [SPRB + 'opti-cheer.webp'].concat(D.stickers.map(function (s) { return SPRB + s.img + '.webp'; }), [BASE + 'assets/icons/star.webp']);
+    var fontReady = document.fonts && document.fonts.load ? document.fonts.load("700 80px Fredoka") : Promise.resolve();
+    return Promise.all([Promise.all(srcs.map(loadImg)), fontReady.catch(function () {})]).then(function (r) {
+      var im = r[0], F = "'Fredoka','Rubik',sans-serif", F2 = "'Rubik','Fredoka',sans-serif";
+      x.direction = HE ? 'rtl' : 'ltr';
+      var g = x.createLinearGradient(0, 0, cw, chh); g.addColorStop(0, '#FFE2DC'); g.addColorStop(1, '#D9F6F2'); x.fillStyle = g; x.fillRect(0, 0, cw, chh);
+      function rr(a, b, w, h, rad) { x.beginPath(); x.moveTo(a + rad, b); x.arcTo(a + w, b, a + w, b + h, rad); x.arcTo(a + w, b + h, a, b + h, rad); x.arcTo(a, b + h, a, b, rad); x.arcTo(a, b, a + w, b, rad); x.closePath(); }
+      x.fillStyle = '#FFFDF7'; rr(48, 48, cw - 96, chh - 96, 56); x.fill();
+      // soft confetti dots in the corners
+      var cols = ['#FF6B5B', '#FFC83D', '#19B5A5', '#8E7CFF', '#4CC45A'];
+      for (var i = 0; i < 46; i++) { var a = i * 2.39996, rad = 70 + (i * 37) % 160, cx = (i % 2 ? cw - 120 : 120) + Math.cos(a) * rad * .6, cy = (i % 4 < 2 ? 130 : chh - 130) + Math.sin(a) * rad * .45; x.globalAlpha = .55; x.fillStyle = cols[i % 5]; x.beginPath(); x.arc(cx, cy, 6 + (i % 3) * 3, 0, 6.283); x.fill(); }
+      x.globalAlpha = 1; x.textAlign = 'center';
+      if (im[0]) x.drawImage(im[0], cw / 2 - 105, 70, 210, 210 * im[0].naturalHeight / im[0].naturalWidth);
+      x.fillStyle = '#FF6B5B'; x.font = '700 84px ' + F; x.fillText(C.h, cw / 2, 380);
+      x.fillStyle = '#23305A'; var fs = 120; x.font = '700 ' + fs + 'px ' + F; while (x.measureText(name).width > cw - 360 && fs > 60) { fs -= 6; x.font = '700 ' + fs + 'px ' + F; }
+      x.fillStyle = '#FFF1C9'; var nw = Math.max(420, x.measureText(name || ' ').width + 120); rr(cw / 2 - nw / 2, 420, nw, fs + 56, (fs + 56) / 2); x.fill();
+      x.fillStyle = '#23305A'; x.fillText(name, cw / 2, 420 + fs + 12);
+      x.fillStyle = '#4A5680'; x.font = '500 50px ' + F2; x.fillText(C.line, cw / 2, 680);
+      var n = D.stickers.length, sz = 128, gap = 26, tw = n * sz + (n - 1) * gap, sx = cw / 2 - tw / 2;
+      for (i = 0; i < n; i++) { var s = im[i + 1], px = sx + i * (sz + gap); x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(px + sz / 2, 820, sz / 2 + 10, 0, 6.283); x.fill(); if (s) { var k = sz / Math.max(s.naturalWidth, s.naturalHeight); x.drawImage(s, px + sz / 2 - s.naturalWidth * k / 2, 820 - s.naturalHeight * k / 2, s.naturalWidth * k, s.naturalHeight * k); } }
+      var d = new Date(), ds = d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear();
+      x.font = '600 34px ' + F; x.fillStyle = '#0E8F83'; x.fillText(C.brand, cw / 2, 990); x.fillStyle = '#7A86A8'; x.font = '500 30px ' + F2; x.fillText(C.date + ': ' + ds, cw / 2, 1036);
+      return c;
+    });
+  }
+  function openCert() {
+    if (!cOv) return; var card = cOv.querySelector('.certcard'); card.innerHTML = '';
+    var xb = document.createElement('button'); xb.type = 'button'; xb.className = 'x'; xb.setAttribute('aria-label', HE ? 'סגירה' : 'Close'); xb.textContent = '\u00d7'; xb.addEventListener('click', closeCert); card.appendChild(xb);
+    var h = document.createElement('h3'); h.textContent = C.h; card.appendChild(h);
+    var prev = document.createElement('img'); prev.className = 'cert-prev'; prev.alt = C.h; card.appendChild(prev);
+    var lab = document.createElement('label'); lab.className = 'cert-name'; lab.textContent = C.name; var inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 20; inp.value = certName(); inp.className = 'g-in'; lab.appendChild(inp); card.appendChild(lab);
+    var acts = document.createElement('div'); acts.className = 'acts';
+    function mk(txt, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'kbtn ' + cls; b.textContent = txt; b.addEventListener('click', fn); acts.appendChild(b); return b; }
+    var canvas = null, t = 0;
+    function render() { lsSet('optimal_kids_certname', inp.value.trim()); return drawCert(inp.value.trim()).then(function (cv) { canvas = cv; prev.src = cv.toDataURL('image/png'); return cv; }); }
+    inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(render, 250); });
+    function blob() { return new Promise(function (res) { canvas.toBlob(res, 'image/png'); }); }
+    var fname = C.file + '.png';
+    mk(C.dl, 'hi sm', function () { var a = document.createElement('a'); a.href = prev.src; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); try { gtag('event', 'kids_cert', { act: 'download' }); } catch (e) {} });
+    mk(C.print, 'soft sm', function () { var pi = document.getElementById('certPrint') || document.body.appendChild(Object.assign(document.createElement('img'), { id: 'certPrint', alt: '' })); pi.src = prev.src; setTimeout(function () { window.print(); }, 150); });
+    if (navigator.canShare) mk(C.share, 'teal sm', function () { blob().then(function (b) { var f = new File([b], fname, { type: 'image/png' }); if (navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: C.h }).catch(function () {}); }); });
+    card.appendChild(acts);
+    var how = document.createElement('div'); how.className = 'cert-how';
+    var hp = document.createElement('p'); hp.textContent = C.how; how.appendChild(hp);
+    var links = document.createElement('div'); links.className = 'acts';
+    var ml = document.createElement('a'); ml.className = 'kbtn soft sm'; ml.textContent = C.mail; ml.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(C.subj) + '&body=' + encodeURIComponent(C.body + ' ' + (inp.value.trim() || '')); links.appendChild(ml);
+    inp.addEventListener('input', function () { ml.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(C.subj) + '&body=' + encodeURIComponent(C.body + ' ' + inp.value.trim()); });
+    if (C.waNum) { var wa = document.createElement('a'); wa.className = 'kbtn wa sm'; wa.textContent = C.wa; wa.href = 'https://wa.me/' + C.waNum + '?text=' + encodeURIComponent(C.subj); wa.target = '_blank'; wa.rel = 'noopener'; links.appendChild(wa); }
+    how.appendChild(links);
+    var em = document.createElement('p'); em.className = 'cert-mail'; em.dir = 'ltr'; em.textContent = C.email; how.appendChild(em);
+    if (!lsGet('optimal_kids_raffle', null)) { var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'linkbtn'; rb.textContent = C.needRaffle; rb.addEventListener('click', function () { closeCert(); openRaffle(); }); how.appendChild(rb); }
+    card.appendChild(how);
+    cOv.hidden = false; render(); try { gtag('event', 'kids_cert', { act: 'open' }); } catch (e) {}
+  }
+  function closeCert() { if (cOv) cOv.hidden = true; }
+  window.kidsCert = openCert;
+  if (cOv) { cOv.addEventListener('click', function (e) { if (e.target === cOv) closeCert(); }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCert(); }); }
+  document.querySelectorAll('[data-cert]').forEach(function (b) { b.addEventListener('click', openCert); });
+
   paint();
 })();

@@ -6,20 +6,26 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/op-kids"
 WA_LINK = "https://chat.whatsapp.com/LM3Ks2UarO40JZR4o8A4BL"   # parents' updates group (announcement-only)
 DAN_ON = False        # TODO(Dan): True only after Dr. Dan approves appearing on the kids page. False = nothing about Dan renders.
 RAFFLE_TERMS = False  # TODO(Adi): True once /kids/raffle-terms.html exists (the link would 404 until then)
+CERT_EMAIL = "marketing@a-web.co.il"   # where parents send the sticker certificate for the raffle
+CERT_WA = ""          # TODO(Adi): WhatsApp number in international form (9725...) to receive certificates; empty = no direct WhatsApp button (the share button still works)
+SITE = "https://optimal.a-webm.com"
 e = html.escape
 K, I = "/kids/", "/img-opti/hd/"
 
-# x,y = where the friend stands on the map (percent of the map); stage = game stage index
+# x,y = where the friend stands on the map (percent of the map); game = which arcade game the place opens
+# (catch = the slicer "Opti Catch", with stage = its stage index; bus/sorter/filter live in kids/minigames.js)
 PLACES = [
-  dict(x=81, y=80, img="opti-wave", icon="play", stage=None),
-  dict(x=14.5, y=37, img="friend-heart", stage=0, riddle=True),
-  dict(x=23, y=75, img="friend-sugar", stage=None),
-  dict(x=40.5, y=26, img="friend-liver", stage=1),
-  dict(x=66, y=38, img="friend-kidneys", stage=2),
-  dict(x=29, y=53, img="friend-sun", stage=3),
-  dict(x=54.5, y=51, img="friend-flame", stage=None),
-  dict(x=47.5, y=81, img="opti-meditate", stage=None),
+  dict(x=81, y=80, img="opti-wave", icon="play", game="catch", stage=0),
+  dict(x=14.5, y=37, img="friend-heart", game="bus", riddle=True),
+  dict(x=23, y=75, img="friend-sugar", game="catch", stage=0),
+  dict(x=40.5, y=26, img="friend-liver", game="sorter"),
+  dict(x=66, y=38, img="friend-kidneys", game="filter"),
+  dict(x=29, y=53, img="friend-sun", game="catch", stage=3),
+  dict(x=54.5, y=51, img="friend-flame", game="catch", stage=0),
+  dict(x=47.5, y=81, img="opti-meditate", game="catch", stage=0),
 ]
+GAME_IDS = ["catch", "bus", "sorter", "filter"]
+GAME_TINT = {"catch": "#FFD3DA", "bus": "#FFB3BE", "sorter": "#FFD7A6", "filter": "#B5E8FF"}   # same order as the arcade picker
 # cinema video ids per language (keep in sync with kids/game.js, which runs the player and the game gate)
 HE_SHORTS = ["Xiv6ebeGrrw", "yPoo4l8aBL4", "HG2XufhfLsA", "jsji1eLrfEU", "7XqAdTj5Ksg", "W5k9e_ky-bo"]  # Hebrew Opti shorts
 EN_SHORTS = []  # TODO(Adi): English Opti shorts (id, title) once uploaded to @optimal_health_il
@@ -32,8 +38,20 @@ LONG_IDS = {v for v, _ in EN_LONG}  # watched to the end = 3 stars (shorts = 1)
 STICKERS = ["opti-wave", "friend-heart", "friend-sugar", "friend-liver", "friend-kidneys", "friend-sun", "friend-flame", "opti-meditate"]
 
 T = {
-"he": dict(lang="he", dir="rtl", title="ארץ הגוף של אופטי | משחק, חידות ופרקים לילדים",
-  desc="מפה צבעונית של ארץ הגוף: הלב ברכבת הרים, הכבד במפעל בועות והכליות בפארק מים. משחק חיתוך, חידות, אלבום מדבקות ופרקים קצרים. חינם, מגיל 6 ומעלה.",
+"he": dict(lang="he", dir="rtl", title="ארץ הגוף של אופטי | 4 משחקים, חידות ופרקים לילדים",
+  desc="מפה צבעונית של ארץ הגוף עם 4 משחקים: מרוץ האוטובוס בלב, פס המיון בכבד, המסנן בכליות ואופטי תופס. חידות, מדבקות ופרקים קצרים. חינם, מגיל 6.",
+  og_locale="he_IL", brand="אופטימל",
+  chip_join="בוא נתחיל! איך קוראים לך?", chip_join_short="איך קוראים לך?", hero_join_sub="ככה נכנסים לטבלה ושומרים כוכבים",
+  games=[("opti-cheer","אופטי תופס","מחליקים וחותכים אוכל טוב. ממתקים? לא נוגעים!"),("friend-heart","המרוץ של אוטובוס אופטי","נוהגים בכבישי הגוף, אוספים נוסעים, עוקפים זבל ומשדרגים את האוטובוס"),
+         ("friend-liver","פס המיון של הכבד","גוררים כל דבר לסל הנכון לפני שהפס נגמר"),("friend-kidneys","המסנן של הכליות","מפוצצים את הלכלוך, נותנים למים הנקיים לעבור")],
+  games_h="4 משחקים, טבלה אחת", hub_best="השיא שלי", hub_play="שחקו", hub_new="חדש!",
+  raf_cta="להרשמת הורה להגרלה", raf_form_h="הרשמה להגרלה", raf_form_p="רק הורה נרשם. כשהילד אוסף את כל 8 המדבקות, שולחים לנו את התעודה ונכנסים להגרלה.",
+  raf_steps=["ההורה נרשם כאן","הילד אוסף 8 מדבקות","ההורה שולח את התעודה"], raf_first="השם הפרטי של ההורה", raf_child="השם הפרטי של הילד (לא חובה)",
+  raf_consent="אני ההורה, בן או בת 18 ומעלה, ומסכים/ה לקבל מאופטימל מיילים על הסדרה ועל ההגרלה. אפשר להסיר את עצמי בכל עת.",
+  raf_note="את התעודה ההורה שולח אלינו במייל או בוואטסאפ, אחרי שכל 8 המדבקות נאספו. היא נפתחת כאן בעמוד ברגע שהאלבום מתמלא.", raf_btn="נרשמים להגרלה",
+  raf=dict(ok="נרשמתם להגרלה! כשכל 8 המדבקות נאספות, שלחו לנו את התעודה.", first="כתבו את השם הפרטי של ההורה.", child="השם של הילד: רק שם פרטי באותיות."),
+  cert=dict(h="תעודת סוכן גוף", line="על איסוף כל 8 המדבקות בארץ הגוף של אופטי", name="השם על התעודה", dl="הורדה", print="הדפסה", share="שיתוף", mail="שליחה במייל",
+    how="ההורה שולח את התעודה במייל או בוואטסאפ, ונכנס להגרלה:", needRaffle="עוד לא נרשמתם? הורה נרשם להגרלה כאן", subj="תעודת סוכן גוף להגרלה", body="מצורפת התעודה של", date="תאריך", wa="שליחה בוואטסאפ", open="לתעודה שלי", brand="אופטימל · ארץ הגוף של אופטי", file="תעודת-סוכן-גוף"),
   canon="https://optimal.a-webm.com/kids/", alt="/en/kids/", alt_label="English", home="/",
   nav=[("#map","המפה"),("#cinema","קולנוע"),("#game","משחק"),("#album","מדבקות"),("#parents","להורים")],
   h1a="ברוכים הבאים ל", h1b="ארץ הגוף!", sub="פה הלב רוכב ברכבת הרים, הכבד מנקה עם בועות והכליות מחזיקות פארק מים. לחצו על מקום במפה ותצאו לדרך.",
@@ -54,7 +72,7 @@ T = {
   stickers=["אופטי","לבבי","הלבלב","כבדי","כליותי","שמשי","להבי הכבאי","אופטי החולם"],
   rid_label="חידה של הלב", rid_h="תחנה 3: חידה עם כוכב", rid_q="כשרצים מהר, מה הלב עושה?",
   rid_opts=[("פועם לאט יותר",False),("פועם מהר יותר",True),("הולך לישון",False)],
-  game_h="אופטי תופס", game_lead="מחליקים את האצבע וחותכים אוכל טוב. ממתקים? לא נוגעים! יש 3 לבבות. כמה תצליחו?",
+  game_h="דוכן המשחקים", game_lead="4 משחקים שונים, אחד לכל מקום במפה. בוחרים משחק, אוספים נקודות וכוכבים ועוקפים את החברים של אופטי.",
   board_h="השבוע", board_sub="הדמויות של אופטי משחקות גם. תעקפו אותן! מתאפס כל יום ראשון.", how_h="איך משחקים?",
   how=[("apple","חותכים פירות וירקות"),("soda","ממתקים ושתייה מתוקה: לא חותכים"),("goldcarrot","גזר זהב = פי 2 נקודות"),("stetho","סטטוסקופ = הזמן מאט")],
   album_h="האלבום שלי", album_lead="כל כוכב פותח מדבקה. 8 מדבקות = תעודת סוכן גוף!", locked="נעול", reveal_btn="איזה יופי!",
@@ -89,8 +107,20 @@ T = {
   arc_k="תחנה 2", shop_k="תחנה 4", say_cinema="ברוכים הבאים לקולנוע! מה רואים היום?", say_game="דוכן המשחקים! מי עוקף את לבבי?", say_riddle="חידה של הלב. אני יודע את התשובה, ששש...",
   say_album="חנות המדבקות! כל כוכב פותח מדבקה.", say_parents="פינה שקטה להורים. אני מחכה בצד.",
   sound="צליל", skip="דלג לתוכן"),
-"en": dict(lang="en", dir="ltr", title="Opti's Body Land | Game, riddles and episodes for kids",
-  desc="A colorful map of Body Land: the heart rides a roller coaster, the liver runs a bubble factory and the kidneys have a water park. Slicing game, riddles, sticker album and short episodes. Free, ages 6 and up.",
+"en": dict(lang="en", dir="ltr", title="Opti's Body Land | 4 games, riddles and episodes for kids",
+  desc="A colorful map of Body Land with 4 games: the Bus Race in the heart, the Liver Sorting Line, the Kidney Filter and Opti Catch. Riddles, stickers and short episodes. Free, ages 6+.",
+  og_locale="en_US", brand="Optimal",
+  chip_join="Let's start! What's your name?", chip_join_short="What's your name?", hero_join_sub="Get on the board and keep your stars",
+  games=[("opti-cheer","Opti Catch","Swipe to slice good food. Leave the sweets!"),("friend-heart","Opti's Bus Race","Drive the body's roads, pick up riders, dodge junk and upgrade your bus"),
+         ("friend-liver","Liver Sorting Line","Drag each item into the right bin before the belt ends"),("friend-kidneys","Kidney Filter","Pop the gunk, let the clean water through")],
+  games_h="4 games, one board", hub_best="My best", hub_play="Play", hub_new="New!",
+  raf_cta="Parent sign-up for the raffle", raf_form_h="Raffle sign-up", raf_form_p="Only a parent signs up. When your child collects all 8 stickers, send us the certificate and you're in the raffle.",
+  raf_steps=["A parent signs up here","Your child collects 8 stickers","The parent sends the certificate"], raf_first="Parent's first name", raf_child="Child's first name (optional)",
+  raf_consent="I am the parent, 18 or older, and I agree to receive emails from Optimal about the series and the raffle. I can unsubscribe anytime.",
+  raf_note="The parent sends us the certificate by email or WhatsApp once all 8 stickers are collected. It opens right here on the page when the album is full.", raf_btn="Enter the raffle",
+  raf=dict(ok="You're in! When all 8 stickers are collected, send us the certificate.", first="Please type the parent's first name.", child="Child's name: a first name in letters only."),
+  cert=dict(h="Body Agent Certificate", line="For collecting all 8 stickers in Opti's Body Land", name="Name on the certificate", dl="Download", print="Print", share="Share", mail="Send by email",
+    how="The parent sends the certificate by email or WhatsApp to enter the raffle:", needRaffle="Not signed up yet? A parent enters the raffle here", subj="Body Agent certificate for the raffle", body="Attached is the certificate of", date="Date", wa="Send on WhatsApp", open="My certificate", brand="Optimal · Opti's Body Land", file="body-agent-certificate"),
   canon="https://optimal.a-webm.com/en/kids/", alt="/kids/", alt_label="עברית", home="/en/",
   nav=[("#map","Map"),("#cinema","Cinema"),("#game","Game"),("#album","Stickers"),("#parents","Parents")],
   h1a="Welcome to ", h1b="Body Land!", sub="Here the heart rides a roller coaster, the liver cleans with bubbles and the kidneys run a water park. Tap a place on the map and off you go.",
@@ -111,7 +141,7 @@ T = {
   stickers=["Opti","Hearty","Pancreas Pal","Livey","Kidney Twins","Sunny","Blaze the firefighter","Dreamy Opti"],
   rid_label="Heart riddle", rid_h="Stop 3: a riddle with a star", rid_q="When you run fast, what does your heart do?",
   rid_opts=[("Beats slower",False),("Beats faster",True),("Goes to sleep",False)],
-  game_h="Opti Catch", game_lead="Swipe to slice good food. Sweets? Don't touch! You have 3 hearts. How far can you go?",
+  game_h="The Game Booth", game_lead="4 different games, one for each place on the map. Pick a game, collect points and stars, and pass Opti's friends.",
   board_h="This week", board_sub="Opti's characters play too. Pass them! Resets every Sunday.", how_h="How to play",
   how=[("apple","Slice fruit and veggies"),("soda","Sweets and sugary drinks: don't slice"),("goldcarrot","Golden carrot = double points"),("stetho","Stethoscope = slow motion")],
   album_h="My sticker album", album_lead="Every star unlocks a sticker. 8 stickers = a Body Agent certificate!", locked="Locked", reveal_btn="Awesome!",
@@ -151,8 +181,9 @@ T = {
 def page(L):
     t = dict(T[L]); he = L == "he"
     if not DAN_ON: t["faq"] = [(q, t["faq_med_nodan"]) if i == 2 else (q, a) for i, (q, a) in enumerate(t["faq"])]
-    data = dict(greet=t["greet"], t=t["t"], su=t["su"], pod=t["pod"],
-                places=[dict(x=p["x"], y=p["y"], img=p["img"], stage=p.get("stage"), riddle=p.get("riddle", False), name=n, ep=ep, line=line, hi=hi)
+    data = dict(greet=t["greet"], t=t["t"], su=t["su"], pod=t["pod"], raf=t["raf"], cert=dict(t["cert"], email=CERT_EMAIL, waNum=CERT_WA),
+                games={gid: name for gid, (_, name, _) in zip(GAME_IDS, t["games"])},
+                places=[dict(x=p["x"], y=p["y"], img=p["img"], stage=p.get("stage"), game=p["game"], riddle=p.get("riddle", False), name=n, ep=ep, line=line, hi=hi)
                         for p, (n, ep, line, hi) in zip(PLACES, t["places"])],
                 stickers=[dict(img=i, name=n) for i, n in zip(STICKERS, t["stickers"])])
     nav = "".join(f'<a href="{h}">{e(x)}</a>' for h, x in t["nav"])
@@ -162,7 +193,19 @@ def page(L):
         places += (f'<button type="button" class="place" data-i="{i}" style="left:{p["x"]}%;top:{p["y"]}%" aria-label="{e(n)}: {e(ep)}">'
                    f'<span class="ring" aria-hidden="true"></span><img class="fr" src="{src}" alt="" draggable="false"><span class="tag">{e(n)}</span></button>')
     opts = "".join(f'<button type="button" class="opt" data-ok="{1 if ok else 0}">{e(o)}</button>' for o, ok in t["rid_opts"])
-    how = "".join(f'<li><img src="{K}assets/food/{im}.webp" alt="">{e(x)}</li>' for im, x in t["how"])
+    hub = "".join(f'<li><button type="button" class="gcard" data-game="{gid}" style="--tint:{GAME_TINT[gid]}" aria-label="{e(nm)}: {e(rule)}">'
+                  f'<span class="gc-art"><img src="{I}{im}.webp" alt="" loading="lazy"></span>' + (f'<span class="gc-new">{e(t["hub_new"])}</span>' if gid == "bus" else "") +
+                  f'<span class="gc-t"><b>{e(nm)}</b><span>{e(rule)}</span></span>'
+                  f'<span class="gc-foot"><span class="gc-best"><img src="{K}assets/icons/trophy.webp" alt=""><span class="gc-bl">{e(t["hub_best"])}</span> <b data-best="{gid}">0</b></span><span class="gc-play">{e(t["hub_play"])}</span></span></button></li>'
+                  for gid, (im, nm, rule) in zip(GAME_IDS, t["games"]))
+    av = f'<span class="pc-av"><img src="{I}opti-cheer.webp" alt=""><span data-pl-ini></span></span>'
+    stars_pill = f'<span class="pc-st"><img src="{K}assets/icons/star.webp" alt=""><b data-pl-stars>0</b></span>'
+    page_ld = json.dumps({"@context": "https://schema.org", "@type": "WebPage", "@id": t["canon"] + "#page", "url": t["canon"], "name": t["title"], "description": t["desc"],
+        "inLanguage": t["lang"], "isPartOf": {"@type": "WebSite", "name": t["brand"], "url": SITE + t["home"]},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/kids/assets/map/map-1200.webp"},
+        "audience": {"@type": "PeopleAudience", "suggestedMinAge": 6},
+        "publisher": {"@type": "Organization", "name": "אופטימל", "alternateName": "Optimal", "url": SITE + "/", "logo": SITE + "/icons/apple-touch-icon.png"}}, ensure_ascii=False)
+    raf_steps = "".join(f'<li><span>{i+1}</span>{e(x)}</li>' for i, x in enumerate(t["raf_steps"]))
     tickets = "".join(f'<button type="button" class="ticket" role="listitem" data-v="{v}"' + (' data-long="1"' if v in LONG_IDS else '') + f' aria-label="{e(t["cin_watch"])} {i+1}' + (f': {e(vt)}" title="{e(vt)}' if vt else '') + f'"><img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="" loading="lazy"><span class="tk-n">{i+1}</span><span class="tk-seen">{e(t["cin_seen"])}</span></button>' for i, (v, vt) in enumerate(VIDEOS[L]))
     pod_html = (f'<div class="pod-shelf" id="podShelf" data-pod-shelf><h3>{e(t["pod_h"])}</h3>'
                 f'<div class="pod-soon-card"><img src="{I}opti-meditate.webp" alt="" loading="lazy"><div><b>{e(t["pod"]["soon"])}</b><span>{e(t["pod"]["soonSub"])}</span></div></div></div>')
@@ -186,14 +229,17 @@ def page(L):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
 <link rel="canonical" href="{t['canon']}">
-<link rel="alternate" hreflang="he" href="https://optimal.a-webm.com/kids/">
-<link rel="alternate" hreflang="en" href="https://optimal.a-webm.com/en/kids/">
-<meta property="og:type" content="website"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}">
-<meta property="og:url" content="{t['canon']}"><meta property="og:image" content="https://optimal.a-webm.com/kids/assets/map/map-1200.webp">
+<link rel="alternate" hreflang="he" href="{SITE}/kids/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/kids/">
+<link rel="alternate" hreflang="x-default" href="{SITE}/kids/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{e(t['brand'])}"><meta property="og:locale" content="{t['og_locale']}">
+<meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}">
+<meta property="og:url" content="{t['canon']}"><meta property="og:image" content="{SITE}/kids/assets/map/map-1200.webp"><meta property="og:image:alt" content="{e(t['h1a'] + t['h1b'])}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(t['title'])}"><meta name="twitter:description" content="{e(t['desc'])}"><meta name="twitter:image" content="{SITE}/kids/assets/map/map-1200.webp">
 <meta name="theme-color" content="#BDEBFF">
 <link rel="icon" href="/icons/apple-touch-icon.png">
 <script src="/consent.js"></script>
@@ -204,6 +250,7 @@ def page(L):
 <link rel="preload" as="image" href="{K}assets/map/map-2400.webp" imagesrcset="{K}assets/map/map-1200.webp 1200w, {K}assets/map/map-2400.webp 2400w, {K}assets/map/map-3840.webp 3840w" imagesizes="(max-width:640px) 160vh, 100vw">
 <link rel="stylesheet" href="{K}kids.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<script type="application/ld+json">{page_ld}</script>
 <script type="application/ld+json">{faq_ld}</script>
 </head>
 <body>
@@ -211,13 +258,14 @@ def page(L):
 <header class="bar"><div class="wrap">
   <a class="logo" href="#map"><img src="{I}opti-cheer.webp" alt="">{'אופטימל' if he else 'Optimal'}</a>
   <nav aria-label="{'ניווט' if he else 'Navigation'}">{nav}</nav>
-  <div class="end"><button type="button" class="codechip" data-code hidden aria-label="{e(t['code_chip'])}"><img src="{K}assets/icons/star.webp" alt=""><span>{e(t['code_chip'])}</span></button><a class="parents-link" href="#parents">{e(t['nav'][4][1])}</a>{snd}<a class="langbtn" href="{t['alt']}" hreflang="{'en' if he else 'he'}">{t['alt_label']}</a></div>
+  <div class="end"><button type="button" class="pchip" data-player data-nosnippet aria-haspopup="dialog">{av}<span class="pc-t"><span class="lg" data-pl-name>{e(t['chip_join'])}</span><span class="sm" data-pl-short>{e(t['chip_join_short'])}</span></span>{stars_pill}</button><a class="parents-link" href="#parents">{e(t['nav'][4][1])}</a>{snd}<a class="langbtn" href="{t['alt']}" hreflang="{'en' if he else 'he'}">{t['alt_label']}</a></div>
 </div></header>
 <main id="main">
 <section class="world" id="map">
   <div class="welcome">
     <h1>{e(t['h1a'])}<span class="pop">{e(t['h1b'])}</span></h1>
     <p>{e(t['sub'])}</p>
+    <button type="button" class="hero-me" data-player data-hero data-nosnippet aria-haspopup="dialog">{av}<span class="hm-t"><b data-pl-name>{e(t['chip_join'])}</b><small data-pl-sub>{e(t['hero_join_sub'])}</small></span>{stars_pill}<span class="hm-go" aria-hidden="true"><i class="ph-fill ph-caret-{'left' if he else 'right'}"></i></span></button>
     <div class="chips"><a class="chip" href="#album"><img src="{K}assets/icons/star.webp" alt="">{e(t['chip_stars'])}: <b data-stars>0 / 8</b></a>
       <a class="chip" href="#cinema"><img src="{K}assets/icons/play.webp" alt="">{e(t['chip_watch'])}</a><a class="chip" href="#game"><img src="{K}assets/food/apple.webp" alt="">{e(t['chip_game'])}</a></div>
   </div>
@@ -252,13 +300,14 @@ def page(L):
   <picture class="scene"><source media="(max-width:700px)" srcset="{K}assets/scenes/arcade-1200.webp"><img src="{K}assets/scenes/arcade-2400.webp" alt="" loading="lazy"></picture>
   <div class="stop-in">
     <div class="sign center"><span class="sign-k">{e(t['arc_k'])}</span><h2>{e(t['game_h'])}</h2><p>{e(t['game_lead'])}</p></div>
+    <div class="hub-wrap"><h3 class="hub-h">{e(t['games_h'])}</h3><ul class="hub" data-hub>{hub}</ul></div>
     <div class="arcade-row">
       <div class="cabinet"><div class="marquee">{e(t['game_h'])}</div>
         <div class="gbox" id="gameBox"><canvas aria-label="{e(t['game_h'])}" role="img"></canvas><div class="gov" id="gameOv"></div></div>
         <div class="cab-base"><span></span><span></span><span></span></div></div>
-      <div class="prizeboard"><div class="pb-head"><img src="{K}assets/icons/trophy.webp" alt=""><div><h3>{e(t['board_h'])}</h3><p>{e(t['board_sub'])}</p></div></div>
+      <div class="prizeboard" data-nosnippet><div class="pb-head"><img src="{K}assets/icons/trophy.webp" alt=""><div><h3>{e(t['board_h'])}</h3><p>{e(t['board_sub'])}</p></div></div>
         <ol class="lb" data-lb></ol><p class="lbme" data-lbme role="status" aria-live="polite"></p><button type="button" class="kbtn ghost sm havecode" data-havecode hidden>{e(t['have_code'])}</button>
-        <ul class="howto">{how}</ul></div>
+        </div>
     </div>
   </div>
   <img class="cast c-heart" src="{I}friend-heart.webp" alt="" loading="lazy">
@@ -281,6 +330,7 @@ def page(L):
     <div class="sign"><span class="sign-k">{e(t['shop_k'])}</span><h2>{e(t['album_h'])}</h2><p>{e(t['album_lead'])}</p></div>
     <div class="openbook"><div class="page l">{slots_a}</div><div class="page r">{slots_b}</div></div>
     <div class="progress"><img src="{K}assets/icons/star.webp" alt=""><span data-stars>0 / 8</span><span class="barx"><i></i></span><img src="{K}assets/icons/gift.webp" alt=""></div>
+    <button type="button" class="kbtn hi certbtn" data-cert hidden><img class="gi" src="{K}assets/icons/trophy.webp" alt="">{e(t['cert']['open'])}</button>
     <div class="printable"><img class="pin" src="{K}assets/icons/star.webp" alt=""><b>{e(t['sheet_h'])}</b><span>{e(t['sheet_lead'])}</span><em>{e(t['sheet_btn'])}</em><img class="pv" src="{I}opti-magnify.webp" alt="" loading="lazy"></div>
   </div>
   <img class="cast c-sugar" src="{I}friend-sugar.webp" alt="" loading="lazy">
@@ -304,7 +354,7 @@ def page(L):
         </form></div>
     </div>
     {dan_html}
-    <div class="raffle"><img src="{K}assets/icons/gift.webp" alt=""><div><h3>{e(t['raf_h'])}</h3><p>{e(t['raf_p'])}</p><span class="tbd">{e(t['raf_tbd'])}</span>{raf_link}</div></div>
+    <div class="raffle" data-raffle><img src="{K}assets/icons/gift.webp" alt=""><div><h3>{e(t['raf_h'])}</h3><p>{e(t['raf_p'])}</p><span class="tbd">{e(t['raf_tbd'])}</span>{raf_link}</div><button type="button" class="kbtn hi raf-cta" aria-haspopup="dialog">{e(t['raf_cta'])}</button></div>
     <div class="faq">{faq}</div>
     <div class="priv"><img src="{K}assets/icons/shield.webp" alt=""><div><b>{e(t['privacy_h'])}</b>{e(t['privacy'])} <a href="{t['privacy_href']}">{e(t['privacy_link'])}</a></div></div>
   </div>
@@ -312,10 +362,24 @@ def page(L):
 </main>
 <footer><div class="wrap row"><span>{e(t['foot'])}</span><span>{foot}</span></div></footer>
 <div class="buddy" id="buddy" aria-hidden="true"><div class="buddy-b"></div><img src="{I}opti-wave.webp" alt=""></div>
+<div class="card-ov" id="raffleOv" hidden><div class="pcard rafcard" role="dialog" aria-modal="true" aria-labelledby="rfH">
+  <button type="button" class="x" aria-label="{'סגירה' if he else 'Close'}">×</button><img class="rf-ic" src="{K}assets/icons/gift.webp" alt=""><h3 id="rfH">{e(t['raf_form_h'])}</h3><p>{e(t['raf_form_p'])}</p>
+  <ol class="rf-steps">{raf_steps}</ol>
+  <form class="suf" id="rfForm" novalidate>
+    <label>{e(t['raf_first'])}<input type="text" name="first" required autocomplete="given-name" maxlength="40"></label>
+    <label>{e(t['su_email'])}<input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="120" dir="ltr"></label>
+    <label>{e(t['raf_child'])}<input type="text" name="child" autocomplete="off" maxlength="12" spellcheck="false"></label>
+    <label class="chk"><input type="checkbox" name="consent" required><span>{e(t['raf_consent'])}</span></label>
+    <p class="childnote"><img src="{K}assets/icons/mail.webp" alt=""><span>{e(t['raf_note'])}</span></p>
+    <p class="childnote"><img src="{K}assets/icons/shield.webp" alt=""><span>{e(t['su_child'])} <a href="{t['privacy_href']}">{e(t['su_priv'])}</a></span></p>
+    <button class="kbtn hi" type="submit">{e(t['raf_btn'])}</button><p class="sumsg" role="status" aria-live="polite"></p>
+  </form></div></div>
+<div class="card-ov" id="certOv" hidden><div class="pcard certcard" role="dialog" aria-modal="true" aria-label="{e(t['cert']['h'])}"></div></div>
 <div class="card-ov" id="codeOv" hidden><div class="pcard codecard" role="dialog" aria-modal="true" aria-label="{e(t['code_chip'])}"></div></div>
 <div class="reveal" id="reveal" hidden><div class="in" role="dialog" aria-modal="true" aria-labelledby="rvH"><div class="stk"><img src="" alt=""></div><div class="lbl"></div><h3 id="rvH"></h3><button type="button" class="kbtn hi">{e(t['reveal_btn'])}</button></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script type="application/json" id="kidsData">{json.dumps(data, ensure_ascii=False)}</script>
+<script src="{K}minigames.js" defer></script>
 <script src="{K}game.js" defer></script>
 <script src="{K}kids.js" defer></script>
 <script src="{K}podcast.js" defer></script>
