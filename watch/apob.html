@@ -41,5 +41,18 @@ h1{font-size:22px;line-height:1.4;margin:20px 2px 8px}
   <a class="cta" href="/app/?utm_source=watch&utm_medium=video&utm_content=apob">בדוק איפה ה-ApoB שלך מול הטווח המיטבי</a>
   <div class="more">עוד פרקים בערוץ אופטימל: <a href="https://www.youtube.com/@optimal_il" rel="noopener">@optimal_il ביוטיוב ←</a></div>
 </main>
+<script>
+// רישום לחיצה מהמייל (A/B): נטען רק כשמגיעים עם פרמטרים מהסדרה
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var u = q.get('u'), s = q.get('s'), v = q.get('v') || '';
+    if (u && s && /^[0-9a-f-]{36}$/i.test(u)) {
+      new Image().src = 'https://uxgdffvovqtntwjywlsk.supabase.co/functions/v1/nurture-open?k=click&u=' +
+        encodeURIComponent(u) + '&s=' + encodeURIComponent(s) + '&v=' + encodeURIComponent(v) + '&t=' + Date.now();
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
