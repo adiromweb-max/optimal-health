@@ -1,14 +1,14 @@
--- Kids game: quick join with a generated nickname (28.12.2026). ADDITIVE, NOT YET APPLIED.
--- A child can appear on the weekly table right after a game with a nickname built only from fixed word lists
--- (adjective index + noun index). No free text, no email, no personal data. Free-text nicknames stay behind
--- the parent flow (kids_signup with email + consent).
--- Depends on 2026-12-28-kids-leaderboard.sql. Touches no table outside the kids_* set.
+-- Kids game: quick join with a first name (28.12.2026). ADDITIVE, NOT YET APPLIED (waiting for Adi's approval).
+-- Right after a game a child can appear on the weekly table with a first name (letters only, 2-12) and an
+-- optional last-name initial ("נבו א."), or with a funny nickname from the fixed generator ("גזר מהיר").
+-- No full surname, no email, no other personal data. Free-text nicknames stay behind the parent flow (kids_signup).
+-- Depends on 2026-12-28-kids-leaderboard.sql (kids_players, kids_nick_ok). Touches no table outside kids_*.
 
 -- 1. players created by quick join have no parent row
 alter table public.kids_players alter column parent_id drop not null;
 alter table public.kids_players add column if not exists quick boolean not null default false;
 
--- 2. word lists (must match WORDS in /kids/game.js, same order). Hebrew: noun + adjective (all masculine).
+-- 2. generator words (must match WORDS in /kids/game.js). Hebrew: noun + adjective.
 create or replace function public.kids_nick_words(p_lang text)
 returns jsonb language sql immutable as $$
   select case when p_lang = 'en' then jsonb_build_object(
@@ -20,20 +20,34 @@ returns jsonb language sql immutable as $$
   end;
 $$;
 
--- 3. quick join: indices in, token out
-create or replace function public.kids_quick_join(p_adj integer, p_noun integer, p_lang text default 'he')
-returns jsonb language plpgsql security definer set search_path = public as $$
-declare w jsonb := kids_nick_words(case when p_lang = 'en' then 'en' else 'he' end);
-  base text; nick text; n integer := 1; pl record;
+-- 3. is this name allowed? first name 2-12 letters (Hebrew or Latin) + optional " X." initial,
+--    or an exact generator nickname. Both also pass kids_nick_ok (blocklist).
+create or replace function public.kids_name_ok(p_name text, p_lang text)
+returns boolean language plpgsql immutable as $$
+declare n text := trim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g')); w jsonb; i int; j int;
 begin
-  if p_adj is null or p_noun is null or p_adj < 0 or p_adj > 15 or p_noun < 0 or p_noun > 15 then
-    return jsonb_build_object('ok', false, 'err', 'nick');
+  if n ~ '^[A-Za-zא-ת]{2,12}( [A-Za-zא-ת]\.)?$' then
+    return kids_nick_ok(replace(n, '.', ''));
   end if;
+  for lang in 0..1 loop
+    w := kids_nick_words(case when lang = 0 then 'he' else 'en' end);
+    for i in 0..15 loop for j in 0..15 loop
+      if n = (w->'noun'->>j) || ' ' || (w->'adj'->>i) or n = (w->'adj'->>i) || ' ' || (w->'noun'->>j) then return true; end if;
+    end loop; end loop;
+  end loop;
+  return false;
+end $$;
+
+-- 4. quick join: name in, token out. Duplicates get a number ("נבו 2", "נבו א. 2").
+drop function if exists public.kids_quick_join(integer, integer, text);
+create or replace function public.kids_quick_join(p_name text, p_lang text default 'he')
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare base text := trim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g')); nick text; n integer := 1; pl record;
+begin
+  if not kids_name_ok(base, p_lang) then return jsonb_build_object('ok', false, 'err', 'name'); end if;
   if (select count(*) from kids_players where quick and created_at > now() - interval '1 hour') >= 300 then
     return jsonb_build_object('ok', false, 'err', 'busy');
   end if;
-  base := case when p_lang = 'en' then (w->'adj'->>p_adj) || ' ' || (w->'noun'->>p_noun)
-               else (w->'noun'->>p_noun) || ' ' || (w->'adj'->>p_adj) end;
   nick := base;
   while exists (select 1 from kids_players where lower(nickname) = lower(nick)) loop
     n := n + 1;
@@ -44,5 +58,6 @@ begin
   return jsonb_build_object('ok', true, 'token', pl.token, 'nickname', pl.nickname);
 end $$;
 
-grant execute on function public.kids_quick_join(integer, integer, text) to anon, authenticated;
+grant execute on function public.kids_quick_join(text, text) to anon, authenticated;
 revoke all on function public.kids_nick_words(text) from public;
+revoke all on function public.kids_name_ok(text, text) from public;

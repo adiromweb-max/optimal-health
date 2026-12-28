@@ -48,7 +48,10 @@
     watch: function (n) { return 'צפו בפרק של ' + n + ' וקבלו לב בונוס'; }, bonusReady: 'לב בונוס מחכה לסיבוב הבא!',
     teaser: 'השבוע: שלב חדש בפארק המים', close: 'סגירה', you: 'אני', vs: 'נגד', win: 'ניצחת באתגר!', tie: 'תיקו!', lose: 'כמעט! נסו שוב',
     copied: 'הקישור הועתק', shareTxt: 'אתגר אותך באופטי תופס! הניקוד שלי: ', char: 'דמות',
-    lbEmpty: 'עוד אין שחקנים השבוע. היו הראשונים!', wow: 'וואו!', yes: 'יש!', goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל'
+    lbEmpty: 'עוד אין שחקנים השבוע. היו הראשונים!', wow: 'וואו!', yes: 'יש!', nameAsk: 'איך קוראים לך? ככה תופיעו בטבלה', namePh: 'שם פרטי', initPh: 'א.', initLabel: 'האות הראשונה של שם המשפחה (לא חובה)',
+    nameNote: 'רק שם פרטי ואות אחת לכל היותר, בלי שם משפחה. הטבלה מתאפסת כל שבוע.', nameBad: 'כותבים רק שם פרטי באותיות, 2 עד 12, ואפשר אות אחת לשם המשפחה.', orNick: 'או בוחרים כינוי מצחיק',
+    gateHi: 'רגע לפני שמשחקים! סרטון קצר שלי, ובסופו מקבלים לב נוסף.', perk: '+1 לב לסיבוב הזה', playNow: 'שחקו', watchNow: 'צפו', fullEp: 'צפו בפרק מלא וקבלו כוכב', fullEpSoon: 'פרק מלא: בקרוב',
+    gateFail: 'הסרטון לא נטען הפעם. אפשר לשחק!', goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל'
   } : {
     title: 'Opti Catch', play: "Let's play!", weekly: "This week's challenge", friend: 'Challenge from ', again: 'Play again', share: 'Challenge a friend',
     score: 'points', best: 'My best', cap: 'Great job! You played 8 rounds today. See you tomorrow!',
@@ -66,7 +69,10 @@
     watch: function (n) { return "Watch " + n + "'s episode for a bonus heart"; }, bonusReady: 'A bonus heart waits for your next round!',
     teaser: 'New this week: the water park stage', close: 'Close', you: 'Me', vs: 'vs', win: 'You won the challenge!', tie: 'A tie!', lose: 'So close! Try again',
     copied: 'Link copied', shareTxt: 'I challenge you to Opti Catch! My score: ', char: 'character',
-    lbEmpty: 'No players yet this week. Be the first!', wow: 'Wow!', yes: 'Yes!', goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start'
+    lbEmpty: 'No players yet this week. Be the first!', wow: 'Wow!', yes: 'Yes!', nameAsk: "What's your name? That's how you'll show on the board", namePh: 'First name', initPh: 'A.', initLabel: 'Last name initial (optional)',
+    nameNote: 'First name and one letter at most, no last name. The board resets every week.', nameBad: 'Just a first name in letters, 2 to 12, plus one optional initial.', orNick: 'Or pick a funny nickname',
+    gateHi: "Before we play! A short clip of mine, and at the end you get an extra heart.", perk: '+1 heart for this round', playNow: 'Play', watchNow: 'Watch', fullEp: 'Watch a full episode, get a star', fullEpSoon: 'Full episode: soon',
+    gateFail: "The clip didn't load this time. You can play!", goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start'
   };
 
   /* ---------- stages ---------- */
@@ -518,13 +524,75 @@
     if (G.rounds >= DAILY) { menu(); return; }
     if (AU.on) auInit();
     fsOn();
-    howto(function () {
+    var go = function () { howto(run); };
+    if (needsGate()) gate(go); else go();
+    function run() {
       ov.hidden = true; clearPools(); var list = unlockedStages();
       S = newState(seed, mode, STAGES[window.__kidsStage || 0]); S.queue = []; trail = []; acc = 0; last = 0;
       if (S.bonus) banner(TX.life);
       window.KIDS_PLAYING = true; music('music-play'); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
       try { gtag('event', 'kids_game_start', { mode: mode }); } catch (e) {}
+    }
+  }
+
+  /* ---------- "watch and play": a short Opti clip before every 2nd run (first run of the day is free) ---------- */
+  var SHORTS = window.KIDS_SHORTS || ['Xiv6ebeGrrw', 'yPoo4l8aBL4', 'HG2XufhfLsA', 'jsji1eLrfEU', '7XqAdTj5Ksg', 'W5k9e_ky-bo'];
+  var EP_FULL = window.KIDS_EP_FULL || null; // TODO(Adi): full-episode video ids; button shows "soon" until then
+  function needsGate() { return !window.KIDS_NO_GATE && G.rounds >= 1 && G.rounds % 2 === 1; }
+  function pickShort() {
+    var seen = lsGet('optimal_kids_watched', {}), lastId = lsGet('optimal_kids_lastvid', ''), pool = SHORTS.filter(function (v) { return v !== lastId; });
+    var fresh = pool.filter(function (v) { return !seen[v]; }); var list = fresh.length ? fresh : pool;
+    return list[Math.floor(Math.random() * list.length)];
+  }
+  var ytState = 0, ytWait = [];
+  function loadYT(cb) {
+    if (window.YT && window.YT.Player) { cb(true); return; }
+    ytWait.push(cb); if (ytState) return; ytState = 1;
+    var done = false, fin = function (ok) { if (done) return; done = true; ytState = ok ? 2 : 0; var w = ytWait; ytWait = []; w.forEach(function (f) { f(ok); }); };
+    var prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = function () { if (prev) try { prev(); } catch (e) {} fin(true); };
+    var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = function () { fin(false); }; document.head.appendChild(sc);
+    setTimeout(function () { fin(!!(window.YT && window.YT.Player)); }, 7000);
+  }
+  // generic player: tap-to-start, no controls, onEnd fires only on ENDED
+  function playClip(host, id, onEnd, onFail) {
+    host.innerHTML = ''; var frame = el('div', 'v-frame'), slot = el('div'); frame.appendChild(slot);
+    var cover = el('button', 'v-cover'); cover.type = 'button'; cover.setAttribute('aria-label', TX.watchNow);
+    var th = el('img'); th.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; th.alt = ''; cover.appendChild(th);
+    var pb = el('span', 'v-play'); pb.appendChild(icon('play')); pb.appendChild(document.createTextNode(TX.watchNow)); cover.appendChild(pb);
+    frame.appendChild(cover); host.appendChild(frame);
+    var pl = null, ended = false;
+    loadYT(function (ok) {
+      if (!ok) { onFail && onFail(); return; }
+      try {
+        pl = new YT.Player(slot, { videoId: id, width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com',
+          playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, iv_load_policy: 3, autoplay: 0 },
+          events: { onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING) cover.classList.add('gone');
+            if (e.data === YT.PlayerState.PAUSED) cover.classList.remove('gone');
+            if (e.data === YT.PlayerState.ENDED && !ended) { ended = true; cover.classList.remove('gone'); onEnd && onEnd(); }
+          }, onError: function () { onFail && onFail(); } } });
+      } catch (e) { onFail && onFail(); }
     });
+    cover.addEventListener('click', function () { sfx('pop', .5); if (pl && pl.playVideo) { pl.playVideo(); cover.classList.add('gone'); } });
+    return { stop: function () { try { pl && pl.stopVideo && pl.stopVideo(); } catch (e) {} } };
+  }
+  window.kidsVideo = { play: playClip, pick: pickShort, shorts: SHORTS, markWatched: markWatched };
+  function markWatched(id) { var w = lsGet('optimal_kids_watched', {}); w[id] = 1; lsSet('optimal_kids_watched', w); lsSet('optimal_kids_lastvid', id); }
+  function gate(cb) {
+    music(null); ov.innerHTML = ''; ov.hidden = false;
+    var id = pickShort(), c = el('div', 'g-gate');
+    var head = el('div', 'g-gate-head'), op = el('img', 'g-gate-opti'); op.src = SPRB + 'opti-wave.webp'; op.alt = ''; head.appendChild(op);
+    head.appendChild(el('div', 'g-gate-bubble', TX.gateHi)); c.appendChild(head);
+    var host = el('div', 'g-gate-video'); c.appendChild(host);
+    var perk = el('div', 'g-perk'); var hi = el('img'); hi.src = SPRB + 'friend-heart.webp'; hi.alt = ''; perk.appendChild(hi); perk.appendChild(document.createTextNode(TX.perk)); c.appendChild(perk);
+    var row = el('div', 'g-row'), playB = btn(TX.playNow, 'hi', function () { if (playB.disabled) return; ctl.stop(); cb(); }, 'play');
+    playB.disabled = true; playB.setAttribute('aria-disabled', 'true'); row.appendChild(playB);
+    if (EP_FULL) { var full = el('a', 'kbtn soft sm'); full.href = 'https://www.youtube.com/watch?v=' + EP_FULL; full.target = '_blank'; full.rel = 'noopener'; full.textContent = TX.fullEp;
+      full.addEventListener('click', function () { lsSet('optimal_kids_fullep_pending', EP_FULL); }); row.appendChild(full); }
+    else row.appendChild(el('span', 'soon', TX.fullEpSoon));
+    c.appendChild(row); ov.appendChild(c);
+    function unlock(perkOk) { playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); if (perkOk) { lsSet('optimal_kids_bonus', 1); perk.classList.add('got'); sfx('power'); } else perk.textContent = TX.gateFail; }
+    var ctl = playClip(host, id, function () { markWatched(id); unlock(true); try { gtag('event', 'kids_video_watched', { id: id, where: 'gate' }); } catch (e) {} }, function () { unlock(false); });
   }
   function factBonus() {
     S.paused = true; var st = stage(), qa = st.q, okFirst = S.R() < .5;
@@ -573,18 +641,38 @@
     menu(card); loadLb();
     try { gtag('event', 'kids_game_end', { mode: S.mode, score: sc }); } catch (e) {}
   }
+  var NAME_RE = /^[A-Za-z\u05D0-\u05EA]{2,12}$/, INIT_RE = /^[A-Za-z\u05D0-\u05EA]$/;
+  var BLOCK = ['fuck','shit','bitch','dick','cock','pussy','cunt','slut','whore','porn','sex','nazi','hitler','kill','rape','penis','poop','stupid','idiot','dumb','loser','ugly','hate',
+    'זונה','שרמוט','מניאק','זין','כוס','תחת','חרא','טמבל','מפגר','אידיוט','דביל','מטומטם','סתום','מכוער','נאצי','היטלר','למות','סקס','הומו','אפס','לוזר'];
+  function nameOk(n) { var l = n.toLowerCase(); return NAME_RE.test(n) && !BLOCK.some(function (b) { return l.indexOf(b) >= 0; }); }
   function nickPicker(sc) {
-    var w = el('div', 'g-nick'); w.appendChild(el('b', null, TX.nickAsk));
-    var a = Math.floor(Math.random() * 16), n = Math.floor(Math.random() * 16), name = el('div', 'g-nickname', nickOf(a, n));
-    var row = el('div', 'g-row');
-    row.appendChild(btn(TX.reroll, 'ghost sm', function () { a = Math.floor(Math.random() * 16); n = Math.floor(Math.random() * 16); name.textContent = nickOf(a, n); name.classList.remove('bump'); void name.offsetWidth; name.classList.add('bump'); }));
-    row.appendChild(btn(TX.join, 'hi sm', function () {
-      rpc('kids_quick_join', { p_adj: a, p_noun: n, p_lang: L }).then(function (d) {
+    var w = el('div', 'g-nick'); w.appendChild(el('b', null, TX.nameAsk));
+    var f = el('form', 'g-name-form'); f.noValidate = true;
+    var first = el('input', 'g-in'); first.type = 'text'; first.maxLength = 12; first.autocomplete = 'given-name'; first.placeholder = TX.namePh; first.setAttribute('aria-label', TX.namePh);
+    var init = el('input', 'g-in g-init'); init.type = 'text'; init.maxLength = 1; init.autocomplete = 'off'; init.placeholder = TX.initPh; init.setAttribute('aria-label', TX.initLabel);
+    f.appendChild(first); f.appendChild(init); var go = el('button', 'kbtn hi sm', TX.join); go.type = 'submit'; f.appendChild(go); w.appendChild(f);
+    var msg = el('p', 'g-meta'); w.appendChild(msg);
+    w.appendChild(el('small', null, TX.nameNote));
+    var alt = el('div', 'g-alt'); var a = Math.floor(Math.random() * 16), n = Math.floor(Math.random() * 16), nick = el('b', 'g-nickname', nickOf(a, n)); alt.hidden = true;
+    var arow = el('div', 'g-row');
+    arow.appendChild(btn(TX.reroll, 'ghost sm', function () { a = Math.floor(Math.random() * 16); n = Math.floor(Math.random() * 16); nick.textContent = nickOf(a, n); nick.classList.remove('bump'); void nick.offsetWidth; nick.classList.add('bump'); }));
+    arow.appendChild(btn(TX.join, 'teal sm', function () { join(nick.textContent); }));
+    alt.appendChild(nick); alt.appendChild(arow);
+    var toggle = btn(TX.orNick, 'ghost sm', function () { alt.hidden = !alt.hidden; });
+    w.appendChild(toggle); w.appendChild(alt);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var fn = first.value.trim().replace(/\s+/g, ''), ini = init.value.trim();
+      if (!nameOk(fn) || (ini && !INIT_RE.test(ini))) { msg.textContent = TX.nameBad; msg.className = 'g-meta bad'; first.focus(); return; }
+      join(fn + (ini ? ' ' + ini.toUpperCase() + '.' : ''));
+    });
+    function join(name) {
+      msg.textContent = ''; 
+      rpc('kids_quick_join', { p_name: name, p_lang: L }).then(function (d) {
         if (d && d.ok && d.token) { lsSet('optimal_kids_player', { token: d.token, nick: d.nickname, quick: 1 }); w.innerHTML = ''; w.appendChild(el('b', 'g-ok', TX.joined(d.nickname))); submit(sc, null); sfx('star'); }
-        else w.appendChild(el('p', 'g-meta', TX.joinOff));
-      }, function () { w.appendChild(el('p', 'g-meta', TX.joinOff)); });
-    }));
-    w.appendChild(name); w.appendChild(row); w.appendChild(el('small', null, TX.nickNote)); return w;
+        else { msg.textContent = d && d.err === 'name' ? TX.nameBad : TX.joinOff; msg.className = 'g-meta'; }
+      }, function () { msg.textContent = TX.joinOff; msg.className = 'g-meta'; });
+    }
+    return w;
   }
   function shareLink(seed, sc) {
     var pl = player(), u = new URL(location.href.split('#')[0]); u.search = ''; u.searchParams.set('ch', seed); u.searchParams.set('s', sc); if (pl && pl.nick) u.searchParams.set('n', pl.nick); u.hash = 'game';

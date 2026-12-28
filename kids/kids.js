@@ -98,6 +98,43 @@
     })(t0);
   }
 
+
+  /* ---------- cinema: tap a ticket, watch the clip; finishing it gives a bonus heart ---------- */
+  var cinema = $('#cinemaPlayer'), tickets = document.querySelectorAll('.ticket');
+  function paintSeen() { var w = lsGet('optimal_kids_watched', {}); tickets.forEach(function (t) { t.classList.toggle('seen', !!w[t.dataset.v]); }); }
+  function showClip(id, autoplayCover) {
+    if (!window.kidsVideo || !cinema) return;
+    tickets.forEach(function (t) { t.classList.toggle('on', t.dataset.v === id); });
+    window.kidsVideo.play(cinema, id, function () {
+      window.kidsVideo.markWatched(id); lsSet('optimal_kids_bonus', 1); paintSeen(); snd('power');
+      try { gtag('event', 'kids_video_watched', { id: id, where: 'cinema' }); } catch (e) {}
+    }, function () {});
+  }
+  tickets.forEach(function (t) { t.addEventListener('click', function () { snd('pop'); showClip(t.dataset.v); cinema.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); });
+  if (cinema && window.kidsVideo) { var io0 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { showClip(window.kidsVideo.pick()); io0.disconnect(); } }, { rootMargin: '300px' }); io0.observe(cinema); }
+  paintSeen();
+  // full episode watched on YouTube: when the child comes back, a star (only if the button was used)
+  document.addEventListener('visibilitychange', function () {
+    var ep = lsGet('optimal_kids_fullep_pending', ''); if (document.visibilityState !== 'visible' || !ep) return;
+    lsSet('optimal_kids_fullep_pending', ''); var st = lsGet(KEY, {}); if (!st['ep' + ep]) { st['ep' + ep] = 1; lsSet(KEY, st); paint(); }
+  });
+
+  /* ---------- travel buddy: Opti follows the journey and talks at each stop ---------- */
+  var buddy = $('#buddy'), bb = buddy && buddy.querySelector('.buddy-b'), lastStop = null, hideT = 0;
+  var stops = document.querySelectorAll('[data-say]');
+  if (buddy && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        if (!x.isIntersecting || x.target === lastStop) return; lastStop = x.target;
+        if (x.target.id === 'game' && innerWidth < 900) { buddy.classList.remove('on'); return; }
+        buddy.classList.add('on'); bb.textContent = x.target.dataset.say; bb.classList.add('show');
+        clearTimeout(hideT); hideT = setTimeout(function () { bb.classList.remove('show'); }, innerWidth < 700 ? 2600 : 4200);
+      });
+    }, { threshold: .35 });
+    stops.forEach(function (st) { io.observe(st); });
+    var mapIo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { buddy.classList.remove('on'); lastStop = null; } }, { threshold: .5 });
+    mapIo.observe($('#map'));
+  }
   /* ---------- riddle ---------- */
   var fb = $('#fb');
   document.querySelectorAll('.opt').forEach(function (b) {
