@@ -3,7 +3,9 @@
 Shared assets: /kids/kids.css, /kids/kids.js, /kids/game.js, /kids/assets/*, /img-opti/hd/*."""
 import json, html, sys, os
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/op-kids"
-WA_LINK = "#TODO-whatsapp-group-link"   # TODO(Adi): WhatsApp group link once the group exists
+WA_LINK = "https://chat.whatsapp.com/LM3Ks2UarO40JZR4o8A4BL"   # parents' updates group (announcement-only)
+DAN_ON = False        # TODO(Dan): True only after Dr. Dan approves appearing on the kids page. False = nothing about Dan renders.
+RAFFLE_TERMS = False  # TODO(Adi): True once /kids/raffle-terms.html exists (the link would 404 until then)
 e = html.escape
 K, I = "/kids/", "/img-opti/hd/"
 
@@ -24,6 +26,9 @@ EN_SHORTS = []  # TODO(Adi): English Opti shorts (id, title) once uploaded to @o
 EN_LONG = [("6iQ7ItV2Vd8", "Your Cholesterol Is Hiding Something: ApoB Explained"),
            ("BjJgIv3ooI4", "The Most Dangerous Word in Your Medical File")]  # long videos on @optimal_health_il (checked 2026-12-28)
 VIDEOS = {"he": [(v, None) for v in HE_SHORTS], "en": EN_SHORTS + EN_LONG}
+LONG_IDS = {v for v, _ in EN_LONG}  # watched to the end = 3 stars (shorts = 1)
+# "Opti's podcast" shelf is built in the browser from /podcast/episodes.json (kids/podcast.js), played by our own <audio> player.
+# Only listening on this page counts for stars (Spotify can't be tracked).
 STICKERS = ["opti-wave", "friend-heart", "friend-sugar", "friend-liver", "friend-kidneys", "friend-sun", "friend-flame", "opti-meditate"]
 
 T = {
@@ -56,7 +61,7 @@ T = {
   sheet_h="דף צביעה לכל פרק", sheet_lead="לצבוע, לפתור מבוך ולבצע משימה אחת קטנה. מדפיסים, צובעים, תולים על המקרר.",
   sheet_rows=[("friend-heart","צביעה","לצבוע את לבבי"),("opti-magnify","מבוך","לעזור לאופטי להגיע ללב"),("friend-sun","משימת היום","20 קפיצות ויד על החזה")], sheet_btn="הדף הראשון יעלה עם פרק 0",
   par_kicker="להורים", par_h="שקט, ברור, ובלי הפתעות", par_lead="הסדרה חינמית ומתאימה מגיל 6 ומעלה, לכל המשפחה. כאן כל מה שחשוב לדעת: איך מקבלים פרקים, מה נשמר ומי עומד מאחורי התוכן.",
-  wa_h="קבוצת ווטסאפ להורים", wa_items=["הודעה אחת לכל פרק חדש, עם קישור לצפייה ולחידה","לא יותר משתי הודעות בשבוע","המספר שלכם לא גלוי להורים האחרים"], wa_btn="מצטרפים לקבוצה", wa_todo="הקבוצה עוד לא נפתחה. הקישור יתווסף כאן בקרוב.",
+  wa_h="קבוצת ווטסאפ להורים", wa_items=["קבוצת עדכונים בלבד: רק אנחנו כותבים","הפרק החדש והאתגר השבועי","לא יותר משתי הודעות בשבוע"], wa_btn="הצטרפו לקבוצת העדכונים להורים", wa_note="קבוצת הודעות בלבד, עם הפרק החדש והאתגר השבועי.",
   su_h="עדכונים במייל", su_lead="פעם בשבוע: פרק חדש ודף פעילות. אפשר להפסיק בלחיצה.", su_email="המייל של ההורה", su_name="שם פרטי של ההורה (לא חובה)",
   su_nick="כינוי לילד בטבלה (לא חובה)", su_nick_hint="רק כינוי בדוי, לא שם אמיתי. רעיונות:", su_sugg=["כוכב הכליות","סופר לב","גל המים","אלוף הכבד","קפטן שמש"],
   su_consent="אני ההורה, בן או בת 18 ומעלה, ומסכים/ה לקבל מאופטימל מיילים על הסדרה. אפשר להסיר את עצמי בכל עת.",
@@ -66,6 +71,11 @@ T = {
     many="אפשר עד 5 כינויים לכל מייל.", busy="יש עומס כרגע. נסו שוב בעוד כמה דקות.", net="משהו לא עבד. נסו שוב בעוד רגע."),
   dan_h="התוכן נבנה בליווי קליני של ד\"ר דן קרת", dan_p="כל פרק, חידה ודף פעילות עוברים את ד\"ר דן קרת לפני שהם עולים. אופטי הוא הדמות של אופטימל, אפליקציה שעוזרת למבוגרים לעקוב אחרי בדיקות הדם לאורך שנים.",
   dan_cap="ד\"ר דן קרת · ליווי קליני של אופטימל", dan_link="להכיר את אופטימל",
+  opti_h="מי זה אופטי?", opti_p="אופטי הוא הדמות של אופטימל, אפליקציה שעוזרת למבוגרים לעקוב אחרי בדיקות הדם לאורך שנים.",
+  faq_med_nodan="הפרקים מלמדים מה הגוף עושה ומה עוזר לו, בשפה של ילדים. אין בהם מחלות, תרופות או אבחנות.",
+  code_chip="הקוד שלי", have_code="יש לי קוד", pod_h="הפודקאסט של אופטי", pod_soon="הפרק הראשון בקרוב",
+  pod=dict(soon="הפרק הראשון בקרוב", soonSub="בינתיים אפשר לצפות בפרקים בקולנוע", spotify="האזינו בספוטיפיי", youtube="צפו ביוטיוב", play="נגן", pause="השהה",
+    back="15 שניות אחורה", fwd="15 שניות קדימה", speed="מהירות", seek="מיקום בפרק", artist="אופטי", min="דק'", done="הקשבת עד הסוף", list="כל הפרקים", resume="ממשיכים מאיפה שעצרתם"),
   raf_h="הגרלה בסוף העונה", raf_p="ילד שאסף את כל 8 המדבקות? ההורה שולח צילום של התעודה ונכנס להגרלה. ההרשמה של ההורה בלבד.", raf_tbd="הפרסים ייקבעו ויפורסמו כאן בקרוב", raf_link="לתקנון ההגרלה", terms="/kids/raffle-terms.html",
   faq=[("לאיזה גיל זה מתאים?","מגיל 6 ומעלה, וזה נבנה כדי שכל המשפחה תצפה ותשחק יחד."),("כמה זה עולה?","כלום. הפרקים, החידות, המשחק ודפי הפעילות חינמיים."),
        ("האם יש בזה מידע רפואי?","הפרקים מלמדים מה הגוף עושה ומה עוזר לו, בשפה של ילדים. אין בהם מחלות, תרופות או אבחנות, וכל תוכן בנושא בריאות עובר את ד\"ר דן קרת."),
@@ -108,7 +118,7 @@ T = {
   sheet_h="A coloring page for every episode", sheet_lead="Color, solve a maze and do one small mission. Print, color, hang it on the fridge.",
   sheet_rows=[("friend-heart","Coloring","Color Hearty"),("opti-magnify","Maze","Help Opti reach the heart"),("friend-sun","Today's mission","20 jumps, then feel your heartbeat")], sheet_btn="The first page arrives with Episode 0",
   par_kicker="For parents", par_h="Calm, clear, no surprises", par_lead="The series is free and made for ages 6 and up, for the whole family. Here is what matters: how episodes arrive, what we keep and who is behind the content.",
-  wa_h="WhatsApp group for parents", wa_items=["One message per new episode, with watch and riddle links","No more than two messages a week","Other parents can't see your number"], wa_btn="Join the group", wa_todo="The group isn't open yet. The link will be added here soon.",
+  wa_h="WhatsApp group for parents", wa_items=["Announcement-only: only we post","The new episode and the weekly challenge","No more than two messages a week"], wa_btn="Join the parents' updates group", wa_note="Announcement-only, with the new episode and the weekly challenge.",
   su_h="Email updates", su_lead="Once a week: the new episode and activity sheet. Unsubscribe anytime.", su_email="Parent's email", su_name="Parent's first name (optional)",
   su_nick="Your child's nickname for the board (optional)", su_nick_hint="A made-up nickname only, not a real name. Ideas:", su_sugg=["KidneyStar","SuperHeart","WaterWave","LiverChamp","CaptainSun"],
   su_consent="I am the parent, 18 or older, and I agree to receive emails from Optimal about the series. I can unsubscribe anytime.",
@@ -118,6 +128,11 @@ T = {
     many="Up to 5 nicknames per email.", busy="It's busy right now. Please try again in a few minutes.", net="Something went wrong. Please try again in a moment."),
   dan_h="Made with clinical guidance from Dr. Dan Keret", dan_p="Every episode, riddle and activity sheet is reviewed by Dr. Dan Keret before it goes out. Opti is the character behind Optimal, an app that helps adults track their blood tests over the years.",
   dan_cap="Dr. Dan Keret · Optimal's clinical guidance", dan_link="Meet Optimal",
+  opti_h="Who is Opti?", opti_p="Opti is the character behind Optimal, an app that helps adults track their blood tests over the years.",
+  faq_med_nodan="The episodes teach what the body does and what helps it, in kids' language. No diseases, medicines or diagnoses.",
+  code_chip="My code", have_code="I have a code", pod_h="Opti's Podcast", pod_soon="The first episode is coming soon",
+  pod=dict(soon="The first episode is coming soon", soonSub="Meanwhile, the cinema has episodes to watch", spotify="Listen on Spotify", youtube="Watch on YouTube", play="Play", pause="Pause",
+    back="Back 15 seconds", fwd="Forward 15 seconds", speed="Speed", seek="Position in the episode", artist="Opti", min="min", done="Listened to the end", list="All episodes", resume="Picking up where you left off"),
   raf_h="End-of-season raffle", raf_p="Collected all 8 stickers? A parent sends a photo of the certificate and enters the raffle. Only the parent signs up.", raf_tbd="Prizes will be announced here soon", raf_link="Raffle terms", terms="/en/kids/raffle-terms.html",
   faq=[("What age is it for?","Ages 6 and up, and it's made for the whole family to watch and play together."),("How much does it cost?","Nothing. Episodes, riddles, the game and activity sheets are free."),
        ("Is there medical information in it?","The episodes teach what the body does and what helps it, in kids' language. No diseases, medicines or diagnoses, and all health content is reviewed by Dr. Dan Keret."),
@@ -125,7 +140,7 @@ T = {
        ("How much screen time?","Up to 8 rounds a day, then Opti says \"see you tomorrow\". No ads and no purchases."),
        ("What do you keep?","A first name or nickname and a weekly score. A parent who signs up gives an email and can ask for deletion anytime. No full last name, age, photo or city, and no chat between kids.")],
   privacy_h="Privacy", privacy="Riddles and the game work without signing up, and stars are saved in your browser. The board shows a first name (with at most a last-name initial) or a nickname, and a score. It resets every week.", privacy_link="Full privacy policy", privacy_href="/en/privacy.html#kids",
-  foot="© Optimal by A-WEB 2026 · General and educational, not medical advice.", foot_links=[("/terms.html","Terms"),("/privacy.html","Privacy"),("/accessibility.html","Accessibility")],
+  foot="© Optimal by A-WEB 2026 · General and educational, not medical advice.", foot_links=[("/en/terms.html","Terms"),("/en/privacy.html","Privacy"),("/en/accessibility.html","Accessibility")],
   cin_k="Stop 1", cin_h="Opti's Cinema", cin_p="Full episodes from Optimal. Pick a ticket, tap watch, enjoy.", cin_perk="Watch an episode to the end = a bonus heart in the game and a star",
   cin_full="Short clips: coming soon, right here", cin_watch="Episode", cin_seen="Watched",
   arc_k="Stop 2", shop_k="Stop 4", say_cinema="Welcome to the cinema! What are we watching?", say_game="The game booth! Who can pass Hearty?", say_riddle="A heart riddle. I know the answer, shhh...",
@@ -134,8 +149,9 @@ T = {
 }
 
 def page(L):
-    t = T[L]; he = L == "he"
-    data = dict(greet=t["greet"], t=t["t"], su=t["su"],
+    t = dict(T[L]); he = L == "he"
+    if not DAN_ON: t["faq"] = [(q, t["faq_med_nodan"]) if i == 2 else (q, a) for i, (q, a) in enumerate(t["faq"])]
+    data = dict(greet=t["greet"], t=t["t"], su=t["su"], pod=t["pod"],
                 places=[dict(x=p["x"], y=p["y"], img=p["img"], stage=p.get("stage"), riddle=p.get("riddle", False), name=n, ep=ep, line=line, hi=hi)
                         for p, (n, ep, line, hi) in zip(PLACES, t["places"])],
                 stickers=[dict(img=i, name=n) for i, n in zip(STICKERS, t["stickers"])])
@@ -147,7 +163,14 @@ def page(L):
                    f'<span class="ring" aria-hidden="true"></span><img class="fr" src="{src}" alt="" draggable="false"><span class="tag">{e(n)}</span></button>')
     opts = "".join(f'<button type="button" class="opt" data-ok="{1 if ok else 0}">{e(o)}</button>' for o, ok in t["rid_opts"])
     how = "".join(f'<li><img src="{K}assets/food/{im}.webp" alt="">{e(x)}</li>' for im, x in t["how"])
-    tickets = "".join(f'<button type="button" class="ticket" role="listitem" data-v="{v}" aria-label="{e(t["cin_watch"])} {i+1}' + (f': {e(vt)}" title="{e(vt)}' if vt else '') + f'"><img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="" loading="lazy"><span class="tk-n">{i+1}</span><span class="tk-seen">{e(t["cin_seen"])}</span></button>' for i, (v, vt) in enumerate(VIDEOS[L]))
+    tickets = "".join(f'<button type="button" class="ticket" role="listitem" data-v="{v}"' + (' data-long="1"' if v in LONG_IDS else '') + f' aria-label="{e(t["cin_watch"])} {i+1}' + (f': {e(vt)}" title="{e(vt)}' if vt else '') + f'"><img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="" loading="lazy"><span class="tk-n">{i+1}</span><span class="tk-seen">{e(t["cin_seen"])}</span></button>' for i, (v, vt) in enumerate(VIDEOS[L]))
+    pod_html = (f'<div class="pod-shelf" id="podShelf" data-pod-shelf><h3>{e(t["pod_h"])}</h3>'
+                f'<div class="pod-soon-card"><img src="{I}opti-meditate.webp" alt="" loading="lazy"><div><b>{e(t["pod"]["soon"])}</b><span>{e(t["pod"]["soonSub"])}</span></div></div></div>')
+    if DAN_ON:
+        dan_html = f'<div class="dan"><img src="{I}dr-dan.jpg" alt="{e(t["dan_cap"])}" width="92" height="92" loading="lazy"><div><b>{e(t["dan_h"])}</b><p>{e(t["dan_p"])}</p><small>{e(t["dan_cap"])}</small></div><a href="{t["home"]}">{e(t["dan_link"])}</a></div>'
+    else:
+        dan_html = f'<div class="dan opti-about"><img src="{I}opti-cheer.webp" alt="" width="92" height="92" loading="lazy"><div><b>{e(t["opti_h"])}</b><p>{e(t["opti_p"])}</p></div><a href="{t["home"]}">{e(t["dan_link"])}</a></div>'
+    raf_link = f'<p><a href="{t["terms"]}">{e(t["raf_link"])}</a></p>' if RAFFLE_TERMS else ''
     slot = lambda im, n: f'<div class="slot"><div class="st"><img class="s" src="{I}{im}.webp" alt="" loading="lazy"><img class="lk" src="{K}assets/icons/lock.webp" alt=""></div><b>{e(n)}</b></div>'
     pairs = list(zip(STICKERS, t["stickers"])); slots_a = "".join(slot(a, b) for a, b in pairs[:4]); slots_b = "".join(slot(a, b) for a, b in pairs[4:])
     slots = "".join(f'<div class="slot"><div class="st"><img class="s" src="{I}{im}.webp" alt="" loading="lazy"><img class="lk" src="{K}assets/icons/lock.webp" alt=""></div><b>{e(n)}</b></div>' for im, n in zip(STICKERS, t["stickers"]))
@@ -180,6 +203,7 @@ def page(L):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;700&display=swap">
 <link rel="preload" as="image" href="{K}assets/map/map-2400.webp" imagesrcset="{K}assets/map/map-1200.webp 1200w, {K}assets/map/map-2400.webp 2400w, {K}assets/map/map-3840.webp 3840w" imagesizes="(max-width:640px) 160vh, 100vw">
 <link rel="stylesheet" href="{K}kids.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 <script type="application/ld+json">{faq_ld}</script>
 </head>
 <body>
@@ -187,7 +211,7 @@ def page(L):
 <header class="bar"><div class="wrap">
   <a class="logo" href="#map"><img src="{I}opti-cheer.webp" alt="">{'אופטימל' if he else 'Optimal'}</a>
   <nav aria-label="{'ניווט' if he else 'Navigation'}">{nav}</nav>
-  <div class="end"><a class="parents-link" href="#parents">{e(t['nav'][4][1])}</a>{snd}<a class="langbtn" href="{t['alt']}" hreflang="{'en' if he else 'he'}">{t['alt_label']}</a></div>
+  <div class="end"><button type="button" class="codechip" data-code hidden aria-label="{e(t['code_chip'])}"><img src="{K}assets/icons/star.webp" alt=""><span>{e(t['code_chip'])}</span></button><a class="parents-link" href="#parents">{e(t['nav'][4][1])}</a>{snd}<a class="langbtn" href="{t['alt']}" hreflang="{'en' if he else 'he'}">{t['alt_label']}</a></div>
 </div></header>
 <main id="main">
 <section class="world" id="map">
@@ -219,6 +243,7 @@ def page(L):
       <div class="perk-note"><img src="{I}friend-heart.webp" alt="">{e(t['cin_perk'])}</div></div>
     <div class="tickets" role="list">{tickets}</div>
     <p class="soonline"><img src="{K}assets/icons/play.webp" alt="">{e(t['cin_full'])}</p>
+    {pod_html}
   </div>
 </section>
 
@@ -232,7 +257,7 @@ def page(L):
         <div class="gbox" id="gameBox"><canvas aria-label="{e(t['game_h'])}" role="img"></canvas><div class="gov" id="gameOv"></div></div>
         <div class="cab-base"><span></span><span></span><span></span></div></div>
       <div class="prizeboard"><div class="pb-head"><img src="{K}assets/icons/trophy.webp" alt=""><div><h3>{e(t['board_h'])}</h3><p>{e(t['board_sub'])}</p></div></div>
-        <ol class="lb" data-lb></ol><p class="lbme" data-lbme role="status" aria-live="polite"></p>
+        <ol class="lb" data-lb></ol><p class="lbme" data-lbme role="status" aria-live="polite"></p><button type="button" class="kbtn ghost sm havecode" data-havecode hidden>{e(t['have_code'])}</button>
         <ul class="howto">{how}</ul></div>
     </div>
   </div>
@@ -266,7 +291,7 @@ def page(L):
   <div class="wrap">
     <div class="kicker">{e(t['par_kicker'])}</div><h2>{e(t['par_h'])}</h2><p class="lead">{e(t['par_lead'])}</p>
     <div class="pgrid">
-      <div class="pbox"><h3>{e(t['wa_h'])}</h3><ul>{wa_items}</ul><a class="kbtn wa" href="{WA_LINK}" data-wa>{e(t['wa_btn'])}</a><p class="todo">{e(t['wa_todo'])}</p></div>
+      <div class="pbox"><h3>{e(t['wa_h'])}</h3><ul>{wa_items}</ul><a class="kbtn wa" href="{WA_LINK}" target="_blank" rel="noopener" data-wa>{e(t['wa_btn'])}</a><p class="wa-note">{e(t['wa_note'])}</p></div>
       <div class="pbox"><h3><img src="{K}assets/icons/mail.webp" alt="">{e(t['su_h'])}</h3><p>{e(t['su_lead'])}</p>
         <form class="suf" id="suForm" novalidate>
           <label>{e(t['su_email'])}<input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="120" dir="ltr"></label>
@@ -278,8 +303,8 @@ def page(L):
           <button class="kbtn teal" type="submit" id="suBtn">{e(t['su_btn'])}</button><p class="sumsg" id="suMsg" role="status" aria-live="polite"></p>
         </form></div>
     </div>
-    <div class="dan"><img src="{I}dr-dan.jpg" alt="{e(t['dan_cap'])}" width="92" height="92" loading="lazy"><div><b>{e(t['dan_h'])}</b><p>{e(t['dan_p'])}</p><small>{e(t['dan_cap'])}</small></div><a href="{t['home']}">{e(t['dan_link'])}</a></div>
-    <div class="raffle"><img src="{K}assets/icons/gift.webp" alt=""><div><h3>{e(t['raf_h'])}</h3><p>{e(t['raf_p'])}</p><span class="tbd">{e(t['raf_tbd'])}</span><p><a href="{t['terms']}">{e(t['raf_link'])}</a></p></div></div>
+    {dan_html}
+    <div class="raffle"><img src="{K}assets/icons/gift.webp" alt=""><div><h3>{e(t['raf_h'])}</h3><p>{e(t['raf_p'])}</p><span class="tbd">{e(t['raf_tbd'])}</span>{raf_link}</div></div>
     <div class="faq">{faq}</div>
     <div class="priv"><img src="{K}assets/icons/shield.webp" alt=""><div><b>{e(t['privacy_h'])}</b>{e(t['privacy'])} <a href="{t['privacy_href']}">{e(t['privacy_link'])}</a></div></div>
   </div>
@@ -287,11 +312,13 @@ def page(L):
 </main>
 <footer><div class="wrap row"><span>{e(t['foot'])}</span><span>{foot}</span></div></footer>
 <div class="buddy" id="buddy" aria-hidden="true"><div class="buddy-b"></div><img src="{I}opti-wave.webp" alt=""></div>
+<div class="card-ov" id="codeOv" hidden><div class="pcard codecard" role="dialog" aria-modal="true" aria-label="{e(t['code_chip'])}"></div></div>
 <div class="reveal" id="reveal" hidden><div class="in" role="dialog" aria-modal="true" aria-labelledby="rvH"><div class="stk"><img src="" alt=""></div><div class="lbl"></div><h3 id="rvH"></h3><button type="button" class="kbtn hi">{e(t['reveal_btn'])}</button></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script type="application/json" id="kidsData">{json.dumps(data, ensure_ascii=False)}</script>
 <script src="{K}game.js" defer></script>
 <script src="{K}kids.js" defer></script>
+<script src="{K}podcast.js" defer></script>
 </body>
 </html>
 """

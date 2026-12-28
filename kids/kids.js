@@ -77,11 +77,13 @@
     rv.querySelector('.stk img').src = SPRB + s.img + '.webp'; rv.querySelector('h3').textContent = s.name;
     rv.querySelector('.lbl').textContent = n >= 8 ? D.t.allStickers : D.t.newSticker;
     rv.hidden = false; confetti(); snd('star'); rv.querySelector('.kbtn').focus();
+    if (window.kidsProgress) window.kidsProgress.sync();   // every sticker unlock goes to the server
   }
   function hideReveal() { if (rv) rv.hidden = true; }
   rv.querySelector('.kbtn').addEventListener('click', hideReveal);
   rv.addEventListener('click', function (e) { if (e.target === rv) hideReveal(); });
 
+  window.kidsConfetti = function () { confetti(); };
   /* confetti: canvas, short and light */
   function confetti() {
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
@@ -106,9 +108,9 @@
     if (!window.kidsVideo || !cinema) return;
     tickets.forEach(function (t) { t.classList.toggle('on', t.dataset.v === id); });
     var wide = !!(window.kidsVideo.isLong && window.kidsVideo.isLong(id)); cinema.classList.toggle('wide', wide); cinema.parentNode.classList.toggle('wide', wide);
-    window.kidsVideo.play(cinema, id, function () {
+    window.kidsVideo.play(cinema, id, function (info) {
       window.kidsVideo.markWatched(id); lsSet('optimal_kids_bonus', 1); paintSeen(); snd('power');
-      if (window.kidsVideo.isLong && window.kidsVideo.isLong(id)) fullEpStar(id);
+      if (window.kidsProgress) window.kidsProgress.episodeDone(id, info);
       try { gtag('event', 'kids_video_watched', { id: id, where: 'cinema' }); } catch (e) {}
     }, function () {});
   }
@@ -120,9 +122,8 @@
     var ep = lsGet('optimal_kids_fullep_pending', ''); if (document.visibilityState !== 'visible' || !ep) return;
     lsSet('optimal_kids_fullep_pending', ''); fullEpStar(ep);
   });
-  // a long episode watched to the end (cinema or game gate) counts as the full-episode star
-  function fullEpStar(ep) { var st = lsGet(KEY, {}); if (!st['ep' + ep]) { st['ep' + ep] = 1; lsSet(KEY, st); paint(); } }
-  window.kidsFullEpStar = fullEpStar;
+  // the external YouTube link gives one star; it shares its id with the in-page reward ("ep:<id>:1"), so one video never pays twice
+  function fullEpStar(ep) { var st = lsGet(KEY, {}); if (!st['ep:' + ep + ':1']) { st['ep:' + ep + ':1'] = 1; lsSet(KEY, st); paint(); if (window.kidsProgress) window.kidsProgress.sync(); } }
 
   /* ---------- travel buddy: Opti follows the journey and talks at each stop ---------- */
   var buddy = $('#buddy'), bb = buddy && buddy.querySelector('.buddy-b'), lastStop = null, hideT = 0;
@@ -145,7 +146,7 @@
   document.querySelectorAll('.opt').forEach(function (b) {
     b.addEventListener('click', function () {
       document.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('ok', 'no'); });
-      if (b.dataset.ok === '1') { b.classList.add('ok'); fb.textContent = D.t.ridOk; var s = lsGet(KEY, {}); s['1'] = 1; lsSet(KEY, s); paint(); try { gtag('event', 'kids_riddle_solved', { episode: 1 }); } catch (e) {} }
+      if (b.dataset.ok === '1') { b.classList.add('ok'); fb.textContent = D.t.ridOk; var s = lsGet(KEY, {}); s['1'] = 1; lsSet(KEY, s); paint(); if (window.kidsProgress) window.kidsProgress.sync(); try { gtag('event', 'kids_riddle_solved', { episode: 1 }); } catch (e) {} }
       else { b.classList.add('no'); fb.textContent = D.t.ridNo; snd('hurt'); }
     });
   });

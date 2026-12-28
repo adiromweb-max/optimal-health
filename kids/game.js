@@ -51,6 +51,10 @@
     lbEmpty: 'עוד אין שחקנים השבוע. היו הראשונים!', wow: 'וואו!', yes: 'יש!', nameAsk: 'איך קוראים לך? ככה תופיעו בטבלה', namePh: 'שם פרטי', initPh: 'א.', initLabel: 'האות הראשונה של שם המשפחה (לא חובה)',
     nameNote: 'רק שם פרטי ואות אחת לכל היותר, בלי שם משפחה. הטבלה מתאפסת כל שבוע.', nameBad: 'כותבים רק שם פרטי באותיות, 2 עד 12, ואפשר אות אחת לשם המשפחה.', orNick: 'או בוחרים כינוי מצחיק',
     gateHi: 'רגע לפני שמשחקים! סרטון קצר שלי, ובסופו מקבלים לב נוסף.', perk: '+1 לב לסיבוב הזה', playNow: 'שחקו', watchNow: 'צפו', fullEp: 'צפו בפרק מלא וקבלו כוכב', fullEpSoon: 'פרק מלא: בקרוב',
+    myCode: 'הקוד שלי', codeIs: 'הקוד שלך:', codeNote: 'שמרו את הקוד כדי להמשיך מכל מכשיר', copy: 'העתקה', copiedCode: 'הועתק!', haveCode: 'יש לי קוד',
+    restoreH: 'ממשיכים מאיפה שעצרנו', restoreP: 'כתבו את הקוד שלכם, למשל גזר-7421', codePh: 'גזר-7421', restoreBtn: 'ממשיכים',
+    codeBad: 'הקוד לא נמצא. בדקו אותו ונסו שוב.', codeLocked: 'יותר מדי ניסיונות. נסו שוב בעוד שעה.', codeNet: 'משהו לא עבד. נסו שוב בעוד רגע.',
+    restored: function (n) { return 'ברוכים השבים, ' + n + '!'; }, parentEmail: 'שחזור דרך מייל ההורה: בקרוב', epDone: function (n) { return 'סיימת את הפרק! +' + n; },
     gateFail: 'הסרטון לא נטען הפעם. אפשר לשחק!', goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל'
   } : {
     title: 'Opti Catch', play: "Let's play!", weekly: "This week's challenge", friend: 'Challenge from ', again: 'Play again', share: 'Challenge a friend',
@@ -72,6 +76,10 @@
     lbEmpty: 'No players yet this week. Be the first!', wow: 'Wow!', yes: 'Yes!', nameAsk: "What's your name? That's how you'll show on the board", namePh: 'First name', initPh: 'A.', initLabel: 'Last name initial (optional)',
     nameNote: 'First name and one letter at most, no last name. The board resets every week.', nameBad: 'Just a first name in letters, 2 to 12, plus one optional initial.', orNick: 'Or pick a funny nickname',
     gateHi: "Before we play! Watch a video of mine, and at the end you get an extra heart.", perk: '+1 heart for this round', playNow: 'Play', watchNow: 'Watch', fullEp: 'Watch a full episode, get a star', fullEpSoon: 'Full episode: soon',
+    myCode: 'My code', codeIs: 'Your code:', codeNote: 'Save the code to keep playing on any device', copy: 'Copy', copiedCode: 'Copied!', haveCode: 'I have a code',
+    restoreH: 'Pick up where you left off', restoreP: 'Type your code, like carrot-7421', codePh: 'carrot-7421', restoreBtn: 'Continue',
+    codeBad: "We couldn't find that code. Check it and try again.", codeLocked: 'Too many tries. Try again in an hour.', codeNet: 'Something went wrong. Try again in a moment.',
+    restored: function (n) { return 'Welcome back, ' + n + '!'; }, parentEmail: "Restore with a parent's email: soon", epDone: function (n) { return 'You finished the episode! +' + n; },
     gateFail: "The clip didn't load this time. You can play!", goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start'
   };
 
@@ -510,6 +518,7 @@
     var meta = el('p', 'g-meta', TX.best + ': ' + G.best + ' · ' + TX.left(DAILY - G.rounds)); ov.appendChild(meta);
     if (lsGet('optimal_kids_bonus', 0)) ov.appendChild(el('p', 'g-bonus', TX.bonusReady));
     ov.appendChild(el('p', 'g-teaser', TX.teaser));
+    if (!(player() || {}).token) ov.appendChild(btn(TX.haveCode, 'ghost sm g-have', function () { restoreDialog(); }));
   }
   function howto(cb) {
     if (lsGet('optimal_kids_howto', 0)) { cb(); return; }
@@ -543,7 +552,7 @@
   var LONG = HE ? [] : EN_LONG;
   var SHORTS = window.KIDS_SHORTS || (HE ? HE_SHORTS : EN_SHORTS.concat(EN_LONG));
   var EP_FULL = window.KIDS_EP_FULL || (HE ? null : EN_LONG[0]); // TODO(Adi): Hebrew full-episode ids; HE button shows "soon" until then
-  function isLong(id) { return LONG.indexOf(id) >= 0; }
+  function isLong(id) { return LONG.indexOf(id) >= 0 || !!document.querySelector('.ticket[data-long][data-v="' + String(id).replace(/[^A-Za-z0-9_-]/g, '') + '"]'); }
   function needsGate() { return !window.KIDS_NO_GATE && G.rounds >= 1 && G.rounds % 2 === 1; }
   function pickShort() {
     var seen = lsGet('optimal_kids_watched', {}), lastId = lsGet('optimal_kids_lastvid', ''), pool = SHORTS.filter(function (v) { return v !== lastId; });
@@ -566,7 +575,16 @@
     var th = el('img'); th.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; th.alt = ''; cover.appendChild(th);
     var pb = el('span', 'v-play'); pb.appendChild(icon('play')); pb.appendChild(document.createTextNode(TX.watchNow)); cover.appendChild(pb);
     frame.appendChild(cover); host.appendChild(frame);
-    var pl = null, ended = false;
+    var pl = null, ended = false, watched = 0, lastT = null, tick = 0;
+    function poll() {
+      if (!pl || !pl.getCurrentTime) return; var t = pl.getCurrentTime(), d = pl.getDuration ? pl.getDuration() : 0;
+      if (lastT != null) { var dt = t - lastT; if (dt > 0 && dt < 2.5) watched += dt; } lastT = t;
+      if (d > 0 && watched >= .9 * d) finish(d);
+    }
+    function finish(d, atEnd) {
+      if (ended) return; ended = true; clearInterval(tick); if (atEnd) cover.classList.remove('gone');
+      onEnd && onEnd({ watched: Math.round(atEnd ? Math.max(watched, d) : watched), duration: Math.round(d || 0) });
+    }
     loadYT(function (ok) {
       if (!ok) { onFail && onFail(); return; }
       try {
@@ -574,14 +592,14 @@
           playerVars: HE ? { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, iv_load_policy: 3, autoplay: 0 }
             : { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 0, iv_load_policy: 3, autoplay: 0, hl: 'en', cc_lang_pref: 'en' },
           events: { onStateChange: function (e) {
-            if (e.data === YT.PlayerState.PLAYING) cover.classList.add('gone');
-            if (e.data === YT.PlayerState.PAUSED) cover.classList.remove('gone');
-            if (e.data === YT.PlayerState.ENDED && !ended) { ended = true; cover.classList.remove('gone'); onEnd && onEnd(); }
+            if (e.data === YT.PlayerState.PLAYING) { cover.classList.add('gone'); lastT = null; clearInterval(tick); tick = setInterval(poll, 1000); }
+            if (e.data === YT.PlayerState.PAUSED) { cover.classList.remove('gone'); clearInterval(tick); }
+            if (e.data === YT.PlayerState.ENDED) { clearInterval(tick); if (ended) cover.classList.remove('gone'); else finish(pl.getDuration ? pl.getDuration() : 0, true); }
           }, onError: function () { onFail && onFail(); } } });
       } catch (e) { onFail && onFail(); }
     });
     cover.addEventListener('click', function () { sfx('pop', .5); if (pl && pl.playVideo) { pl.playVideo(); cover.classList.add('gone'); } });
-    return { stop: function () { try { pl && pl.stopVideo && pl.stopVideo(); } catch (e) {} } };
+    return { stop: function () { clearInterval(tick); try { pl && pl.stopVideo && pl.stopVideo(); } catch (e) {} } };
   }
   window.kidsVideo = { play: playClip, pick: pickShort, shorts: SHORTS, markWatched: markWatched, isLong: isLong };
   function markWatched(id) { var w = lsGet('optimal_kids_watched', {}); w[id] = 1; lsSet('optimal_kids_watched', w); lsSet('optimal_kids_lastvid', id); }
@@ -600,7 +618,7 @@
     else row.appendChild(el('span', 'soon', TX.fullEpSoon));
     c.appendChild(row); ov.appendChild(c);
     function unlock(perkOk) { playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); if (perkOk) { lsSet('optimal_kids_bonus', 1); perk.classList.add('got'); sfx('power'); } else perk.textContent = TX.gateFail; }
-    var ctl = playClip(host, id, function () { markWatched(id); unlock(true); if (isLong(id) && window.kidsFullEpStar) window.kidsFullEpStar(id); try { gtag('event', 'kids_video_watched', { id: id, where: 'gate' }); } catch (e) {} }, function () { unlock(false); });
+    var ctl = playClip(host, id, function (info) { markWatched(id); unlock(true); episodeDone(id, info); try { gtag('event', 'kids_video_watched', { id: id, where: 'gate' }); } catch (e) {} }, function () { unlock(false); });
   }
   function factBonus() {
     S.paused = true; var st = stage(), qa = st.q, okFirst = S.R() < .5;
@@ -640,7 +658,8 @@
     }
     // nickname for the board
     var pl = player();
-    if (pl && pl.token) submit(sc, card); else card.appendChild(nickPicker(sc));
+    var stg = lsGet('optimal_kids_stages', {}), sid = stage().id; stg[sid] = Math.max(stg[sid] || 0, sc); lsSet('optimal_kids_stages', stg);
+    if (pl && pl.token) { submit(sc, card); sync(); } else card.appendChild(nickPicker(sc));
     var st = stage(), fr = RIVALS.filter(function (r) { return r.img === st.friend; })[0];
     var watch = el('a', 'kbtn soft sm', null); watch.href = EP_LINK; watch.appendChild(icon('play')); watch.appendChild(document.createTextNode(TX.watch(fr ? fr[L] : st[L])));
     watch.addEventListener('click', function () { lsSet('optimal_kids_bonus', 1); if (box.classList.contains('fs')) fsOff(); });
@@ -676,7 +695,11 @@
     function join(name) {
       msg.textContent = ''; 
       rpc('kids_quick_join', { p_name: name, p_lang: L }).then(function (d) {
-        if (d && d.ok && d.token) { lsSet('optimal_kids_player', { token: d.token, nick: d.nickname, quick: 1 }); w.innerHTML = ''; w.appendChild(el('b', 'g-ok', TX.joined(d.nickname))); submit(sc, null); sfx('star'); }
+        if (d && d.ok && d.token) {
+          lsSet('optimal_kids_player', { token: d.token, nick: d.nickname, quick: 1, code: d.code || '' }); w.innerHTML = ''; w.appendChild(el('b', 'g-ok', TX.joined(d.nickname)));
+          if (d.code) { var cl = el('p', 'g-code'); cl.appendChild(document.createTextNode(TX.codeIs + ' ')); cl.appendChild(el('b', null, d.code)); w.appendChild(cl); w.appendChild(el('small', null, TX.codeNote)); }
+          submit(sc, null); sfx('star'); ensureCode(); paintCode(); sync();
+        }
         else { msg.textContent = d && d.err === 'name' ? TX.nameBad : TX.joinOff; msg.className = 'g-meta'; }
       }, function () { msg.textContent = TX.joinOff; msg.className = 'g-meta'; });
     }
@@ -734,6 +757,119 @@
     rpc('kids_submit_score', { p_token: pl.token, p_score: Math.min(sc, MAXSCORE) }).then(function () { loadLb(); }, function () {});
   }
   window.kidsLoadLb = loadLb;
+
+  /* ---------- progress on the server + login code (kids_sync / kids_restore / kids_my_code / kids_episode_done) ---------- */
+  var KD = {}; try { KD = JSON.parse(document.getElementById('kidsData').textContent); } catch (e) {}
+  var STICKER_IDS = (KD.stickers || []).map(function (x) { return x.img; });
+  function starObj() { return lsGet('optimal_kids_stars', {}); }
+  function localProgress() {
+    var keys = Object.keys(starObj()), stg = lsGet('optimal_kids_stages', {}); stg.best = Math.max(stg.best || 0, G.best || 0);
+    return { keys: keys, stars: keys.length, stickers: STICKER_IDS.slice(0, Math.min(keys.length, STICKER_IDS.length)), stages: stg };
+  }
+  // merge what the server knows into this device: union of star ids, max per stage, never lower
+  function applyServer(d) {
+    if (!d) return;
+    var st = starObj(), k;
+    if (d.keys && typeof d.keys === 'object') for (k in d.keys) st[k] = 1;
+    for (var i = 1; Object.keys(st).length < (d.stars || 0) && i < 400; i++) st['srv:' + i] = 1;
+    lsSet('optimal_kids_stars', st);
+    var stg = lsGet('optimal_kids_stages', {});
+    if (d.stages && typeof d.stages === 'object') for (k in d.stages) stg[k] = Math.max(stg[k] || 0, +d.stages[k] || 0);
+    lsSet('optimal_kids_stages', stg);
+    if (stg.best > G.best) { G.best = stg.best; saveG(); }
+    var pl = player(); if (pl && d.code && pl.code !== d.code) { pl.code = d.code; lsSet('optimal_kids_player', pl); }
+    if (window.kidsPaintStars) window.kidsPaintStars(); paintCode();
+  }
+  var SY = { last: 0, t: 0, busy: false };
+  function sync() {   // server allows one call per 10 s; calls in between are folded into one
+    var pl = player(); if (!pl || !pl.token) return;
+    clearTimeout(SY.t); var wait = SY.last + 10500 - Date.now();
+    if (SY.busy || wait > 0) { SY.t = setTimeout(sync, Math.max(wait, 1200)); return; }
+    SY.busy = true; SY.last = Date.now(); var p = localProgress();
+    rpc('kids_sync', { p_token: pl.token, p_stars: p.stars, p_stickers: p.stickers, p_stages: p.stages, p_keys: p.keys }).then(function (d) {
+      SY.busy = false; if (d && d.ok) applyServer(d); else if (d && d.err === 'fast') SY.t = setTimeout(sync, 10500);
+    }, function () { SY.busy = false; });
+  }
+  function ensureCode() {
+    var pl = player(); if (!pl || !pl.token || pl.code) return;
+    rpc('kids_my_code', { p_token: pl.token, p_lang: L }).then(function (d) { var p2 = player(); if (d && d.ok && d.code && p2) { p2.code = d.code; lsSet('optimal_kids_player', p2); paintCode(); } }, function () {});
+  }
+  // episode/short/podcast watched to the end on this page: 1 star for a short, 3 for a full episode, once per video
+  function episodeDone(id, info) {
+    info = info || {}; var dur = info.duration || 0, n = /^pod:/.test(id) ? 3 : dur ? (dur < 120 ? 1 : 3) : (isLong(id) ? 3 : 1);   // podcast = full episode
+    var keys = n === 1 ? ['ep:' + id] : ['ep:' + id + ':1', 'ep:' + id + ':2', 'ep:' + id + ':3'], st = starObj(), added = 0;
+    keys.forEach(function (k) { if (!st[k]) { st[k] = 1; added++; } });
+    if (added) { lsSet('optimal_kids_stars', st); celebrate(TX.epDone(n)); if (window.kidsPaintStars) window.kidsPaintStars(); }
+    try { gtag('event', 'kids_episode_done', { id: id, stars: added }); } catch (e) {}
+    var pl = player();
+    if (pl && pl.token && dur) rpc('kids_episode_done', { p_token: pl.token, p_video_id: id, p_watched_seconds: info.watched || 0, p_duration: dur })
+      .then(function (d) { if (d && d.ok) applyServer(d); }, function () {});
+    return added;
+  }
+  function celebrate(txt) {
+    if (window.kidsConfetti) window.kidsConfetti(); sfx('star');
+    var t = el('div', 'ktoast'); t.setAttribute('role', 'status'); t.appendChild(document.createTextNode(txt + ' ')); t.appendChild(icon('star', 'gi'));
+    document.body.appendChild(t); setTimeout(function () { t.classList.add('out'); }, 2600); setTimeout(function () { t.remove(); }, 3200);
+  }
+  // header chip "my code" + a small card with copy
+  var codeOv = document.getElementById('codeOv');
+  function paintCode() {
+    var pl = player(), has = !!(pl && pl.token);
+    document.querySelectorAll('[data-code]').forEach(function (b) { b.hidden = !(has && pl.code); });
+    document.querySelectorAll('[data-havecode]').forEach(function (b) { b.hidden = has; });
+  }
+  function openCard(build) {
+    if (!codeOv) return; var card = codeOv.querySelector('.pcard'); card.innerHTML = '';
+    var x = el('button', 'x', '\u00d7'); x.type = 'button'; x.setAttribute('aria-label', TX.close); x.addEventListener('click', closeCard); card.appendChild(x);
+    build(card); codeOv.hidden = false; var f = card.querySelector('input,button.kbtn'); if (f) f.focus();
+  }
+  function closeCard() { if (codeOv) codeOv.hidden = true; }
+  if (codeOv) { codeOv.addEventListener('click', function (e) { if (e.target === codeOv) closeCard(); }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCard(); }); }
+  function codeCard() {
+    var pl = player(); if (!pl || !pl.code) return;
+    openCard(function (c) {
+      c.appendChild(icon('star', 'cc-ic')); c.appendChild(el('h3', null, TX.myCode));
+      var code = el('div', 'cc-code', pl.code); code.dir = 'auto'; c.appendChild(code); c.appendChild(el('p', null, TX.codeNote));
+      var acts = el('div', 'acts'), cp = btn(TX.copy, 'teal', function () {
+        var done = function () { cp.lastChild.textContent = TX.copiedCode; };
+        try { navigator.clipboard.writeText(pl.code).then(done, done); } catch (e) { done(); }
+      });
+      acts.appendChild(cp); c.appendChild(acts);
+    });
+  }
+  function restoreDialog() {
+    openCard(function (c) {
+      c.appendChild(icon('star', 'cc-ic')); c.appendChild(el('h3', null, TX.restoreH)); c.appendChild(el('p', null, TX.restoreP));
+      var f = el('form', 'cc-form'); f.noValidate = true;
+      var inp = el('input', 'g-in cc-in'); inp.type = 'text'; inp.maxLength = 20; inp.autocomplete = 'off'; inp.spellcheck = false; inp.dir = 'auto'; inp.placeholder = TX.codePh; inp.setAttribute('aria-label', TX.myCode);
+      var go = el('button', 'kbtn hi', TX.restoreBtn); go.type = 'submit'; f.appendChild(inp); f.appendChild(go); c.appendChild(f);
+      var msg = el('p', 'cc-msg'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite'); c.appendChild(msg);
+      c.appendChild(el('small', 'cc-soon', TX.parentEmail));   // TODO(Adi): kids_restore_by_parent_email once it does more than say "soon"
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); var v = inp.value.trim(); if (!v) { inp.focus(); return; }
+        go.disabled = true; msg.textContent = '';
+        rpc('kids_restore', { p_code: v }).then(function (d) {
+          go.disabled = false;
+          if (d && d.ok && d.token) {
+            lsSet('optimal_kids_player', { token: d.token, nick: d.nickname, code: d.code || '' });
+            applyServer(d); loadLb(); SY.last = 0; sync(); sfx('star');
+            c.innerHTML = ''; c.appendChild(icon('star', 'cc-ic')); c.appendChild(el('h3', null, TX.restored(d.nickname)));
+            var ok = btn(TX.close, 'hi', closeCard); var a = el('div', 'acts'); a.appendChild(ok); c.appendChild(a); ok.focus();
+            if (!ov.hidden && !(S && S.running)) menu();
+            try { gtag('event', 'kids_restore'); } catch (e2) {}
+            return;
+          }
+          msg.textContent = d && d.err === 'locked' ? TX.codeLocked : TX.codeBad; msg.className = 'cc-msg bad';
+        }, function () { go.disabled = false; msg.textContent = TX.codeNet; msg.className = 'cc-msg bad'; });
+      });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-code]')) codeCard();
+    else if (e.target.closest('[data-havecode]')) restoreDialog();
+  });
+  window.kidsProgress = { sync: sync, episodeDone: episodeDone, restore: restoreDialog, local: localProgress };
+  paintCode(); ensureCode(); if ((player() || {}).token) sync();
 
   /* ---------- QA hooks ---------- */
   window.OptiGame = {
