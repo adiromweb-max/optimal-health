@@ -9,7 +9,7 @@
    "description": "אופטי יורד לבקר את הלבלב, המנעולן הכי חרוץ בגוף, שמכין מפתחות קסם בשם אינסולין. אבל היום השליח סוכר לא מפסיק להגיע.",
    "duration": 704,
    "cover": "/podcast/covers/opti-ep01.webp",
-   "youtube_id": "GbG1OkbIRV8",
+   "youtube_id": "GbG1OkblRV8",
    "spotify_id": "1dOTccfOaKx1f0wXHjYabj"
   },
   {
@@ -20,8 +20,19 @@
    "description": "אופטי חובש כובע בלש ויורד למפעל הבועות של הכבד. מישהו השאיר שם בועות שומן שלא אמורות להיות שם.",
    "duration": 677,
    "cover": "/podcast/covers/opti-ep02.webp",
-   "youtube_id": "vXycrjbECIQ",
+   "youtube_id": "vXycrjbEClQ",
    "spotify_id": "3jPXyRjoGJbeci7xNqf3sL"
+  },
+  {
+   "slug": "opti-ep03",
+   "number": 3,
+   "lang": "he",
+   "title": "הפקק הגדול בלונה פארק",
+   "description": "אופטי מגיע ללונה פארק הלב, שם לבבי המתופף מפעיל את רכבת ההרים של הגוף. אבל על הכביש נוצר פקק ענק של משאיות קטנות.",
+   "duration": 676,
+   "cover": "/podcast/covers/opti-ep03.webp",
+   "youtube_id": "s-uTig-k4HA",
+   "spotify_id": "1hr0fk7drfB6aSPXNuO8Ag"
   }
  ],
  "spotify_show": "https://open.spotify.com/show/6kdltOW9U6sRHVY4ksK7NH",
