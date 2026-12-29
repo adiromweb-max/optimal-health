@@ -33,6 +33,17 @@
    "cover": "/podcast/covers/opti-ep03.webp",
    "youtube_id": "s-uTig-k4HA",
    "spotify_id": "1hr0fk7drfB6aSPXNuO8Ag"
+  },
+  {
+   "slug": "opti-ep04",
+   "number": 4,
+   "lang": "he",
+   "title": "הקבוצה שישבה על הספסל",
+   "description": "אופטי פוגש קבוצה גדולה שישבה כל היום על הספסל: השרירים. הם אוכלים סוכר מהדם, אבל בעיקר כשמשחקים איתם.",
+   "duration": 702,
+   "cover": "/podcast/covers/opti-ep04.webp",
+   "youtube_id": "vyrC7V-Z4Tg",
+   "spotify_id": "5Xdsf9S8NndCapAyH1cOF9"
   }
  ],
  "spotify_show": "https://open.spotify.com/show/6kdltOW9U6sRHVY4ksK7NH",
