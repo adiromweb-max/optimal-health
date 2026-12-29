@@ -23,6 +23,7 @@
 | אשנב | דלפק (דֶּלְפֵּק) | אשנב יצא משובש בשני נסיונות (קול 1103), דלפק עבר תמלול נקי 18.12 |
 | טווח / הַטְּוָח | כתיב מלא עם ניקוד: הַטְּווָח | וו כפולה מפורשת; עם וא בודדת התמלול שמע "התוח", נבדק 18.12 |
 | עייפים / עֲיֵפִים | עֲיֵיפִים (יוד כפולה) | עֲיֵיפוּת עברה תמלול נקי; עֲיֵיפִים עדיין נשמעת "היפים" בתמלול whisper, כנראה רעש תמלול ולא הגייה. להאזין ידנית |
+| ספר (ציווי, ספר לי) | סַפֵּר עם ניקוד, פ דגושה | בבדיקה. עדי 25.12: יצא בלי דגש (כמו "ספֵר"), קול Johnny Dynamite (אופטי) |
 | מספרים בספרות | מספרים במילים | תשעים ותשע, לא 99 |
 
 ## כללי כתיבה קבועים
@@ -38,3 +39,6 @@ In TTS text write: Eppo B (not ApoB, not Hebrew letters). Gives a dagesh p: "א�
 Avoid a Hebrew prefix glued to it (הַ-Eppo B came out wrong). Rephrase instead.
 מִטְעָן: always write with niqqud.
 Do NOT write full niqqud on whole lines: it slows the voice and breaks words that were fine (משאיות). Plain text, niqqud only on the problem word.
+
+| סוכר (קול) | Nimrod - Warm & Confident | עדי 27.12: נבחר לסוכר. Dorian נשמע לא טוב |
+| שוט (בלבלב) | שׁוֹט עם ניקוד, "שוט אינסולין" | עדי 27.12: לומר שוט אינסולין, בחולם |

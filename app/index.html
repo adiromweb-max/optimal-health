@@ -992,7 +992,7 @@ const STR = {
     lg_line: "הקו הקטן: כל הבדיקות שלך לאורך זמן, מהישנה (שמאל) לחדשה (ימין). הצבע שלו הוא המצב היום.",
     lg_chip: "התווית: מה קרה מאז הבדיקה הקודמת. השתפר או החמיר לפי מה שטוב לגוף, לא לפי אם המספר עלה או ירד.",
     lg_ok: "הבנתי", lg_help: "מה אומרים הצבעים?",
-    tr_up: "השתפר", tr_down: "החמיר", tr_flat: "ללא שינוי",
+    tr_up: "השתפר", tr_down: "החמיר", tr_flat: "יציב",
     hb_aff1: "משפיע על: דלקת CRP · ApoB ←",
     hb_ferment_t: "מזון מותסס היום", hb_ferment_sub: "מנה קטנה מספיקה כדי להזין את חיידקי המעי",
     hb_aff2: "משפיע על: דלקת CRP · אנזימי כבד ←",
@@ -1041,7 +1041,7 @@ const STR = {
     ord_p2_b: "מוכן להשקיע פעם אחת?", ord_p2: " Lp(a) בודקים פעם אחת בחיים - זו השקעה חד פעמית.",
     ord_p3_b: "רוצה את התמונה הלבבית המלאה?", ord_p3: " ApoB הוא השדרוג המשמעותי ביותר מעבר לפרופיל הרגיל.",
     ord_disclaimer: "הכיסוי והמחירים הם הערכה בלבד ומשתנים בין קופות, מסלולי ביטוח ומעבדות. ההפניה עצמה ניתנת לפי שיקול דעת הרופא.",
-    brand: "אופטימל", video_badge: "סרטון", dr_name: "ד״ר דן קרת",
+    brand: "אופטימל", video_badge: "סרטון", dr_name: "ד״ר דן קרת", dan_intro_cta: "צפו בד״ר דן (38 שניות)",
   },
   en: {
     // shell
@@ -1312,7 +1312,7 @@ const STR = {
     lg_line: "The small line: all your tests over time, oldest (left) to newest (right). Its color is your status today.",
     lg_chip: "The label: what changed since your previous test. Improved or worsened by what is good for your body, not by whether the number went up or down.",
     lg_ok: "Got it", lg_help: "What do the colors mean?",
-    tr_up: "Improved", tr_down: "Worsened", tr_flat: "No change",
+    tr_up: "Improved", tr_down: "Worsened", tr_flat: "Stable",
     hb_aff1: "Affects: CRP inflammation · ApoB →",
     hb_ferment_t: "Fermented food today", hb_ferment_sub: "A small portion is enough to feed your gut bacteria",
     hb_aff2: "Affects: CRP inflammation · liver enzymes →",
@@ -1361,7 +1361,7 @@ const STR = {
     ord_p2_b: "Willing to invest once?", ord_p2: " Lp(a) is tested once in a lifetime - a one-time investment.",
     ord_p3_b: "Want the full heart picture?", ord_p3: " ApoB is the most meaningful upgrade beyond the standard panel.",
     ord_disclaimer: "Coverage and prices are estimates only and vary between kupot, insurance tracks and labs. The referral itself is at the doctor's discretion.",
-    brand: "Optimal", video_badge: "Video", dr_name: "Dr. Dan Keret",
+    brand: "Optimal", video_badge: "Video", dr_name: "Dr. Dan Keret", dan_intro_cta: "Meet Dr. Dan (38s, Hebrew)",
   },
 };
 const T = (k) => {
@@ -1559,7 +1559,13 @@ function FriendCard({ m, s }) {
 }
 const histDate = (e) => e.d || `${e.y}-06-30`;
 const histKey = (e) => e.d || e.y;
-const betterDir = (m, a, b) => (Math.abs(b - a) < 1e-9 ? 0 : (m.higherBetter ? b > a : b < a) ? 1 : -1);
+const rangeDist = (m, v) => (v < m.optMin ? m.optMin - v : v > m.optMax ? v - m.optMax : 0);
+// למדדים עם טווח (כמו TSH, פריטין): תזוזה בתוך הטווח היא לא שיפור ולא החמרה
+const betterDir = (m, a, b) => {
+  if (Math.abs(b - a) < 1e-9) return 0;
+  if (m.optMin != null && !m.higherBetter) { const da = rangeDist(m, a), db = rangeDist(m, b); return Math.abs(da - db) < 1e-9 ? 0 : db < da ? 1 : -1; }
+  return (m.higherBetter ? b > a : b < a) ? 1 : -1;
+};
 function CompareTests({ back, open }) {
   const dates = [...new Set(MARKERS.flatMap((m) => m.hist.map(histKey)))].sort((a, b) => histDate({ d: a.length > 4 ? a : null, y: a }).localeCompare(histDate({ d: b.length > 4 ? b : null, y: b })));
   const lbl = (k) => (k.length > 4 ? dLabel(k) : k);
@@ -1667,6 +1673,14 @@ const DocBadge = ({ style }) => (
       <div style={{ fontFamily: SERIF, fontSize: 14.5, fontWeight: 700, color: C.ink }}>{T("clinical_badge")}</div>
       <div style={{ fontSize: 11.5, color: C.muted, marginTop: 2, lineHeight: 1.5 }}>
         {T("doc_badge_sub")}</div>
+      <button type="button" onClick={() => window.openDanIntro && window.openDanIntro()}
+        aria-label={T("dan_intro_cta")}
+        style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 7, padding: "4px 10px 4px 8px",
+          borderRadius: 20, border: `1px solid ${C.hi}66`, background: "rgba(62,201,184,0.08)", color: C.hi,
+          fontSize: 11.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.6v10.8c0 .7.8 1.1 1.4.7l8.2-5.4c.5-.3.5-1.1 0-1.4L5.4 1.9C4.8 1.5 4 1.9 4 2.6z" fill="currentColor"/></svg>
+        {T("dan_intro_cta")}
+      </button>
     </div>
   </div>
 );
@@ -1677,14 +1691,37 @@ const TEST_LIST = {
     "תפקודי כבד (ALT, AST, GGT)", "קריאטינין ותפקודי כליה", "ספירת דם מלאה",
     "TSH (בלוטת התריס)", "ויטמין D", "B12", "פריטין", "חומצה אורית", "CRP (דלקת)"],
   ask: ["אינסולין בצום - הנימוק לרופא: בדיקת תנגודת אינסולין"],
-  priv: ["ApoB - מנבא סיכון לבבי מדויק יותר מ-LDL", "Lp(a) - מספיק פעם אחת בחיים"],
+  priv: ["Lp(a) - פעם אחת בחיים. קודם לבקש בקופה, בפרטי בערך 430 ₪",
+    "ApoB - מנבא סיכון לבבי מדויק יותר מ-LDL. בפרטי בערך 580 ₪",
+    "אינסולין בצום - אם הקופה סירבה. בפרטי בערך 340 ₪",
+    "הומוציסטאין - רק אם יש סיפור משפחתי של מחלות לב. בפרטי בערך 400 ₪"],
 };
+// בדיקות שלא בסל: לפי סדר עדיפות, עם מחיר לדוגמה במעבדה פרטית (נבדק בדצמבר 2026, משתנה בין מעבדות)
+const PRIV_TESTS = [
+  { he: "ליפופרוטאין (a)", en: "Lipoprotein (a)", price: 430,
+    whyHe: "גנטי, נבדק פעם אחת בחיים. גבוה פי כמה מסכן את הלב גם כשכל השאר תקין.",
+    whyEn: "Genetic, tested once in a lifetime. A high level raises heart risk even when everything else looks fine.",
+    kupaHe: "קודם לבקש מהרופא: חלק מהקופות נותנות פעם בחיים בהפניה.", kupaEn: "Ask your doctor first: some kupot cover it once in a lifetime with a referral." },
+  { he: "ApoB", en: "ApoB", price: 580,
+    whyHe: "סופר את חלקיקי השומן שסותמים עורקים. מדויק יותר מ-LDL, במיוחד כשהטריגליצרידים גבוהים.",
+    whyEn: "Counts the particles that clog arteries. More precise than LDL, especially with high triglycerides.",
+    kupaHe: "בדרך כלל לא בסל.", kupaEn: "Usually not covered." },
+  { he: "אינסולין בצום", en: "Fasting insulin", price: 340,
+    whyHe: "מגלה תנגודת לאינסולין שנים לפני שהסוכר עולה.", whyEn: "Reveals insulin resistance years before glucose rises.",
+    kupaHe: "בדרך כלל מאשרים בקופה אם מבקשים עם נימוק. פרטי רק אם סירבו.", kupaEn: "Usually approved if you ask with a reason. Private only if refused." },
+  { he: "הומוציסטאין", en: "Homocysteine", price: 400,
+    whyHe: "רלוונטי בעיקר כשיש סיפור משפחתי של מחלות לב או B12 נמוך.", whyEn: "Mainly relevant with a family history of heart disease or low B12.",
+    kupaHe: "לא חובה בבדיקה ראשונה.", kupaEn: "Not a must in a first round." },
+];
 const TEST_LIST_EN = {
   easy: ["Fasting glucose", "HbA1c", "Full lipid panel",
     "Liver enzymes (ALT, AST, GGT)", "Creatinine and kidney function", "Complete blood count",
     "TSH (thyroid)", "Vitamin D", "B12", "Ferritin", "Uric acid", "CRP (inflammation)"],
   ask: ["Fasting insulin - the reason to give your doctor: checking insulin resistance"],
-  priv: ["ApoB - a more precise heart-risk predictor than LDL", "Lp(a) - once in a lifetime is enough"],
+  priv: ["Lp(a) - once in a lifetime. Ask your kupa first, private about 430 NIS",
+    "ApoB - a more precise heart-risk predictor than LDL. Private about 580 NIS",
+    "Fasting insulin - if your kupa refused. Private about 340 NIS",
+    "Homocysteine - only with a family history of heart disease. Private about 400 NIS"],
 };
 const testList = () => (typeof isEN === "function" && isEN() ? TEST_LIST_EN : TEST_LIST);
 
@@ -1905,11 +1942,18 @@ const scoreAt = (list, off = 0) => {
   if (!arr.length) return 0;
   return Math.round((arr.reduce((s, m) => s + w[statusVal(m, m.hist[m.hist.length - 1 - off].v)], 0) / arr.length) * 100);
 };
+// השתפר/החמיר רק כשהשינוי אמיתי (גדול מהתנודה הרגילה של הבדיקה) ולא נשאר כולו בטווח המיטבי; אחרת "יציב"
 const trendOf = (m) => {
   if (m.hist.length < 2) return "flat";
   const a = m.hist[m.hist.length - 2].v, b = m.hist[m.hist.length - 1].v;
-  return b === a ? "flat" : (m.higherBetter ? b > a : b < a) ? "up" : "down";
+  const rc = REAL_CHANGE[m.code] || [0.2], thr = rc[1] != null ? rc[1] : Math.abs(a) * rc[0];
+  if (Math.abs(b - a) < thr) return "flat";
+  if (statusVal(m, a) === "optimal" && statusVal(m, b) === "optimal") return "flat";
+  const d = betterDir(m, a, b);
+  return d > 0 ? "up" : d < 0 ? "down" : "flat";
 };
+// ילד/ה: לפי שנת לידה, או סימון "ילד" בהערה כשאין שנת לידה
+const isChildSub = (sub) => !!sub && ((sub.birth_year && new Date().getFullYear() - sub.birth_year < 18) || (!sub.birth_year && /ילד/.test(sub.note || "")));
 const ST = {
   optimal: { c: C.good, bg: C.goodBg, t: "בטווח המיטבי" },
   watch: { c: C.watch, bg: C.watchBg, t: "לתשומת לב" },
@@ -2062,22 +2106,110 @@ const autoInsight = (m) => {
   const v = m.hist[m.hist.length - 1].v, s = statusVal(m, v);
   let txt;
   if (isEN()) {
-    txt = s === "optimal" ? "This marker is in the optimal range - keep doing what you're doing."
+    txt = s === "optimal" ? "This marker is in the optimal range - nothing to fix here."
       : s === "watch" ? "Inside the lab range but outside the optimal one - this is where habits make the difference."
       : "Outside the lab range - worth discussing this test with your doctor.";
   } else {
-    txt = s === "optimal" ? "המדד בטווח המיטבי - להמשיך באותו קו."
+    txt = s === "optimal" ? "המדד בטווח המיטבי, אין כאן מה לתקן."
       : s === "watch" ? "בתוך טווח המעבדה אך מחוץ לטווח המיטבי - כאן ההרגלים עושים את ההבדל."
       : "מחוץ לטווח המעבדה - מומלץ לשוחח עם הרופא על הבדיקה הזו.";
   }
-  if (m.hist.length > 1) {
-    const f = m.hist[0].v, ch = Math.round(((v - f) / f) * 100);
-    if (Math.abs(ch) >= 3) {
-      if (isEN()) txt = (ch < 0 ? `Down ${Math.abs(ch)}% ` : `Up ${ch}% `) + "since your first test. " + txt;
-      else txt = (ch < 0 ? `ירידה של ${Math.abs(ch)}% ` : `עלייה של ${ch}% `) + "מאז הבדיקה הראשונה שלך. " + txt;
-    }
-  }
   return txt;
+};
+// ─── "מה השינוי אומר": הסבר פשוט לשינוי בין בדיקות ───
+// כמה שינוי נחשב אמיתי ולא תנודה רגילה של הבדיקה (הערכה גסה; לאישור ד"ר דן)
+const REAL_CHANGE = { glucose: [0.1], hba1c: [0, 0.3], ldl: [0.2], hdl: [0.15], trig: [0.4], trig_hdl: [0.4], apob: [0.15],
+  alt: [0.35], ast: [0.25], ggt: [0.3], tsh: [0.4], vitd: [0.25], b12: [0.25], ferritin: [0.3], insulin: [0.5],
+  homa: [0.5], hscrp: [0.6], egfr: [0.15], psa: [0.3], lpa: [0.2] };
+const fmtV = (v) => (Math.abs(v) >= 10 ? Math.round(v) : Math.abs(v) >= 1 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100);
+const spanTxt = (days, en) => {
+  const mo = Math.round(days / 30.4);
+  if (mo < 2) return en ? "a few weeks" : "כמה שבועות";
+  if (mo < 12) return en ? `${mo} months` : `${mo} חודשים`;
+  const y = Math.floor(mo / 12), r = mo % 12;
+  const yt = en ? (y === 1 ? "a year" : `${y} years`) : (y === 1 ? "שנה" : y === 2 ? "שנתיים" : `${y} שנים`);
+  if (r < 2) return (en ? "about " : "כ") + yt;
+  return en ? `${yt} and ${r} months` : `${yt} ו-${r} חודשים`;
+};
+const changeStory = (m) => {
+  if (!m.hist || m.hist.length < 2) return null;
+  // בעברית בלי יחידות באנגלית באמצע המשפט (שובר את כיוון השורה)
+  const en = isEN(), u = !en ? (m.unit === "%" ? "%" : "") : m.unit && m.unit !== "%" ? " " + m.unit : (m.unit || "");
+  const last = m.hist[m.hist.length - 1], prev = m.hist[m.hist.length - 2];
+  const a = prev.v, b = last.v, d = b - a;
+  const days = (new Date(histDate(last)) - new Date(histDate(prev))) / 864e5;
+  const rc = REAL_CHANGE[m.code] || [0.2];
+  const thr = rc[1] != null ? rc[1] : Math.abs(a) * rc[0];
+  const real = Math.abs(d) >= thr && Math.abs(d) > 1e-9;
+  const dir = betterDir(m, a, b);
+  const range = m.optMin != null && !m.higherBetter;
+  // 1. מה קרה
+  const what = Math.abs(d) < 1e-9
+    ? (en ? `Same value as the previous test (${fmtV(b)}${u}), ${spanTxt(days, en)} apart.` : `אותו ערך כמו בבדיקה הקודמת (${fmtV(b)}${u}), בהפרש של ${spanTxt(days, en)}.`)
+    : (en ? `${d > 0 ? "Up" : "Down"} from ${fmtV(a)} to ${fmtV(b)}${u} (${d > 0 ? "+" : "-"}${fmtV(Math.abs(d))}) over ${spanTxt(days, en)}.`
+          : `${d > 0 ? "עלה" : "ירד"} מ-${fmtV(a)} ל-${fmtV(b)}${u}, ${d > 0 ? "עלייה" : "ירידה"} של ${fmtV(Math.abs(d))}${u}, בתוך ${spanTxt(days, en)}.`);
+  // 2. האם זה שינוי אמיתי
+  const realTxt = Math.abs(d) < 1e-9 ? null : real
+    ? (en ? `This is a real change: bigger than the normal day-to-day swing of this test (about ${fmtV(thr)}${u}).`
+          : `זה שינוי אמיתי: הוא גדול מהתנודה הרגילה של הבדיקה הזו מיום ליום (בערך ${fmtV(thr)}${u}).`)
+    : (en ? `A small change: this test naturally moves up to about ${fmtV(thr)}${u} between draws, so don't read much into it.`
+          : `שינוי קטן: הבדיקה הזו זזה באופן טבעי עד בערך ${fmtV(thr)}${u} בין בדיקה לבדיקה, אז לא כדאי להסיק ממנו הרבה.`);
+  const f0 = m.hist[0].v, fdl = b - f0;
+  const thr0 = rc[1] != null ? rc[1] : Math.abs(f0) * rc[0];
+  const longReal = m.hist.length > 2 && Math.abs(fdl) >= thr0;
+  const longDir = longReal ? betterDir(m, f0, b) : 0;
+  const realTxt2 = realTxt && !real && longReal
+    ? realTxt + (en ? ` But across all your tests there is a clear trend, ${longDir > 0 ? "in the right direction" : "in the wrong direction"}.`
+      : ` אבל לאורך כל הבדיקות שלך יש מגמה ברורה, ${longDir > 0 ? "בכיוון הנכון" : "בכיוון הלא נכון"}.`) : realTxt;
+  // 3. איפה אתה עומד מול המטרה
+  let where;
+  const s = statusVal(m, b);
+  if (m.higherBetter) {
+    const gap = (m.optMin ?? 0) - b;
+    where = gap <= 0 ? (en ? `You're in the optimal range (from ${m.optMin}).` : `אתה בטווח המיטבי (מ-${m.optMin} ומעלה).`)
+      : (en ? `The optimal range starts at ${m.optMin}, so you're ${fmtV(gap)}${u} below it.` : `הטווח המיטבי מתחיל ב-${m.optMin}, כלומר חסרים לך ${fmtV(gap)}${u}.`);
+  } else if (range) {
+    where = b < m.optMin ? (en ? `Below the optimal range (${m.optMin}-${m.optMax}) by ${fmtV(m.optMin - b)}${u}.` : `מתחת לטווח המיטבי (${m.optMin}-${m.optMax}) ב-${fmtV(m.optMin - b)}${u}.`)
+      : b > m.optMax ? (en ? `Above the optimal range (${m.optMin}-${m.optMax}) by ${fmtV(b - m.optMax)}${u}.` : `מעל הטווח המיטבי (${m.optMin}-${m.optMax}) ב-${fmtV(b - m.optMax)}${u}.`)
+      : (en ? `Inside the optimal range (${m.optMin}-${m.optMax}).` : `בתוך הטווח המיטבי (${m.optMin}-${m.optMax}).`);
+  } else {
+    const gap = b - m.optMax;
+    where = gap <= 0 ? (en ? `You're under the optimal target (${m.optMax}), with ${fmtV(-gap)}${u} to spare.` : `אתה מתחת ליעד המיטבי (${m.optMax}), עם מרווח של ${fmtV(-gap)}${u}.`)
+      : (en ? `The optimal target is under ${m.optMax}, so you're ${fmtV(gap)}${u} above it${b > m.stdMax ? `, and also above the lab range (${m.stdMax})` : ""}.`
+            : `היעד המיטבי הוא מתחת ל-${m.optMax}, כלומר אתה ${fmtV(gap)}${u} מעליו${b > m.stdMax ? `, וגם מעל טווח המעבדה (${m.stdMax})` : ""}.`);
+  }
+  // 4. מה זה אומר ומה עושים
+  let todo;
+  const bothInRange = range && rangeDist(m, a) === 0 && rangeDist(m, b) === 0;
+  if (bothInRange && Math.abs(d) > 1e-9) {
+    todo = en ? `Both results are inside the optimal range. For this test, moving around inside the range doesn't mean better or worse, so the percentage isn't a concern. Check it at your next routine test.`
+      : `שתי התוצאות בתוך הטווח המיטבי. בבדיקה הזו תזוזה בתוך הטווח היא לא שיפור ולא החמרה, ולכן האחוז לא צריך להדאיג. בודקים שוב בבדיקה התקופתית הבאה.`;
+  } else if ((!real || Math.abs(d) < 1e-9) && longDir > 0 && s !== "optimal") {
+    todo = en ? "Over the years it is moving in the right direction, just slowly. Keep going; the habits linked to this marker are what will bring it to target."
+      : "לאורך השנים הוא זז בכיוון הנכון, רק לאט. להמשיך, וההרגלים שקשורים למדד הזה הם מה שיביא אותו ליעד.";
+  } else if ((!real || Math.abs(d) < 1e-9) && longDir < 0) {
+    todo = en ? "Each step is small, but over the years it has been creeping the wrong way. Worth thinking about what changed, and raising it at your next doctor visit."
+      : "כל צעד קטן, אבל לאורך השנים הוא זוחל בכיוון הלא נכון. שווה לחשוב מה השתנה, ולהעלות את זה בביקור הבא אצל הרופא.";
+  } else if (!real || Math.abs(d) < 1e-9) {
+    todo = s === "optimal" ? (en ? "Stable and in a good place. Nothing to change; check again at your next routine test." : "יציב ובמקום טוב. אין מה לשנות, בודקים שוב בבדיקה התקופתית הבאה.")
+      : (en ? "Stable, but not where it should be yet. The habits linked to this marker are where you can move it." : "יציב, אבל עוד לא איפה שהוא צריך להיות. ההרגלים שקשורים למדד הזה הם המקום להזיז אותו.");
+  } else if (dir > 0) {
+    todo = s === "optimal" ? (en ? "Improved and now in a good place. Whatever you changed is working - keep it." : "השתפר ועכשיו במקום טוב. מה שעשית שונה עובד, כדאי לשמור עליו.")
+      : (en ? "Moving in the right direction, still not at target. Keep going and re-test in 3-6 months to see if the trend holds." : "זז בכיוון הנכון, אבל עוד לא ביעד. להמשיך, ולבדוק שוב בעוד 3-6 חודשים כדי לראות שהמגמה נמשכת.");
+  } else {
+    todo = s === "alert" ? (en ? "Got worse and is outside the lab range. Worth showing to your doctor, and checking what changed in this period (food, weight, sleep, activity, medication)." : "החמיר ויצא מטווח המעבדה. כדאי להראות לרופא, ולבדוק מה השתנה בתקופה הזו: תזונה, משקל, שינה, פעילות או תרופות.")
+      : s === "watch" ? (en ? "Got worse. Not dangerous, but it's a signal: think about what changed in this period, and re-test in 3-6 months." : "החמיר. לא מסוכן, אבל זה סימן: לחשוב מה השתנה בתקופה הזו, ולבדוק שוב בעוד 3-6 חודשים.")
+      : (en ? "Got worse, but you're still in the optimal range. Worth keeping an eye on at the next test." : "החמיר, אבל אתה עדיין בטווח המיטבי. שווה לשים עין בבדיקה הבאה.");
+  }
+  let first = null;
+  if (m.hist.length > 2) {
+    const f = m.hist[0], fd = b - f.v;
+    const bd = longReal && !(statusVal(m, f.v) === "optimal" && statusVal(m, b) === "optimal") ? betterDir(m, f.v, b) : 0;
+    const flat = en ? ", basically the same picture over the years" : ", כלומר בגדול אותה תמונה לאורך השנים";
+    if (Math.abs(fd) > 1e-9) first = en ? `Since your first test (${f.y}) it went ${fd > 0 ? "up" : "down"} by ${fmtV(Math.abs(fd))}${u}${bd > 0 ? ", an improvement overall" : bd < 0 ? ", worse overall" : flat}.`
+      : `מאז הבדיקה הראשונה (${f.y}) ${fd > 0 ? "עלה" : "ירד"} ב-${fmtV(Math.abs(fd))}${u}${bd > 0 ? ", שיפור בסך הכול" : bd < 0 ? ", החמרה בסך הכול" : flat}.`;
+  }
+  return { what, realTxt: bothInRange ? null : realTxt2, where, todo, first, tone: bothInRange || !real || Math.abs(d) < 1e-9 ? 0 : dir };
 };
 // insight in the current language: live insights are recomputed, demo insights come from MARKERS_EN
 const mInsight = (m) => {
@@ -2139,7 +2271,7 @@ async function loadLive() {
   PENDING_MARKERS = all.filter((m) => !m.hist.length);
   MARKERS.forEach((m) => { m.insight = autoInsight(m); });
   const liveTips = (tp.data || []).map((t) => ({
-    id: t.id, tag: t.tag || "בריאות", icon: TIP_ICONS[t.tag] || Sparkles,
+    id: t.id, tag: t.tag || "בריאות", icon: TIP_ICONS[t.tag] || Sparkles, codes: t.marker_codes || [],
     reason: t.marker_codes?.length ? "מבוסס על הבדיקות שלך" : null,
     title: t.title, body: t.body, deep: t.deep || [], action: t.action, signedBy: t.signed_by,
     en: t.title_en ? { title: t.title_en, body: t.body_en || t.body, deep: t.deep_en || t.deep || [],
@@ -2641,7 +2773,7 @@ function FreeHome({ goTo }) {
             </div>
           </div>
           <h1 style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, margin: "18px 0 0", lineHeight: 1.35 }}>
-            {T("hello")} {PROFILE?.name || ""},<br />{T("fh_line")}<span style={{ color: C.hi }}>{T("fh_line_hi")}</span></h1>
+            {T("hello")} {(ACTIVE_SUB && !CLINIC_ON()) ? ACTIVE_SUB.name : (PROFILE?.name || "")},<br />{T("fh_line")}<span style={{ color: C.hi }}>{T("fh_line_hi")}</span></h1>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 13, flexWrap: "wrap" }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 11, fontWeight: 700,
               color: C.hi, border: `1px solid ${C.hi}55`, background: `${C.hi}14`, borderRadius: 20, padding: "4px 11px" }}>
@@ -2682,7 +2814,7 @@ function FreeHome({ goTo }) {
     </div>
   );
 }
-function EmptyHome({ goTo }) {
+function EmptyHome({ goTo, onSwitch }) {
   const [guide, setGuide] = useState(false);
   const [remDate, setRemDate] = useState(() => new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10));
   const [copied, setCopied] = useState(false);
@@ -2740,11 +2872,11 @@ function EmptyHome({ goTo }) {
               style={{ background: "none", border: "none", cursor: "pointer", color: "#8FA0B3", padding: 4 }}>
               <LogOut size={17} /></button>}
           </div>
-          <FamilySwitcher onChanged={() => setFsTick((t) => t + 1)} />
+          <FamilySwitcher onChanged={() => { setFsTick((t) => t + 1); onSwitch && onSwitch(); }} />
           {!guide ? (
             <>
               <h1 style={{ fontFamily: SERIF, fontSize: 26, fontWeight: 700, margin: "26px 0 0", lineHeight: 1.35 }}>
-                {T("hello")} {PROFILE?.name || ""},<br />{T("eh_hi_pre")}<span style={{ color: C.hi }}>{T("eh_hi_hi")}</span>{T("eh_hi_post")}
+                {T("hello")} {(ACTIVE_SUB && !CLINIC_ON()) ? ACTIVE_SUB.name : (PROFILE?.name || "")},<br />{T("eh_hi_pre")}<span style={{ color: C.hi }}>{T("eh_hi_hi")}</span>{T("eh_hi_post")}
               </h1>
               <div style={{ fontSize: 13.5, color: "#B9C4D2", marginTop: 10, lineHeight: 1.65 }}>
                 {T("eh_sub")}
@@ -2837,8 +2969,24 @@ function EmptyHome({ goTo }) {
                 ))}
                 <div style={{ fontSize: 12.5, fontWeight: 700, color: C.muted, margin: "11px 0 5px" }}>
                   {T("eh_priv")}</div>
-                {testList().priv.map((t) => (
-                  <div key={t} style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.7 }}>· {t}</div>
+                <div style={{ fontSize: 11.5, color: C.muted, marginBottom: 7 }}>
+                  {isEN() ? "In order of priority. Sample private-lab prices, Dec 2026 - prices vary between labs."
+                    : "לפי סדר עדיפות. מחירים לדוגמה במעבדה פרטית, דצמבר 2026 - משתנים בין מעבדות."}</div>
+                {PRIV_TESTS.map((t, i) => (
+                  <div key={t.en} style={{ background: C.paper, borderRadius: 12, padding: "10px 12px", marginBottom: 7,
+                    display: "flex", gap: 10, alignItems: "flex-start" }}>
+                    <div style={{ minWidth: 22, height: 22, borderRadius: 11, background: C.line, color: C.ink,
+                      fontSize: 11.5, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "baseline" }}>
+                        <b style={{ fontSize: 13, color: C.ink }}>{isEN() ? t.en : t.he}</b>
+                        <span style={{ fontSize: 12, color: C.hi, fontWeight: 700, whiteSpace: "nowrap" }}>
+                          {isEN() ? "~" + t.price + " NIS" : "כ-" + t.price + " ₪"}</span>
+                      </div>
+                      <div style={{ fontSize: 12, color: C.soft, lineHeight: 1.6, marginTop: 2 }}>{isEN() ? t.whyEn : t.whyHe}</div>
+                      <div style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.5, marginTop: 2 }}>{isEN() ? t.kupaEn : t.kupaHe}</div>
+                    </div>
+                  </div>
                 ))}
                 <div style={{ fontSize: 12, color: C.soft, marginTop: 10, lineHeight: 1.6 }}>
                   {T("eh_base_ok")}</div>
@@ -2903,6 +3051,7 @@ function FamilySwitcher({ onChanged }) {
   const [yr, setYr] = useState("");
   const [delArm, setDelArm] = useState(null);
   if (!LIVE || IS_CLINIC()) return null;
+  const FAM = SUBS.filter((x) => !x.archived);
   const switchTo = async (s) => {
     if (busy || (s ? ACTIVE_SUB && ACTIVE_SUB.id === s.id : !ACTIVE_SUB)) return;
     setBusy(true);
@@ -2924,7 +3073,7 @@ function FamilySwitcher({ onChanged }) {
     await switchTo(d);
   };
   const del = async (s) => {
-    if (delArm !== s.id) { setDelArm(s.id); setTimeout(() => setDelArm(null), 3500); return; }
+    if (delArm !== s.id) { setDelArm(s.id); setTimeout(() => setDelArm(null), 5000); return; }
     setBusy(true); setDelArm(null);
     const { error } = await sb.from("sub_profiles").delete().eq("id", s.id);
     if (!error) {
@@ -2946,24 +3095,34 @@ function FamilySwitcher({ onChanged }) {
     <div style={{ marginTop: 14 }}>
       <div style={{ display: "flex", gap: 7, flexWrap: "wrap", alignItems: "center" }}>
         <button style={chip(!ACTIVE_SUB)} onClick={() => switchTo(null)}>{PROFILE.name || T("fs_me")}</button>
-        {SUBS.map((s) => (
+        {FAM.map((s) => (
           <button key={s.id} style={chip(ACTIVE_SUB && ACTIVE_SUB.id === s.id)} onClick={() => switchTo(s)}>
             {isLinkedSub(s) && <Ph name="first-aid-kit" size={12} style={{ marginInlineEnd: 4 }} />}{s.name}</button>
         ))}
-        {canFamily() && SUBS.filter((x) => !isLinkedSub(x)).length < 4 && (
+        {canFamily() && FAM.filter((x) => !isLinkedSub(x)).length < 4 && (
           <button style={{ ...chip(false), borderStyle: "dashed" }} onClick={() => { setOpen(!open); setErr(null); }}>
             {T("fs_add_chip")}</button>
         )}
         {(
           <button onClick={() => { setOpen(!open); setErr(null); }} aria-label={T("fs_manage")}
-            style={{ background: "none", border: "none", cursor: "pointer", color: "#8FA0B3", padding: 2 }}>
-            <Ph name="gear-six" size={15} /></button>
+            style={{ background: "none", border: "none", cursor: "pointer", color: "#8FA0B3", padding: 2, display: "inline-flex", alignItems: "center", fontFamily: "inherit" }}>
+            <Ph name="gear-six" size={15} />{FAM.length > 0 && <span style={{ fontSize: 11.5, fontWeight: 700, marginInlineStart: 4 }}>{tt("ניהול", "Manage")}</span>}</button>
         )}
       </div>
+      {ACTIVE_SUB && !isLinkedSub(ACTIVE_SUB) && (
+        <div style={{ marginTop: 10, background: "rgba(62,201,184,0.12)", borderRadius: 14, padding: "10px 14px",
+          display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <Ph name="user-switch" size={18} style={{ color: C.hi }} />
+          <span style={{ flex: 1, fontSize: 13.5, color: "#fff", fontWeight: 600 }}>
+            {tt(`עכשיו בפרופיל של ${ACTIVE_SUB.name}. כל מה שמוצג כאן, וכל העלאה, שייכים ל${ACTIVE_SUB.name}.`, `You're now in ${ACTIVE_SUB.name}'s profile. Everything shown here, and every upload, belongs to ${ACTIVE_SUB.name}.`)}</span>
+          <button onClick={() => switchTo(null)} style={{ background: "none", border: `1.5px solid ${C.hi}`, color: C.hi, borderRadius: 20,
+            padding: "5px 12px", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>{tt("חזרה לפרופיל שלי", "Back to my profile")}</button>
+        </div>
+      )}
       {open && (
         <div className="fadeIn" style={{ marginTop: 10, border: "1px solid #33445A", borderRadius: 16,
           padding: "14px 14px 12px", background: "rgba(13,23,40,0.65)" }}>
-          {canFamily() && SUBS.filter((x) => !isLinkedSub(x)).length < 4 ? (
+          {canFamily() && FAM.filter((x) => !isLinkedSub(x)).length < 4 ? (
             <div>
               <div style={{ fontSize: 12, color: "#8FA0B3", marginBottom: 7 }}>{T("fs_add_title")}</div>
               <input style={inp} placeholder={T("fs_name_ph")} value={nm} onChange={(e) => setNm(e.target.value)} />
@@ -2991,9 +3150,9 @@ function FamilySwitcher({ onChanged }) {
           ) : (
             <div style={{ fontSize: 12.5, color: "#B9C4D2" }}>{T("fs_max")}</div>
           )}
-          {SUBS.length > 0 && (
+          {FAM.length > 0 && (
             <div style={{ marginTop: 10, borderTop: "1px solid #33445A", paddingTop: 8 }}>
-              {SUBS.map((s) => (
+              {FAM.map((s) => (
                 <div key={s.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 0" }}>
                   <span style={{ fontSize: 12.5, color: "#C8D2DE", flex: 1 }}>{s.name}
                     {isLinkedSub(s) && <span style={{ color: "#8FA0B3" }}> · {(MY_CLINICS[s.id] && MY_CLINICS[s.id].name) || tt("קליניקה", "clinic")}</span>}</span>
@@ -3008,7 +3167,7 @@ function FamilySwitcher({ onChanged }) {
                     border: delArm === s.id ? `1px solid ${C.alert}` : "1px solid #33445A", borderRadius: 10,
                     color: delArm === s.id ? C.alert : "#8FA0B3", fontSize: 10.5, fontWeight: 700,
                     padding: "3px 9px", fontFamily: "inherit" }}>
-                    {delArm === s.id ? T("fs_del_confirm") : T("fs_del")}</button>
+                    {delArm === s.id ? tt(`למחוק את ${s.name} וכל הבדיקות?`, `Delete ${s.name} and all tests?`) : tt("מחיקה", "Delete")}</button>
                   )}
                 </div>
               ))}
@@ -3191,7 +3350,7 @@ function ProfileCompletion() {
 function Home({ goTo }) {
   const [, setFsTick] = useState(0);
   if ((LIVE || DEMO_CLINIC) && CLINIC_ON() && ACTIVE_SUB && !MARKERS.some((m) => m.hist && m.hist.length)) return <PatientEmpty goTo={goTo} />;
-  if (LIVE && !MARKERS.length) return <EmptyHome goTo={goTo} />;
+  if (LIVE && !MARKERS.length) return <EmptyHome goTo={goTo} onSwitch={() => setFsTick((t) => t + 1)} />;
   const score = scoreAt(MARKERS), prev = scoreAt(MARKERS, 1), delta = score - prev;
   const attention = MARKERS.filter((m) => statusOf(m) !== "optimal" && trendOf(m) === "down" && !m.once);
   const streak = PROFILE ? PROFILE.streak : 12;
@@ -3289,8 +3448,8 @@ function Home({ goTo }) {
                     <span style={{ color: st.c, fontWeight: 700 }}>{T("st_" + statusOf(m))}</span>
                     {m.hist.length >= 2 && chg !== 0 && (
                       <span style={{ color: tr === "up" ? C.good : tr === "down" ? C.watch : C.muted,
-                        fontWeight: 700, marginInlineStart: "auto", direction: "ltr" }}>
-                        {chg > 0 ? "▲" : "▼"} {Math.abs(chg)}%</span>
+                        fontWeight: 700, marginInlineStart: "auto" }}>
+                        {T("tr_" + tr)}</span>
                     )}
                   </div>
                 </Card>
@@ -3951,7 +4110,7 @@ function DanPlayer({ id, compact }) {
   return (
     <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, borderRadius: compact ? 12 : 14, overflow: "hidden", background: "#000" }}>
       {play ? (
-        <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`} title={DAN_VIDEOS[id] || "video"}
+        <iframe src={`https://www.youtube-nocookie.com/embed/${id}?cc_load_policy=0&iv_load_policy=3&autoplay=1&rel=0&modestbranding=1`} title={DAN_VIDEOS[id] || "video"}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen
           style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />
       ) : (
@@ -4086,7 +4245,12 @@ function LiverUS() {
 function MarkerDetail({ m: m0, back, goTo }) {
   const [range, setRange] = useState("all");
   const [ver, setVer] = useState(0);
-  const m = (LIVE && MARKERS.find((x) => x.code === m0.code)) || m0;
+  const m = (LIVE && (MARKERS.find((x) => x.code === m0.code) || PENDING_MARKERS.find((x) => x.code === m0.code))) || (LIVE ? { ...m0, hist: [] } : m0);
+  // בני המשפחה על אותו מדד: הערך האחרון של כל אחד, ומעבר ביניהם בלי לצאת מהמדד
+  const fam = LIVE && !IS_CLINIC() && !m.computed ? [null, ...SUBS.filter((x) => !x.archived && !isLinkedSub(x))] : [];
+  const famLast = (p) => { const rows = RAW_RESULTS.filter((r) => r.marker_code === m.code && (p ? r.sub_id === p.id : !r.sub_id)).sort((a, b) => a.test_date.localeCompare(b.test_date)); return rows.length ? rows[rows.length - 1] : null; };
+  const [famBusy, setFamBusy] = useState(false);
+  const famGo = async (p) => { if (famBusy || (p ? ACTIVE_SUB && ACTIVE_SUB.id === p.id : !ACTIVE_SUB)) return; setFamBusy(true); try { await setActiveSub(p); } catch (e) {} setFamBusy(false); setVer((v) => v + 1); };
   const s = m.hist.length ? statusOf(m) : null;
   const fv = FREEVIEW;
   const noData = !m.hist.length;
@@ -4122,6 +4286,24 @@ function MarkerDetail({ m: m0, back, goTo }) {
         </div>
         )}
       </div>
+      {fam.length > 1 && (
+        <div style={{ marginTop: 14 }}>
+          <div style={{ fontSize: 11.5, fontWeight: 700, color: C.muted, marginBottom: 6 }}>{tt("המדד הזה אצל בני המשפחה", "This marker across the family")}</div>
+          <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 }}>
+            {fam.map((p) => { const r = famLast(p), on = p ? ACTIVE_SUB && ACTIVE_SUB.id === p.id : !ACTIVE_SUB;
+              const st = r ? statusVal(m, +r.value) : null; const col = st === "optimal" ? C.good : st === "watch" ? C.watch : st ? C.alert : C.faint;
+              return (
+              <button key={p ? p.id : "me"} onClick={() => famGo(p)} aria-pressed={on}
+                style={{ flex: "0 0 auto", minWidth: 92, textAlign: "start", cursor: "pointer", fontFamily: "inherit", borderRadius: 14, padding: "8px 12px",
+                  border: on ? `1.5px solid ${C.hi}` : `1.5px solid ${C.line}`, background: on ? `${C.hi}1f` : C.paper, opacity: famBusy ? 0.6 : 1 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, color: on ? C.hi : C.soft }}>{p ? p.name : (PROFILE?.name || tt("אני", "Me"))}</div>
+                <div style={{ fontFamily: SERIF, fontSize: 18, fontWeight: 700, color: r ? col : C.faint, marginTop: 2 }}>{r ? fmtV(+r.value) : "-"}</div>
+                <div style={{ fontSize: 10.5, color: C.muted }}>{r ? r.test_date.slice(0, 4) : tt("אין בדיקה", "No test")}</div>
+              </button>); })}
+          </div>
+        </div>
+      )}
+      <ChildNote />
       {friendOf(m.cat) ? <FriendCard m={m} s={!fv && m.hist.length ? statusOf(m) : null} />
         : mHook(m.code) && <OptiSays pose="magnify" size={70} text={mHook(m.code)} style={{ margin: "14px 0 4px" }} />}
       {fv || noData ? (
@@ -4175,8 +4357,12 @@ function MarkerDetail({ m: m0, back, goTo }) {
           <div style={{ marginTop: 12 }}>
             <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: ".06em", color: C.muted, margin: "0 2px 4px" }}>{T("pts_title")}</div>
             {[...m.hist].reverse().map((e, i, arr) => {
-              const prev = arr[i + 1]; const ch = prev && prev.v ? Math.round(((e.v - prev.v) / prev.v) * 100) : null;
-              const dir = prev ? (ch === 0 ? 0 : betterDir(m, prev.v, e.v)) : 0;
+              const prev = arr[i + 1]; const dv = prev ? e.v - prev.v : null;
+              // מציגים את השינוי במספרים (לא באחוזים), וצובעים רק שינוי אמיתי שלא נשאר כולו בתוך הטווח המיטבי
+              const ch = dv == null ? null : fmtV(dv);
+              const rcv = REAL_CHANGE[m.code] || [0.2], thr = prev ? (rcv[1] != null ? rcv[1] : Math.abs(prev.v) * rcv[0]) : 0;
+              const bothOpt = prev && statusVal(m, prev.v) === "optimal" && statusVal(m, e.v) === "optimal";
+              const dir = prev && Math.abs(dv) >= thr && !bothOpt ? betterDir(m, prev.v, e.v) : 0;
               return (
                 <div key={histKey(e) + i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 2px",
                   borderTop: i ? `1px solid ${C.hair}` : "none", fontSize: 13.5 }}>
@@ -4184,13 +4370,24 @@ function MarkerDetail({ m: m0, back, goTo }) {
                   <b style={{ fontFamily: SERIF, fontSize: 16 }}>{e.v}</b>
                   <span style={{ minWidth: 62, textAlign: "center", fontSize: 11.5, fontWeight: 700, direction: "ltr",
                     color: ch == null ? C.faint : dir > 0 ? C.good : dir < 0 ? C.watch : C.muted }}>
-                    {ch == null ? "" : `${ch > 0 ? "+" : ""}${ch}%`}</span>
+                    {ch == null ? "" : `${ch > 0 ? "+" : ""}${ch}`}</span>
                 </div>);
             })}
           </div>
         )}
       </Card>
       )}
+      {!fv && changeStory(m) && (() => { const cs = changeStory(m); return (
+      <Card style={{ padding: "15px 16px", margin: "16px 0 0" }}>
+        <Label style={{ marginBottom: 8 }}>{isEN() ? "What the change means" : "מה השינוי אומר"}</Label>
+        {[[isEN() ? "What happened" : "מה קרה", cs.what], [isEN() ? "Real or noise?" : "שינוי אמיתי?", cs.realTxt],
+          [isEN() ? "Where you stand" : "איפה אתה עומד", cs.where], [isEN() ? "What to do" : "מה עושים", cs.todo], [isEN() ? "The long view" : "במבט ארוך", cs.first]]
+          .filter(([, t]) => t).map(([h, t], i) => (
+          <div key={h} style={{ padding: "7px 0" }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: h === (isEN() ? "What to do" : "מה עושים") ? (cs.tone < 0 ? C.watch : C.hi) : C.muted, marginBottom: 2 }}>{h}</div>
+            <div style={{ fontSize: 14, lineHeight: 1.65, color: C.ink }}>{t}</div>
+          </div>))}
+      </Card>); })()}
       {!fv && mInsight(m) && (
       <div style={{ background: "rgba(62,201,184,0.07)", border: `1px solid ${C.hi}26`, borderRadius: 16, padding: "12px 15px", margin: "16px 0" }}>
         <Label style={{ marginBottom: 5 }}>{T("your_insight")}</Label>
@@ -4205,7 +4402,7 @@ function MarkerDetail({ m: m0, back, goTo }) {
             <span style={{ fontSize: 13, fontWeight: 700 }}>{T("video_strip")}</span>
           </div>
           <div style={{ position: "relative", paddingBottom: "56.25%", height: 0 }}>
-            <iframe loading="lazy" src={`https://www.youtube-nocookie.com/embed/${MARKER_VIDEOS[m.code]}?rel=0`}
+            <iframe loading="lazy" src={`https://www.youtube-nocookie.com/embed/${MARKER_VIDEOS[m.code]}?cc_load_policy=0&iv_load_policy=3&rel=0`}
               title={T("video_title")} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: 0 }} />
           </div>
@@ -4266,12 +4463,56 @@ function MarkerDetail({ m: m0, back, goTo }) {
 
 let LAST_OPENED_MARKER = null; // המדד האחרון שנפתח - כדי לחזור אליו ברשימה
 const scrollTopAll = () => { window.scrollTo(0, 0); document.querySelectorAll("main").forEach((el) => el.scrollTo(0, 0)); };
+const ChildNote = () => (ACTIVE_SUB && isChildSub(ACTIVE_SUB) ? (
+  <div style={{ background: C.watchBg, borderRadius: 14, padding: "11px 14px", margin: "10px 0 14px", fontSize: 13, lineHeight: 1.65, color: C.ink }}>
+    <b style={{ color: C.watch }}>{tt("שימו לב: הטווחים כאן הם של מבוגרים.", "Note: the ranges here are for adults.")}</b>{" "}
+    {tt(`אצל ילדים חלק מהטווחים שונים, למשל אנזימי כבד, כולסטרול וגלוקוז, ולכן הצבעים של ${ACTIVE_SUB.name} לא מדויקים. את הפירוש עושים עם רופא הילדים.`,
+      `Some ranges are different for children, for example liver enzymes, cholesterol and glucose, so ${ACTIVE_SUB.name}'s colors are not accurate. Read them with the pediatrician.`)}
+  </div>) : null);
+// השוואה משפחתית: כל המדדים מול כל בני המשפחה, הערך האחרון של כל אחד
+function FamilyCompare({ back, open }) {
+  const [busy, setBusy] = useState(false);
+  const ppl = [null, ...SUBS.filter((x) => !x.archived && !isLinkedSub(x))];
+  const meta = {}; [...MARKERS, ...PENDING_MARKERS].forEach((m) => { meta[m.code] = m; });
+  const codes = Object.keys(meta).filter((c) => !meta[c].computed && RAW_RESULTS.some((r) => r.marker_code === c && (r.sub_id == null || ppl.some((p) => p && p.id === r.sub_id))));
+  const last = (p, c) => { const rows = RAW_RESULTS.filter((r) => r.marker_code === c && (p ? r.sub_id === p.id : !r.sub_id)).sort((a, b) => a.test_date.localeCompare(b.test_date)); return rows.length ? rows[rows.length - 1] : null; };
+  const go = async (p, c) => { if (busy) return; setBusy(true); try { await setActiveSub(p); } catch (e) {} setBusy(false); open(c); };
+  const cell = { padding: "9px 8px", textAlign: "center", whiteSpace: "nowrap" };
+  return (
+    <div className="fadeIn">
+      <button onClick={back} style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /> {T("back")}</button>
+      <h2 style={{ fontFamily: SERIF, fontSize: 25, margin: "0 0 4px" }}>{tt("השוואה משפחתית", "Family comparison")}</h2>
+      <div style={{ fontSize: 13, color: C.soft, marginBottom: 12, lineHeight: 1.6 }}>{tt("הערך האחרון של כל אחד בכל מדד. לחיצה על ערך פותחת את המדד של אותו בן משפחה.", "Each person's latest value in every marker. Tap a value to open that marker for that person.")}</div>
+      {ppl.some((p) => isChildSub(p)) && <div style={{ fontSize: 12.5, color: C.muted, marginBottom: 10 }}>{tt("אצל הילדים הערכים מוצגים בלי צבע, כי הטווחים במערכת הם של מבוגרים.", "Children's values are shown without color, because the ranges here are for adults.")}</div>}
+      <Card style={{ padding: 0, overflowX: "auto", opacity: busy ? 0.6 : 1 }}>
+        <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13.5 }}>
+          <thead><tr style={{ background: C.paper }}>
+            <th style={{ ...cell, textAlign: "start", position: "sticky", insetInlineStart: 0, background: C.paper, color: C.muted, fontSize: 12 }}>{tt("מדד", "Marker")}</th>
+            {ppl.map((p) => <th key={p ? p.id : "me"} style={{ ...cell, color: C.soft, fontSize: 12.5 }}>{p ? p.name : (PROFILE?.name || tt("אני", "Me"))}</th>)}
+          </tr></thead>
+          <tbody>{codes.map((c, i) => { const m = meta[c]; return (
+            <tr key={c} style={{ background: i % 2 ? "transparent" : `${C.paper}66` }}>
+              <td style={{ ...cell, textAlign: "start", position: "sticky", insetInlineStart: 0, background: C.card, fontWeight: 600 }}>{mName(m)}
+                <div style={{ fontSize: 10.5, color: C.muted, fontWeight: 400 }}>{m.unit}</div></td>
+              {ppl.map((p) => { const r = last(p, c); const st = r && !isChildSub(p) ? statusVal(m, +r.value) : null;
+                const col = st === "optimal" ? C.good : st === "watch" ? C.watch : st ? C.alert : C.ink;
+                return (<td key={p ? p.id : "me"} style={cell}>{r ? (
+                  <button onClick={() => go(p, c)} style={{ background: "none", border: "none", cursor: "pointer", fontFamily: SERIF, fontSize: 16, fontWeight: 700, color: col, padding: 0 }}>
+                    {fmtV(+r.value)}<div style={{ fontFamily: "inherit", fontSize: 10, color: C.muted, fontWeight: 400 }}>{r.test_date.slice(0, 4)}</div></button>
+                ) : <span style={{ color: C.faint }}>-</span>}</td>); })}
+            </tr>); })}</tbody>
+        </table>
+      </Card>
+    </div>);
+}
 function Markers({ selected, setSelected, goTo }) {
   // בצפייה חופשית כל הקטלוג פתוח לעיון - גם מדדים שעוד אין להם תוצאה
   const list = FREEVIEW ? [...MARKERS, ...PENDING_MARKERS] : MARKERS;
   const findAny = (c) => list.find((x) => x.code === c) || MARKERS.find((x) => x.code === c) || PENDING_MARKERS.find((x) => x.code === c);
   const [flash, setFlash] = useState(null);
   const [cmp, setCmp] = useState(false);
+  const [famCmp, setFamCmp] = useState(false);
+  const hasFam = LIVE && !IS_CLINIC() && SUBS.some((x) => !x.archived && !isLinkedSub(x));
   // פתיחת מדד: תמיד מראש הדף. חזרה לרשימה: גלילה בחזרה למדד שהיית בו + הדגשה קצרה שלו
   useEffect(() => {
     if (selected) { LAST_OPENED_MARKER = selected; setTimeout(scrollTopAll, 0); return; }
@@ -4288,6 +4529,7 @@ function Markers({ selected, setSelected, goTo }) {
     const sel = findAny(selected);
     if (sel) return <MarkerDetail m={sel} back={() => setSelected(null)} goTo={goTo} />;
   }
+  if (famCmp && !selected) return <FamilyCompare back={() => setFamCmp(false)} open={(c) => { setFamCmp(false); setSelected(c); }} />;
   if (cmp && !selected) return <CompareTests back={() => setCmp(false)} open={(c) => { setCmp(false); setSelected(c); }} />;
   const cats = [...new Set(list.map((m) => m.cat))];
   return (
@@ -4298,12 +4540,16 @@ function Markers({ selected, setSelected, goTo }) {
         : (isEN()
           ? `${MARKERS.length} markers tracked` + (() => { const n = MARKERS.filter((m) => m.computed).length; return n === 1 ? " · one calculated automatically" : n > 1 ? ` · ${n} calculated automatically` : ""; })()
           : `${MARKERS.length} מדדים במעקב` + (() => { const n = MARKERS.filter((m) => m.computed).length; return n === 1 ? " · אחד מחושב אוטומטית" : n > 1 ? ` · ${n} מחושבים אוטומטית` : ""; })())}</Label>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, margin: "6px 0 16px" }}>
-        <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: 0 }}>{T("markers_title")}</h2>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, margin: "6px 0 16px", flexWrap: "wrap" }}>
+        <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: 0, flex: "1 1 auto" }}>{T("markers_title")}</h2>
         {!FREEVIEW && MARKERS.some((m) => m.hist.length > 1) && (
           <button onClick={() => { setCmp(true); setTimeout(scrollTopAll, 0); }} style={{ ...btn(true, true), fontSize: 13, padding: "8px 14px", whiteSpace: "nowrap" }}>
             <Ph name="arrows-clockwise" size={15} color={C.hi} /> {T("cmp_btn")}</button>)}
+        {hasFam && (
+          <button onClick={() => { setFamCmp(true); setTimeout(scrollTopAll, 0); }} style={{ ...btn(true, true), fontSize: 13, padding: "8px 14px", whiteSpace: "nowrap" }}>
+            <Ph name="users-three" size={15} color={C.hi} /> {tt("השוואה משפחתית", "Family view")}</button>)}
       </div>
+      <ChildNote />
       {MARKERS.length > 0 && <MarkersLegend />}
       <div className="catGrid">
       {cats.map((cat) => {
@@ -4726,6 +4972,118 @@ const Chip = ({ children, accent }) => (
     color: accent ? C.watch : C.muted, fontWeight: 700 }}>{children}</span>
 );
 
+
+// ─── מרכז הידע: מדריכים, טיפים וסרטונים, עם סינון לפי מדד וחיפוש ───
+const GUIDES = [
+  ["how-to-read-blood-tests", "פענוח בדיקות דם: איך לקרוא את הדוח מהקופה", "How to Read Blood Test Results", []],
+  ["normal-vs-optimal-range", "טווח תקין מול טווח מיטבי: מה ההבדל", "Normal vs Optimal Range in Blood Tests", []],
+  ["ldl-cholesterol", "כולסטרול LDL: מה הערך התקין, ולמה היעד תלוי בך", "LDL Cholesterol: Why Your Target Depends on You", ["ldl"]],
+  ["apob", "ApoB: הבדיקה שמנבאת סיכון לב טוב יותר מ-LDL", "ApoB: Predicts Heart Risk Better Than LDL", ["apob", "ldl"]],
+  ["lpa", "Lp(a): הבדיקה שכדאי לעשות פעם אחת בחיים", "Lp(a): Worth Doing Once in Your Life", ["lpa"]],
+  ["triglycerides", "טריגליצרידים גבוהים: מה התקין ואיך מורידים", "High Triglycerides: How to Lower Them", ["trig", "trig_hdl"]],
+  ["insulin-resistance-markers", "תנגודת לאינסולין בבדיקות דם: HOMA-IR, אינסולין ו-TG/HDL", "Insulin Resistance in Blood Tests", ["insulin", "homa", "trig_hdl", "glucose"]],
+  ["hba1c", "HbA1c: ערכים, טרום סוכרת, ומה הוא לא מראה", "HbA1c: Normal Range and Prediabetes", ["hba1c", "glucose"]],
+  ["eating-window", "חלון אכילה: מה הניסויים מראים", "Eating Window: What Trials Show", ["insulin", "homa", "glucose"]],
+  ["hs-crp", "hs-CRP: בדיקת הדלקת השקטה", "hs-CRP: The Silent Inflammation Marker", ["hscrp"]],
+  ["fermented-foods", "מזון מותסס והמעי: מה סטנפורד מצאו על דלקת", "Fermented Foods and Inflammation", ["hscrp"]],
+  ["fruit-vegetable-servings", "כמה מנות ירקות ופירות ביום צריך", "Fruit and Vegetable Servings a Day", ["hscrp", "ldl"]],
+  ["fatty-liver-masld-markers", "כבד שומני בבדיקות דם: ALT, AST, GGT ו-FIB-4", "Fatty Liver Blood Tests: ALT, AST, GGT", ["alt", "ast", "ggt"]],
+  ["creatinine-egfr", "קריאטינין ו-eGFR: איך לקרוא את תפקודי הכליות", "Creatinine and eGFR: Kidney Function", ["egfr"]],
+  ["ferritin", "פריטין נמוך או גבוה: מה הבדיקה אומרת", "Low or High Ferritin", ["ferritin"]],
+  ["tsh", "TSH גבוה או נמוך: איך לקרוא את בלוטת התריס", "High or Low TSH: Your Thyroid Test", ["tsh"]],
+  ["vitamin-d", "ויטמין D: מה הרמה התקינה, ולמה ההנחיות לא מסכימות", "Vitamin D: Normal Levels and Why Guidelines Disagree", ["vitd"]],
+  ["home-blood-pressure", "מדידת לחץ דם בבית נכון: פרוטוקול 7 הימים", "Home Blood Pressure: The 7-Day Protocol", ["bp"]],
+];
+// סרטונים חיצוניים נבחרים מרופאים וחוקרים בעולם (באנגלית). לאישור ד"ר דן לפני שהרשימה מתרחבת
+const EXT_VIDEOS = [
+  { id: "O7Csi8XPSlg", by: "Dr. Peter Attia", t: "Why everyone is talking about ApoB", codes: ["apob", "ldl"] },
+  { id: "JxLRNHeQdqo", by: "Dr. Peter Attia with Dr. Andrew Huberman", t: "What is the optimal level for ApoB?", codes: ["apob"] },
+  { id: "VSCtsOjQEkk", by: "Dr. Ann Marie Navar, preventive cardiology", t: "Explaining Lipoprotein (a)", codes: ["lpa"] },
+  { id: "H3DgzqDCWOg", by: "Dr. Keith Ferdinand and Dr. Roger Blumenthal", t: "What is lipoprotein(a)?", codes: ["lpa"] },
+  { id: "_oGf2mnXkws", by: "Stanford Medicine cardiologists", t: "Advances in Lipoprotein (a)", codes: ["lpa"] },
+  { id: "UtXWAZkKAt8", by: "Dr. Jason Fung", t: "What is insulin resistance?", codes: ["insulin", "homa", "glucose"] },
+];
+const TAG_CODES = { "כבד": ["alt", "ast", "ggt"], "דלקת": ["hscrp"], "מטבולי": ["glucose", "insulin", "homa", "hba1c"], "צום": ["insulin", "homa", "glucose"],
+  "לחץ דם": ["bp"], "תזונה": ["ldl", "trig", "hscrp"], "מיקרוביום": ["hscrp"] };
+const libItems = () => {
+  const en = isEN(), out = [];
+  TIPS.forEach((t0) => { const t = tipView(t0); out.push({ k: "tip", id: t0.id, title: t.title, sub: t.body, by: t0.signedBy ? (en ? "Dr. Dan Keret" : `ד"ר ${t0.signedBy.replace(/^ד"ר\s*/, "")}`) : (en ? "Optimal" : "אופטימל"), codes: [...new Set([...(t0.codes || []), ...(TAG_CODES[t0.tag] || [])])], tag: t0.tag }); });
+  GUIDES.forEach(([slug, he, enT, codes]) => out.push({ k: "guide", id: slug, title: en ? enT : he, sub: en ? "In-depth guide" : "מדריך מעמיק", by: en ? "Optimal" : "אופטימל", codes }));
+  Object.entries(DAN_BY_MARKER).forEach(([code, ids]) => ids.forEach((v) => out.push({ k: "video", id: v, title: DAN_VIDEOS[v], by: en ? "Dr. Dan Keret (Hebrew)" : 'ד"ר דן קרת', codes: [code] })));
+  [...MARKERS, ...PENDING_MARKERS].forEach((m) => { const v = MARKER_VIDEOS[m.code]; if (v && !out.some((x) => x.id === v)) out.push({ k: "video", id: v, title: (en ? "Opti explains: " : "אופטי מסביר: ") + mName(m), by: en ? "Optimal" : "אופטימל", codes: [m.code] }); });
+  EXT_VIDEOS.forEach((v) => out.push({ k: "video", id: v.id, title: v.t, by: v.by, ext: true, codes: v.codes }));
+  return out;
+};
+function KnowledgeHub({ openTip }) {
+  const [q, setQ] = useState("");
+  const [code, setCode] = useState(null);
+  const [kind, setKind] = useState("all");
+  const [view, setView] = useState(null);
+  const all = libItems();
+  const mk = [...MARKERS, ...PENDING_MARKERS];
+  const nameOf = (c) => { const m = mk.find((x) => x.code === c); return m ? mName(m) : c; };
+  const usedCodes = [...new Set(all.flatMap((x) => x.codes))].filter((c) => mk.some((m) => m.code === c));
+  usedCodes.sort((a, b) => (MARKERS.some((m) => m.code === b) ? 1 : 0) - (MARKERS.some((m) => m.code === a) ? 1 : 0));
+  const attn = MARKERS.filter((m) => statusOf(m) !== "optimal").map((m) => m.code);
+  const ql = q.trim().toLowerCase();
+  const res = all.filter((x) => (kind === "all" || x.k === kind)
+    && (!code || (code === "_attn" ? x.codes.some((c) => attn.includes(c)) : x.codes.includes(code)))
+    && (!ql || (x.title + " " + (x.sub || "") + " " + x.by + " " + x.codes.map(nameOf).join(" ")).toLowerCase().includes(ql)));
+  const active = !!(ql || code || kind !== "all");
+  if (view) return (
+    <div className="fadeIn">
+      <button onClick={() => setView(null)} style={{ ...btn(true, true), marginBottom: 14 }}><ArrowRight size={15} style={{ transform: isEN() ? "scaleX(-1)" : "none" }} /> {T("back")}</button>
+      {view.k === "guide" ? (
+        <iframe src={`${isEN() ? "../en/guide/" : "../guide/"}${view.id}.html?inapp=1`} title={view.title}
+          onLoad={(e) => { try { const d = e.currentTarget.contentDocument; const st = d.createElement("style");
+            st.textContent = "header,footer,#mnav,.tcta,.cta,.cta-card,#opt-a11y-btn,#opt-cc{display:none!important}body{padding-top:0!important}"; d.head.appendChild(st);
+            d.querySelectorAll("a[href]").forEach((a) => { const h = a.getAttribute("href") || ""; if (/^(https?:)?\/\//.test(h) && !h.includes(location.host)) a.target = "_blank"; }); } catch (err) {} }}
+          style={{ width: "100%", height: "calc(100vh - 170px)", border: 0, borderRadius: 16, background: "#fff" }} />
+      ) : (
+        <Card style={{ padding: 14 }}>
+          <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 4 }}>{view.title}</div>
+          <div style={{ fontSize: 12.5, color: C.muted, marginBottom: 10 }}>{view.by}{view.ext ? tt(" · מקור חיצוני, באנגלית", " · external source") : ""}</div>
+          <DanPlayer id={view.id} />
+        </Card>)}
+    </div>);
+  const kchip = (on) => ({ border: on ? `1.5px solid ${C.hi}` : `1.5px solid ${C.line}`, background: on ? `${C.hi}1f` : "none", color: on ? C.hi : C.soft,
+    borderRadius: 20, padding: "6px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" });
+  const ICON = { tip: "lightbulb", guide: "book-open", video: "play-circle" };
+  return (
+    <div style={{ marginBottom: 18 }}>
+      <Label style={{ display: "block", margin: "0 2px 8px" }}>{tt("מרכז הידע", "Knowledge center")}</Label>
+      <div style={{ position: "relative" }}>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tt("חיפוש: מדד, נושא, שם רופא...", "Search: marker, topic, doctor...")}
+          style={{ width: "100%", boxSizing: "border-box", background: C.paper, border: `1.5px solid ${C.line}`, borderRadius: 14, padding: "11px 40px 11px 14px",
+            fontSize: 16, color: C.ink, fontFamily: "inherit", outline: "none" }} />
+        <Ph name="magnifying-glass" size={18} color={C.muted} style={{ position: "absolute", insetInlineStart: 13, top: 12 }} />
+      </div>
+      <div style={{ display: "flex", gap: 7, overflowX: "auto", margin: "10px 0 6px", paddingBottom: 2 }}>
+        {[["all", tt("הכל", "All")], ["guide", tt("מדריכים", "Guides")], ["video", tt("סרטונים", "Videos")], ["tip", tt("טיפים", "Tips")]].map(([k, l]) => (
+          <button key={k} onClick={() => setKind(k)} style={kchip(kind === k)}>{l}</button>))}
+      </div>
+      <div style={{ display: "flex", gap: 7, overflowX: "auto", paddingBottom: 4 }}>
+        <button onClick={() => setCode(null)} style={kchip(!code)}>{tt("כל המדדים", "All markers")}</button>
+        {attn.length > 0 && <button onClick={() => setCode("_attn")} style={kchip(code === "_attn")}>{tt("מה שאצלי לתשומת לב", "My markers to watch")}</button>}
+        {usedCodes.map((c) => <button key={c} onClick={() => setCode(c)} style={kchip(code === c)}>{nameOf(c)}</button>)}
+      </div>
+      {active && (
+        <Card style={{ padding: "4px 14px", marginTop: 8 }}>
+          {res.length === 0 && <div style={{ padding: 16, color: C.muted, fontSize: 13.5 }}>{tt("לא נמצא תוכן מתאים. נסו מילה אחרת.", "Nothing found. Try another word.")}</div>}
+          {res.map((x) => (
+            <div key={x.k + x.id} onClick={() => { track("hub_open", { kind: x.k, id: x.id }); x.k === "tip" ? openTip(x.id) : setView(x); }}
+              style={{ display: "flex", gap: 12, alignItems: "center", padding: "11px 0", cursor: "pointer" }}>
+              {x.k === "video" ? <img src={`https://i.ytimg.com/vi/${x.id}/mqdefault.jpg`} alt="" loading="lazy" style={{ width: 74, height: 42, borderRadius: 8, objectFit: "cover", flexShrink: 0 }} />
+                : <div style={{ width: 38, height: 38, borderRadius: 19, background: `${C.hi}14`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><Ph name={ICON[x.k]} size={18} color={C.hi} /></div>}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.35 }}>{x.title}</div>
+                <div style={{ fontSize: 11.5, color: C.muted, marginTop: 2 }}>{x.by}{x.ext ? tt(" · באנגלית", "") : ""}{x.codes.length ? " · " + x.codes.slice(0, 3).map(nameOf).join(", ") : ""}</div>
+              </div>
+              <ChevronLeft size={16} color={C.muted} style={{ flexShrink: 0, transform: isEN() ? "scaleX(-1)" : "none" }} />
+            </div>))}
+        </Card>)}
+    </div>);
+}
 function Tips() {
   const [open, setOpen] = useState(null);
   if (open) {
@@ -4782,6 +5140,7 @@ function Tips() {
       <Label style={{ marginTop: 4 }}>{T("tips_label")}</Label>
       <h2 style={{ fontFamily: SERIF, fontSize: 27, margin: "6px 0 14px" }}>{T("tips_title")}</h2>
       <OptiSays pose="meditate" text={T("op_tips")} style={{ marginBottom: 14 }} />
+      <KnowledgeHub openTip={(id) => setOpen(id)} />
 
       {hero && (
         <Card onClick={() => setOpen(hero.id)} style={{ position: "relative", overflow: "hidden", padding: "18px 20px" }}>
@@ -8344,6 +8703,29 @@ function App({ demoBanner, admin }) {
 
 
 ReactDOM.createRoot(document.getElementById("root")).render(<Root />);
+</script>
+<dialog id="danModal" aria-label="Dr. Dan Keret" style="border:0;padding:0;background:transparent;max-width:min(960px,94vw);width:100%">
+  <div style="position:relative;background:#0A111E;border:1px solid #222F48;border-radius:20px;overflow:hidden">
+    <button type="button" id="danX" aria-label="close" style="position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(10,17,30,.75);color:#F2F5FA;font-size:20px;cursor:pointer;line-height:1">&times;</button>
+    <video id="danVideo" controls playsinline preload="none" poster="/img-video/dr-dan-intro.jpg" style="display:block;width:100%;height:auto;max-height:80vh;background:#000"></video>
+  </div>
+</dialog>
+<style>#danModal::backdrop{background:rgba(4,8,16,.82);backdrop-filter:blur(4px)}</style>
+<script>
+(function(){
+  var d=document.getElementById('danModal'), v=document.getElementById('danVideo');
+  window.openDanIntro=function(){
+    var vert=window.matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
+    var src='/img-video/dr-dan-intro.mp4';
+    if(v.getAttribute('src')!==src) v.setAttribute('src',src);
+    if(typeof d.showModal==='function') d.showModal(); else d.setAttribute('open','');
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+  };
+  function close(){ v.pause(); if(d.open) d.close(); }
+  document.getElementById('danX').addEventListener('click',close);
+  d.addEventListener('click',function(e){ if(e.target===d) close(); });
+  d.addEventListener('close',function(){ v.pause(); });
+})();
 </script>
 </body>
 </html>

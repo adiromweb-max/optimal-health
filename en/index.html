@@ -436,6 +436,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   <a href="/en/clinics/"><i class="ph-duotone ph-buildings"></i>For clinics</a>
   <a href="#pricing"><i class="ph-duotone ph-tag"></i>Pricing</a>
   <a href="#faq"><i class="ph-duotone ph-chats-circle"></i>FAQ</a>
+  <a href="/en/kids/"><i class="ph-duotone ph-balloon"></i>For kids: Opti's Body Land</a>
   <a href="/" lang="he" hreflang="he"><i class="ph-duotone ph-globe"></i>עברית</a>
 </nav>
 
@@ -821,7 +822,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <a href="/en/refunds.html" style="color:var(--muted)">Refund policy</a> ·
       <a href="/en/accessibility.html" style="color:var(--muted)">Accessibility statement</a>
       <br style="margin-bottom:4px">
-      <a href="/en/guide/" style="color:var(--muted)">Guides</a> · <a href="/en/guide/how-to-read-blood-tests.html" style="color:var(--muted)">How to read blood tests</a> · <a href="/en/guide/normal-vs-optimal-range.html" style="color:var(--muted)">Normal vs optimal range</a> · <a href="/en/clinics/" style="color:var(--muted)">Optimal for clinics</a><br style="margin-bottom:4px">
+      <a href="/en/guide/" style="color:var(--muted)">Guides</a> · <a href="/en/guide/how-to-read-blood-tests.html" style="color:var(--muted)">How to read blood tests</a> · <a href="/en/guide/normal-vs-optimal-range.html" style="color:var(--muted)">Normal vs optimal range</a> · <a href="/en/clinics/" style="color:var(--muted)">Optimal for clinics</a> · <a href="/en/kids/" style="color:var(--muted)">Opti's Body Land for kids</a><br style="margin-bottom:4px">
       Free calculators:
       <a href="/en/calc/diabetes-risk.html" style="color:var(--muted)">Type 2 diabetes risk</a> ·
       <a href="/en/calc/trig-hdl.html" style="color:var(--muted)">Triglyceride-to-HDL ratio</a> ·
@@ -884,7 +885,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 document.querySelectorAll('.watch .vid[data-yt]').forEach(function(el){
   function go(){ if(el.dataset.on) return; el.dataset.on=1;
     var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0&modestbranding=1';
+    f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?cc_load_policy=0&iv_load_policy=3&autoplay=1&rel=0&modestbranding=1';
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title=el.getAttribute('aria-label');
     el.innerHTML=''; el.appendChild(f); }
   el.addEventListener('click',go); el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} });
@@ -973,7 +974,7 @@ document.querySelectorAll('.watch .vid[data-yt]').forEach(function(el){
   document.querySelectorAll('[data-demo]').forEach(function (a) { a.addEventListener('click', function () { track('clinic_demo_click'); }); });
   document.querySelectorAll('.watch .vid[data-yt]').forEach(function (el) {
     function go() { if (el.dataset.on) return; el.dataset.on = 1; var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + el.dataset.yt + '?autoplay=1&rel=0&modestbranding=1';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + el.dataset.yt + '?cc_load_policy=0&iv_load_policy=3&autoplay=1&rel=0&modestbranding=1';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = el.getAttribute('aria-label');
       el.innerHTML = ''; el.appendChild(f); track('clinic_video_play'); }
     el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
