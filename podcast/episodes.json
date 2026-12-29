@@ -1,4 +1,29 @@
 {
-  "_doc": "Opti's podcast shelf on /kids/ and /en/kids/. Add one object per episode to episodes. Audio goes in /podcast/audio/<slug>.mp3. Fields: slug (a-z 0-9 -), title, description, duration (seconds), cover (/podcast/covers/<file> or full URL), spotify_url, youtube_id, lang ('he' or 'en'; leave out to show on both pages).",
-  "episodes": []
+ "_doc": "Opti's podcast shelf on /kids/ (Hebrew). Each episode plays in the page from YouTube (youtube_id) with a Spotify tab (spotify_id = the 22-char id from open.spotify.com/episode/<id>), so plays count on both platforms. Fields: slug, number, title, description, duration (s), cover, youtube_id, spotify_id, lang.",
+ "episodes": [
+  {
+   "slug": "opti-ep01",
+   "number": 1,
+   "lang": "he",
+   "title": "למה הלבלב רוצה לסגור את הסדנה?",
+   "description": "אופטי יורד לבקר את הלבלב, המנעולן הכי חרוץ בגוף, שמכין מפתחות קסם בשם אינסולין. אבל היום השליח סוכר לא מפסיק להגיע.",
+   "duration": 704,
+   "cover": "/podcast/covers/opti-ep01.webp",
+   "youtube_id": "GbG1OkbIRV8",
+   "spotify_id": "1dOTccfOaKx1f0wXHjYabj"
+  },
+  {
+   "slug": "opti-ep02",
+   "number": 2,
+   "lang": "he",
+   "title": "מי השאיר בועות במרתף?",
+   "description": "אופטי חובש כובע בלש ויורד למפעל הבועות של הכבד. מישהו השאיר שם בועות שומן שלא אמורות להיות שם.",
+   "duration": 677,
+   "cover": "/podcast/covers/opti-ep02.webp",
+   "youtube_id": "vXycrjbECIQ",
+   "spotify_id": "3jPXyRjoGJbeci7xNqf3sL"
+  }
+ ],
+ "spotify_show": "https://open.spotify.com/show/6kdltOW9U6sRHVY4ksK7NH",
+ "youtube_playlist": "https://www.youtube.com/channel/UCYsp4tGpek5kMbAW3gjXJLA?sub_confirmation=1"
 }
