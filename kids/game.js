@@ -742,7 +742,7 @@
       full.addEventListener('click', function () { lsSet('optimal_kids_fullep_pending', epId); }); row.appendChild(full); }
     else row.appendChild(el('span', 'soon', TX.fullEpSoon));
     c.appendChild(row); ov.appendChild(c);
-    function unlock(perkOk) { gotHeart = !!perkOk; setLabel(TX.playNow); playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); if (perkOk) { lsSet('optimal_kids_bonus', 1); perk.classList.add('got'); sfx('power'); } else perk.textContent = TX.gateFail; }
+    function unlock(perkOk) { gotHeart = !!perkOk; setLabel(TX.playNow); playB.classList.remove('skip'); playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); if (perkOk) { lsSet('optimal_kids_bonus', 1); perk.classList.add('got'); sfx('power'); } else perk.textContent = TX.gateFail; }
     // already watched a clip to the end today: the clip is still offered (it gives the bonus heart), but Play is open right away
     if (watchedToday()) { playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); }
     function setLabel(t) { var tn = [].filter.call(playB.childNodes, function (n) { return n.nodeType === 3; })[0]; if (tn) tn.textContent = t; else playB.appendChild(document.createTextNode(t)); }
