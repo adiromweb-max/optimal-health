@@ -55,7 +55,7 @@
     restoreH: 'ממשיכים מאיפה שעצרנו', restoreP: 'כתבו את הקוד שלכם, למשל גזר-7421', codePh: 'גזר-7421', restoreBtn: 'ממשיכים',
     codeBad: 'הקוד לא נמצא. בדקו אותו ונסו שוב.', codeLocked: 'יותר מדי ניסיונות. נסו שוב בעוד שעה.', codeNet: 'משהו לא עבד. נסו שוב בעוד רגע.',
     restored: function (n) { return 'ברוכים השבים, ' + n + '!'; }, parentEmail: 'שחזור דרך מייל ההורה: בקרוב', epDone: function (n) { return 'סיימת את הפרק! +' + n; },
-    gateFail: 'הסרטון לא נטען הפעם. אפשר לשחק!', goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל',
+    gateFail: 'הסרטון לא נטען הפעם. אפשר לשחק!', skipNow: 'דלגו ושחקו', skipGot: 'פי 2 נקודות ב־8 השניות הראשונות!', skipLeft: function (n) { return 'עוד ' + n + ' שניות ללב בונוס! או דלגו עכשיו וקבלו פי 2 לפתיחה'; }, goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל',
     chipJoin: 'בוא נתחיל! איך קוראים לך?', chipJoinShort: 'איך קוראים לך?', heroJoinSub: 'ככה נכנסים לטבלה ושומרים כוכבים', hi: function (n) { return 'היי ' + n + '!'; },
     heroMeSub: 'הכוכבים, המדבקות והקוד שלי', myProfile: 'הפרופיל שלי', joinH: 'איך קוראים לך?', joinP: 'שם פרטי, ואפשר אות אחת של שם המשפחה. ככה תופיעו בטבלה של השבוע.',
     preJoin: 'כדי להיכנס לטבלה, כתבו את השם שלכם', skip: 'דלג, משחקים בלי שם', haveCodeQ: 'כבר שיחקתם במכשיר אחר?',
@@ -86,7 +86,7 @@
     restoreH: 'Pick up where you left off', restoreP: 'Type your code, like carrot-7421', codePh: 'carrot-7421', restoreBtn: 'Continue',
     codeBad: "We couldn't find that code. Check it and try again.", codeLocked: 'Too many tries. Try again in an hour.', codeNet: 'Something went wrong. Try again in a moment.',
     restored: function (n) { return 'Welcome back, ' + n + '!'; }, parentEmail: "Restore with a parent's email: soon", epDone: function (n) { return 'You finished the episode! +' + n; },
-    gateFail: "The clip didn't load this time. You can play!", goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start',
+    gateFail: "The clip didn't load this time. You can play!", skipNow: 'Skip & play', skipGot: 'Double points for the first 8 seconds!', skipLeft: function (n) { return n + ' more seconds for a bonus heart! Or skip now for a double-points start'; }, goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start',
     chipJoin: "Let's start! What's your name?", chipJoinShort: "What's your name?", heroJoinSub: 'Get on the board and keep your stars', hi: function (n) { return 'Hi ' + n + '!'; },
     heroMeSub: 'My stars, stickers and code', myProfile: 'My profile', joinH: "What's your name?", joinP: "First name, plus one letter of your last name if you like. That's how you show on this week's board.",
     preJoin: 'To get on the board, type your name', skip: 'Skip, play without a name', haveCodeQ: 'Played on another device?',
@@ -229,10 +229,11 @@
     var ms = MISSIONS.slice(), pick = []; for (var k = 0; k < 2; k++) pick.push(ms.splice(Math.floor(R2() * ms.length), 1)[0]);
     var bonus = lsGet('optimal_kids_bonus', 0);
     if (bonus) lsSet('optimal_kids_bonus', 0);
+    var skipG = lsGet('optimal_kids_skipgold', 0); if (skipG) lsSet('optimal_kids_skipgold', 0);
     return { seed: seed, mode: mode, R: R2, t: 0, tick: 0, nextWave: .8, score: 0, lives: 3 + (bonus ? 1 : 0), maxSeen: 0,
-      stages: list, si: si, stageT: 0, special: '', specialT: 22, gold: 0, slow: 0, ts: 1, slowmo: 0, flash: 0, shake: 0,
+      stages: list, si: si, stageT: 0, special: '', specialT: 22, gold: skipG ? 8 : 0, slow: 0, ts: 1, slowmo: 0, flash: 0, shake: 0,
       missions: pick.map(function (m) { return { m: m, p: 0, done: false }; }), greensRun: 0, waterN: 0, dodgeN: 0, bestCombo: 0,
-      opti: { say: '', t: 0, mood: 0, bounce: 0 }, running: true, paused: false, banner: '', bannerT: 0, sliced: 0, prevBest: G.best, bonus: !!bonus };
+      opti: { say: '', t: 0, mood: 0, bounce: 0 }, running: true, paused: false, banner: skipG ? TX.skipGot : '', bannerT: skipG ? 2.6 : 0, sliced: 0, prevBest: G.best, bonus: !!bonus };
   }
   function stage() { return S.stages[S.si % S.stages.length]; }
   function diff() { return Math.min(1, S.t / 150); }
@@ -507,8 +508,9 @@
   var initS = null;   // the state being set up (A.R() needs it before S is swapped)
   function newMini(seed, mode, def, preview) {
     var bonus = preview ? 0 : lsGet('optimal_kids_bonus', 0); if (bonus) lsSet('optimal_kids_bonus', 0);
-    var st = { game: def, seed: seed, mode: mode, R: rng(seed), t: 0, tick: 0, score: 0, lives: 3 + (bonus ? 1 : 0), gold: 0, slow: 0, flash: 0, shake: 0,
-      opti: { say: '', t: 0, mood: 0, bounce: 0 }, running: !preview, preview: !!preview, paused: false, banner: '', bannerT: 0, prevBest: G.best, bonus: !!bonus, missions: [], counts: {} };
+    var skipG = preview ? 0 : lsGet('optimal_kids_skipgold', 0); if (skipG) lsSet('optimal_kids_skipgold', 0);
+    var st = { game: def, seed: seed, mode: mode, R: rng(seed), t: 0, tick: 0, score: 0, lives: 3 + (bonus ? 1 : 0), gold: skipG ? 8 : 0, slow: 0, flash: 0, shake: 0,
+      opti: { say: '', t: 0, mood: 0, bounce: 0 }, running: !preview, preview: !!preview, paused: false, banner: skipG ? TX.skipGot : '', bannerT: skipG ? 2.6 : 0, prevBest: G.best, bonus: !!bonus, missions: [], counts: {} };
     initS = st; try { def.init(st, A); } finally { initS = null; } return st;
   }
   function miniUpdate(dt) {
@@ -690,7 +692,7 @@
     setTimeout(function () { fin(!!(window.YT && window.YT.Player)); }, 7000);
   }
   // generic player: tap-to-start, no controls, onEnd fires only on ENDED
-  function playClip(host, id, onEnd, onFail) {
+  function playClip(host, id, onEnd, onFail, onProg) {
     host.innerHTML = ''; var frame = el('div', 'v-frame'), slot = el('div'); frame.appendChild(slot);
     var cover = el('button', 'v-cover'); cover.type = 'button'; cover.setAttribute('aria-label', TX.watchNow);
     var th = el('img'); th.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; th.alt = ''; cover.appendChild(th);
@@ -700,6 +702,7 @@
     function poll() {
       if (!pl || !pl.getCurrentTime) return; var t = pl.getCurrentTime(), d = pl.getDuration ? pl.getDuration() : 0;
       if (lastT != null) { var dt = t - lastT; if (dt > 0 && dt < 2.5) watched += dt; } lastT = t;
+      if (onProg && !ended) try { onProg(watched, d); } catch (e) {}
       if (d > 0 && watched >= .9 * d) finish(d);
     }
     function finish(d, atEnd) {
@@ -731,17 +734,27 @@
     head.appendChild(el('div', 'g-gate-bubble', TX.gateHi)); c.appendChild(head);
     var host = el('div', 'g-gate-video' + (isLong(id) ? ' wide' : '')); c.appendChild(host);
     var perk = el('div', 'g-perk'); var hi = el('img'); hi.src = SPRB + 'friend-heart.webp'; hi.alt = ''; perk.appendChild(hi); perk.appendChild(document.createTextNode(TX.perk)); c.appendChild(perk);
-    var row = el('div', 'g-row'), playB = btn(TX.playNow, 'hi', function () { if (playB.disabled) return; ctl.stop(); cb(); }, 'play');
+    var skipOn = false, gotHeart = false;
+    var row = el('div', 'g-row'), playB = btn(TX.playNow, 'hi', function () { if (playB.disabled) return; if (skipOn && !gotHeart) { lsSet('optimal_kids_skipgold', 1); try { gtag('event', 'kids_video_skip', { id: id }); } catch (e) {} } ctl.stop(); cb(); }, 'play');
     playB.disabled = true; playB.setAttribute('aria-disabled', 'true'); row.appendChild(playB);
     var epId = EP_FULL; if (LONG.length > 1 && epId === id) epId = LONG.filter(function (v) { return v !== id; })[0];
     if (epId) { var full = el('a', 'kbtn soft sm'); full.href = 'https://www.youtube.com/watch?v=' + epId; full.target = '_blank'; full.rel = 'noopener'; full.textContent = TX.fullEp;
       full.addEventListener('click', function () { lsSet('optimal_kids_fullep_pending', epId); }); row.appendChild(full); }
     else row.appendChild(el('span', 'soon', TX.fullEpSoon));
     c.appendChild(row); ov.appendChild(c);
-    function unlock(perkOk) { playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); if (perkOk) { lsSet('optimal_kids_bonus', 1); perk.classList.add('got'); sfx('power'); } else perk.textContent = TX.gateFail; }
+    function unlock(perkOk) { gotHeart = !!perkOk; setLabel(TX.playNow); playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); if (perkOk) { lsSet('optimal_kids_bonus', 1); perk.classList.add('got'); sfx('power'); } else perk.textContent = TX.gateFail; }
     // already watched a clip to the end today: the clip is still offered (it gives the bonus heart), but Play is open right away
     if (watchedToday()) { playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready'); }
-    var ctl = playClip(host, id, function (info) { markWatched(id); unlock(true); episodeDone(id, info); try { gtag('event', 'kids_video_watched', { id: id, where: 'gate' }); } catch (e) {} }, function () { unlock(false); });
+    function setLabel(t) { var tn = [].filter.call(playB.childNodes, function (n) { return n.nodeType === 3; })[0]; if (tn) tn.textContent = t; else playB.appendChild(document.createTextNode(t)); }
+    // after 15 seconds of real watching: kids may skip (double points at the start) or keep watching for the heart
+    var hint = el('p', 'g-skip'); hint.hidden = true; c.insertBefore(hint, row);
+    function prog(w, d) {
+      if (gotHeart || w < 15) return;
+      var left = Math.max(1, Math.ceil(.9 * d - w));
+      if (!skipOn) { skipOn = true; playB.disabled = false; playB.removeAttribute('aria-disabled'); playB.classList.add('ready', 'skip'); setLabel(TX.skipNow); hint.hidden = false; sfx('pop', .5); }
+      hint.textContent = TX.skipLeft(left);
+    }
+    var ctl = playClip(host, id, function (info) { hint.hidden = true; markWatched(id); unlock(true); episodeDone(id, info); try { gtag('event', 'kids_video_watched', { id: id, where: 'gate' }); } catch (e) {} }, function () { hint.hidden = true; unlock(false); }, prog);
   }
   function factBonus() {
     S.paused = true; var st = stage(), qa = st.q, okFirst = S.R() < .5;
