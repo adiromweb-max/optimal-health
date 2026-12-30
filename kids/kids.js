@@ -69,7 +69,7 @@
     var n = stars();
     document.querySelectorAll('[data-stars]').forEach(function (e) { e.textContent = n > 8 ? n : n + ' / 8'; });
     document.querySelectorAll('.slot').forEach(function (s, i) { s.classList.toggle('got', i < n); });
-    var b = $('.progress .barx i'); if (b) b.style.width = Math.min(100, n / 8 * 100) + '%';
+    var b = $('.progress .barx i'); if (b) b.style.width = Math.min(100, n / 8 * 100) + '%'; document.querySelectorAll('[data-starbar]').forEach(function (e) { e.style.width = Math.min(100, n / 8 * 100) + '%'; });
     var got = lsGet(KEY, {}); document.querySelectorAll('.place').forEach(function (p) { p.classList.toggle('done', p.dataset.i === '1' && !!got['1']); });
     document.querySelectorAll('[data-cert]').forEach(function (b) { b.hidden = n < 8; });
     if (window.kidsPaintPlayer) window.kidsPaintPlayer();
