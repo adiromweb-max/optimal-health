@@ -821,7 +821,7 @@ html.noscroll .buddy{display:none}
 @media (max-width:640px){
   .h-deck{gap:14px;margin-top:16px}
   .h-play{padding:20px 18px 16px;min-height:0;border-radius:28px}
-  .hp-txt{max-width:64%}.hp-h{font-size:40px;margin:10px 0 6px}.hp-sub{font-size:14.5px}
+  .hp-txt{max-width:64%}.hp-kick{font-size:12.5px}.hp-kick img{width:20px;height:20px}.hp-h{font-size:40px;margin:10px 0 6px}.hp-sub{font-size:14.5px}
   .hp-go{font-size:18px;padding:11px 20px;margin-top:12px}
   .hp-opti{width:42%;bottom:96px;inset-inline-end:-10px}
   .hp-f{width:40px}.hp-f.f2,.hp-f.f4{display:none}
