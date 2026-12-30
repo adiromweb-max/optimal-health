@@ -487,7 +487,7 @@
     draw: function (c, S, A) {
       var g = this.geo(A), W = g.W, H = g.H, t = S.t || 0;
       var x;
-      if (A.bg) A.bg('kidneys', { veil: .34 });
+      if (A.bg) A.bg('kidneys', { veil: .46 });
       else { var bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#C9F2FF'); bg.addColorStop(1, '#F0FCFF'); c.fillStyle = bg; c.fillRect(-20, -20, W + 40, H + 40); }
       // pipes
       // the filter: a teal water channel under the HUD with a pipe per stream
