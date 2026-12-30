@@ -638,7 +638,7 @@ html.noscroll .buddy{display:none}
 
 /* ===== parents block redesign (branded cards) ===== */
 .parents .pbox.pwa{position:relative;background:linear-gradient(165deg,#DDF6EE 0%,#FFFDF7 62%);overflow:visible;padding-top:22px}
-.pw-phone{position:relative;max-width:300px;margin:0 0 18px;background:#fff;border-radius:26px;padding:8px;box-shadow:0 18px 40px rgba(18,90,80,.18),0 2px 0 rgba(0,0,0,.04);transform:rotate(-2.5deg)}
+.pw-phone{position:relative;max-width:72%;margin:0 0 18px;background:#fff;border-radius:26px;padding:8px;box-shadow:0 18px 40px rgba(18,90,80,.18),0 2px 0 rgba(0,0,0,.04);transform:rotate(-2.5deg)}
 .pw-top{display:flex;align-items:center;gap:10px;background:#1FA58F;color:#fff;border-radius:20px 20px 8px 8px;padding:9px 12px}
 .pw-top img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:contain;padding:2px}
 .pw-top span{display:flex;flex-direction:column;line-height:1.2}.pw-top b{font-family:var(--disp);font-size:15px}.pw-top i{font-style:normal;font-size:12px;opacity:.85}
@@ -646,16 +646,15 @@ html.noscroll .buddy{display:none}
 .pw-phone .pw-msg:first-of-type{margin-top:10px}.pw-phone .pw-msg:last-child{margin-bottom:4px}
 .pw-msg b{display:block;font-family:var(--disp);font-size:15px}
 .pw-msg small{position:absolute;bottom:4px;inset-inline-end:10px;font-size:11px;color:#8a8f99}
-.pw-opti{position:absolute;top:14px;inset-inline-end:-10px;width:132px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.15));animation:pwBob 3.2s ease-in-out infinite}
+.pw-opti{position:absolute;top:58px;inset-inline-end:-6px;width:30%;max-width:130px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.15));animation:pwBob 3.2s ease-in-out infinite}
 @keyframes pwBob{50%{transform:translateY(-8px) rotate(3deg)}}
 .parents .pbox.pwa ul{gap:8px}
 .parents .pbox.pwa li{background:#fff;border-radius:14px;padding:8px 12px 8px 12px;padding-inline-start:38px;box-shadow:0 2px 8px rgba(35,48,90,.06)}
 .parents .pbox.pwa li::before{width:12px;height:12px;top:50%;transform:translateY(-50%);inset-inline-start:15px;background:#25D366;box-shadow:0 0 0 4px #DDF6EE}
 .parents .pbox.pwa .kbtn.wa{width:100%;justify-content:center}
 .parents .pbox.pmail{position:relative;background:linear-gradient(170deg,#FFE9DC 0%,#FFFDF7 38%)}
-.pm-stamp{position:absolute;top:-14px;inset-inline-end:18px;width:78px;height:92px;background:#fff;display:grid;place-items:center;transform:rotate(7deg);
-  -webkit-mask:radial-gradient(circle 5px at 5px 5px,#0000 98%,#000) -5px -5px/10px 10px round;mask:radial-gradient(circle 5px at 5px 5px,#0000 98%,#000) -5px -5px/10px 10px round;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
-.pm-stamp img{width:58px;height:70px;object-fit:contain;background:#E6F6FB;border-radius:6px;padding:4px}
+.pm-stamp{position:absolute;top:-16px;inset-inline-end:18px;width:74px;height:86px;background:#fff;border-radius:10px;display:grid;place-items:center;transform:rotate(7deg);box-shadow:0 8px 16px rgba(35,48,90,.16)}
+.pm-stamp img{width:62px;height:74px;object-fit:contain;background:#E3F4FA;border-radius:7px;padding:3px}
 .parents .pbox.pmail h3{padding-inline-end:84px}
 .parents .pbox.pmail h3 img{width:46px;transform:rotate(-8deg)}
 .parents .dan.opti-about{background:linear-gradient(100deg,#FFF6D8 0%,#FFFDF7 55%)}
@@ -669,7 +668,7 @@ html.noscroll .buddy{display:none}
 .raf-row img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;box-shadow:0 3px 8px rgba(35,48,90,.1)}
 .raf-row img:nth-child(n+2){filter:grayscale(1) opacity(.55)}
 @media (max-width:640px){
-  .pw-phone{max-width:calc(100% - 70px)}.pw-opti{width:100px;inset-inline-end:-14px;top:30px}
+  .pw-phone{max-width:74%}.pw-opti{top:50px;inset-inline-end:-8px}
   .duo{margin:0 auto}.raf-row{justify-content:center}.raf-row img{width:36px;height:36px}
   .pm-stamp{width:64px;height:76px}.pm-stamp img{width:46px;height:56px}.parents .pbox.pmail h3{padding-inline-end:70px}
 }
