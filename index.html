@@ -341,6 +341,15 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
   box-shadow: 0 30px 70px rgba(0,0,0,.5); }
 .opti-meet video { display: block; width: 100%; height: auto; }
 @media (max-width: 1020px) { .opti-meet .vid-card { max-width: 320px; } }
+.kids-sec { padding-top: 34px }
+.kp-rail { display:grid; grid-template-columns: repeat(5, 1fr); gap:16px; margin-top:26px }
+.kp { display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:18px; padding:10px 10px 14px; transition:transform .2s, border-color .2s }
+.kp:hover { transform: translateY(-3px); border-color: var(--hi) }
+.kp img { width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:12px; display:block }
+.kp .kt { font-weight:800; font-size:14.5px; color:var(--hi); margin-top:4px }
+.kp .ks { font-size:13px; color:var(--soft); line-height:1.4 }
+.kp-cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:24px }
+@media (max-width: 900px) { .kp-rail { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px } .kp { flex:0 0 46%; scroll-snap-align:start } }
 .watch .vid-card { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.45); background:#000 }
 .watch .vid-card video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000 }
 @media (max-width: 1020px) {
@@ -457,6 +466,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
       <a href="#how">איך זה עובד</a>
       <a href="#doctor">הליווי הקליני</a>
       <a href="/clinics/">לקליניקות ולרופאים</a>
+      <a href="#kids">לילדים</a>
       <a href="#pricing">מחירים</a>
       <a href="/en/" lang="en" hreflang="en" style="font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:5px 10px;color:var(--muted)">EN</a>
     </nav>
@@ -565,6 +575,29 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
     <div class="more"><a href="https://www.youtube.com/@optimal_il/shorts" target="_blank" rel="noopener">לכל הסרטונים בערוץ</a></div>
   </div>
 </section>
+
+<section id="kids" class="kids-sec">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <div class="sec-label">לכל המשפחה</div>
+      <h2>יש לכם ילדים? גם להם יש אופטי.</h2>
+      <p style="color:var(--soft);max-width:640px;margin:0 auto">הפודקאסט של אופטי: הרפתקאות מצחיקות בתוך הגוף, שמלמדות ילדים איך הגוף עובד ומה המדדים החשובים לבריאות. פרקים של 12 דקות, בליווי קליני של ד״ר דן קרת.</p>
+    </div>
+    <div class="kp-rail rv" dir="rtl">
+      <a class="kp" href="/kids/#cinema"><img src="podcast/covers/opti-ep01.webp" alt="" loading="lazy" width="320" height="320"><span class="kt">סוכר ואינסולין</span><span class="ks">למה הלבלב רוצה לסגור את הסדנה?</span></a>
+      <a class="kp" href="/kids/#cinema"><img src="podcast/covers/opti-ep02.webp" alt="" loading="lazy" width="320" height="320"><span class="kt">השומן בכבד</span><span class="ks">מי השאיר בועות במרתף?</span></a>
+      <a class="kp" href="/kids/#cinema"><img src="podcast/covers/opti-ep03.webp" alt="" loading="lazy" width="320" height="320"><span class="kt">הלב והכולסטרול</span><span class="ks">הפקק הגדול בלונה פארק</span></a>
+      <a class="kp" href="/kids/#cinema"><img src="podcast/covers/opti-ep04.webp" alt="" loading="lazy" width="320" height="320"><span class="kt">למה השרירים אוהבים לזוז</span><span class="ks">הקבוצה שישבה על הספסל</span></a>
+      <a class="kp" href="/kids/#cinema"><img src="podcast/covers/opti-ep05.webp" alt="" loading="lazy" width="320" height="320"><span class="kt">מה הגוף עושה כשאנחנו ישנים</span><span class="ks">משמרת הלילה במגדל החלומות</span></a>
+    </div>
+    <div class="kp-cta rv">
+      <a class="btn btn-hi" href="/kids/">לעולם הילדים של אופטי</a>
+      <a class="btn btn-ghost" href="https://open.spotify.com/show/6kdltOW9U6sRHVY4ksK7NH" target="_blank" rel="noopener">האזנה בספוטיפיי</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/channel/UCYsp4tGpek5kMbAW3gjXJLA" target="_blank" rel="noopener">צפייה ביוטיוב</a>
+    </div>
+  </div>
+</section>
+
 
 <section id="why" class="pain">
   <div class="wrap">
