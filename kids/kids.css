@@ -675,3 +675,84 @@ html.noscroll .buddy{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pw-opti,.parents .raffle>img{animation:none}}
 /* ===== end parents block redesign ===== */
+
+/* ===== designed pass: riddle booth, high-score board, gate modal, map postcard (fork B) ===== */
+/* riddle: Hearty's carnival quiz booth */
+.heartpark .speech{background:#FFF7EC;border-radius:34px;padding:30px 30px 24px;box-shadow:0 0 0 8px #FF6B7A,0 14px 0 8px #D94459,0 30px 60px rgba(120,20,40,.3)}
+.heartpark .speech::after{content:"";position:absolute;inset:-8px;border-radius:40px;pointer-events:none;background:radial-gradient(circle,#FFF3B0 3.4px,rgba(255,243,176,.35) 4.6px,transparent 5.4px) 0 0/26px 26px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:8px;animation:bulbs 1.6s steps(2) infinite}
+@keyframes bulbs{50%{background-position:13px 0}}
+.heartpark .speech::before{background:#FF6B7A;box-shadow:0 0 0 0 #FF6B7A}
+.heartpark .sign-k{display:inline-flex;align-items:center;gap:8px;background:#23305A;color:#FFE27A;padding:6px 16px 6px 8px;border-radius:999px;font-size:15px}
+.heartpark .sign-k::before{content:"";width:30px;height:30px;background:url(/kids/assets/icons/star.webp) center/contain no-repeat;animation:bob 2s ease-in-out infinite}
+[dir=rtl] .heartpark .sign-k{padding:6px 8px 6px 16px}
+.heartpark .speech .rq{color:#23305A;font-size:clamp(30px,3.8vw,48px)}
+.heartpark .opts{gap:14px}
+.heartpark .speech .opt{--c:#FF6B7A;--d:#C93A4E;font-size:21px;font-weight:700;color:#fff;background:var(--c);border-radius:22px;padding:16px 24px 18px;box-shadow:0 7px 0 var(--d),0 12px 18px rgba(35,48,90,.18);transition:transform .12s,box-shadow .12s;min-width:150px}
+.heartpark .speech .opt:nth-child(2){--c:#19B5A5;--d:#0E8073}.heartpark .speech .opt:nth-child(3){--c:#8E7CFF;--d:#6150D6}
+.heartpark .speech .opt:hover{transform:translateY(-2px);box-shadow:0 9px 0 var(--d),0 16px 22px rgba(35,48,90,.2)}
+.heartpark .speech .opt:active{transform:translateY(6px);box-shadow:0 1px 0 var(--d)}
+.heartpark .speech .opt.ok{--c:#4CC45A;--d:#2E9A3C;position:relative}
+.heartpark .speech .opt.ok::after{content:"";position:absolute;top:-22px;inset-inline-end:-14px;width:46px;height:46px;background:url(/kids/assets/icons/star.webp) center/contain no-repeat;animation:spinin .6s var(--ease) both}
+.heartpark .speech .opt.no{opacity:.55}
+.heartpark .fb{font-size:18px;color:#23305A}
+@media (max-width:700px){.heartpark .speech{padding:28px 18px 20px}.heartpark .speech .opt{min-width:0;flex:1 1 100%;font-size:19px}}
+
+/* arcade: real high-score board */
+.prizeboard{background:#12183A;box-shadow:0 0 0 7px #2B3A6B,0 12px 0 7px #1C2850,0 30px 50px rgba(20,25,60,.45)}
+.prizeboard::before{opacity:.55}
+.pb-head h3{font-size:30px;color:#FFE04D;letter-spacing:.04em;text-shadow:0 0 12px rgba(255,224,77,.6),0 3px 0 #B8860B}
+.pb-head p{color:#B9C4EA;opacity:1}
+.prizeboard .lb{gap:7px;counter-reset:none}
+.prizeboard .lb li{background:#1D2556;border-radius:14px;padding:6px 12px 6px 8px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.prizeboard .lb li .rk{border-radius:9px;width:30px;height:30px;font-size:16px;background:#2F3A78;color:#9FB0FF;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.prizeboard .lb li:nth-child(1) .rk{background:#FFD23F;color:#5A3B00}.prizeboard .lb li:nth-child(2) .rk{background:#DDE6F3}.prizeboard .lb li:nth-child(3) .rk{background:#F5A867}
+.prizeboard .lb .av{width:38px;height:38px;border-radius:12px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.22),rgba(255,255,255,.04) 70%);padding:2px}
+.prizeboard .lb li b{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-weight:800;font-size:19px;letter-spacing:.08em;color:#7CFFB2;text-shadow:0 0 8px rgba(124,255,178,.65);font-variant-numeric:tabular-nums;direction:ltr}
+.prizeboard .lb li:nth-child(1) b{color:#FFE04D;text-shadow:0 0 10px rgba(255,224,77,.75)}
+.prizeboard .lb .tag{background:#2F3A78;color:#B9C4EA}
+.prizeboard .lb li.me{background:linear-gradient(90deg,#6A55F0,#8E7CFF);outline:none;box-shadow:0 0 0 3px #FFE04D,0 0 18px rgba(142,124,255,.7);transform:scale(1.02)}
+.prizeboard .lb li.me b{color:#fff;text-shadow:0 0 8px rgba(255,255,255,.8)}
+.prizeboard .lb li.me .av.kid{background:#fff;color:#6A55F0}
+.prizeboard .lbme{color:#FFE04D;font-size:15.5px}
+
+/* pre-game gate: a real modal above the console, no inner scrolling */
+.arcade:has(.gov .g-gate){z-index:300}
+.gov:has(.g-gate){position:fixed;inset:0;z-index:300;background:rgba(18,24,58,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;padding:max(16px,env(safe-area-inset-top)) 16px 16px;justify-content:center}
+.gov .g-gate{background:#FFF7EC;border-radius:32px;padding:18px 18px 20px;width:min(460px,100%);max-height:calc(100dvh - 32px);gap:12px;box-shadow:0 0 0 7px #FF6B5B,0 12px 0 7px #C9432F,0 30px 70px rgba(0,0,0,.45);animation:sheet .45s var(--ease) both}
+.gov .g-gate-head{align-self:stretch;justify-content:center}
+.gov .g-gate-opti{width:82px}
+.gov .g-gate-bubble{font-size:17px;max-width:300px;background:#fff;box-shadow:0 5px 0 #F1D9C7}
+.gov .g-gate-video,.gbox:not(.fs) .gov .g-gate-video{width:auto;height:min(52dvh,430px);max-height:none;aspect-ratio:9/16;border-radius:24px;box-shadow:0 0 0 6px #23305A,0 16px 30px rgba(35,48,90,.35)}
+.gov .g-gate-video.wide,.gbox:not(.fs) .gov .g-gate-video.wide{height:auto;width:min(420px,84vw);aspect-ratio:16/9}
+.gov .g-perk{font-size:17px;background:#FFE5E2;box-shadow:inset 0 -3px 0 rgba(217,75,60,.18)}
+.gov .g-perk.got{background:var(--leaf);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.gov .g-row{gap:12px}
+.gov .g-row .kbtn.skip{background:#EEF2FA;color:#4A5680;opacity:1;box-shadow:0 4px 0 #CBD3E6;font-size:15px}
+.gov .g-skip{position:relative;display:flex;align-items:center;gap:12px;background:#FFF0F2;color:#9B2A3F;border-radius:18px;padding:10px 14px 10px 14px;font-size:15.5px;line-height:1.3;max-width:400px;text-align:start}
+.gov .g-skip[hidden]{display:none}
+.gov .g-skip::before,.gov .g-skip::after{content:"";flex:0 0 22px;width:22px;height:44px;background:url(/img-opti/hd/friend-heart.webp) no-repeat;background-size:44px 44px;filter:saturate(.6)}
+.gov .g-skip::before{background-position:left center;transform:rotate(-12deg) translateX(3px);order:-2;animation:crackL 2.4s ease-in-out infinite}
+.gov .g-skip::after{background-position:right center;transform:rotate(12deg) translateX(-3px);order:-1;margin-inline-start:-12px;animation:crackR 2.4s ease-in-out infinite}
+[dir=rtl] .gov .g-skip::before{background-position:right center;transform:rotate(12deg) translateX(-3px)}
+[dir=rtl] .gov .g-skip::after{background-position:left center;transform:rotate(-12deg) translateX(3px)}
+@keyframes crackL{50%{translate:-3px 0}}@keyframes crackR{50%{translate:3px 0}}
+@media (max-width:520px){.gov .g-gate{padding:14px 12px 16px;border-radius:26px}.gov .g-gate-opti{width:62px}.gov .g-gate-bubble{font-size:15px}.gov .g-gate-video,.gbox:not(.fs) .gov .g-gate-video{height:min(46dvh,380px)}}
+@media (max-height:640px){.gov .g-gate-video,.gbox:not(.fs) .gov .g-gate-video{height:38dvh}.gov .g-gate-head{display:none}}
+
+/* map place card: a station postcard, colored by the place's character */
+.pcard#placeCard{--pc:#3EC9B8;background:radial-gradient(130% 120px at 50% -10px,var(--pc) 98%,transparent 100%) top/100% 130px no-repeat,#FFF7EC;padding-top:26px;border-radius:34px;box-shadow:0 0 0 6px #fff,0 26px 70px rgba(20,30,70,.45);overflow:visible}
+.pcard#placeCard .big{width:170px;margin:-110px auto 6px;filter:drop-shadow(0 14px 16px rgba(20,40,80,.35))}
+.pcard#placeCard .ep{display:inline-block;background:#fff;color:#23305A;font-size:14.5px;font-weight:700;padding:5px 14px;border-radius:999px;box-shadow:0 0 0 3px var(--pc),0 4px 0 3px rgba(35,48,90,.12);margin-bottom:6px}
+.pcard#placeCard.has-ep .ep{background:var(--pc);color:#fff;box-shadow:0 4px 0 rgba(35,48,90,.18)}
+.pcard#placeCard h3{font-size:32px;color:#23305A}
+.pcard#placeCard p{font-size:17.5px;color:#4A5680;max-width:380px;margin:0 auto}
+.pcard#placeCard .acts{gap:12px;margin-top:18px}
+.pcard#placeCard .acts .kbtn{font-size:18px;font-weight:700;padding:14px 22px 15px;border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.pcard#placeCard .acts .kbtn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.pcard#placeCard .acts .kbtn.teal{box-shadow:0 6px 0 var(--teal2)}.pcard#placeCard .acts .kbtn.hi{box-shadow:0 6px 0 #D94B3C}
+.kbtn.sun{background:var(--sun);color:#5A3B00;box-shadow:0 6px 0 #D9A21F}
+.pcard#placeCard .x{background:#fff;box-shadow:0 4px 0 rgba(35,48,90,.15);color:#23305A;font-weight:700}
+.soon.brewing{background:#EFEBFF;color:#4B3FA8;border-radius:18px;padding:6px 14px 6px 8px;font-size:14.5px;font-weight:700;gap:8px}
+.soon.brewing img{width:38px;height:38px;object-fit:contain;animation:bob 2.6s ease-in-out infinite}
+[dir=rtl] .soon.brewing{padding:6px 8px 6px 14px}
+@media (max-width:520px){.pcard#placeCard .acts .kbtn{flex:1 1 100%}.pcard#placeCard h3{font-size:27px}}

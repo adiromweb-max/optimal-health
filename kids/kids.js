@@ -32,7 +32,10 @@
       var gm = document.createElement('a'); gm.className = 'kbtn teal'; gm.href = '#game'; gm.textContent = D.t.toGame + ': ' + (D.games[p.game] || '');
       gm.addEventListener('click', function () { close(); if (p.stage != null) window.__kidsStage = p.stage; if (window.kidsArcade) window.kidsArcade.select(p.game); });
       acts.appendChild(gm);
-      var s = document.createElement('span'); s.className = 'soon'; s.textContent = D.t.soon; acts.appendChild(s);
+      if (p.slug) { var ls = document.createElement('a'); ls.className = 'kbtn sun'; ls.href = '#cinema'; ls.textContent = D.t.listen || D.t.soon;
+        ls.addEventListener('click', function () { close(); if (window.kidsPodcast) window.kidsPodcast.load(p.slug); }); acts.appendChild(ls); }
+      else { var s = document.createElement('span'); s.className = 'soon brewing'; var si = document.createElement('img'); si.src = SPRB + 'opti-meditate.webp'; si.alt = ''; s.appendChild(si); s.appendChild(document.createTextNode(D.t.soonFun || D.t.soon)); acts.appendChild(s); }
+      card.style.setProperty('--pc', p.c || '#3EC9B8'); card.classList.toggle('has-ep', !!p.slug);
       ov.hidden = false; card.querySelector('.x').focus();
     }, 650);
   }
