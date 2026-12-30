@@ -55,7 +55,7 @@
     restoreH: 'ממשיכים מאיפה שעצרנו', restoreP: 'כתבו את הקוד שלכם, למשל גזר-7421', codePh: 'גזר-7421', restoreBtn: 'ממשיכים',
     codeBad: 'הקוד לא נמצא. בדקו אותו ונסו שוב.', codeLocked: 'יותר מדי ניסיונות. נסו שוב בעוד שעה.', codeNet: 'משהו לא עבד. נסו שוב בעוד רגע.',
     restored: function (n) { return 'ברוכים השבים, ' + n + '!'; }, parentEmail: 'שחזור דרך מייל ההורה: בקרוב', epDone: function (n) { return 'סיימת את הפרק! +' + n; },
-    gateFail: 'הסרטון לא נטען הפעם. אפשר לשחק!', skipNow: 'דלגו ושחקו', skipGot: 'פי 2 נקודות ב־8 השניות הראשונות!', skipLeft: function (n) { return 'עוד ' + n + ' שניות ללב בונוס! או דלגו עכשיו וקבלו פי 2 לפתיחה'; }, goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל',
+    gateFail: 'הסרטון לא נטען הפעם. אפשר לשחק!', skipNow: 'לדלג (בלי הלב)', skipGot: '', skipLeft: function (n) { return 'עוד ' + n + ' שניות ומקבלים לב בונוס! מי שמדלג, מפספס אותו 💔'; }, goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל',
     chipJoin: 'בוא נתחיל! איך קוראים לך?', chipJoinShort: 'איך קוראים לך?', heroJoinSub: 'ככה נכנסים לטבלה ושומרים כוכבים', hi: function (n) { return 'היי ' + n + '!'; },
     heroMeSub: 'הכוכבים, המדבקות והקוד שלי', myProfile: 'הפרופיל שלי', joinH: 'איך קוראים לך?', joinP: 'שם פרטי, ואפשר אות אחת של שם המשפחה. ככה תופיעו בטבלה של השבוע.',
     preJoin: 'כדי להיכנס לטבלה, כתבו את השם שלכם', skip: 'דלג, משחקים בלי שם', haveCodeQ: 'כבר שיחקתם במכשיר אחר?',
@@ -86,7 +86,7 @@
     restoreH: 'Pick up where you left off', restoreP: 'Type your code, like carrot-7421', codePh: 'carrot-7421', restoreBtn: 'Continue',
     codeBad: "We couldn't find that code. Check it and try again.", codeLocked: 'Too many tries. Try again in an hour.', codeNet: 'Something went wrong. Try again in a moment.',
     restored: function (n) { return 'Welcome back, ' + n + '!'; }, parentEmail: "Restore with a parent's email: soon", epDone: function (n) { return 'You finished the episode! +' + n; },
-    gateFail: "The clip didn't load this time. You can play!", skipNow: 'Skip & play', skipGot: 'Double points for the first 8 seconds!', skipLeft: function (n) { return n + ' more seconds for a bonus heart! Or skip now for a double-points start'; }, goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start',
+    gateFail: "The clip didn't load this time. You can play!", skipNow: 'Skip (no heart)', skipGot: '', skipLeft: function (n) { return n + ' more seconds to win a bonus heart! Skip now and you miss it 💔'; }, goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start',
     chipJoin: "Let's start! What's your name?", chipJoinShort: "What's your name?", heroJoinSub: 'Get on the board and keep your stars', hi: function (n) { return 'Hi ' + n + '!'; },
     heroMeSub: 'My stars, stickers and code', myProfile: 'My profile', joinH: "What's your name?", joinP: "First name, plus one letter of your last name if you like. That's how you show on this week's board.",
     preJoin: 'To get on the board, type your name', skip: 'Skip, play without a name', haveCodeQ: 'Played on another device?',
@@ -735,7 +735,7 @@
     var host = el('div', 'g-gate-video' + (isLong(id) ? ' wide' : '')); c.appendChild(host);
     var perk = el('div', 'g-perk'); var hi = el('img'); hi.src = SPRB + 'friend-heart.webp'; hi.alt = ''; perk.appendChild(hi); perk.appendChild(document.createTextNode(TX.perk)); c.appendChild(perk);
     var skipOn = false, gotHeart = false;
-    var row = el('div', 'g-row'), playB = btn(TX.playNow, 'hi', function () { if (playB.disabled) return; if (skipOn && !gotHeart) { lsSet('optimal_kids_skipgold', 1); try { gtag('event', 'kids_video_skip', { id: id }); } catch (e) {} } ctl.stop(); cb(); }, 'play');
+    var row = el('div', 'g-row'), playB = btn(TX.playNow, 'hi', function () { if (playB.disabled) return; if (skipOn && !gotHeart) { try { gtag('event', 'kids_video_skip', { id: id }); } catch (e) {} } ctl.stop(); cb(); }, 'play');
     playB.disabled = true; playB.setAttribute('aria-disabled', 'true'); row.appendChild(playB);
     var epId = EP_FULL; if (LONG.length > 1 && epId === id) epId = LONG.filter(function (v) { return v !== id; })[0];
     if (epId) { var full = el('a', 'kbtn soft sm'); full.href = 'https://www.youtube.com/watch?v=' + epId; full.target = '_blank'; full.rel = 'noopener'; full.textContent = TX.fullEp;
