@@ -488,7 +488,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
         <img src="dr-dan.jpg" alt="ד״ר דן קרת" onerror="this.style.display='none'">
         <div><b>בליווי קליני של ד״ר דן קרת</b>
         <span>הטווחים, ההסברים וההמלצות באפליקציה נקבעים ומאושרים על ידו</span>
-        <button type="button" class="dan-play" data-dan-intro aria-label="צפו בסרטון היכרות קצר עם ד״ר דן קרת"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .7.8 1.1 1.4.7l8.2-5.4c.5-.3.5-1.1 0-1.4L5.4 1.9C4.8 1.5 4 1.9 4 2.6z" fill="currentColor"/></svg>צפו בד״ר דן (38 שניות)</button></div>
+        <button type="button" class="dan-play" data-dan-intro="optimal" aria-label="צפו בד״ר דן קרת מסביר על אופטימל"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8c0 .7.8 1.1 1.4.7l8.2-5.4c.5-.3.5-1.1 0-1.4L5.4 1.9C4.8 1.5 4 1.9 4 2.6z" fill="currentColor"/></svg>צפו בד״ר דן (דקה)</button></div>
       </div>
       <details class="dan-more">
         <summary>מי זה ד״ר דן קרת? <i class="ph-duotone ph-caret-down"></i></summary>
@@ -1085,20 +1085,22 @@ if(document.readyState!=="loading")f();else document.addEventListener("DOMConten
   <div class="box">
     <button type="button" class="x" aria-label="סגירה">&times;</button>
     <video id="danVideo" controls playsinline preload="none" poster="/img-video/dr-dan-intro.jpg"></video>
-    <div class="cap">ד״ר דן קרת, השותף הקליני של אופטימל, בהיכרות קצרה.</div>
+    <div class="cap" id="danCap">ד״ר דן קרת, השותף הקליני של אופטימל, בהיכרות קצרה.</div>
   </div>
 </dialog>
 <script>
 (function(){
   var d=document.getElementById('danModal'), v=document.getElementById('danVideo');
   if(!d||!v) return;
-  function open(){
+  function open(e){
+    var which=(e&&e.currentTarget&&e.currentTarget.getAttribute('data-dan-intro'))==='optimal'?'optimal':'intro';
     var vert=window.matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
-    var src='/img-video/dr-dan-intro.mp4';
-    if(v.getAttribute('src')!==src){ v.setAttribute('src',src); }
+    var src='/img-video/dr-dan-'+which+'.mp4';
+    if(v.getAttribute('src')!==src){ v.setAttribute('poster','/img-video/dr-dan-'+which+'.jpg'); v.setAttribute('src',src); }
+    var c=document.getElementById('danCap'); if(c) c.textContent = which==='optimal' ? 'ד״ר דן קרת, השותף הקליני של אופטימל, על מה שהמערכת עושה בשבילכם.' : 'ד״ר דן קרת, השותף הקליני של אופטימל, בהיכרות קצרה.';
     if(typeof d.showModal==='function') d.showModal(); else d.setAttribute('open','');
     var p=v.play(); if(p&&p.catch) p.catch(function(){});
-    try{ if(window.gtag) gtag('event','dan_intro_open'); }catch(e){}
+    try{ if(window.gtag) gtag('event','dan_intro_open',{video:which}); }catch(e){}
   }
   function close(){ v.pause(); if(d.open) d.close(); }
   document.querySelectorAll('[data-dan-intro]').forEach(function(b){ b.addEventListener('click',open); });
