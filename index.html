@@ -342,7 +342,7 @@ footer { border-top: 1px solid var(--hair); padding: 34px 0 44px; }
 .opti-meet video { display: block; width: 100%; height: auto; }
 @media (max-width: 1020px) { .opti-meet .vid-card { max-width: 320px; } }
 .kids-sec { padding-top: 34px }
-.kp-rail { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-top:26px }
+.kp-rail { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:26px } .kp-rail .kp { flex:0 0 calc(33.333% - 11px) }
 .kp { display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:18px; padding:10px 10px 14px; transition:transform .2s, border-color .2s }
 .kp:hover { transform: translateY(-3px); border-color: var(--hi) }
 .kp img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:12px; display:block }
