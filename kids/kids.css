@@ -756,3 +756,16 @@ html.noscroll .buddy{display:none}
 .soon.brewing img{width:38px;height:38px;object-fit:contain;animation:bob 2.6s ease-in-out infinite}
 [dir=rtl] .soon.brewing{padding:6px 8px 6px 14px}
 @media (max-width:520px){.pcard#placeCard .acts .kbtn{flex:1 1 100%}.pcard#placeCard h3{font-size:27px}}
+
+/* album: Opti's shop, branded locked stickers (mystery tiles in each character's colour) */
+.shop .page .slot{--t1:#DDF5EF;--t2:#BDE9DF}
+.shop .page .slot:nth-child(2){--t1:#FFE1E1;--t2:#FFC4C4}
+.shop .page .slot:nth-child(3){--t1:#FFF0D6;--t2:#FBDDAE}
+.shop .page .slot:nth-child(4){--t1:#F8DCD2;--t2:#EDBBA9}
+.shop .page.r .slot:nth-child(1){--t1:#FFE0EA;--t2:#F9C3D5}
+.shop .page.r .slot:nth-child(2){--t1:#FFF5C9;--t2:#FFE68A}
+.shop .page.r .slot:nth-child(3){--t1:#FFE3CC;--t2:#FFC79C}
+.shop .page.r .slot:nth-child(4){--t1:#E9E3FF;--t2:#D3C8FB}
+.shop .page .slot:not(.got) .st{background:linear-gradient(160deg,var(--t1),var(--t2));box-shadow:inset 0 -6px 0 rgba(0,0,0,.05)}
+.shop .page .slot:not(.got) .st img.s{filter:brightness(0) invert(1) opacity(.8) drop-shadow(0 2px 3px rgba(0,0,0,.08))}
+.shop .page .slot:not(.got) b{color:var(--ink2)}
