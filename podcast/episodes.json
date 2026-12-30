@@ -1,51 +1,52 @@
 {
- "_doc": "Opti's podcast shelf on /kids/ (Hebrew). Each episode plays in the page from YouTube (youtube_id) with a Spotify tab (spotify_id = the 22-char id from open.spotify.com/episode/<id>), so plays count on both platforms. Fields: slug, number, title, description, duration (s), cover, youtube_id, spotify_id, lang.",
- "episodes": [
-  {
-   "slug": "opti-ep01",
-   "number": 1,
-   "lang": "he",
-   "title": "למה הלבלב רוצה לסגור את הסדנה?",
-   "description": "אופטי יורד לבקר את הלבלב, המנעולן הכי חרוץ בגוף, שמכין מפתחות קסם בשם אינסולין. אבל היום השליח סוכר לא מפסיק להגיע.",
-   "duration": 704,
-   "cover": "/podcast/covers/opti-ep01.webp",
-   "youtube_id": "GbG1OkblRV8",
-   "spotify_id": "1dOTccfOaKx1f0wXHjYabj"
-  },
-  {
-   "slug": "opti-ep02",
-   "number": 2,
-   "lang": "he",
-   "title": "מי השאיר בועות במרתף?",
-   "description": "אופטי חובש כובע בלש ויורד למפעל הבועות של הכבד. מישהו השאיר שם בועות שומן שלא אמורות להיות שם.",
-   "duration": 677,
-   "cover": "/podcast/covers/opti-ep02.webp",
-   "youtube_id": "lKG1Jbf_Gm8",
-   "spotify_id": "3jPXyRjoGJbeci7xNqf3sL"
-  },
-  {
-   "slug": "opti-ep03",
-   "number": 3,
-   "lang": "he",
-   "title": "הפקק הגדול בלונה פארק",
-   "description": "אופטי מגיע ללונה פארק הלב, שם לבבי המתופף מפעיל את רכבת ההרים של הגוף. אבל על הכביש נוצר פקק ענק של משאיות קטנות.",
-   "duration": 676,
-   "cover": "/podcast/covers/opti-ep03.webp",
-   "youtube_id": "s-uTig-k4HA",
-   "spotify_id": "1hr0fk7drfB6aSPXNuO8Ag"
-  },
-  {
-   "slug": "opti-ep04",
-   "number": 4,
-   "lang": "he",
-   "title": "הקבוצה שישבה על הספסל",
-   "description": "אופטי פוגש קבוצה גדולה שישבה כל היום על הספסל: השרירים. הם אוכלים סוכר מהדם, אבל בעיקר כשמשחקים איתם.",
-   "duration": 702,
-   "cover": "/podcast/covers/opti-ep04.webp",
-   "youtube_id": "vyrC7V-Z4Tg",
-   "spotify_id": "5Xdsf9S8NndCapAyH1cOF9"
-  }
- ],
- "spotify_show": "https://open.spotify.com/show/6kdltOW9U6sRHVY4ksK7NH",
- "youtube_playlist": "https://www.youtube.com/channel/UCYsp4tGpek5kMbAW3gjXJLA?sub_confirmation=1"
+  "_doc": "Opti's podcast shelf on /kids/ (Hebrew). Each episode plays in the page from YouTube (youtube_id) with a Spotify tab (spotify_id = the 22-char id from open.spotify.com/episode/<id>), so plays count on both platforms. Fields: slug, number, title, description, duration (s), cover, youtube_id, spotify_id, lang.",
+  "episodes": [
+    {
+      "slug": "opti-ep01",
+      "number": 1,
+      "lang": "he",
+      "title": "סוכר ואינסולין | למה הלבלב רוצה לסגור את הסדנה?",
+      "description": "אופטי יורד לבקר את הלבלב, המנעולן הכי חרוץ בגוף, שמכין מפתחות קסם בשם אינסולין. אבל היום השליח סוכר לא מפסיק להגיע.",
+      "duration": 704,
+      "cover": "/podcast/covers/opti-ep01.webp",
+      "youtube_id": "GbG1OkblRV8",
+      "spotify_id": "1dOTccfOaKx1f0wXHjYabj"
+    },
+    {
+      "slug": "opti-ep02",
+      "number": 2,
+      "lang": "he",
+      "title": "השומן בכבד | מי השאיר בועות במרתף?",
+      "description": "אופטי חובש כובע בלש ויורד למפעל הבועות של הכבד. מישהו השאיר שם בועות שומן שלא אמורות להיות שם.",
+      "duration": 677,
+      "cover": "/podcast/covers/opti-ep02.webp",
+      "youtube_id": "lKG1Jbf_Gm8",
+      "spotify_id": "3jPXyRjoGJbeci7xNqf3sL"
+    },
+    {
+      "slug": "opti-ep03",
+      "number": 3,
+      "lang": "he",
+      "title": "הלב והכולסטרול | הפקק הגדול בלונה פארק",
+      "description": "אופטי מגיע ללונה פארק הלב, שם לבבי המתופף מפעיל את רכבת ההרים של הגוף. אבל על הכביש נוצר פקק ענק של משאיות קטנות.",
+      "duration": 676,
+      "cover": "/podcast/covers/opti-ep03.webp",
+      "youtube_id": "s-uTig-k4HA",
+      "spotify_id": "1hr0fk7drfB6aSPXNuO8Ag"
+    },
+    {
+      "slug": "opti-ep04",
+      "number": 4,
+      "lang": "he",
+      "title": "למה השרירים אוהבים לזוז | הקבוצה שישבה על הספסל",
+      "description": "אופטי פוגש קבוצה גדולה שישבה כל היום על הספסל: השרירים. הם אוכלים סוכר מהדם, אבל בעיקר כשמשחקים איתם.",
+      "duration": 702,
+      "cover": "/podcast/covers/opti-ep04.webp",
+      "youtube_id": "vyrC7V-Z4Tg",
+      "spotify_id": "5Xdsf9S8NndCapAyH1cOF9"
+    }
+  ],
+  "spotify_show": "https://open.spotify.com/show/6kdltOW9U6sRHVY4ksK7NH",
+  "youtube_playlist": "https://www.youtube.com/channel/UCYsp4tGpek5kMbAW3gjXJLA?sub_confirmation=1",
+  "show_title": "הפודקאסט של אופטי | להכיר את הגוף ואת מדדי הבריאות, דרך הרפתקאות"
 }
