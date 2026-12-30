@@ -55,7 +55,7 @@
     restoreH: 'ממשיכים מאיפה שעצרנו', restoreP: 'כתבו את הקוד שלכם, למשל גזר-7421', codePh: 'גזר-7421', restoreBtn: 'ממשיכים',
     codeBad: 'הקוד לא נמצא. בדקו אותו ונסו שוב.', codeLocked: 'יותר מדי ניסיונות. נסו שוב בעוד שעה.', codeNet: 'משהו לא עבד. נסו שוב בעוד רגע.',
     restored: function (n) { return 'ברוכים השבים, ' + n + '!'; }, parentEmail: 'שחזור דרך מייל ההורה: בקרוב', epDone: function (n) { return 'סיימת את הפרק! +' + n; },
-    gateFail: 'הסרטון לא נטען הפעם. אפשר לשחק!', skipNow: 'לדלג (בלי הלב)', skipGot: '', skipLeft: function (n) { return 'עוד ' + n + ' שניות ומקבלים לב בונוס! מי שמדלג, מפספס אותו 💔'; }, goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל',
+    gateFail: 'הסרטון לא נטען הפעם. אפשר לשחק!', go: 'יוצאים!', skipNow: 'לדלג (בלי הלב)', skipGot: '', skipLeft: function (n) { return 'עוד ' + n + ' שניות ומקבלים לב בונוס! מי שמדלג, מפספס אותו 💔'; }, goldC: 'פי 2', slowC: 'הילוך איטי', howT: 'איך משחקים?', sndOn: 'צליל פועל', sndOff: 'צליל כבוי', start: 'נוגעים כדי להתחיל',
     chipJoin: 'בוא נתחיל! איך קוראים לך?', chipJoinShort: 'איך קוראים לך?', heroJoinSub: 'ככה נכנסים לטבלה ושומרים כוכבים', hi: function (n) { return 'היי ' + n + '!'; },
     heroMeSub: 'הכוכבים, המדבקות והקוד שלי', myProfile: 'הפרופיל שלי', joinH: 'איך קוראים לך?', joinP: 'שם פרטי, ואפשר אות אחת של שם המשפחה. ככה תופיעו בטבלה של השבוע.',
     preJoin: 'כדי להיכנס לטבלה, כתבו את השם שלכם', skip: 'דלג, משחקים בלי שם', haveCodeQ: 'כבר שיחקתם במכשיר אחר?',
@@ -86,7 +86,7 @@
     restoreH: 'Pick up where you left off', restoreP: 'Type your code, like carrot-7421', codePh: 'carrot-7421', restoreBtn: 'Continue',
     codeBad: "We couldn't find that code. Check it and try again.", codeLocked: 'Too many tries. Try again in an hour.', codeNet: 'Something went wrong. Try again in a moment.',
     restored: function (n) { return 'Welcome back, ' + n + '!'; }, parentEmail: "Restore with a parent's email: soon", epDone: function (n) { return 'You finished the episode! +' + n; },
-    gateFail: "The clip didn't load this time. You can play!", skipNow: 'Skip (no heart)', skipGot: '', skipLeft: function (n) { return n + ' more seconds to win a bonus heart! Skip now and you miss it 💔'; }, goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start',
+    gateFail: "The clip didn't load this time. You can play!", go: 'Go!', skipNow: 'Skip (no heart)', skipGot: '', skipLeft: function (n) { return n + ' more seconds to win a bonus heart! Skip now and you miss it 💔'; }, goldC: 'Double', slowC: 'Slow-mo', howT: 'How to play', sndOn: 'Sound on', sndOff: 'Sound off', start: 'Tap to start',
     chipJoin: "Let's start! What's your name?", chipJoinShort: "What's your name?", heroJoinSub: 'Get on the board and keep your stars', hi: function (n) { return 'Hi ' + n + '!'; },
     heroMeSub: 'My stars, stickers and code', myProfile: 'My profile', joinH: "What's your name?", joinP: "First name, plus one letter of your last name if you like. That's how you show on this week's board.",
     preJoin: 'To get on the board, type your name', skip: 'Skip, play without a name', haveCodeQ: 'Played on another device?',
@@ -121,6 +121,9 @@
   var CATCH = { id: 'catch', friend: 'opti-cheer', builtin: true, tint: '#FFD3DA',
     name: { he: 'אופטי תופס', en: 'Opti Catch' }, short: { he: 'אופטי תופס', en: 'Opti Catch' }, rule: { he: 'מחליקים וחותכים אוכל טוב. ממתקים? לא נוגעים!', en: 'Swipe to slice good food. Leave the sweets!' } };
   var GAMES = [CATCH].concat(window.KIDS_GAMES || []);
+  // each world has its own music and backdrop
+  var WORLD_MUSIC = { heart: 'music-carnival', liver: 'music-factory', kidneys: 'music-water', sun: 'music-sunny', bus: 'music-drive', sorter: 'music-factory', filter: 'music-water' };
+  function trackFor() { if (!S) return 'music-menu'; var k = S.game ? S.game.id : (S.stages ? S.stages[S.si % S.stages.length].id : 'heart'); return WORLD_MUSIC[k] || 'music-carnival'; }
   function gameById(id) { if (id === 'runner') id = 'bus'; for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i]; return CATCH; }
   function curGame() { return gameById(window.__kidsGame || lsGet('optimal_kids_lastgame', 'catch')); }
 
@@ -148,11 +151,16 @@
   function auInit() {
     if (AU.ctx) return; try { AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     AU.gain = AU.ctx.createGain(); AU.gain.gain.value = .45; AU.gain.connect(AU.ctx.destination);
-    SFX.concat(['music-play', 'music-menu']).forEach(function (n) {
-      fetch(BASE + 'assets/audio/' + n + '.mp3').then(function (r) { return r.arrayBuffer(); })
-        .then(function (b) { return new Promise(function (res, rej) { AU.ctx.decodeAudioData(b, res, rej); }); })
-        .then(function (buf) { AU.buf[n] = buf; if (n === AU.want) music(n); }).catch(function () {});
-    });
+    SFX.concat(['music-menu']).forEach(loadTrack);
+    if (AU.want) loadTrack(AU.want);
+  }
+  // tracks load on demand: only the music of the world the kid is playing is fetched
+  var AULOAD = {};
+  function loadTrack(n) {
+    if (!AU.ctx || !n || AU.buf[n] || AULOAD[n]) return; AULOAD[n] = 1;
+    fetch(BASE + 'assets/audio/' + n + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (b) { return new Promise(function (res, rej) { AU.ctx.decodeAudioData(b, res, rej); }); })
+      .then(function (buf) { AU.buf[n] = buf; if (n === AU.want) music(n); }).catch(function () { AULOAD[n] = 0; });
   }
   function sfx(n, vol) {
     if (!AU.on || !AU.ctx || !AU.buf[n]) return;
@@ -161,7 +169,8 @@
   function music(n) {
     AU.want = n; if (AU.musicName === n && AU.music) return;
     if (AU.music) { try { AU.music.stop(); } catch (e) {} AU.music = null; AU.musicName = ''; }
-    if (!AU.on || !AU.ctx || !n || !AU.buf[n]) return;
+    if (!AU.on || !AU.ctx || !n) return;
+    if (!AU.buf[n]) { loadTrack(n); return; }
     var s = AU.ctx.createBufferSource(); s.buffer = AU.buf[n]; s.loop = true; s.loopStart = .03; s.loopEnd = s.buffer.duration - .03;
     s.connect(AU.gain); s.start(0, .03); AU.music = s; AU.musicName = n;
   }
@@ -193,6 +202,42 @@
   ['opti-cheer', 'opti-wave', 'friend-heart', 'friend-liver', 'friend-kidneys', 'friend-sun', 'friend-sugar'].forEach(function (n) { load(n, SPRB + n + '.webp'); });
   load('heart', SPRB + 'friend-heart.webp');
   function ok(im) { return im && im.complete && im.naturalWidth; }
+  // illustrated world backdrops (loaded the first time a world is drawn)
+  var BGS = { heart: 'heartpark-1600', liver: 'game-liver', kidneys: 'game-kidneys', sun: 'game-sun', road: 'game-road' };
+  var AMB = { heart: ['#FFFFFF', 'up', .5], liver: ['#FFE7A8', 'up', .7], kidneys: ['#FFFFFF', 'up', .8], sun: ['#FFF6C2', 'drift', .6], road: ['#FF8A9A', 'down', .55] };
+  function drawBg(k, o) {
+    o = o || {}; var key = 'bg-' + k, im = IMG[key], t = performance.now() / 1000;
+    if (!im && BGS[k]) { load(key, BASE + 'assets/scenes/' + BGS[k] + '.webp'); im = IMG[key]; }
+    if (ok(im)) {
+      var iw = im.naturalWidth, ih = im.naturalHeight;
+      if (o.scroll != null) {   // top-down road: width-fit, mirrored tiles scrolling down
+        var sw = W * 1.04, sh = ih * sw / iw, y0 = (o.scroll * .55) % (sh * 2), x0 = (W - sw) / 2;
+        for (var y = y0 - sh * 2; y < H; y += sh * 2) {
+          ctx.drawImage(im, x0, y, sw, sh);
+          ctx.save(); ctx.translate(0, y + sh * 2); ctx.scale(1, -1); ctx.drawImage(im, x0, 0, sw, sh); ctx.restore();
+        }
+      } else {   // cover-fit with a slow drift
+        var sc = Math.max(W / iw, H / ih) * 1.07, dw = iw * sc, dh = ih * sc;
+        var dx = (W - dw) / 2 + Math.sin(t * .13) * (dw - W) * .4, dy = (H - dh) / 2 + Math.cos(t * .11) * (dh - H) * .3;
+        ctx.drawImage(im, dx, dy, dw, dh);
+      }
+    } else { var g0 = ctx.createLinearGradient(0, 0, 0, H); g0.addColorStop(0, '#FFE9EE'); g0.addColorStop(1, '#FFF6EC'); ctx.fillStyle = g0; ctx.fillRect(-20, -20, W + 40, H + 40); }
+    if (o.tint) { ctx.globalAlpha = o.tintA || .3; var gt = ctx.createLinearGradient(0, 0, 0, H); gt.addColorStop(0, o.tint[0]); gt.addColorStop(1, o.tint[1]); ctx.fillStyle = gt; ctx.fillRect(-20, -20, W + 40, H + 40); ctx.globalAlpha = 1; }
+    var v = o.veil == null ? .32 : o.veil;   // a soft veil keeps the game objects readable
+    if (v) { var gv = ctx.createLinearGradient(0, 0, 0, H); gv.addColorStop(0, 'rgba(255,255,255,' + (v * .7) + ')'); gv.addColorStop(.5, 'rgba(255,255,255,' + v + ')'); gv.addColorStop(1, 'rgba(255,255,255,' + (v * .85) + ')'); ctx.fillStyle = gv; ctx.fillRect(-20, -20, W + 40, H + 40); }
+    // ambient life: bubbles, sparkles, petals (cheap, time based, no state)
+    var a = AMB[k]; if (!a || o.amb === false) return;
+    ctx.fillStyle = a[0];
+    for (var i = 0; i < 16; i++) {
+      var sd = (i * 0.6180339) % 1, sp = 18 + sd * 26, r = 2.5 + ((i * 7) % 5) * 1.4, ph = (t * sp / H + sd) % 1;
+      var px = (sd * 1.37 % 1) * W + Math.sin(t * .8 + i) * 18, py = a[1] === 'up' ? H + 20 - ph * (H + 40) : a[1] === 'down' ? -20 + ph * (H + 40) : (sd * 2.1 % 1) * H + Math.sin(t * .5 + i * 2) * 14;
+      if (a[1] === 'drift') px = ((sd + t * .02 * (1 + sd)) % 1) * (W + 40) - 20;
+      ctx.globalAlpha = a[2] * (.35 + .65 * Math.abs(Math.sin(t * 1.3 + i)));
+      ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
+      if (a[1] === 'up' && r > 5) { ctx.globalAlpha *= .9; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px - r * .35, py - r * .35, r * .3, 0, 6.283); ctx.fill(); ctx.fillStyle = a[0]; }
+    }
+    ctx.globalAlpha = 1;
+  }
 
   /* ---------- layout ---------- */
   var W = 900, H = 560, scale = 1, portrait = false, R = 40;
@@ -415,9 +460,10 @@
     var st = S ? stage() : STAGES[0];
     ctx.save();
     if (S && S.shake > .4) ctx.translate((Math.random() - .5) * S.shake, (Math.random() - .5) * S.shake);
-    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, st.sky[0]); g.addColorStop(1, st.sky[1]); ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
-    // big friend watching from the back
-    ctx.globalAlpha = .16; img(st.friend, W * .5, H * .55, Math.min(W, H) * .7); ctx.globalAlpha = 1;
+    drawBg(st.id, { tint: st.sky, tintA: .22, veil: .3 });
+    // the stage friend cheers from the far side
+    var fb = S ? Math.sin(S.t * 2.2) * 5 : 0, fs = Math.min(W, H) * (portrait ? .2 : .24);
+    ctx.globalAlpha = .92; img(st.friend, HE ? W - fs * .62 : fs * .62, H - fs * .55 + fb, fs, Math.sin((S ? S.t : 0) * 1.6) * .05); ctx.globalAlpha = 1;
     // splats
     for (var i = 0; i < SPLATS.length; i++) { var sp = SPLATS[i]; if (!sp.on) continue; ctx.globalAlpha = sp.life * .45; ctx.fillStyle = sp.col; ctx.beginPath(); for (var bi = 0; bi < sp.b.length; bi++) { var q = sp.b[bi]; ctx.moveTo(sp.x + q[0] + q[2], sp.y + q[1] + q[2] * sp.life * 0); ctx.arc(sp.x + q[0], sp.y + q[1] + (1 - sp.life) * q[2] * 3, q[2], 0, 6.283); } ctx.fill(); }
     ctx.globalAlpha = 1;
@@ -458,7 +504,9 @@
   }
   function hud() {
     ctx.textAlign = HE ? 'right' : 'left'; var sx = HE ? W - 16 : 16;
-    ctx.font = '700 38px ' + FONT; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(String(S.score), sx, 48); ctx.fillStyle = '#23305A'; ctx.fillText(String(S.score), sx, 48);
+    if (S.score !== S._ls) { S._pulse = Math.min(1, (S._pulse || 0) + (S.score - (S._ls || 0) >= 30 ? 1 : .6)); S._ls = S.score; }
+    S._pulse = (S._pulse || 0) * .9; var ps = 1 + S._pulse * .28;
+    ctx.save(); ctx.translate(sx, 40); ctx.scale(ps, ps); ctx.font = '700 38px ' + FONT; ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(String(S.score), 0, 8); ctx.fillStyle = S._pulse > .3 ? '#FF6B5B' : '#23305A'; ctx.fillText(String(S.score), 0, 8); ctx.restore();
     ctx.font = '600 14px ' + FONT; ctx.fillStyle = '#4A5680'; ctx.fillText(TX.best + ' ' + Math.max(G.best, S.score), sx, 68);
     // lives
     var hx = HE ? 18 : W - 18, n = Math.max(S.lives, 3);
@@ -480,12 +528,35 @@
       ctx.fillText((o.done ? '✓ ' : '') + o.m[L] + (o.done ? '' : ' (' + Math.min(o.p, o.m.n) + '/' + o.m.n + ')'), HE ? W - 14 : 14, y); });
     if (S.game) return;   // mini-games have their own friend on stage
     // Opti reacting in the corner
-    var ox = HE ? 56 : W - 56, oy = H - 52 - S.opti.bounce * 16;
-    img(S.opti.mood < 0 && S.opti.t > 0 ? 'opti-wave' : 'opti-cheer', ox, oy, 84);
+    var ox = HE ? 56 : W - 56, oy = H - 52 - S.opti.bounce * 16, sq = 1 + Math.sin(S.opti.bounce * 9) * S.opti.bounce * .18;
+    ctx.save(); ctx.translate(ox, oy + 42); ctx.scale(2 - sq, sq); ctx.translate(-ox, -oy - 42);
+    img(S.opti.mood < 0 && S.opti.t > 0 ? 'opti-wave' : 'opti-cheer', ox, oy, 84); ctx.restore();
     if (S.opti.t > 0) {
       ctx.font = '700 16px ' + FONT; ctx.textAlign = 'center'; var tw = ctx.measureText(S.opti.say).width + 20, bx = Math.max(tw / 2 + 4, Math.min(W - tw / 2 - 4, ox)), by = oy - 58;
       ctx.globalAlpha = Math.min(1, S.opti.t * 3); ctx.fillStyle = '#fff'; rr(bx - tw / 2, by - 19, tw, 28, 14); ctx.fill(); ctx.fillStyle = S.opti.mood < 0 ? '#E5484D' : '#19A974'; ctx.fillText(S.opti.say, bx, by); ctx.globalAlpha = 1;
     }
+  }
+
+  var endStyled = false;
+  function endStyle() {   // tiny style block for the end-card friend (kept here so the page stylesheet stays untouched)
+    if (endStyled) return; endStyled = true; var st = document.createElement('style');
+    st.textContent = '.g-endfr{display:block;width:104px;height:auto;margin:-14px auto 2px;filter:drop-shadow(0 8px 10px rgba(35,48,90,.22));animation:gEndHop 1.4s ease-in-out infinite}' +
+      '.g-endfr.best{animation:gEndBest .9s ease-in-out infinite}@keyframes gEndHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px) rotate(-2deg)}}' +
+      '@keyframes gEndBest{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.06,.96)}60%{transform:translateY(-14px) scale(.97,1.04)}}' +
+      '@media (prefers-reduced-motion:reduce){.g-endfr{animation:none}}';
+    document.head.appendChild(st);
+  }
+  /* ---------- 3-2-1 with the world's friend before every run ---------- */
+  function cdN(k) { return k <= .45 ? 0 : Math.ceil((k - .45) / .62); }
+  function countdown() {
+    var k = S.cd, n = cdN(k), f = n ? ((k - .45) % .62) / .62 : k / .45, fr = S.game ? S.game.friend : (S.stages ? S.stages[S.si % S.stages.length].friend : 'opti-cheer');
+    ctx.save(); ctx.fillStyle = 'rgba(35,48,90,' + Math.min(.35, k * .4) + ')'; ctx.fillRect(0, 0, W, H);
+    var fs = Math.min(W, H) * .42, pop = 1 + Math.max(0, f - .7) * 1.2;
+    ctx.translate(W / 2, H * .46); ctx.scale(pop, pop); img(fr, 0, -fs * .12, fs, Math.sin(k * 9) * .06);
+    ctx.textAlign = 'center'; ctx.font = '700 ' + Math.round(fs * .42) + 'px ' + FONT; ctx.lineWidth = 12; ctx.strokeStyle = '#fff';
+    var txt = n >= 1 ? String(n) : TX.go; ctx.direction = 'ltr';
+    ctx.strokeText(txt, 0, fs * .62); ctx.fillStyle = n === 3 ? '#FF6B5B' : n === 2 ? '#FFB81C' : '#19B5A5'; ctx.fillText(txt, 0, fs * .62);
+    ctx.restore(); ctx.direction = 'inherit';
   }
 
   /* ---------- loop ---------- */
@@ -493,6 +564,7 @@
   function frame(ts) {
     if (!S || !S.running) return;
     var d = Math.min(.1, (ts - (last || ts)) / 1000); last = ts;
+    if (S.cd > 0) { var c0 = cdN(S.cd); S.cd -= d; if (cdN(S.cd) !== c0 && S.cd > 0) sfx(cdN(S.cd) ? 'pop' : 'power', .6); draw(); countdown(); raf = requestAnimationFrame(frame); return; }
     if (!S.paused) { acc += d; while (acc >= STEP && S.running && !S.paused) { update(STEP); acc -= STEP; } }
     draw(); if (S.running) raf = requestAnimationFrame(frame);
   }
@@ -500,7 +572,7 @@
   /* ---------- mini-game host: games from minigames.js share lives, score, sound, stars and the board ---------- */
   var A = {
     W: function () { return W; }, H: function () { return H; }, portrait: function () { return portrait; }, R: function () { return (initS || S).R(); },
-    img: img, rr: rr, FONT: FONT, L: L, HE: HE, sfx: sfx, banner: banner, pop: pop, burst: burst,
+    img: img, rr: rr, FONT: FONT, L: L, HE: HE, sfx: sfx, banner: banner, pop: pop, burst: burst, bg: drawBg,
     hurt: function (n, txt, x, y) { hurt(n, txt, x, y); }, add: function (p) { return addScore(p); },
     gold: function (s) { S.gold = s; banner(TX.gold); sfx('power'); }, slow: function (s) { S.slow = s; banner(TX.slow); sfx('power'); },
     count: function (k) { S.counts[k] = (S.counts[k] || 0) + 1; }
@@ -661,7 +733,7 @@
       if (gm.builtin) { S = newState(seed, mode, STAGES[window.__kidsStage || 0]); S.queue = []; }
       else S = newMini(seed, mode, gm);
       if (S.bonus) banner(TX.life);
-      window.KIDS_PLAYING = true; music('music-play'); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+      window.KIDS_PLAYING = true; S.cd = 2.31; music(trackFor()); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
       try { gtag('event', 'kids_game_start', { mode: mode, game: gm.id }); } catch (e) {}
     }
   }
@@ -772,12 +844,16 @@
     });
     c.appendChild(row); ov.appendChild(c);
   }
-  function nextStage() { S.si++; S.stageT = 0; S.paused = false; ov.hidden = true; banner(TX.stage + ' ' + (S.si + 1) + ': ' + stage()[L]); acc = 0; last = 0; }
+  function nextStage() { S.si++; S.stageT = 0; S.paused = false; ov.hidden = true; music(trackFor()); banner(TX.stage + ' ' + (S.si + 1) + ': ' + stage()[L]); acc = 0; last = 0; }
   function end() {
     S.running = false; window.KIDS_PLAYING = false; G.rounds++; music(null); trail = [];
     var sc = S.score, isBest = sc > G.best; if (isBest) G.best = sc; saveG();
     sfx(isBest ? 'best' : 'over');
     var card = el('div', 'g-card');
+    // end card dressed in the world it was played in, with that world's friend
+    var wk = S.game ? ({ bus: 'road', sorter: 'liver', filter: 'kidneys' })[S.game.id] : stage().id, frE = S.game ? S.game.friend : stage().friend;
+    if (BGS[wk]) { card.style.backgroundImage = 'linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.95) 45%), url(' + BASE + 'assets/scenes/' + BGS[wk] + '.webp)'; card.style.backgroundSize = 'cover'; card.style.backgroundPosition = 'center'; }
+    endStyle(); var fe = el('img', 'g-endfr' + (isBest ? ' best' : '')); fe.src = SPRB + frE + '.webp'; fe.alt = ''; card.appendChild(fe);
     card.appendChild(el('div', 'g-over', TX.over));
     var big = el('div', 'g-big'); big.appendChild(el('b', null, String(sc))); big.appendChild(el('span', null, TX.score)); card.appendChild(big);
     if (isBest) card.appendChild(el('div', 'g-badge', TX.newbest)); else card.appendChild(el('p', 'g-meta', TX.best + ': ' + G.best));

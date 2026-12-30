@@ -124,8 +124,9 @@
     blen: function (g, S) { return Math.min(g.lw * .58, 60) * (S.busK || 1.75); },
     draw: function (c, S, A) {
       var g = this.geo(A), W = g.W, H = g.H, t = S.t || 0, road = S.road || 0, st = this.st(S), self = this;
-      var bgG = c.createLinearGradient(0, 0, 0, H); bgG.addColorStop(0, st.bg[0]); bgG.addColorStop(1, st.bg[1]); c.fillStyle = bgG; c.fillRect(-20, -20, W + 40, H + 40);
-      (S.bg || []).forEach(function (b) { c.globalAlpha = .24; c.fillStyle = st.wall; c.beginPath(); c.arc(b.x * W, b.y, b.r, 0, 6.283); c.fill(); c.globalAlpha = .18; c.beginPath(); c.arc(b.x * W, b.y, b.r * .45, 0, 6.283); c.fill(); });
+      if (A.bg) A.bg('road', { scroll: road, tint: st.bg, tintA: .38, veil: .08 });
+      else { var bgG = c.createLinearGradient(0, 0, 0, H); bgG.addColorStop(0, st.bg[0]); bgG.addColorStop(1, st.bg[1]); c.fillStyle = bgG; c.fillRect(-20, -20, W + 40, H + 40); }
+      if (!A.bg) (S.bg || []).forEach(function (b) { c.globalAlpha = .24; c.fillStyle = st.wall; c.beginPath(); c.arc(b.x * W, b.y, b.r, 0, 6.283); c.fill(); c.globalAlpha = .18; c.beginPath(); c.arc(b.x * W, b.y, b.r * .45, 0, 6.283); c.fill(); });
       c.globalAlpha = 1;
       var L0 = g.cx - g.rw / 2, R0 = g.cx + g.rw / 2;
       function wall(x0, side) {
@@ -375,7 +376,7 @@
     },
     draw: function (c, S, A) {
       var g = this.geo(A), W = g.W, H = g.H, t = S.t || 0, self = this;
-      var bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#FFE2BD'); bg.addColorStop(1, '#FFF5E6'); c.fillStyle = bg; c.fillRect(-20, -20, W + 40, H + 40);
+      if (A.bg) A.bg('liver', { veil: .3 }); else { var bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#FFE2BD'); bg.addColorStop(1, '#FFF5E6'); c.fillStyle = bg; c.fillRect(-20, -20, W + 40, H + 40); }
       // factory windows (soft tinted cards) and rising liver bubbles
       // bubble tanks of the liver factory, between the HUD and the belt
       var tw = g.p ? W * .2 : Math.min(130, W * .12), th = Math.max(90, Math.min(170, g.by - 150)), ty = g.by - g.bh / 2 + 6 - th, n = g.p ? 3 : 4;
@@ -485,10 +486,9 @@
     },
     draw: function (c, S, A) {
       var g = this.geo(A), W = g.W, H = g.H, t = S.t || 0;
-      var bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#C9F2FF'); bg.addColorStop(1, '#F0FCFF'); c.fillStyle = bg; c.fillRect(-20, -20, W + 40, H + 40);
-      // water park tiles: soft tinted squares
-      c.fillStyle = 'rgba(255,255,255,.32)'; var ts = g.p ? 84 : 96;
-      for (var y = g.top + 70; y < g.pool - 20; y += ts) for (var x = (Math.floor(y / ts) % 2) * ts / 2 - ts / 2; x < W; x += ts) { A.rr(x + 6, y + 6, ts - 12, ts - 12, 14); c.fill(); }
+      var x;
+      if (A.bg) A.bg('kidneys', { veil: .34 });
+      else { var bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#C9F2FF'); bg.addColorStop(1, '#F0FCFF'); c.fillStyle = bg; c.fillRect(-20, -20, W + 40, H + 40); }
       // pipes
       // the filter: a teal water channel under the HUD with a pipe per stream
       c.fillStyle = '#9DE3EE'; A.rr(-20, g.top - 12, W + 40, 34, 17); c.fill();
